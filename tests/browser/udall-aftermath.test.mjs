@@ -192,7 +192,7 @@ for(const width of [320,1280])test('Udall aftermath failed evidence keeps native
   assert.equal(await page.getByRole('heading',{name:'Evidence unavailable',exact:true}).count(),1);
   assert.equal(await page.getByRole('link',{name:'Retry this view',exact:true}).count(),1);
   await page.goBack();await page.waitForURL(url=>url.pathname.endsWith('/udall.html')&&url.hash==='#'+anchor);
-  assert.match(await page.locator('#'+anchor).innerText(),/photographer and item-specific reuse rights remain unresolved/);
+  assert.match(await page.locator('#'+anchor).innerText(),/photographer and the reuse rights for this item remain unresolved/);
   assert.equal(await page.locator('#'+anchor+' a[href="'+original+'"]').count(),1);
   await page.unroute('**/archive/index.json');
   await keyboardArrival(page,citation);await citation.press('Enter');await waitForDossier(page,{href,elementId:'source-'+source});
