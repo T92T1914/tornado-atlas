@@ -6,7 +6,7 @@ import {fixture,base} from './harness.mjs';
 
 const original = await readFile(new URL('../../web/app.js',import.meta.url),'utf8');
 const sourceHash = createHash('sha256').update(original).digest('hex');
-assert.equal(sourceHash,'6e417f28d99cdbbbc9a079c7a298c9ad1aba8c245e4de1ef6f73405a86d584e5','The bounded diagnostic uses the reviewed application');
+assert.equal(sourceHash,'ba3d17b156151ed08e99350386c8673d7c754b7cd5d0c46a72d4578d28843af7','The bounded diagnostic uses the reviewed application');
 let instrumented = original;
 function once(needle,replacement) {
  assert.equal(instrumented.split(needle).length,2,'One exact diagnostic transformation: '+needle.slice(0,70));
