@@ -28,7 +28,10 @@ export async function beginBohacSourceDiagnostics(page,t){
  try{await page.addInitScript(()=>{
   const prefix='ATLAS_DOSSIER_NATIVE ',small=value=>String(value??'').slice(0,256);
   const identify=node=>node instanceof Element?{tag:node.tagName.slice(0,32),id:node.id.slice(0,96)}:null;
-  const state=()=>({document_time_origin:performance.timeOrigin,document_ms:performance.now(),
+  // Read once per document. WebKit computes timeOrigin again on every read and reduces it to 1 ms resolution,
+  // and the pairing key above needs one value for the whole document.
+  const documentTimeOrigin=performance.timeOrigin;
+  const state=()=>({document_time_origin:documentTimeOrigin,document_ms:performance.now(),
    route:small(location.pathname+location.search+location.hash),scroll_y:scrollY,
    ready_state:document.readyState,exhibit_ready:document.body?.dataset.exhibitReady?.slice(0,256)??null});
   let sequence=0,inputLifecycleRows=0,geometryRows=0,lastReady=null;

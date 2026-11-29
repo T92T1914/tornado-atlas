@@ -9,6 +9,11 @@ const MOORE={asset:'assets/moore-2013/IMG_9287-800.jpg',bytes:339582,
   sha256:'f10b6b33fbcecd2c228632d2d681bbef47e58876246b753a04721dda3a58c6bb',
   width:800,height:533,revision:'2c71bdb17f121b0c00afb869aa7cc6482e1aad99fd51df238d2abbd92b24e167'};
 const CANCELLED_FULFILL=/Target page, context or browser has been closed|Request with the provided ID does not exist|Invalid InterceptionId|No resource with given identifier|interception.*(?:not found|cancelled|canceled)|request.*(?:cancelled|canceled|aborted)|Route is already handled/i;
+// performance.timeOrigin does not name a document. WebKit computes it again from the wall clock on
+// every read and reduces it to 1 ms resolution, so two reads in one document can differ. A property
+// set on the window lives only as long as that document, so the tests mark a document and later ask
+// whether it is still the one in the page.
+const DOCUMENT_MARKER='atlasLabReferenceDocument';
 const smallError=error=>({name:String(error.name).slice(0,64),message:String(error.message).slice(0,256)});
 function deferred(){let resolve;const promise=new Promise(value=>{resolve=value;});return {promise,resolve};}
 async function bounded(promise,label){
@@ -410,7 +415,8 @@ test('Pending reference remains owned across same-document, prevented and new-co
     assert.equal(saved.href,laboratoryURL);assert.equal(saved.origin,new URL(base).origin);assert.equal(saved.pathname,'/study.html');
     assert.equal(saved.hash,'#form-model-limits');assert.equal([...saved.searchParams].length,Object.keys(DEFAULT_FORM_PARAMETERS).length);
     assert.deepEqual(Object.fromEntries(saved.searchParams),DEFAULT_FORM_PARAMETERS);
-    const oldTimeOrigin=await page.evaluate(()=>performance.timeOrigin);
+    const oldDocument=await page.evaluate(marker=>{window[marker]=true;
+      return {time_origin:performance.timeOrigin,marked:window[marker]===true};},DOCUMENT_MARKER);
     await page.locator('#owned-download-return').evaluate(link=>link.removeAttribute('download'));
     await page.unroute(downloadURL);
     await page.route(downloadURL,route=>route.fulfill({status:200,contentType:'text/html',body:'<!doctype html><title>Ordinary same URL</title><p id="ordinary-same-url-marker">A normal document replaced the laboratory.</p>'}));
@@ -423,9 +429,10 @@ test('Pending reference remains owned across same-document, prevented and new-co
     assert.equal(await page.locator('#ordinary-same-url-marker').innerText(),'A normal document replaced the laboratory.');
     const actualAbort=await bounded(ordinaryAbort.promise,'Actual ordinary navigation image abort');
     assert.deepEqual(actualAbort,{aborted:true,event:'moore-2013'});
-    const newTimeOrigin=await page.evaluate(()=>performance.timeOrigin);
+    const newDocument=await page.evaluate(marker=>({time_origin:performance.timeOrigin,marked:window[marker]===true}),DOCUMENT_MARKER);
     record.ordinary_same_url={pending_before:true,response_status:ordinaryResponse.status(),
-      old_time_origin:oldTimeOrigin,new_time_origin:newTimeOrigin,new_document:newTimeOrigin!==oldTimeOrigin,signal_abort:actualAbort.aborted};
+      old_time_origin:oldDocument.time_origin,new_time_origin:newDocument.time_origin,
+      new_document:oldDocument.marked&&!newDocument.marked,signal_abort:actualAbort.aborted};
     assert.equal(record.ordinary_same_url.new_document,true);
     if(record.download_event_api){
       const lateOrdinary=observed.rows.filter(row=>row[0]==='late'&&row[9]===null).at(-1);
@@ -453,13 +460,15 @@ test('Canceled full-document departure leaves a stopped pending reference retrya
     await page.goto(base+'/study.html');await experimentReady(page);
     await page.locator('#lab-event').selectOption('moore-2013');await held.wait();
     const before=await formState(page),laboratoryURL=await savedMooreExperiment(page),originalURL=page.url();
-    record.original_document=await page.evaluate(()=>({time_origin:performance.timeOrigin,path:location.pathname}));
+    record.original_document=await page.evaluate(marker=>{window[marker]=true;
+      return {time_origin:performance.timeOrigin,path:location.pathname,marked:window[marker]===true};},DOCUMENT_MARKER);
+    assert.equal(record.original_document.marked,true);
     held.retiring('full-document navigate event followed by native cancellation');
-    record.cancellation=await page.evaluate(async href=>{
+    record.cancellation=await page.evaluate(async ({href,marker})=>{
       const stoppedDocument=()=>{
         const host=document.getElementById('lab-reference-evidence'),button=document.getElementById('lab-reference-retry');
         const style=getComputedStyle(button),rect=button.getBoundingClientRect();
-        return {time_origin:performance.timeOrigin,path:location.pathname,event:host.dataset.event,
+        return {time_origin:performance.timeOrigin,marked:window[marker]===true,path:location.pathname,event:host.dataset.event,
           media:host.dataset.mediaId,state:host.dataset.state,busy:host.getAttribute('aria-busy'),hidden:host.hidden,
           status:document.getElementById('lab-reference-status').textContent,
           article:host.querySelector('.lab-reference-actions a').href,
@@ -488,7 +497,7 @@ test('Canceled full-document departure leaves a stopped pending reference retrya
         observed.stopped_document=stoppedDocument();
         return observed;
       }finally{navigation.removeEventListener('navigate',cancel);}
-    },base+'/__atlas-reference-canceled-departure.html');
+    },{href:base+'/__atlas-reference-canceled-departure.html',marker:DOCUMENT_MARKER});
     if(record.cancellation.native_api_available){
       assert.deepEqual(record.cancellation.events,[{same_document:false,default_before:false,default_after:true}]);
       assert.equal(record.cancellation.committed.outcome,'rejected');assert.equal(record.cancellation.finished.outcome,'rejected');
@@ -497,7 +506,7 @@ test('Canceled full-document departure leaves a stopped pending reference retrya
     // Read the actual surviving document without locator action prechecks that
     // can remain blocked on the canceled WebKit navigation. No navigation is reset.
     const stopped=record.cancellation.stopped_document;
-    assert.equal(stopped.time_origin,record.original_document.time_origin);assert.equal(stopped.path,'/study.html');
+    assert.equal(stopped.marked,true);assert.equal(stopped.path,'/study.html');
     assert.deepEqual({event:stopped.event,media:stopped.media,state:stopped.state,busy:stopped.busy,hidden:stopped.hidden},
       {event:'moore-2013',media:'moore-medical-center-survey',state:'unavailable',busy:'false',hidden:false});
     assert.equal(stopped.status,'The image check stopped before leaving this page. If you stay here, retry the image or use its article and source links.');
@@ -507,22 +516,21 @@ test('Canceled full-document departure leaves a stopped pending reference retrya
     assert.notEqual(stopped.retry.display,'none');assert.equal(stopped.retry.visibility,'visible');
     assert.ok(stopped.retry.opacity>0&&stopped.retry.width>0&&stopped.retry.height>0);
     await held.waitForFailure();await held.release();
-    record.retry_focus=await page.evaluate(()=>{
+    record.retry_focus=await page.evaluate(marker=>{
       const button=document.getElementById('lab-reference-retry');button.focus();
       return {id:document.activeElement?.id,exact_button:document.activeElement===button,
-        hidden:button.hidden,disabled:button.disabled,time_origin:performance.timeOrigin};
-    });
-    assert.deepEqual(record.retry_focus,{id:'lab-reference-retry',exact_button:true,hidden:false,disabled:false,
-      time_origin:record.original_document.time_origin});
+        hidden:button.hidden,disabled:button.disabled,marked:window[marker]===true};
+    },DOCUMENT_MARKER);
+    assert.deepEqual(record.retry_focus,{id:'lab-reference-retry',exact_button:true,hidden:false,disabled:false,marked:true});
     await page.keyboard.press('Enter');
     await page.waitForFunction(()=>document.getElementById('lab-reference-evidence')?.dataset.state==='ready',null,{timeout:10000});
-    record.current=await page.evaluate(async()=>{
+    record.current=await page.evaluate(async marker=>{
       const host=document.getElementById('lab-reference-evidence'),image=document.getElementById('lab-reference-image');
       await image.decode();const bytes=await(await fetch(image.currentSrc)).arrayBuffer();
       const source=new URL([...host.querySelectorAll('.lab-reference-actions a')].find(link=>link.textContent==='Read the item source and permission').href);
       return {image:{bytes:bytes.byteLength,sha256:[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))]
         .map(value=>value.toString(16).padStart(2,'0')).join(''),width:image.naturalWidth,height:image.naturalHeight,hidden:image.hidden},
-        time_origin:performance.timeOrigin,event:host.dataset.event,media:host.dataset.mediaId,state:host.dataset.state,
+        time_origin:performance.timeOrigin,marked:window[marker]===true,event:host.dataset.event,media:host.dataset.mediaId,state:host.dataset.state,
         image_href:host.querySelector('.lab-reference-image-link').href,rights:host.querySelector('.lab-reference-rights').textContent,
         source:{origin:source.origin,path:source.pathname,query:Object.fromEntries(source.searchParams),hash:source.hash},
         saved:document.getElementById('lab-share').href,retry_hidden:document.getElementById('lab-reference-retry').hidden,
@@ -532,9 +540,9 @@ test('Canceled full-document departure leaves a stopped pending reference retrya
           position:document.getElementById('sequence-time').value,enabled:document.getElementById('sequence-enabled').checked,
           motion:document.getElementById('motion').textContent,motionDisabled:document.getElementById('motion').disabled,
           status:document.getElementById('motion-status').textContent}};
-    });
+    },DOCUMENT_MARKER);
     assert.deepEqual(record.current.image,{bytes:MOORE.bytes,sha256:MOORE.sha256,width:MOORE.width,height:MOORE.height,hidden:false});
-    assert.equal(record.current.time_origin,record.original_document.time_origin);
+    assert.equal(record.current.marked,true);
     assert.equal(record.current.event,'moore-2013');assert.equal(record.current.media,'moore-medical-center-survey');
     assert.equal(record.current.state,'ready');assert.equal(record.current.image_href,base+'/'+MOORE.asset);
     assert.ok(record.current.rights.includes('NWS employee Doug Speheger'));
