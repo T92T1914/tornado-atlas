@@ -12,7 +12,7 @@ const photos = [
     link: 'Open the complete embedded NIST West Tower photograph',
     record: 'Inspect the photograph, attribution and limits'},
   {id: 'nist-west-tower-south-windows', file: 'nist-west-tower-south-windows.jpg', width: 936, height: 585,
-    link: 'Open the complete embedded NIST south-side window photograph',
+    link: 'Open the complete embedded NIST photograph of windows on the south side',
     record: 'Inspect the window comparison and its limits'},
 ];
 async function evidenceHop(page, trigger, expected) {

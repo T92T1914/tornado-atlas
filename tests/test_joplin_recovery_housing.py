@@ -195,7 +195,7 @@ class JoplinRecoveryHousingTests(unittest.TestCase):
         self.assertEqual((image['width'], image['height'], image['loading']), ('1280', '569', 'lazy'))
         self.assertEqual(image['alt'], self.item['transformation']['alt'])
         self.assertEqual(link['data-photo-kind'], 'context-photograph')
-        self.assertEqual(link['data-photo-original-label'], 'Open the full-frame resized photograph')
+        self.assertEqual(link['data-photo-original-label'], 'Open the resized photograph with its full frame')
         self.assertEqual((link['data-photo-source'], link['data-photo-rights']), (PAGE, LICENSE))
         for original in ('friskey-joplin-storm', 'nws-joplin-aftermath'):
             self.assertNotIn('data-photo-original-label', self.view.openers[original])

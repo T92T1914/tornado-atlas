@@ -85,7 +85,7 @@ class JoplinInstitutionPhotos(unittest.TestCase):
             self.assertEqual(a['data-photo-rights'],'https://creativecommons.org/publicdomain/zero/1.0/')
             self.assertIn('photographer unestablished',a['data-photo-credit'])
             self.assertIn('unregistered',a['data-photo-location'])
-            self.assertIn('agency-published',a['data-photo-original-label'])
+            self.assertIn('as the agency published it',a['data-photo-original-label'])
             self.assertIn(dict(label=m['title'],href='joplin.html?photo='+id+'#'+anchor),self.doc['routes'])
 
     def test_coverage_adds_documentary_damage_without_appearance(self):
