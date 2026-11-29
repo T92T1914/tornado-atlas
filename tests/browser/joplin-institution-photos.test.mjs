@@ -28,8 +28,8 @@ async function labels(page,item){
   assert.match(await page.locator('#photo-location').textContent(),/unregistered/);
   assert.equal(await page.locator('#photo-source').getAttribute('href'),'https://storymaps.arcgis.com/stories/d64c8d41c28949bd87478f252ac7e378');
   assert.equal(await page.locator('#photo-license').getAttribute('href'),'https://creativecommons.org/publicdomain/zero/1.0/');
-  assert.match(await page.locator('#photo-license').textContent(),/Agency-declared/);
-  assert.equal(await page.locator('#photo-original').textContent(),'Open the unchanged agency-published photograph');
+  assert.match(await page.locator('#photo-license').textContent(),/Agency declaration of NOAA public domain/);
+  assert.equal(await page.locator('#photo-original').textContent(),'Open the unchanged photograph as the agency published it');
   assert.ok((await page.locator('#photo-original').getAttribute('href')).endsWith(item.file));
 }
 async function close(page,item){

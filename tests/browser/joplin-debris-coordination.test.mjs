@@ -45,7 +45,7 @@ async function shown(page) {
 async function labels(page) {
   assert.equal(await page.locator('#photo-title').textContent(),'Coordinating debris removal after the tornado');
   const credit=await page.locator('#photo-credit').textContent();
-  for(const value of ['Andrew Stamer','Kansas City District','provider display preview','not the full-resolution original',notice])
+  for(const value of ['Andrew Stamer','Kansas City District','provider display preview','not the original at full resolution',notice])
     assert.ok(credit.includes(value),value);
   const location=await page.locator('#photo-location').textContent();
   for(const value of ['July 4, 2011','19:47','separate clock','unestablished','unregistered'])

@@ -56,14 +56,14 @@ async function shown(page,name=file,width=1280,height=569) {
 async function labels(page) {
   assert.equal(await page.locator('#photo-title').textContent(),'Temporary housing arrived after the storm');
   const credit=await page.locator('#photo-credit').textContent();
-  for(const text of ['Mark Haviland','Kansas City District','Tyler ser Noche','September 4, 2018','CC BY 2.0','separate Commons federal public-domain assertion','Full frame resized'])
+  for(const text of ['Mark Haviland','Kansas City District','Tyler ser Noche','September 4, 2018','CC BY 2.0','separate Commons assertion of federal public domain','Full frame resized'])
     assert.ok(credit.includes(text),text);
   const place=await page.locator('#photo-location').textContent();
   for(const text of ['Officer Jeff Taylor Memorial Acres','8:39 a.m.','10:24:01','unverified','unregistered'])
     assert.ok(place.includes(text),text);
   assert.equal(await page.locator('#photo-source').getAttribute('href'),source);
   assert.equal(await page.locator('#photo-license').getAttribute('href'),license);
-  assert.equal(await page.locator('#photo-original').textContent(),'Open the full-frame resized photograph');
+  assert.equal(await page.locator('#photo-original').textContent(),'Open the resized photograph with its full frame');
   assert.ok((await page.locator('#photo-original').getAttribute('href')).endsWith('/'+file));
   assert.equal(/unchanged original|National Weather Service|NIST/.test(credit),false);
 }

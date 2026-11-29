@@ -70,13 +70,13 @@ function showFromLocation(preferred = null) {
     asset: link.href,
     alt: image.alt,
     caption: figure.querySelector('figcaption').textContent,
-    location: radar ? 'The figure retains seven source-reported UTC radar labels. It does not register an optical camera, a street-level wind field or a historical appearance interval.' :
+    location: radar ? 'The figure retains seven UTC radar labels as the source reports them. It does not register an optical camera, a wind field at street level or a historical appearance interval.' :
       'Camera capture time and position remain unregistered. No historical clock or viewpoint is assigned.',
     credit: radar ? 'NOAA radar images, enhanced by NIST. Complete report figure, annotations, source credit and original caption retained as a PNG derivative. No government endorsement is implied.' :
       annotated ? 'National Institute of Standards and Technology. Complete photograph rectangle and NIST annotation from the report, retained as a PNG derivative. No separate holder is credited for this figure. No endorsement is implied.' :
       'National Institute of Standards and Technology. Complete embedded report photograph, with no separate holder credited for this figure. No endorsement is implied.',
     source: source.href,
-    license: "Read the report's item-specific rights statement",
+    license: "Read the report's own rights statement",
     licenseUrl: (itemRights || rights).href,
   });
   document.getElementById('photo-source').textContent = 'Complete source figure and caption';

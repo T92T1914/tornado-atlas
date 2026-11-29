@@ -94,7 +94,7 @@ for(const [width,height,appearance] of [[1280,900,'light'],[390,844,'dark'],[700
     assert.match(await note.textContent(),/not raw radar data or an optical photograph/);
     await fits(page);await link.focus();await page.keyboard.press('Enter');await shown(page,selected(href));
     assert.match(await page.locator('#photo-credit').textContent(),/NOAA radar images, enhanced by NIST/);
-    assert.match(await page.locator('#photo-location').textContent(),/source-reported UTC radar labels/);
+    assert.match(await page.locator('#photo-location').textContent(),/seven UTC radar labels as the source reports them/);
     assert.doesNotMatch(await page.locator('#photo-credit').textContent(),/embedded photograph/);
     assert.equal(await page.locator('#photo-source').getAttribute('href'),source+'#page=93');
     assert.equal(await page.locator('#photo-original').textContent(),'Open the complete radar figure and caption');
