@@ -8,7 +8,11 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -70,17 +74,15 @@ jobs:
           ATLAS_RO_TRACE: ro-trace.jsonl
         run: |
           npx playwright install --with-deps webkit
-          for run in 1 2 3 4 5 6 7 8 9 10; do
-            ATLAS_PROBE_RUN=dossier-$run node --import ./tests/probe/ro-trace-preload.mjs --test --test-concurrency=1 --test-reporter=tap tests/browser/catalogue-dossier-discovery.test.mjs > probe-dossier-$run.log 2>&1 || echo "PROBE dossier run $run exit $?"
-            grep -E '^(not )?ok ' probe-dossier-$run.log || true
+          for run in $(seq 1 40); do
+            ATLAS_PROBE_RUN=part${{ matrix.part }}-$run node --import ./tests/probe/ro-trace-preload.mjs --test --test-concurrency=1 --test-reporter=tap --test-name-pattern="preserve catalogue reading state at 1280" tests/browser/catalogue-dossier-discovery.test.mjs > probe-dossier-$run.log 2>&1 || echo "PROBE dossier run $run exit $?"
+            grep -E '^not ok ' probe-dossier-$run.log || true
           done
-          ATLAS_PROBE_RUN=pages node --import ./tests/probe/ro-trace-preload.mjs --test --test-concurrency=1 --test-reporter=tap tests/probe/ro-pages.test.mjs > probe-pages.log 2>&1 || echo "PROBE pages exit $?"
-          grep -E '^(not )?ok ' probe-pages.log || true
           python tests/probe/summarize.py ro-trace.jsonl
       - if: ${{ always() }}
         uses: actions/upload-artifact@v4
         with:
-          name: webkit-resize-probe-${{ github.run_id }}
+          name: webkit-resize-probe-${{ github.run_id }}-part-${{ matrix.part }}
           path: |
             ro-trace.jsonl
             probe-*.log

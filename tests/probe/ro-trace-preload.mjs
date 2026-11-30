@@ -17,7 +17,7 @@ const instrument = () => {
   window.__roTrace = true;
   const Native = window.ResizeObserver;
   if (!Native) return;
-  const observed = new Set();
+  const observed = new Set(), delivered = new Map(), recent = [];
   let counter = 0;
   const depthOf = el => {let d = 0; for (let n = el; n.parentNode; n = n.parentNode) d++; return d;};
   const label = el => (el.tagName || '?').toLowerCase() + (el.id ? '#' + el.id : '')
@@ -46,6 +46,9 @@ const instrument = () => {
         const targets = [...observed];
         const before = targets.map(content), contextBefore = context();
         const minDepth = Math.min(...entries.map(e => depthOf(e.target)));
+        for (const e of entries) delivered.set(e.target, [Math.round(e.contentRect.width * 1000) / 1000, Math.round(e.contentRect.height * 1000) / 1000]);
+        recent.push({observer: id, t: Math.round(performance.now()), entries: entries.map(e => [label(e.target), depthOf(e.target), ...delivered.get(e.target)])});
+        if (recent.length > 8) recent.shift();
         try {return callback.call(observer, entries, observer);}
         finally {
           const after = targets.map(content);
@@ -67,7 +70,14 @@ const instrument = () => {
     observe(el, options) {observed.add(el); send('observe', {target: label(el), depth: depthOf(el)}); return super.observe(el, options);}
   };
   addEventListener('error', event => {
-    if (/ResizeObserver/.test(event.message)) send('loop_error', {message: event.message, context: context()});
+    if (!/ResizeObserver/.test(event.message)) return;
+    // The loop reports this after its last pass, so an observed element whose
+    // box no longer equals its last delivered size is the one left undelivered.
+    const undelivered = [...observed].map(el => ({target: label(el), connected: el.isConnected,
+      depth: el.isConnected ? depthOf(el) : 0, delivered: delivered.get(el) || null, now: content(el)}))
+      .filter(row => !row.delivered || row.delivered[0] !== row.now[0] || row.delivered[1] !== row.now[1]);
+    send('loop_error', {message: event.message, context: context(), undelivered, recent: [...recent],
+      ready: document.body?.dataset.ready ?? null, readyState: document.readyState, url: location.href.slice(0, 200)});
   }, true);
 };
 for (const type of [pw.chromium, pw.webkit, pw.firefox]) {
