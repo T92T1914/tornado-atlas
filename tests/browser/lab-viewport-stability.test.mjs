@@ -81,7 +81,7 @@ const SPACED_PUBLICATIONS={
     "wire": "f2f4f092e6317cae482906f03f3afbf9ae353df03dd3a0d08b0f9f1f25ccfd76"
   }
 };
-// Later edges gave El Reno five more versions, oldest first. The footage register
+// Later edges gave El Reno six more versions, oldest first. The footage register
 // edge changed the Robinson rows only, and a later spacing edge put spaces back
 // in two other source notes, so its reference item and that item's source stay exact.
 // A source citation edge gave Moore one more version. It adds a source and an
@@ -128,6 +128,12 @@ const LATER_PUBLICATIONS={
       "file": "el-reno-2013-36f880d7c23e5aa90ca3.json",
       "wire": "87da53b9ef3c71ea654c7444d0668b4b8206d0f550e42513773a6e022acce695",
       "recast": "words"
+    },
+    {
+      "previous_file": "el-reno-2013-36f880d7c23e5aa90ca3.json",
+      "previous_wire": "87da53b9ef3c71ea654c7444d0668b4b8206d0f550e42513773a6e022acce695",
+      "file": "el-reno-2013-a8e2df981019736a0142.json",
+      "wire": "ebeb1c453e3701459aad5f63468707b004d34f094fa542bc5c11f5b2116c47b8"
     }
   ]
 };
@@ -135,7 +141,8 @@ const LATER_PUBLICATIONS={
 // reported, a second one rewrote three sentences about his permission and
 // what he reported, and a third rewrote the rest of that kind of wording. After
 // each, the reference item and that item's source differ from the earlier ones
-// by that edge's exact replacements only, and at least one of them changed.
+// by that edge's exact replacements only, and at least one of them changed. A fourth
+// recast reworded other rows and kept the reference item and its source exactly.
 const RECASTS={labels:[
  ['Creator-reported label: ','Label reported by the creator: '],
  ['The movie marks are creator-reported navigation guides.','The movie marks are navigation guides reported by the creator.'],

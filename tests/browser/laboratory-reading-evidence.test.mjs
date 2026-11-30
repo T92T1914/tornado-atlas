@@ -9,7 +9,7 @@ import {fixture,base} from './harness.mjs';
 // These expectations do not import the reference adapter or its generated map.
 const references=[
  {event:'el-reno-2013',media:'nolte-231037-full-documentary',source:'nolte-three-permitted-full-exports',
-  revision:'36f880d7c23e5aa90ca33365f344fd116773f35d256b499a78bf069eefac64bc',
+  revision:'a8e2df981019736a0142865325d1b3e11af30549f79ee26cf9aeef3b4f693e4c',
   asset:'assets/el-reno-2013/nolte-231037-full.jpg',sha:'e9ad30c4fdcb6a28340bbb0e422b80cbc937ef248b497092246c7bff51fd4847',width:1920,height:1080,
   original:'https://nnwx.us/blog/2013/07/15/may-31-2013-the-el-reno-ef-5/',item:'https://nnwx.us/wp-content/uploads/2018/02/231037.jpg',
   story:'index.html#documentary-nolte-231037',role:/instant the creator reported/,credit:'creator: Nick Nolte',
