@@ -113,15 +113,16 @@ class WordsRecastEdgeTests(unittest.TestCase):
                     continue
                 with self.subTest(page=page, phrase=old):
                     self.assertNotIn(old, text)
+        # The exhibit page text opens with the summary of the newest version, whichever edge made it.
+        exhibit = (ROOT / 'exhibits/el-reno-2013/dossier.json').read_text(encoding='utf-8')
+        self.assertEqual(json.loads(exhibit)['introduction'], self.docs[EVENT]['summary'])
         if not self.newest:
             return
-        exhibit = (ROOT / 'exhibits/el-reno-2013/dossier.json').read_text(encoding='utf-8')
         reader = (ROOT / 'web/index.html').read_text(encoding='utf-8')
         for _, new in EXHIBIT:
             with self.subTest(exhibit=new):
                 self.assertEqual(exhibit.count(new), 1)
                 self.assertEqual(reader.count(new), 1)
-        self.assertEqual(json.loads(exhibit)['introduction'], self.current['summary'])
 
     def test_clock_labels_terms_and_the_processing_statement_keep_their_form(self):
         media = {row['id']: row for row in self.current['media']}
@@ -135,18 +136,17 @@ class WordsRecastEdgeTests(unittest.TestCase):
         self.assertIn('rear-flanking downdraft (RFD)', media['nolte-231202-full-documentary']['account'])
         source = next(row for row in self.current['sources'] if row['id'] == 'nolte-original-timecoded-publication')
         self.assertIn('unchanged creator-reported stills', source['agent_processing'])
-        if not self.newest:
-            return
-        # The timeline holds the same captions and comparisons as the dossier rows it feeds.
+        # The timeline holds the same captions and comparisons as the rows of the newest version it feeds.
+        newest = {row['id']: row for row in self.docs[EVENT]['media']}
         samples = {sample['id']: sample for sequence in self.timeline['photo_sequences'] for sample in sequence['samples']}
         for identity in ('231037', '231059', '231202'):
             with self.subTest(sample=identity):
-                row = media['nolte-' + identity + '-full-documentary']
+                row = newest['nolte-' + identity + '-full-documentary']
                 self.assertEqual(samples['nolte-' + identity]['hosted_image']['caption'],
                                  row['review']['hosted_image']['caption'])
         for identity in ('231037', '231059'):
             with self.subTest(context=identity):
-                comparison = media['nolte-timecoded-context-' + identity]['review']['source_comparison']
+                comparison = newest['nolte-timecoded-context-' + identity]['review']['source_comparison']
                 self.assertEqual(samples['nolte-' + identity]['source_comparison']['rights_basis'],
                                  comparison['rights_basis'])
                 self.assertEqual(samples['nolte-' + identity]['source_comparison']['scene_features'],

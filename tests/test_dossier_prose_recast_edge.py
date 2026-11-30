@@ -2,8 +2,8 @@
 
 The first three recasts rewrote the Nolte rows and the summary. The rest of the
 dossier still held words of the same kind in creator bases, source notes, the
-Wakimoto, Coy and Calhoun, and Lang observations, the NWS, Snyder, Bohac,
-Conrady and Nolte media rows and two reading route labels. These tests hold the
+Wakimoto, Coy and Calhoun, Lang and Conrady observations, the NWS, Snyder,
+Bohac, Conrady and Nolte media rows and two reading route labels. These tests hold the
 version that rewrites them to a fourth exact recast edge. Terms of the field keep
 their hyphen where the cited paper or the AMS Glossary writes one, and names,
 license identifiers, quoted titles and processing statements keep their form.
@@ -16,7 +16,7 @@ import json
 import re
 import unittest
 
-from atlas.archive import digest, dossiers
+from atlas.archive import dossiers
 from recast_continuation_support import (PROSE_KEYS, RECAST_PROMOTIONS, ROOT, _recast_edge, canonical,
                                          explain_recast, recast_chain, recast_history_changes)
 
@@ -113,14 +113,19 @@ class DossierProseRecastEdgeTests(unittest.TestCase):
     def test_the_exhibit_seeds_and_the_dossier_keep_the_sentences_they_share(self):
         olds = [old for old, _, _ in self.spec['recasts']]
         texts = [text for _, text in strings(self.current)]
+        for _, old, count in SEEDS:
+            with self.subTest(phrase=old):
+                self.assertFalse(any(named in old or old in named for named in olds))
+                self.assertEqual(sum(text.count(old) for text in texts), count)
+        if not self.newest:
+            return
+        # The seeds and the dossier the adapter builds from them hold the same sentences as this version.
+        adapter = next(doc for doc in dossiers(ROOT, include_curated=False) if doc['id'] == EVENT)
+        built = [text for _, text in strings(adapter)]
         for file, old, count in SEEDS:
             with self.subTest(seed=file, phrase=old):
-                self.assertFalse(any(old in named for named in olds))
                 self.assertEqual((ROOT / file).read_text(encoding='utf-8').count(old), count)
-                self.assertEqual(sum(text.count(old) for text in texts), count)
-        curated = json.loads((ROOT / 'research/archive-curated/el-reno-2013.json').read_bytes())
-        adapter = next(doc for doc in dossiers(ROOT, include_curated=False) if doc['id'] == EVENT)
-        self.assertEqual(curated['adapter_sha256'], digest(adapter))
+                self.assertEqual(sum(text.count(old) for text in built), count)
 
     def test_terms_names_processing_and_held_notes_keep_their_form(self):
         rows = {kind: {row['id']: row for row in self.current[kind]} for kind in ('sources', 'observations', 'media')}

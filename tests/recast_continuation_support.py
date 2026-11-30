@@ -8,7 +8,9 @@ permission and what he reported held the same kind of wording, and the second
 edge admits the version that rewrote those. The third edge admits the version
 that rewrote the rest of that kind around his photographs, with the summary and
 three more records, and it is the first to name prose places outside the
-reader prose keys. Each edge admits its version only when every
+reader prose keys. The fourth edge admits the version that rewrote the same
+kind of wording in the rest of the dossier, with two reading route labels.
+Each edge admits its version only when every
 changed string is its predecessor with the phrases that edge names replaced,
 each as often as that edge counts, and nothing else changed. The edges of an
 event are listed oldest first and peeled newest first.
@@ -18,8 +20,9 @@ may change. Capture, alignment and video times, places, statuses, the roles
 of a row, identifiers, links and the provenance of the dossier keep their
 exact bytes. An extra place can be a note inside a media review. The third
 edge names one there, the role a related published photograph plays in the
-record of where that photograph came from, so that role is the one note of
-its kind a recast has changed. Each named replacement keeps the digits of its phrase
+record of where that photograph came from. The fourth names the scope and the
+time conflict notes of that same record and the coverage and opening motion
+review notes. Each named replacement keeps the digits of its phrase
 in order and every held name. That guards the values. It cannot judge meaning,
 so what each replacement says is read when the edge is reviewed, and the edge
 then holds the version to those exact words. Nothing else may change apart
@@ -188,8 +191,8 @@ RECAST_PROMOTIONS = {
         'current_index_sha256': '944d3e850f0f6799e48c9c51b36430c202b9bf714aeb39b71fea1d7a6acb43d5',
         'candidate_sha256': '967cab894585cd50815ff482d338bed97d31d8e18bbef5fee27c5f3f01a34fd0',
         'strings': 59,
-        # The rest of the museum's own compounds, outside the Nolte rows. Its extra places are the
-        # reading route labels, more locators and the review notes of observations and media.
+        # The museum's own compounds the first three edges left. Its extra places are the reading
+        # route labels, more locators and the review notes of observations and media.
         'prose_paths': (
             ('routes', '*', 'label'),
             ('sources', '*', 'locator'),
