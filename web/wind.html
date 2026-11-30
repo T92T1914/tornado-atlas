@@ -53,7 +53,7 @@
 </section>
 <section id="wind-spatial-reading" class="lab-context continuous-reference" aria-labelledby="wind-spatial-title">
   <h3 id="wind-spatial-title">Why do the two sides differ?</h3>
-  <p>Wind has direction as well as speed. Positive components point east and north; negative components point west and south. The total speed combines both components. These directions describe where the air moves, not the meteorological direction it comes from.</p>
+  <p>Wind has direction as well as speed. Positive components point east and north, and negative components point west and south. The total speed combines both components. These directions describe where the air moves, not the meteorological direction it comes from.</p>
   <p id="wind-spatial-assumptions">Peak swirl 100.0 mph, eastward background 0.0 mph, core radius 500 ft, area 1.0 m², coefficient 1.2 and density 1.225 kg/m³. The selected probe is (1.0 R east, 0.0 R north).</p>
   <dl class="passage-readings">
     <dt>East component at the selected probe</dt><dd id="probe-east-component">0.0 mph · 0.0 m/s</dd>
@@ -107,7 +107,7 @@
       <p class="control-note" id="passage-direction-defaults">The printed direction is sample 1 of the default passage: 100 mph swirl, no background wind and a probe 1 R north of the track, with the center at -6 R. JavaScript updates it when settings or the sample change. Without scripts, these readings stay at those defaults.</p>
     </div>
   </div>
-  <p class="wind-caption">This is prescribed translation of an unchanged analytic field, not a fluid simulation. Travel speed is independent of the uniform background wind. The 481 samples cover the center moving from −6 R to +6 R; wind outside that window is omitted. Duration uses interpolation between samples.</p>
+  <p class="wind-caption">This is prescribed translation of an unchanged analytic field, not a fluid simulation. Travel speed is independent of the uniform background wind. The 481 samples cover the center moving from −6 R to +6 R. Wind outside that window is omitted. Duration uses interpolation between samples.</p>
   <p class="lab-return"><a href="#lab-contents-title">On this experiment</a></p>
   <section id="component-experiment" tabindex="-1" class="component-experiment" aria-labelledby="component-title">
     <div class="eyebrow">DAMAGE MODEL FOUNDATION / ONE ASSUMED COMPONENT</div><h3 id="component-title" tabindex="-1">What if its connection has a limited strength?</h3>
@@ -130,7 +130,7 @@
         </div>
       </div>
     </div>
-    <p class="wind-caption">This rule assumes an intact component before evaluating the sequence. It can declare failure at the first sample. It has no fatigue, deformation, changing area, pressure coupling or impact loads. Sampling can miss brief peaks. Rewinding recomputes the prior state; changing a setting creates a new hypothetical experiment. The diagram indicates the state and does not calculate how debris flies.</p>
+    <p class="wind-caption">This rule assumes an intact component before evaluating the sequence. It can declare failure at the first sample. It has no fatigue, deformation, changing area, pressure coupling or impact loads. Sampling can miss brief peaks. Rewinding recomputes the prior state. Changing a setting creates a new hypothetical experiment. The diagram indicates the state and does not calculate how debris flies.</p>
   </section>
 <section id="continuous-reference" tabindex="-1" class="lab-context continuous-reference" aria-labelledby="continuous-reference-title">
   <h3 id="continuous-reference-title">Can the samples miss a peak?</h3>
@@ -659,7 +659,7 @@
 <h2 class="lab-step-title" id="wind-model-limits" tabindex="-1">Read the model before interpreting its result.</h2>
 <section class="study-explanation">
 <article><div class="eyebrow">THE MODEL</div><h2>A useful shape, with deliberate limits.</h2><p>Inside the core, swirl speed rises linearly from zero. Outside, it falls as the inverse of distance. This is a Rankine vortex: a simple analytic velocity field. It has no inflow, updraft, terrain, gusts, multiple vortices, or evolving storm structure.</p><p>Arrow direction shows the horizontal flow. The pressure readout is dynamic pressure, not the atmospheric pressure deficit inside a tornado. Tracers start paused and pause again when the page is hidden.</p><p><a href="https://glossary.ametsoc.org/wiki/rankine-vortex/" target="_blank" rel="noopener">AMS: the Rankine vortex ↗</a></p></article>
-<article><div class="eyebrow">FROM WIND TO DAMAGE</div><h2>Force is only one part of failure.</h2><p>The component experiment adds one explicit capacity rule to the drag calculation. A real damage model also needs building geometry, connections, materials, internal pressure and debris impacts. This experiment cannot assign an EF rating, reconstruct a building failure or establish structural safety.</p><p>Explore the <a href="index.html#damage">El Reno survey photographs</a> for documented damage. NIST's tornado design research uses much more extensive load and resistance modeling; this simple experiment has not been validated against it.</p><p><a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/drag-equation/" target="_blank" rel="noopener">NASA: the drag equation ↗</a> · <a href="https://www.nist.gov/publications/tornado-wind-speed-maps-building-design-research-and-development-tornado-risk" target="_blank" rel="noopener">NIST: tornado load and resistance research ↗</a> · <a href="https://www.weather.gov/oun/efscale" target="_blank" rel="noopener">NWS: damage indicators and the EF scale ↗</a></p></article>
+<article><div class="eyebrow">FROM WIND TO DAMAGE</div><h2>Force is only one part of failure.</h2><p>The component experiment adds one explicit capacity rule to the drag calculation. A real damage model also needs building geometry, connections, materials, internal pressure and debris impacts. This experiment cannot assign an EF rating, reconstruct a building failure or establish structural safety.</p><p>Explore the <a href="index.html#damage">El Reno survey photographs</a> for documented damage. NIST's tornado design research uses much more extensive load and resistance modeling. This simple experiment has not been validated against it.</p><p><a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/drag-equation/" target="_blank" rel="noopener">NASA: the drag equation ↗</a> · <a href="https://www.nist.gov/publications/tornado-wind-speed-maps-building-design-research-and-development-tornado-risk" target="_blank" rel="noopener">NIST: tornado load and resistance research ↗</a> · <a href="https://www.weather.gov/oun/efscale" target="_blank" rel="noopener">NWS: damage indicators and the EF scale ↗</a></p></article>
 </section>
 <p class="lab-return"><a href="#lab-contents-title">On this experiment</a></p>
 </main><footer><span>TORNADO ATLAS</span><p>Educational experiment · No historical calibration or structural validation.</p><a href="study.html">Explore the visible form ↗</a></footer>
