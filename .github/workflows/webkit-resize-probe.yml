@@ -1,0 +1,87 @@
+name: Probe WebKit resize observers
+# A probe for one WebKit failure, kept on its own branch and never merged.
+on:
+  push:
+    branches: ['atlas/webkit-resize-observer-probe-*']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Select existing HTTPS Ubuntu archive fallback
+        if: ${{ runner.environment == 'github-hosted' }}
+        run: |
+          sudo python3 - <<'ATLAS_APT_MIRROR_PY'
+          from pathlib import Path
+          import os
+          import stat
+
+          mirror = Path('/etc/apt/apt-mirrors.txt')
+          http_scheme = b'http://'
+          archive_uri = b'https://archive.ubuntu.com/ubuntu/'
+          identity = lambda item: (item.st_dev, item.st_ino, item.st_size, item.st_mtime_ns)
+          initial = mirror.lstat()
+          if not stat.S_ISREG(initial.st_mode) or initial.st_size > 4096:
+              raise SystemExit('Expected a regular Ubuntu mirror file of at most 4096 bytes.')
+          flags = os.O_RDWR | getattr(os, 'O_BINARY', 0) | getattr(os, 'O_NOFOLLOW', 0) | getattr(os, 'O_NONBLOCK', 0)
+          descriptor = os.open(mirror, flags)
+          try:
+              opened = os.fstat(descriptor)
+              if not stat.S_ISREG(opened.st_mode) or identity(opened) != identity(initial):
+                  raise SystemExit('Ubuntu mirror file changed before validation.')
+              mirror_bytes = os.read(descriptor, 4097)
+              if len(mirror_bytes) > 4096 or len(mirror_bytes) != opened.st_size:
+                  raise SystemExit('Ubuntu mirror file is oversized or changed while reading.')
+              lines = mirror_bytes.splitlines(keepends=True)
+              first_token = lambda line: line.split()[0] if line.split() else None
+              if not any(first_token(line) == archive_uri for line in lines):
+                  raise SystemExit('The existing exact HTTPS Ubuntu archive fallback is missing.')
+              revised = b''.join(line for line in lines if not (first_token(line) or b'').startswith(http_scheme))
+              if revised != mirror_bytes:
+                  current = mirror.lstat()
+                  if not stat.S_ISREG(current.st_mode) or identity(current) != identity(opened) or identity(os.fstat(descriptor)) != identity(opened):
+                      raise SystemExit('Ubuntu mirror file changed before the bounded update.')
+                  os.lseek(descriptor, 0, os.SEEK_SET)
+                  written = 0
+                  while written < len(revised):
+                      amount = os.write(descriptor, revised[written:])
+                      if amount <= 0:
+                          raise OSError('Ubuntu mirror write made no progress.')
+                      written += amount
+                  os.ftruncate(descriptor, len(revised))
+              print(f'Removed {len(lines) - len(revised.splitlines(keepends=True))} plain HTTP mirror entries. Retained existing HTTPS fallbacks.')
+          finally:
+              os.close(descriptor)
+          ATLAS_APT_MIRROR_PY
+      - name: Install browser test dependencies
+        run: npm ci --ignore-scripts --no-fund
+      - name: Trace resize observers in WebKit
+        env:
+          ATLAS_BROWSER_ENGINE: webkit
+          ATLAS_RO_TRACE: ro-trace.jsonl
+        run: |
+          npx playwright install --with-deps webkit
+          for run in 1 2 3 4 5 6 7 8 9 10; do
+            ATLAS_PROBE_RUN=dossier-$run node --import ./tests/probe/ro-trace-preload.mjs --test --test-concurrency=1 --test-reporter=tap tests/browser/catalogue-dossier-discovery.test.mjs > probe-dossier-$run.log 2>&1 || echo "PROBE dossier run $run exit $?"
+            grep -E '^(not )?ok ' probe-dossier-$run.log || true
+          done
+          ATLAS_PROBE_RUN=pages node --import ./tests/probe/ro-trace-preload.mjs --test --test-concurrency=1 --test-reporter=tap tests/probe/ro-pages.test.mjs > probe-pages.log 2>&1 || echo "PROBE pages exit $?"
+          grep -E '^(not )?ok ' probe-pages.log || true
+          python tests/probe/summarize.py ro-trace.jsonl
+      - if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: webkit-resize-probe-${{ github.run_id }}
+          path: |
+            ro-trace.jsonl
+            probe-*.log
+          retention-days: 7
