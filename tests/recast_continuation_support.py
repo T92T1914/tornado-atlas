@@ -1,9 +1,11 @@
-"""Exact wording recast edges over the spaced El Reno publication.
+"""Exact wording recast edges over dossier publications.
 
-The El Reno dossier keeps copies of the labels written around the values Nick
-Nolte reported for his three photographs, and the timeline of the exhibit holds
-the same labels. Six of those phrases were hyphenated compounds, and the first
-edge admits the version that rewrote them. Three more sentences about his
+El Reno has four of them, over its spaced publication. Greensburg has one,
+described after them. The El Reno dossier keeps copies of the labels written
+around the values Nick Nolte reported for his three photographs, and the
+timeline of the exhibit holds the same labels. Six of those phrases were
+hyphenated compounds, and the first edge admits the version that rewrote
+them. Three more sentences about his
 permission and what he reported held the same kind of wording, and the second
 edge admits the version that rewrote those. The third edge admits the version
 that rewrote the rest of that kind around his photographs, with the summary and
@@ -29,6 +31,14 @@ then holds the version to those exact words. Nothing else may change apart
 from the publication review, which has to name the recast, and the index
 entry and the history have to extend the retained ones by exactly that step.
 Every other edit and every later promotion still gets no allowance.
+
+The Greensburg dossier is authored in its exhibit folder and was published
+without a review of its own. Its edge rewrites the same kind of wording in its
+creator bases, source notes and observations, and the version it admits is the
+first reviewed one. An edge marked as a first review expects a predecessor
+with no publication review and a successor that adds one of the usual shape.
+Every other rule is the same. Any edge may also list names of its own event
+that a replacement has to carry over.
 
 Historical preservation tests read the predecessor this module returns. Current
 source, media, rights and reading tests keep reading the current dossier.
@@ -410,6 +420,76 @@ RECAST_PROMOTIONS = {
              'Browser playback at normal speed is a separate release control.', 1),
         ),
     }),
+    'greensburg-2007': ({
+        'previous_file': 'archive/greensburg-2007-c4d47704a89025e2fc66.json',
+        'previous_wire': '0a19be127840656c88eff706b967de04f896f998e159face887ec95a8f79be04',
+        'previous': 'c4d47704a89025e2fc66e70ffe25eeaa30b9d77d863fc8abc55a6735f8bad937',
+        'current_file': 'archive/greensburg-2007-357484bef07c3db692eb.json',
+        'current_wire': 'a4b7fecef099b9adeea16f0ecd58a9efdfb9b9e516c834db06497d503c28f1a5',
+        'current': '357484bef07c3db692eb03e569fb2b36bcd49f6ad1ab3c45948d9e5ba20fba12',
+        'previous_history_file': 'archive/greensburg-2007-history-2cd4dc6a87a80a89b99c.json',
+        'previous_history_wire': 'a3373ad2ea7465a0f1463b229107b865e55238466d93cfe1f76211b1c871f164',
+        'history_file': 'archive/greensburg-2007-history-ae28d53bfb24bc15d988.json',
+        'history_wire': '0d32133df759a9cfdf85a00eced4053638c27e9a2ed86fa59ba366a5e9f1a778',
+        'previous_index_sha256': 'dd52b7015974001713af2263507c928e58f3fa355d8c5a4f58b6cd029bfe927e',
+        'current_index_sha256': '587d190bb3df757613f546eb96d00b3c27eb064dfdfd8bb4da29aea42be0346b',
+        'candidate_sha256': 'b8ba56809c9d59c41262b34e6d97abc7147c6ddbb3064d0cc74aed0ff99a1d9f',
+        'strings': 17,
+        # The authored dossier was published without a review, so this edge is also its first one.
+        'first_review': True,
+        # Names of this event that a replacement has to carry over, besides the shared ones.
+        'names': ('Greensburg', 'Kiowa', 'Comanche', 'Doppler', 'CSV', 'May'),
+        # Its extra places are the locator and revision notes of the sources, which the article page
+        # repeats, and the title and locator of an observation.
+        'prose_paths': (
+            ('sources', '*', 'locator'),
+            ('sources', '*', 'revision'),
+            ('observations', '*', 'title'),
+            ('observations', '*', 'locator'),
+        ),
+        'recasts': (
+            ('Existing source-derived catalogue records were read; the original gzip was not reacquired.',
+             'Existing catalogue records derived from the source were read. The original gzip was not '
+             'reacquired.', 1),
+            ('Publisher of the city retrospective and recovery-context statements. City-limit counts retain their '
+             'own scope.',
+             'Publisher of the city retrospective and of statements that give recovery context. Counts within '
+             'city limits retain their own scope.', 1),
+            ('logical CSV record 53100; event 35937, Kiowa County,',
+             'logical CSV record 53100. Event 35937, Kiowa County,', 1),
+            ('Current event-detail app returned no readable record text.',
+             'The current app for event details returned no readable record text.', 1),
+            ('Anniversary report from 2008; precise publication date not established.',
+             'Anniversary report from 2008. Precise publication date not established.', 1),
+            ('Event account concerns May 4, 2007; the population statement is explicitly dated 2016.',
+             'Event account concerns May 4, 2007. The population statement is explicitly dated 2016.', 1),
+            ('Maintained-page update date unknown.',
+             'The update date of the maintained page is unknown.', 1),
+            ('Photo-review article text/captions read; no actual pixel inspection.',
+             'Photo review article text/captions read. No actual pixel inspection.', 1),
+            ('Maintained-page date is unknown; the site profile is now marked inactive.',
+             'The date of the maintained page is unknown. The site profile is now marked inactive.', 1),
+            ('Publication and update dates are unknown; event and recovery quantities retain their individual '
+             'scopes.',
+             'Publication and update dates are unknown. Event and recovery quantities retain their individual '
+             'scopes.', 1),
+            ('Item-specific ownership remains unresolved for the linked gallery photographs.',
+             'The ownership of each linked gallery photograph remains unresolved.', 1),
+            ('35934 narrative and continuation fields;35937 opening narrative',
+             '35934 narrative and continuation fields, and 35937 opening narrative', 1),
+            ('The narrative does not establish an oil-release volume, camera location or surveyed route.',
+             'The narrative does not establish a volume for the oil release, a camera location or a surveyed '
+             'route.', 1),
+            ('It attributes the looping interpretation to Doppler radar and ground-survey evidence.',
+             'It attributes the looping interpretation to Doppler radar and ground survey evidence.', 1),
+            ('Segment fields and a whole-event summary',
+             'Segment fields and a summary for the whole event', 1),
+            ('Hazardous-material response after the tornado',
+             'Hazardous material response after the tornado', 1),
+            ('These are agency-reported response and collection stages.',
+             'These are response and collection stages reported by the agency.', 1),
+        ),
+    },),
 }
 # Only strings under these reader prose keys may be recast. The access note of a source is the
 # inspection scope a visitor reads beside it.
@@ -425,6 +505,8 @@ ROW_KINDS = ('sources', 'observations', 'media', 'creators', 'records')
 # Fields of the dossier itself, in the order the archive history lists their changes.
 DOSSIER_FIELDS = ('title', 'coverage', 'summary', 'routes', 'reconstruction')
 REVIEW_KEYS = ('basis', 'candidate_sha256', 'previous_dossier_sha256', 'reviewed_at')
+# What a publication review holds. A first review has no older one to take its shape from.
+REVIEW_SHAPE = {'reviewer_kind', *REVIEW_KEYS}
 
 
 def canonical(doc):
@@ -442,11 +524,14 @@ def _bound(case, root, file, wire, logical=None):
     return doc
 
 
-def keeps_its_values(case, old, new):
-    """A named replacement keeps the digits of its phrase in order and every held name. It cannot judge meaning."""
+def keeps_its_values(case, old, new, names=()):
+    """A named replacement keeps the digits of its phrase in order and every held name. It cannot judge meaning.
+
+    names are the ones an edge adds for its own event.
+    """
     case.assertNotEqual(old, new, 'A named recast must change its phrase: ' + old)
     case.assertEqual(NUMBER.findall(new), NUMBER.findall(old), 'A recast keeps every number of its phrase: ' + old)
-    for name in NAMES:
+    for name in NAMES + tuple(names):
         case.assertEqual(new.count(name), old.count(name), 'A recast keeps every name of its phrase: ' + name)
 
 
@@ -527,20 +612,34 @@ def explain_recast(case, spec, previous, successor):
 
     This step reads no pinned bytes, so it can be tried on a changed successor.
     """
-    old_review = previous['provenance']['publication_review']
+    case.assertIn('publication_review', successor['provenance'], 'A reviewed version carries its publication review')
     new_review = successor['provenance']['publication_review']
-    case.assertEqual(set(new_review), set(old_review), 'Publication review shape is retained')
-    case.assertEqual(new_review['reviewer_kind'], old_review['reviewer_kind'])
-    case.assertEqual(new_review['reviewer_kind'], 'agent')
+    if spec.get('first_review') is True:
+        # An authored dossier was published without a review. Its first reviewed version adds one.
+        case.assertNotIn('publication_review', previous['provenance'],
+                         'A first review follows a dossier that has none')
+        case.assertEqual(set(new_review), REVIEW_SHAPE, 'A first publication review has the usual shape')
+        old_review = None
+    else:
+        case.assertIn('publication_review', previous['provenance'], 'A later review follows a reviewed dossier')
+        old_review = previous['provenance']['publication_review']
+        case.assertEqual(set(new_review), set(old_review), 'Publication review shape is retained')
+        case.assertEqual(new_review['reviewer_kind'], old_review['reviewer_kind'])
+    case.assertEqual(new_review['reviewer_kind'], 'agent', 'The review keeps the reviewer kind the archive writes')
     case.assertEqual(new_review['previous_dossier_sha256'], spec['previous'], 'The review names the exact predecessor')
     case.assertEqual(new_review['candidate_sha256'], spec['candidate_sha256'],
                      'The review names the exact reviewed candidate')
     case.assertTrue(new_review['basis'].startswith(BASIS), 'The review names the wording recast')
     for old, new, _ in spec['recasts']:
-        keeps_its_values(case, old, new)
+        keeps_its_values(case, old, new, spec.get('names', ()))
     view = copy.deepcopy(successor)
-    for key in REVIEW_KEYS:
-        view['provenance']['publication_review'][key] = old_review[key]
+    if old_review is None:
+        # Without its review the successor has to be the predecessor with the named phrases replaced,
+        # so the review is the only thing this edge may add to the provenance.
+        del view['provenance']['publication_review']
+    else:
+        for key in REVIEW_KEYS:
+            view['provenance']['publication_review'][key] = old_review[key]
     used = {}
     paths = recast_paths(case, previous, view, spec['recasts'], used, admitted=spec.get('prose_paths', ()))
     case.assertEqual(len(paths), spec['strings'], 'The recast edge changes exactly its reviewed strings')

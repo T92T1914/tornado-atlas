@@ -7,7 +7,7 @@ import {fixture,base,settle} from './harness.mjs';
 import {waitForDossier} from './dossier-readiness.mjs';
 import {assertReadingReflow} from './reading-reflow-diagnostics.mjs';
 
-const current={"file":"archive/greensburg-2007-c4d47704a89025e2fc66.json","wire":"0a19be127840656c88eff706b967de04f896f998e159face887ec95a8f79be04","bytes":34670,"digest":"c4d47704a89025e2fc66e70ffe25eeaa30b9d77d863fc8abc55a6735f8bad937"};
+const current={"file":"archive/greensburg-2007-357484bef07c3db692eb.json","wire":"a4b7fecef099b9adeea16f0ecd58a9efdfb9b9e516c834db06497d503c28f1a5","bytes":35743,"digest":"357484bef07c3db692eb03e569fb2b36bcd49f6ad1ab3c45948d9e5ba20fba12"};
 const archive='https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2007_c20260323.csv.gz';
 const originals={
  'nws-ddc-2008':['https://www.weather.gov/media/ddc/Greensburg_1year_later.pdf',/April 25, 2008/],
