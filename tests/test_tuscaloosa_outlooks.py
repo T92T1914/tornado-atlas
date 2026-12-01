@@ -108,12 +108,14 @@ class TuscaloosaOutlookHTMLTests(unittest.TestCase):
             rb'\r?\n        <div id="pre-event-outlooks".*?</div>\r?\n      ',
             b'', warning, flags=re.S)
         self.assertEqual(count, 1)
-        # The reviewed article edit changes only these two chapter labels.
+        # The reviewed article edit changes only these two chapter labels, and the
+        # later writing pass recasts one compound without changing its claim.
         # Restore their exact prior bytes before enforcing the original digest.
         for current, previous in (
                 (b'BEFORE AND DURING THE TORNADO', b'04 / WARNINGS AND THE LAST MILE'),
                 (b'<h2>Forecasts and warning communication</h2>',
-                 b'<h2>A warning also needed a way to reach someone.</h2>')):
+                 b'<h2>A warning also needed a way to reach someone.</h2>'),
+                (b'from an average over the whole outbreak.', b'from an outbreak-wide average.')):
             self.assertEqual(retained.count(current), 1)
             retained = retained.replace(current, previous)
         self.assertEqual(hashlib.sha256(retained).hexdigest(), WARNING_SHA)
