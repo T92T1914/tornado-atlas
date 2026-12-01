@@ -54,13 +54,13 @@ for(const width of [320,1280])test(`reported lightning example keeps source iden
   assert.equal(new URL(page.url()).searchParams.get('observation'),observationId);
   const evidence=await observation.textContent();
   assert.match(evidence,/positive cloud-to-ground/);assert.match(evidence,/121 C km/);
-  assert.match(evidence,/time difference are unknown/);assert.doesNotMatch(evidence,/-341/);
+  assert.match(evidence,/time difference between flash and radar are unknown/);assert.doesNotMatch(evidence,/-341/);
   await keyboardFollow(page,observation.getByRole('link',{name:'Inspect the source card',exact:true}));
   const source=page.locator('#source-'+sourceId);await source.waitFor();
   assert.equal(await source.getByRole('link',{name:'Read original source',exact:true}).getAttribute('href'),original);
   assert.match(await source.textContent(),/Danyal Petersen/);
   assert.match(await source.textContent(),/Lizxandra Flores-Rivera/);
-  assert.match(await source.textContent(),/Selected-page coverage, not full-paper review/);
+  assert.match(await source.textContent(),/Coverage of selected pages, not a review of the full paper/);
   assert.match(await source.textContent(),/No source figure, PDF, video frame or underlying measurement dataset is hosted/);
   await doubleText(page,source.locator(':scope > p').first(),'source paragraph',t);
   await page.goBack();await page.locator('#observation-'+observationId).waitFor();

@@ -49,13 +49,13 @@ class NtrsLightningReferenceTests(unittest.TestCase):
         self.assertIn('not the author', self.source['locator'])
         self.assertIn('1,669,600 bytes', self.source['revision'])
         self.assertIn(PDF_SHA, self.source['revision'])
-        self.assertIn('Selected-page coverage, not full-paper review', self.source['access'])
+        self.assertIn('Coverage of selected pages, not a review of the full paper', self.source['access'])
         self.assertIn('No source figure, PDF, video frame or underlying measurement dataset is hosted', self.source['rights'])
 
     def test_may_31_event_has_the_reported_quantity_without_a_camera_clock(self):
         obs = self.observation
         for expected in ('positive cloud-to-ground', '23:15:19 UTC', 'May 31, 2013',
-                         '121 C km', 'minute-only label 2315 UTC', 'first two milliseconds'):
+                         '121 C km', 'separate label 2315 UTC, which gives no seconds', 'first two milliseconds'):
             self.assertIn(expected, obs['account'])
         self.assertNotIn('-341', obs['account'])
         self.assertNotIn('June 1', obs['account'])
@@ -68,9 +68,9 @@ class NtrsLightningReferenceTests(unittest.TestCase):
             self.assertIsNone(obs['time'][role])
         self.assertIsNone(obs['place']['coordinates'])
         for expected in ('not established clock accuracy', 'Radar seconds',
-                         'time difference are unknown', 'not complete flash duration or camera accuracy',
+                         'time difference between flash and radar are unknown', 'not complete flash duration or camera accuracy',
                          'not peak current or photographic brightness',
-                         'not a camera or exact ground-strike point', 'not a recovered raw dataset'):
+                         'not a camera or the exact point where the flash struck the ground', 'not a recovered raw dataset'):
             self.assertIn(expected, obs['limits'])
 
     def test_increment_preserves_every_preceding_record_and_nolte_grant(self):

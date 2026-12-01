@@ -8,7 +8,9 @@ permission and what he reported held the same kind of wording, and the second
 edge admits the version that rewrote those. The third edge admits the version
 that rewrote the rest of that kind around his photographs, with the summary and
 three more records, and it is the first to name prose places outside the
-reader prose keys. Each edge admits its version only when every
+reader prose keys. The fourth edge admits the version that rewrote the same
+kind of wording in the rest of the dossier, with two reading route labels.
+Each edge admits its version only when every
 changed string is its predecessor with the phrases that edge names replaced,
 each as often as that edge counts, and nothing else changed. The edges of an
 event are listed oldest first and peeled newest first.
@@ -18,8 +20,9 @@ may change. Capture, alignment and video times, places, statuses, the roles
 of a row, identifiers, links and the provenance of the dossier keep their
 exact bytes. An extra place can be a note inside a media review. The third
 edge names one there, the role a related published photograph plays in the
-record of where that photograph came from, so that role is the one note of
-its kind a recast has changed. Each named replacement keeps the digits of its phrase
+record of where that photograph came from. The fourth names the scope and the
+time conflict notes of that same record and the coverage and opening motion
+review notes. Each named replacement keeps the digits of its phrase
 in order and every held name. That guards the values. It cannot judge meaning,
 so what each replacement says is read when the edge is reviewed, and the edge
 then holds the version to those exact words. Nothing else may change apart
@@ -172,6 +175,239 @@ RECAST_PROMOTIONS = {
              'endpoints at full size. An independent second reviewer repeated this coverage.', 1),
             ('; encoded endpoints inspected.',
              '. Encoded endpoints inspected.', 1),
+        ),
+    }, {
+        'previous_file': 'archive/el-reno-2013-36f880d7c23e5aa90ca3.json',
+        'previous_wire': '87da53b9ef3c71ea654c7444d0668b4b8206d0f550e42513773a6e022acce695',
+        'previous': '36f880d7c23e5aa90ca33365f344fd116773f35d256b499a78bf069eefac64bc',
+        'current_file': 'archive/el-reno-2013-a8e2df981019736a0142.json',
+        'current_wire': 'ebeb1c453e3701459aad5f63468707b004d34f094fa542bc5c11f5b2116c47b8',
+        'current': 'a8e2df981019736a0142865325d1b3e11af30549f79ee26cf9aeef3b4f693e4c',
+        'previous_history_file': 'archive/el-reno-2013-history-d8f16d55b9486b164efd.json',
+        'previous_history_wire': '76d004265a94ce86d84b31c9da9a8af9337d01e9f9a5f73cd38e62cfc1004656',
+        'history_file': 'archive/el-reno-2013-history-01c3558ce34b53eaa897.json',
+        'history_wire': 'eec6e077f9412abecb9e6d0e22797c90224c4ee12fed241cd89953fc7e623156',
+        'previous_index_sha256': '0bf995552cbcc5a465d693778404b6921b2e32668aba1f5b20e0171cb823cfb6',
+        'current_index_sha256': '944d3e850f0f6799e48c9c51b36430c202b9bf714aeb39b71fea1d7a6acb43d5',
+        'candidate_sha256': '967cab894585cd50815ff482d338bed97d31d8e18bbef5fee27c5f3f01a34fd0',
+        'strings': 59,
+        # The museum's own compounds the first three edges left. Its extra places are the reading
+        # route labels, more locators and the review notes of observations and media.
+        'prose_paths': (
+            ('routes', '*', 'label'),
+            ('sources', '*', 'locator'),
+            ('sources', '*', 'revision'),
+            ('observations', '*', 'locator'),
+            ('observations', '*', 'review'),
+            ('media', '*', 'locator'),
+            ('media', '*', 'review'),
+            ('media', '*', 'review', 'coverage'),
+            ('media', '*', 'review', 'inspection'),
+            ('media', '*', 'review', 'unreviewed'),
+            ('media', '*', 'review', 'opening_motion_review'),
+            ('media', '*', 'review', 'published_resource_provenance', 'scope'),
+            ('media', '*', 'review', 'published_resource_provenance', 'time_conflict'),
+        ),
+        'recasts': (
+            ('Read the moving-viewpoint example',
+             'Read the example of a moving viewpoint', 1),
+            ('Read the feature-tracking comparison',
+             'Read the comparison based on feature tracking', 1),
+            ('The inspected YouTube watch-page metadata identifies this channel as the uploader.',
+             'The inspected metadata of the YouTube watch page identifies this channel as the uploader.', 1),
+            ('This records the source-attributed copyright claimant, without independent ownership, '
+             'camera-operation or reuse-permission verification.',
+             'This records the copyright claimant the source names, without independent verification of '
+             'ownership, of who operated the camera or of permission to reuse.', 1),
+            ('The short-film Commons file description names Ray Bohac as author and links his creator publication '
+             'C34EVyWRZbk.',
+             'The Commons file description of the short film names Ray Bohac as author and links his creator '
+             'publication C34EVyWRZbk.', 1),
+            ('The short-film file history identifies Bidgee as the June 8, 2013 archive uploader and records a '
+             'corrected MP4-to-OGV conversion.',
+             'The file history of the short film identifies Bidgee as the June 8, 2013 archive uploader and '
+             'records a corrected conversion from MP4 to OGV.', 1),
+            ('Specific independent partial output compared at 320 and 1280; no camera originals or whole-paper '
+             'audit.',
+             'Specific independent partial output compared at 320 and 1280. No camera originals or audit of '
+             'the whole paper.', 1),
+            ('Original hosted-image identity is retained in each media transformation record.',
+             'The identity of the original hosted image is retained in each media transformation record.', 1),
+            ('Original government survey photograph under the NWS public-domain policy.',
+             'Original government survey photograph under the NWS public domain policy.', 1),
+            ('Watch-page metadata and three paused muted presentations inspected on October 11, 2026 UTC.',
+             'Metadata of the watch page and three paused muted presentations inspected on October 11, 2026 '
+             'UTC.', 1),
+            ('Original camera-file identity and edit lineage are not established.',
+             'The identity of the original camera file and the edit lineage are not established.', 1),
+            ('Exact TornadoCentral upload EFwJAlg0qWc and ordinary YouTube embedded-player guidance.',
+             'Exact TornadoCentral upload EFwJAlg0qWc and ordinary YouTube guidance for the embedded player.', 1),
+            ('Ordinary unauthenticated watch-page metadata read October 12, 2026:',
+             'Ordinary unauthenticated metadata of the watch page read October 12, 2026:', 1),
+            ('Camera-original identity and complete edit lineage remain unestablished.',
+             'The identity of the camera original and the complete edit lineage remain unestablished.', 1),
+            ('all 20 six-frame ordered tiles and native first/last presentations.',
+             'all 20 ordered tiles of six frames and native first/last presentations.', 1),
+            ('This is not camera-original GoPro footage.',
+             'This is not GoPro footage as it left the camera.', 1),
+            ('Credit Ray Bohac, link the source and license, and identify extracted-frame or format changes without '
+             'implying endorsement.',
+             'Credit Ray Bohac, link the source and license, and identify extracted frames or changes of '
+             'format without implying endorsement.', 1),
+            ('Camera-original identity and full edit lineage remain unestablished.',
+             'The identity of the camera original and the full edit lineage remain unestablished.', 1),
+            ('Ordinary original-source watch link and attributed annotation only.',
+             'Ordinary watch link to the original source and attributed annotation only.', 1),
+            ('This is a published archive edition, not camera-original bytes.',
+             'This is a published archive edition, not the bytes of the camera original.', 1),
+            ('Complete nine-page text layer and full selected page images 3, 6, 7 and 8 inspected October 18, 2026 '
+             'UTC.',
+             'Complete text layer of all nine pages and full selected page images 3, 6, 7 and 8 inspected '
+             'October 18, 2026 UTC.', 1),
+            ('Hosted in the 2015 OU REU final-paper collection, not asserted here to be peer reviewed.',
+             'Hosted in the 2015 OU REU collection of final papers, not asserted here to be peer reviewed.', 1),
+            ('Selected-page coverage, not full-paper review.',
+             'Coverage of selected pages, not a review of the full paper.', 1),
+            ('Source-reported methods and limits only.',
+             'Only the methods and limits the source reports.', 1),
+            ('Section 3c, printed page 1756 (PDF page 8), field-passage paragraph; Figure 7, printed page 1757 (PDF '
+             'page 9); Figure 2, printed page 1752 (PDF page 4), relative locator.',
+             'Section 3c, printed page 1756 (PDF page 8), the paragraph on the passage through the field. '
+             'Figure 7, printed page 1757 (PDF page 9). Figure 2, printed page 1752 (PDF page 4), relative '
+             'locator.', 1),
+            ('They compare the interpreted center with a RaXPol rotational-couplet position at 23:12:08 UTC.',
+             'They compare the interpreted center with the position of a RaXPol rotational couplet at 23:12:08 '
+             'UTC.', 1),
+            ('Original-linked attributed analysis only; no human review, camera-original inspection, historical '
+             'damage generation or temporal/spatial registration.',
+             'Only attributed analysis linked to the original. No human review, inspection of the camera '
+             'original, historical damage generation or temporal/spatial registration.', 1),
+            ('The opening does not identify I-40 or Manning Street, establish the reported direction, locate the '
+             'camera, or supply an event-clock alignment.',
+             'The opening does not identify I-40 or Manning Street, establish the reported direction, locate '
+             'the camera, or supply an alignment with the event clock.', 1),
+            ('The description’s raw-video wording does not verify original-camera lineage or continuous edit '
+             'identity.',
+             'The description’s wording about raw video does not verify a lineage from the original camera or '
+             'continuous edit identity.', 1),
+            ('No audio, later-film, coordinate or historical registration acceptance.',
+             'No acceptance of audio, of the later film, of coordinates or of historical registration.', 1),
+            ('They compare the movement with a near-contemporaneous spatially filtered dual-Doppler field, '
+             'including roughly 20 m/s tornado-relative radial inflow near the feature.',
+             'They compare the movement with a spatially filtered dual-Doppler field from nearly the same '
+             'time, including roughly 20 m/s tornado-relative radial inflow near the feature.', 1),
+            ('Particle-following assumption, photo-plane geometry and spatial filtering matter.',
+             'The assumption that particles follow the flow, the geometry of the photo plane and spatial '
+             'filtering matter.', 1),
+            ('No raw video/calibration package acquired; the source-specific photo plane and 238 degree azimuth are '
+             'not assigned to Nolte.',
+             'No raw video/calibration package acquired. The photo plane and 238 degree azimuth specific to '
+             'the source are not assigned to Nolte.', 1),
+            ('Figure 6(a), printed page 1756 / PDF page 8; Section 2 and Figure 1 for source-reported site 1 '
+             'context.',
+             'Figure 6(a), printed page 1756 / PDF page 8. Section 2 and Figure 1 for the context of site 1 as '
+             'the source reports it.', 1),
+            ('Its image-right transition narrows locally against paler dust or haze.',
+             'Its transition on the right of the image narrows locally against paler dust or haze.', 1),
+            ('Only an independently authored coarse partial interpretation is admitted at the reported whole-second '
+             'label.',
+             'Only an independently authored coarse partial interpretation is admitted at the reported label '
+             'in whole seconds.', 1),
+            ('Opposite outline, upper connection, lowest termination, physical dimensions, camera calibration and '
+             'inter-source clock accuracy remain unknown.',
+             'Opposite outline, upper connection, lowest termination, physical dimensions, camera calibration '
+             'and the relative accuracy of the clocks of different sources remain unknown.', 1),
+            ('Their 23:13:30 UTC high-current network case was not video confirmed.',
+             'Their 23:13:30 UTC network case with high current was not video confirmed.', 1),
+            ('Attributed 2015 REU final-paper results, not an independent Atlas match.',
+             'Attributed results of a 2015 REU final paper, not an independent Atlas match.', 1),
+            ('The radar background has the separate minute-only label 2315 UTC.',
+             'The radar background has the separate label 2315 UTC, which gives no seconds.', 1),
+            ('The flash label has whole-second precision, not established clock accuracy.',
+             'The flash label has a precision of whole seconds, not established clock accuracy.', 1),
+            ('Radar seconds and a numerical flash-radar time difference are unknown.',
+             'Radar seconds and a numerical time difference between flash and radar are unknown.', 1),
+            ('Figure 7 cross-section planes pass through the median location of plotted OKLMA sources, not a camera '
+             'or exact ground-strike point.',
+             'The planes of the Figure 7 cross sections pass through the median location of plotted OKLMA '
+             'sources, not a camera or the exact point where the flash struck the ground.', 1),
+            ('No human review, camera-clock verification or spatial registration is claimed.',
+             'No human review, verification of the camera clock or spatial registration is claimed.', 1),
+            ('The published upload provides another published-source route into the event, alongside the '
+             'photographs and radar accounts.',
+             'The published upload provides another route into the event through a published source, alongside '
+             'the photographs and radar accounts.', 1),
+            ('No exact match to a published photograph, capture-time correction, numerical camera pose, visible '
+             'width or continuous appearance interval is established.',
+             'No exact match to a published photograph, correction of the capture time, numerical camera pose, '
+             'visible width or continuous appearance interval is established.', 1),
+            ('Copyright and camera-original lineage remain independently unresolved.',
+             'Copyright and the lineage of the camera original remain independently unresolved.', 1),
+            ('Settled presented-frame observations were checked while paused and muted.',
+             'Observations of settled presented frames were checked while paused and muted.', 1),
+            ('Later sampled views include vehicle occlusion and low-contrast wet-window scenery.',
+             'Later sampled views include vehicle occlusion and scenery of low contrast through a wet window.', 1),
+            ('The source camera-model and vehicle wording do not recover a camera calibration.',
+             'The source wording on the camera model and the vehicle does not recover a camera calibration.', 1),
+            ('Audio, complete passage, source-camera files, edit continuity and historical registration.',
+             'Audio, complete passage, files from the source camera, edit continuity and historical '
+             'registration.', 1),
+            ('Previous four-frame sparse inspection and uninspected remainder/audio remain distinct.',
+             'The previous sparse inspection of four frames and the uninspected remainder/audio remain '
+             'distinct.', 1),
+            ('The complete decoded opening-frame PNG from the exact archived OGV,',
+             'The complete decoded PNG of the opening frame from the exact archived OGV,', 1),
+            ('This selected decoded frame does not establish a source-original camera timestamp, complete funnel '
+             'boundary or damaging-wind extent.',
+             'This selected decoded frame does not establish an original camera timestamp from the source, a '
+             'complete funnel boundary or the extent of damaging wind.', 1),
+            ('Camera-original pixels and metadata, continuous motion, metric geometry and absolute capture time.',
+             'Pixels and metadata of the camera original, continuous motion, metric geometry and absolute '
+             'capture time.', 1),
+            ('Retained presentation includes player controls, not camera-original frame bytes.',
+             'Retained presentation includes player controls, not the frame bytes of the camera original.', 1),
+            ('No confidently traceable complete tornado-body outline or individually separable sub-vortex boundary '
+             'was established in these six samples.',
+             'No confidently traceable complete outline of the tornado body or individually separable '
+             'subvortex boundary was established in these six samples.', 1),
+            ('The source title’s multiple-funnels wording is reported, not a claim that the inspected samples '
+             'resolve those boundaries.',
+             'The source title’s wording about multiple funnels is reported, not a claim that the inspected '
+             'samples resolve those boundaries.', 1),
+            ('No complete-film, audio or continuous-motion inspection.',
+             'No inspection of the complete film, the audio or continuous motion.', 1),
+            ('Historical UTC, camera position, viewing direction, lens calibration, physical width and '
+             'damaging-wind boundary remain unregistered.',
+             'Historical UTC, camera position, viewing direction, lens calibration, physical width and the '
+             'boundary of damaging wind remain unregistered.', 1),
+            ('One retained original-player view near 20 seconds was compared qualitatively, without asserting '
+             'exact-frame equivalence.',
+             'One retained view in the original player near 20 seconds was compared qualitatively, without '
+             'asserting that it shows exactly the same frame.', 1),
+            ('Complete visual passage, audio, unsampled exposures, exact correspondence between edits, '
+             'camera-original data and historical registration.',
+             'Complete visual passage, audio, unsampled exposures, exact correspondence between edits, data of '
+             'the camera original and historical registration.', 1),
+            ('The offset-bearing IPTC field differs in clock basis from the visible 23:10Z overlay and existing '
+             'reported photo label.',
+             'The IPTC field that carries an offset differs in clock basis from the visible 23:10Z overlay and '
+             'existing reported photo label.', 1),
+            ('Curated public file-tag observations only.',
+             'Only curated public observations of file tags.', 1),
+            ('This is a source-relative documentary example of viewpoint and obstruction.',
+             'This is a documentary example of viewpoint and obstruction, relative to its source.', 1),
+            ('No UTC, metric geometry, full-funnel boundary, calibrated registration or continuous historical '
+             'interval.',
+             'No UTC, metric geometry, boundary of the full funnel, calibrated registration or continuous '
+             'historical interval.', 1),
+            ('Only this derivative of the licensed extended Commons edition, CC BY 3.0, original-upload license '
+             'review June 12, 2013; attribution and changes retained.',
+             'Only this derivative of the licensed extended Commons edition, CC BY 3.0, June 12, 2013 license '
+             'review of the original upload. Attribution and changes retained.', 1),
+            ('Both encoded streams decode 120 full-frame presentations.',
+             'Both encoded streams decode 120 presentations of full frames.', 1),
+            ('Normal-speed browser playback is a separate release control.',
+             'Browser playback at normal speed is a separate release control.', 1),
         ),
     }),
 }
