@@ -22,7 +22,7 @@ for(const [width,height,appearance] of [[320,844,'dark'],[390,844,'light'],[1280
     await page.goto(base+'/tuscaloosa.html?context=radar#evidence');await ready(page);
     await page.locator('#reading-appearance').selectOption(appearance);
     const section=page.locator('#evidence');
-    assert.match(await section.textContent(),/two single-frame images/);
+    assert.match(await section.textContent(),/two images of one frame each/);
     assert.match(await section.textContent(),/no timestamp, units or color key/);
     if(process.env.ATLAS_SCREENSHOT_DIR){await section.scrollIntoViewIfNeeded();await page.screenshot({path:path.join(process.env.ATLAS_SCREENSHOT_DIR,`tuscaloosa-gallery-${width}-${height}-${appearance}.png`)});}
     for(const row of pairs){
