@@ -23,7 +23,7 @@ const references=[
   rights:['CC BY-SA 4.0','Daniel Friskey','does not qualify the linked video'],
   limits:['continuous outline','capture clock','private VRT correspondence were not inspected'],version:'without cropping, recoloring'},
  {event:'blackwell-1955',media:'nara-blackwell-aerial-aftermath',source:'nara-blackwell-283884',
-  revision:'de028afdf56eed787a3e666c7e3364acbd20bcda152dabf194f499ed99db55a5',
+  revision:'730bdb2c3d4a4b825b70cc88448a20147713f98b3bdc1fff5464dcdf4544db6b',
   asset:'assets/blackwell-1955/nara-283884.jpg',sha:'66ea06de076b831c60710ee56168484ce90c7ef510cb1d6f87e3b28c67d58e34',width:3000,height:2371,
   original:'https://commons.wikimedia.org/wiki/File:Tornado_damage._Blackwell,_Oklahoma_-_NARA_-_283884.jpg',
   story:'blackwell.html#photographs-and-film',role:/aftermath photograph, not a view during the storm/,credit:'creator: not established',
@@ -45,11 +45,11 @@ const references=[
   limits:['ENE remains a qualitative caption direction','No surveyed camera location','following-day aftermath'],
   version:'Removed EXIF and XMP APP1 plus Photoshop IPTC APP13 metadata only'},
  {event:'udall-1955',media:'nws-blackwell-warning2',source:'nws-blackwell-warning2',
-  revision:'38073d38c17d165d603c0d4522981f61ff42813ecbbae0fee43b4a84241331c1',
+  revision:'0a9e6770c39b8597521b5d060d11a37c20357151be70bd473600419f4243ac31',
   asset:'assets/blackwell-1955/nws-warning2.jpg',sha:'8de7b776fc25c87834a9277c77c2a6b10939b4618984dbefe450e621584304a5',width:608,height:436,
   original:'https://www.weather.gov/images/ict/wxstory/udall/warning2.jpg',
   story:'udall.html#udall-regional-forecast',role:/forecast document, not a photograph of the tornado/,credit:'creator: not established',
-  rights:['NWS default public-domain use policy','issuing office, typist and scan creator are unknown','does not clear unrelated newspaper scans'],
+  rights:['NWS default public domain use policy','issuing office, typist and scan creator are unknown','does not clear unrelated newspaper scans'],
   limits:['later archive caption','No independent station record','No tornado lead time or absolute event clock'],
   version:'without crop, recoloring, resampling or caption removal'}
 ];

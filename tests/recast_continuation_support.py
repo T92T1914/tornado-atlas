@@ -1,11 +1,11 @@
 """Exact wording recast edges over dossier publications.
 
-El Reno has four of them, over its spaced publication. Greensburg has one,
-described after them. The El Reno dossier keeps copies of the labels written
-around the values Nick Nolte reported for his three photographs, and the
-timeline of the exhibit holds the same labels. Six of those phrases were
-hyphenated compounds, and the first edge admits the version that rewrote
-them. Three more sentences about his
+El Reno has four of them, over its spaced publication. Greensburg, Udall and
+Blackwell have one each, described after them. The El Reno dossier keeps
+copies of the labels written around the values Nick Nolte reported for his
+three photographs, and the timeline of the exhibit holds the same labels. Six
+of those phrases were hyphenated compounds, and the first edge admits the
+version that rewrote them. Three more sentences about his
 permission and what he reported held the same kind of wording, and the second
 edge admits the version that rewrote those. The third edge admits the version
 that rewrote the rest of that kind around his photographs, with the summary and
@@ -39,6 +39,13 @@ first reviewed one. An edge marked as a first review expects a predecessor
 with no publication review and a successor that adds one of the usual shape.
 Every other rule is the same. Any edge may also list names of its own event
 that a replacement has to carry over.
+
+The Udall edge rewrites the same kind of wording across its dossier, in the
+summary and one rejected record alternative among other places. The Udall and
+Blackwell dossiers hold the rows of the second 1955 forecast document word for
+word, so the Blackwell edge rewrites the nine phrases the two share, where the
+rows of its two bulletins hold them, and leaves the rest of that dossier for a
+later edge.
 
 Historical preservation tests read the predecessor this module returns. Current
 source, media, rights and reading tests keep reading the current dossier.
@@ -488,6 +495,267 @@ RECAST_PROMOTIONS = {
              'Hazardous material response after the tornado', 1),
             ('These are agency-reported response and collection stages.',
              'These are response and collection stages reported by the agency.', 1),
+        ),
+    },),
+    'udall-1955': ({
+        'previous_file': 'archive/udall-1955-38073d38c17d165d603c.json',
+        'previous_wire': 'f2f4f092e6317cae482906f03f3afbf9ae353df03dd3a0d08b0f9f1f25ccfd76',
+        'previous': '38073d38c17d165d603c0d4522981f61ff42813ecbbae0fee43b4a84241331c1',
+        'current_file': 'archive/udall-1955-0a9e6770c39b8597521b.json',
+        'current_wire': '565c301037d468f25cb67a81d420955b2155b3db28638102b6c23ecc5e417276',
+        'current': '0a9e6770c39b8597521b5d060d11a37c20357151be70bd473600419f4243ac31',
+        'previous_history_file': 'archive/udall-1955-history-99b266abb180fa33d7ee.json',
+        'previous_history_wire': '7ef6f0ff0b0a6a5058e59d9d1bba04e1c4a22eed974a17ca18931f418cb6d838',
+        'history_file': 'archive/udall-1955-history-54cc2a7a50b7ff4c0629.json',
+        'history_wire': 'f4d46a9af954e3c24b2fa108d660ea3a59b2b0fc2cf4e7796e818ded565e14c5',
+        'previous_index_sha256': 'accc4f3fc8a469106b6d76c991e120357b6c2720139352583d3dc60e4aec4829',
+        'current_index_sha256': '85c53320cfc487026efd705db3936c2392a4383d780be1f996f25211ea905630',
+        'candidate_sha256': 'dd3f3b404068b19f70e3fd59c175c22d764f14f10abb7a854eb0630f8ffab588',
+        'strings': 57,
+        # Names of this event that a replacement has to carry over, besides the shared ones.
+        'names': (
+            'Udall', 'Blackwell', 'Kay', 'Sumner', 'Cowley', 'NWS', 'Norman', 'Wichita', 'Wheeler Martin', 'Valentine',
+            'Methodist', 'Oklahoma', 'UTC', 'CSV', 'JPEG', 'SHA256', 'KANSAS', 'May', 'east.jpg', 'dead.jpg',
+            'map.jpg', 'radar.jpg',
+        ),
+        # Its extra places are the summary, one rejected alternative of a record association, the title, locator
+        # and revision of a source, and the title, locator and review note of an observation or a media item.
+        'prose_paths': (
+            ('summary',),
+            ('records', '*', 'alternatives', '*'),
+            ('sources', '*', 'locator'),
+            ('sources', '*', 'revision'),
+            ('sources', '*', 'title'),
+            ('observations', '*', 'locator'),
+            ('observations', '*', 'review'),
+            ('observations', '*', 'title'),
+            ('media', '*', 'locator'),
+            ('media', '*', 'review'),
+            ('media', '*', 'title'),
+        ),
+        'recasts': (
+            ('A source-backed account of',
+             'A sourced account of', 1),
+            ('Rejected cross-event endpoint match to ncei:10096417,',
+             'Rejected endpoint match across events to ncei:10096417,', 1),
+            ('Source-record identity and documentary event association remain separate.',
+             'Source record identity and documentary event association remain separate.', 1),
+            ('Report introduction; UDALL, KANSAS section,',
+             'Report introduction. UDALL, KANSAS section,', 1),
+            ('Summary distinguishing the Blackwell and later Udall tornadoes; Oklahoma Tornado Table rows 9 and 10, '
+             'including county progression, damage classification, whole-track dimensions and impact totals.',
+             'Summary distinguishing the Blackwell and later Udall tornadoes. Oklahoma Tornado Table rows 9 '
+             'and 10, including county progression, damage classification, dimensions for the whole track and '
+             'impact totals.', 1),
+            ('Agency hosting does not grant reuse of third-party photographs.',
+             'Agency hosting does not grant reuse of photographs from third parties.', 1),
+            ('five Udall-associated records and two separate Blackwell controls',
+             'five records associated with Udall, and two separate Blackwell controls', 1),
+            ('Udall-associated IDs 10096418, 10027629, 10027630, 10027631, 10027632; CSV logical records 146, 1365, '
+             '1366, 1367, 1368. Separate Blackwell controls 10096417 and 10027628; CSV logical records 145 and '
+             '1364.',
+             'IDs associated with Udall: 10096418, 10027629, 10027630, 10027631, 10027632, with CSV logical '
+             'records 146, 1365, 1366, 1367, 1368. Separate Blackwell controls 10096417 and 10027628, with CSV '
+             'logical records 145 and 1364.', 1),
+            ('Public source fields, attributed interpretation and original-source links.',
+             'Public source fields, attributed interpretation and original source links.', 1),
+            ('Original archive contents and report, regional forecast, map, radar and photograph-page routes.',
+             'Original archive contents and the routes to the report, regional forecast, map and radar, and to '
+             'the photograph pages.', 1),
+            ('Index and linked source-page text inspected. No readable map or radar pixels/legend were established; '
+             'refreshed radar access was unavailable.',
+             'Index and the text of the linked source pages inspected. No readable map or radar pixels/legend '
+             'were established. Refreshed radar access was unavailable.', 1),
+            ('No archive-wide image clearance.',
+             'No image clearance for the whole archive.', 1),
+            ('Photograph-page captions and links, including the exact east.jpg cell',
+             'Captions and links of the photograph page, including the exact east.jpg cell', 1),
+            ('Other page-1 image pixels and all item-specific hosting rights remain unqualified.',
+             'The other image pixels of page 1 and all hosting rights for each item remain unqualified.', 1),
+            ('has its own byte identity and inspection record; other image objects were not acquired.',
+             'has its own byte identity and inspection record. Other image objects were not acquired.', 1),
+            ('Original-source links only. Government webpage hosting is not proof of federal photography or '
+             'item-specific permission.',
+             'Original source links only. Government webpage hosting is not proof of federal photography or of '
+             'permission for a specific item.', 1),
+            ('Complete NWS-served east.jpg, including its border and lower inscription. Photograph page 1 pairs '
+             'this item with an eastward view from the top of the wrecked Valentine Station; the neighboring '
+             'Methodist Church caption belongs to dead.jpg.',
+             'Complete east.jpg as served by NWS, including its border and lower inscription. Photograph page '
+             '1 pairs this item with an eastward view from the top of the wrecked Valentine Station. The '
+             'neighboring Methodist Church caption belongs to dead.jpg.', 1),
+            ('No camera-original file or other photograph was recovered.',
+             'No original camera file or other photograph was recovered.', 1),
+            ('NWS-served JPEG acquired October 21, 2026:',
+             'JPEG served by NWS, acquired October 21, 2026:', 1),
+            ('Original-source links and factual commentary only. Photographer and rights holder remain '
+             'unidentified. The NWS general use policy distinguishes third-party imagery; archive custody does not '
+             'establish federal authorship or item-specific hosting permission.',
+             'Original source links and factual commentary only. Photographer and rights holder remain '
+             'unidentified. The NWS general use policy distinguishes imagery that comes from third parties. '
+             'Archive custody does not establish federal authorship or hosting permission for this item.', 1),
+            ('Original photograph-page captions and links, including aid facilities and the water tower.',
+             'Original captions and links of the photograph page, including aid facilities and the water '
+             'tower.', 1),
+            ('original photographer identities and item-specific reuse rights were not qualified.',
+             'original photographer identities and reuse rights for each item were not qualified.', 1),
+            ('Original-source links only. No third-party photograph is hosted or cleared by this page inspection.',
+             'Original source links only. No photograph from a third party is hosted or cleared by this page '
+             'inspection.', 1),
+            ('A broad severe-weather forecast and its later caption',
+             'A broad severe weather forecast and its later caption', 2),
+            ('NWS Wichita archive, Second Warning Issued link; complete 608 by 436 pixel image including the '
+             'typewritten forecast and later archive caption. Issue, valid-period and caption broadcast labels are '
+             'kept distinct.',
+             'NWS Wichita archive, Second Warning Issued link. Complete 608 by 436 pixel image including the '
+             'typewritten forecast and later archive caption. Issue, valid period and caption broadcast labels '
+             'are kept distinct.', 2),
+            ('Original JPEG SHA256 8de7b776fc25c87834a9277c77c2a6b10939b4618984dbefe450e621584304a5; 76308 bytes.',
+             'Original JPEG SHA256 8de7b776fc25c87834a9277c77c2a6b10939b4618984dbefe450e621584304a5, 76308 '
+             'bytes.', 1),
+            ('Reproduced under the NWS default public-domain use policy at',
+             'Reproduced under the NWS default public domain use policy at', 1),
+            ('identifies a separate third-party credit or contrary rights notice.',
+             'identifies a separate credit to a third party or a contrary rights notice.', 1),
+            ('This item-specific basis does not clear unrelated newspaper scans.',
+             'This basis, specific to this item, does not clear unrelated newspaper scans.', 1),
+            ('across a large city-defined region and requests immediate broadcast. Its heading has May 25 and an '
+             'overtyped 4.36 PM issue label; the forecast period is 4.30 PM to 10 PM.',
+             'across a large region defined by cities, and requests immediate broadcast. Its heading has May '
+             '25 and an overtyped 4.36 PM issue label. The forecast period is 4.30 PM to 10 PM.', 1),
+            ('The city-defined area is not converted into a polygon or explicit Blackwell warning.',
+             'The area defined by cities is not converted into a polygon or explicit Blackwell warning.', 1),
+            ('No human warning-receipt study, time calibration or spatial registration is claimed.',
+             'No human study of warning receipt, no time calibration and no spatial registration is claimed.', 1),
+            ('without a new survey, image-pixel inspection or measured local wind field.',
+             'without a new survey, an inspection of image pixels or a measured local wind field.', 1),
+            ('It does not bridge the exact retained Kay-Sumner endpoint discrepancy,',
+             'It does not bridge the exact retained endpoint discrepancy between Kay and Sumner,', 1),
+            ('Summary and Oklahoma Tornado Table row 10; retained records 10096418,',
+             'Summary and Oklahoma Tornado Table row 10. Retained records 10096418,', 1),
+            ('An unmatched Kay-Sumner coordinate boundary',
+             'An unmatched coordinate boundary between Kay and Sumner', 1),
+            ('10096418 spatial.end_point and 10027629 spatial.begin_point; both original retained '
+             'longitude/latitude pairs.',
+             '10096418 spatial.end_point and 10027629 spatial.begin_point, both original retained '
+             'longitude/latitude pairs.', 1),
+            ('All five candidate continuation fields and narratives are blank; later matching endpoints do not '
+             'establish a surveyed moving track.',
+             'All five candidate continuation fields and narratives are blank. Later matching endpoints do not '
+             'establish a surveyed moving track.', 1),
+            ('10096417 spatial.end_point; 10027628 and 10027629 spatial.begin_point; separate NWS Blackwell and '
+             'Udall table rows.',
+             '10096417 spatial.end_point. 10027628 and 10027629 spatial.begin_point. Separate NWS Blackwell '
+             'and Udall table rows.', 1),
+            ('and the start of Udall-associated 10027629.',
+             'and the start of 10027629, which is associated with Udall.', 1),
+            ('10096417 to 10027628 is the intended within-Blackwell comparison. The cross-event 10096417 to '
+             '10027629 join is rejected. Neither Blackwell control is associated with Udall; coordinate equality '
+             'alone cannot decide identity.',
+             '10096417 to 10027628 is the intended comparison within Blackwell. The join from 10096417 to '
+             '10027629 across events is rejected. Neither Blackwell control is associated with Udall. '
+             'Coordinate equality alone cannot decide identity.', 1),
+            ('Wheeler Martin passage; retained Cowley record 10027630 time, quality and provenance fields.',
+             'Wheeler Martin passage. Retained Cowley record 10027630 time, quality and provenance fields.', 1),
+            ('Catalogue UTC stays null with unresolved time-zone notes.',
+             'Catalogue UTC stays null with unresolved time zone notes.', 1),
+            ('Report introduction; NWS Norman Oklahoma Tornado Table row 10; direct-impact fields of the five '
+             'retained Udall-associated records.',
+             'Report introduction. NWS Norman Oklahoma Tornado Table row 10. Direct impact fields of the five '
+             'retained records associated with Udall.', 1),
+            ('A county field is not a new town-only count',
+             'A county field is not a new count for the town alone', 1),
+            ('10027631, 10027632; compare NWS Norman table row 10.',
+             '10027631, 10027632. Compare NWS Norman table row 10.', 1),
+            ('The other three rows report zero for both fields; the combined death count is 80.',
+             'The other three rows report zero for both fields. The combined death count is 80.', 1),
+            ('75 is the Cowley source-record allocation, not an independently established Udall town-only count. '
+             'The whole-track total does not identify individual fatality places,',
+             '75 is the allocation in the Cowley source record, not an independently established count for the '
+             'town of Udall alone. The total for the whole track does not identify individual fatality places,', 1),
+            ('on NWS Wichita photograph page 1; compared with the broad destruction account in the report Udall '
+             'section.',
+             'on NWS Wichita photograph page 1, compared with the broad destruction account in the report '
+             'Udall section.', 1),
+            ('Photographer and item-specific hosting rights remain unresolved; source links only.',
+             'The photographer and the hosting rights for this item remain unresolved. Source links only.', 1),
+            ('The maintained HTML report provides broad documentary context only; no exact building correspondence '
+             'was established.',
+             'The maintained HTML report provides broad documentary context only. No exact building '
+             'correspondence was established.', 1),
+            ('map.jpg and radar.jpg; exact east.jpg caption and separately inspected full JPEG.',
+             'map.jpg and radar.jpg. Exact east.jpg caption and separately inspected full JPEG.', 1),
+            ('has now been inspected and linked as eastward-aftermath-scene; the remaining photograph pages retain '
+             'caption/link-only scope.',
+             'has now been inspected and linked as eastward-aftermath-scene. The remaining photograph pages '
+             'retain a scope of captions and links only.', 1),
+            ('The east.jpg photograph has a recorded served-object identity but no recovered photographer, exact '
+             'capture time, camera calibration or item-specific hosting basis.',
+             'The east.jpg photograph has a recorded identity as a served object but no recovered '
+             'photographer, exact capture time, camera calibration or hosting basis for this item.', 1),
+            ('No historical appearance registration or surface-wind field is supplied.',
+             'No historical appearance registration or surface wind field is supplied.', 1),
+            ('UDALL, KANSAS: directional-damage paragraphs describing the municipal water tower,',
+             'UDALL, KANSAS: paragraphs on directional damage describing the municipal water tower,', 1),
+            ('The damaged block-distance transcription is omitted.',
+             'The damaged transcription of a distance given in blocks is omitted.', 1),
+            ('without a new survey, original-edition comparison or clock calibration.',
+             'without a new survey, a comparison with the original edition or a clock calibration.', 1),
+        ),
+    },),
+    'blackwell-1955': ({
+        'previous_file': 'archive/blackwell-1955-de028afdf56eed787a3e.json',
+        'previous_wire': '7c44f21d1f8279ec4e3988f167361a34db6612e5caab96300f72f2e5cd5f1030',
+        'previous': 'de028afdf56eed787a3e666c7e3364acbd20bcda152dabf194f499ed99db55a5',
+        'current_file': 'archive/blackwell-1955-730bdb2c3d4a4b825b70.json',
+        'current_wire': 'b556ca45f4eada0027fbf8cd6f3386619f85b3dbbd872337e0b434c248dea062',
+        'current': '730bdb2c3d4a4b825b70cc88448a20147713f98b3bdc1fff5464dcdf4544db6b',
+        'previous_history_file': 'archive/blackwell-1955-history-63663155541cf8afb8d8.json',
+        'previous_history_wire': '67b979389cfeb7d1958443660a8aad20f36e7eed443d50357b86afb5bb0e92fe',
+        'history_file': 'archive/blackwell-1955-history-25653a34cc1603630466.json',
+        'history_wire': 'f07fe18c4c3649ae86ae12934d18645d734d08cc038064c699d09cabe7f66058',
+        'previous_index_sha256': 'bd5a9766a1e691b5803127a2bcdcd19054ae7f3cfdaac66517090cc7800f8662',
+        'current_index_sha256': 'd0e6ec7bd42b3ccb3c0b9385b810855b5690e0f80c5a1180aa535cf3578ac7e7',
+        'candidate_sha256': '8717950545806bcd12399145a024850890071dfcfdc86df9bf7f44e7391a5a8f',
+        'strings': 11,
+        # Names of this event that a replacement has to carry over, besides the shared ones.
+        'names': ('Blackwell', 'NWS', 'Wichita', 'JPEG', 'SHA256'),
+        # Only the rows of the two 1955 bulletins change, in step with the Udall edge. Its extra places are the
+        # title, locator and revision of a source and the title, locator and review note of a media item.
+        'prose_paths': (
+            ('sources', '*', 'locator'),
+            ('sources', '*', 'revision'),
+            ('sources', '*', 'title'),
+            ('media', '*', 'locator'),
+            ('media', '*', 'review'),
+            ('media', '*', 'title'),
+        ),
+        'recasts': (
+            ('A broad severe-weather forecast and its later caption',
+             'A broad severe weather forecast and its later caption', 2),
+            ('NWS Wichita archive, Second Warning Issued link; complete 608 by 436 pixel image including the '
+             'typewritten forecast and later archive caption. Issue, valid-period and caption broadcast labels are '
+             'kept distinct.',
+             'NWS Wichita archive, Second Warning Issued link. Complete 608 by 436 pixel image including the '
+             'typewritten forecast and later archive caption. Issue, valid period and caption broadcast labels '
+             'are kept distinct.', 2),
+            ('Original JPEG SHA256 8de7b776fc25c87834a9277c77c2a6b10939b4618984dbefe450e621584304a5; 76308 bytes.',
+             'Original JPEG SHA256 8de7b776fc25c87834a9277c77c2a6b10939b4618984dbefe450e621584304a5, 76308 '
+             'bytes.', 1),
+            ('Reproduced under the NWS default public-domain use policy at',
+             'Reproduced under the NWS default public domain use policy at', 2),
+            ('identifies a separate third-party credit or contrary rights notice.',
+             'identifies a separate credit to a third party or a contrary rights notice.', 2),
+            ('This item-specific basis does not clear unrelated newspaper scans.',
+             'This basis, specific to this item, does not clear unrelated newspaper scans.', 2),
+            ('across a large city-defined region and requests immediate broadcast. Its heading has May 25 and an '
+             'overtyped 4.36 PM issue label; the forecast period is 4.30 PM to 10 PM.',
+             'across a large region defined by cities, and requests immediate broadcast. Its heading has May '
+             '25 and an overtyped 4.36 PM issue label. The forecast period is 4.30 PM to 10 PM.', 1),
+            ('The city-defined area is not converted into a polygon or explicit Blackwell warning.',
+             'The area defined by cities is not converted into a polygon or explicit Blackwell warning.', 1),
+            ('No human warning-receipt study, time calibration or spatial registration is claimed.',
+             'No human study of warning receipt, no time calibration and no spatial registration is claimed.', 2),
         ),
     },),
 }

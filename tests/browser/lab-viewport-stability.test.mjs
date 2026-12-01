@@ -86,6 +86,9 @@ const SPACED_PUBLICATIONS={
 // in two other source notes, so its reference item and that item's source stay exact.
 // A source citation edge gave Moore one more version. It adds a source and an
 // observation and changes no older row, so its reference item stays exact too.
+// A wording recast edge gave Blackwell and Udall one more version each. Both
+// reword the rows of the 1955 forecast document. That document is the reference
+// item of Udall, so its step names the recast. Blackwell keeps its reference item.
 const LATER_PUBLICATIONS={
   "moore-2013": [
     {
@@ -135,6 +138,23 @@ const LATER_PUBLICATIONS={
       "file": "el-reno-2013-a8e2df981019736a0142.json",
       "wire": "ebeb1c453e3701459aad5f63468707b004d34f094fa542bc5c11f5b2116c47b8"
     }
+  ],
+  "blackwell-1955": [
+    {
+      "previous_file": "blackwell-1955-de028afdf56eed787a3e.json",
+      "previous_wire": "7c44f21d1f8279ec4e3988f167361a34db6612e5caab96300f72f2e5cd5f1030",
+      "file": "blackwell-1955-730bdb2c3d4a4b825b70.json",
+      "wire": "b556ca45f4eada0027fbf8cd6f3386619f85b3dbbd872337e0b434c248dea062"
+    }
+  ],
+  "udall-1955": [
+    {
+      "previous_file": "udall-1955-38073d38c17d165d603c.json",
+      "previous_wire": "f2f4f092e6317cae482906f03f3afbf9ae353df03dd3a0d08b0f9f1f25ccfd76",
+      "file": "udall-1955-0a9e6770c39b8597521b.json",
+      "wire": "565c301037d468f25cb67a81d420955b2155b3db28638102b6c23ecc5e417276",
+      "recast": "forecast"
+    }
   ]
 };
 // A wording recast edge then rewrote six phrases around the values Nick Nolte
@@ -143,7 +163,27 @@ const LATER_PUBLICATIONS={
 // each, the reference item and that item's source differ from the earlier ones
 // by that edge's exact replacements only, and at least one of them changed. A fourth
 // recast reworded other rows and kept the reference item and its source exactly.
-const RECASTS={labels:[
+// The forecast list holds the nine phrases the Udall and Blackwell edges share.
+const RECASTS={forecast:[
+ ['A broad severe-weather forecast and its later caption',
+  'A broad severe weather forecast and its later caption'],
+ ['NWS Wichita archive, Second Warning Issued link; complete 608 by 436 pixel image including the typewritten forecast and later archive caption. Issue, valid-period and caption broadcast labels are kept distinct.',
+  'NWS Wichita archive, Second Warning Issued link. Complete 608 by 436 pixel image including the typewritten forecast and later archive caption. Issue, valid period and caption broadcast labels are kept distinct.'],
+ ['Original JPEG SHA256 8de7b776fc25c87834a9277c77c2a6b10939b4618984dbefe450e621584304a5; 76308 bytes.',
+  'Original JPEG SHA256 8de7b776fc25c87834a9277c77c2a6b10939b4618984dbefe450e621584304a5, 76308 bytes.'],
+ ['Reproduced under the NWS default public-domain use policy at',
+  'Reproduced under the NWS default public domain use policy at'],
+ ['identifies a separate third-party credit or contrary rights notice.',
+  'identifies a separate credit to a third party or a contrary rights notice.'],
+ ['This item-specific basis does not clear unrelated newspaper scans.',
+  'This basis, specific to this item, does not clear unrelated newspaper scans.'],
+ ['across a large city-defined region and requests immediate broadcast. Its heading has May 25 and an overtyped 4.36 PM issue label; the forecast period is 4.30 PM to 10 PM.',
+  'across a large region defined by cities, and requests immediate broadcast. Its heading has May 25 and an overtyped 4.36 PM issue label. The forecast period is 4.30 PM to 10 PM.'],
+ ['The city-defined area is not converted into a polygon or explicit Blackwell warning.',
+  'The area defined by cities is not converted into a polygon or explicit Blackwell warning.'],
+ ['No human warning-receipt study, time calibration or spatial registration is claimed.',
+  'No human study of warning receipt, no time calibration and no spatial registration is claimed.']
+],labels:[
  ['Creator-reported label: ','Label reported by the creator: '],
  ['The movie marks are creator-reported navigation guides.','The movie marks are navigation guides reported by the creator.'],
  ['Still-label offsets of 0, 22 and 85 seconds and creator movie-guide offsets of 0, 21 and 86 seconds remain distinct.',
