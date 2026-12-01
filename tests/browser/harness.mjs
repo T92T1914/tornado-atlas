@@ -6,6 +6,7 @@ import {stat} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import {chromium,webkit,firefox} from 'playwright';
+import {RESIZE_LOOP_MARK,recordResizeObservers} from './resize-observer-record.mjs';
 
 // Serve the checked-in exhibit in an owned loopback server. No user profile,
 // display capture, clipboard, audible playback or external tile service is used.
@@ -54,6 +55,16 @@ export async function fixture(t,options={}){
   if(browser.browserType().name()==='firefox') delete supportedOptions.isMobile;
   const context=await browser.newContext({viewport:{width:1280,height:800},acceptDownloads:false,permissions:[],...supportedOptions});
   t.after(()=>context.close());
+  // Every document this context opens with scripts notes what its ResizeObserver deliveries hold.
+  // A loop error then writes two console lines, the record at the error and the deliveries that
+  // follow it, in any engine and on any page of the context. Chrome reports such a loop to the
+  // window only, so the record is also what makes the loop fail here. See resize-observer-record.mjs.
+  const loops=[];
+  if(options.javaScriptEnabled!==false){
+    await context.addInitScript(recordResizeObservers,RESIZE_LOOP_MARK);
+    context.on('console',message=>{const text=message.text();
+      if(text.startsWith(RESIZE_LOOP_MARK))loops.push('ResizeObserver loop record: '+text.slice(RESIZE_LOOP_MARK.length));});
+  }
   // Keep ordinary checks deterministic and prevent external protocol navigation.
   await context.route('**/*',route=>{
     const url=route.request().url();
@@ -66,7 +77,7 @@ export async function fixture(t,options={}){
     return url.startsWith(base+'/')?route.continue():route.abort();
   });
   const page=await context.newPage(),errors=[];page.on('pageerror',error=>errors.push(error.message));
-  t.after(()=>assert.deepEqual(errors,[],'Uncaught page errors'));
+  t.after(()=>{for(const loop of loops)t.diagnostic(loop);assert.deepEqual([...errors,...loops],[],'Uncaught page errors');});
   page.setDefaultTimeout(10000);
   // Without scripts page.waitForFunction checks once and never again (see settle
   // below), so a wait whose condition turns true after that check always times out.
