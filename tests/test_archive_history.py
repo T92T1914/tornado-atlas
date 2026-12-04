@@ -10,6 +10,7 @@ from unittest.mock import patch
 from atlas.archive import (build, digest, dossier_changes, dossier_history, dossiers,
                            evidence, publication, source, validate_dossier)
 from atlas.publication import write_json
+from recast_continuation_support import recast_predecessor
 from response_continuation_support import response_predecessor
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -112,9 +113,21 @@ class ArchiveHistoryTests(unittest.TestCase):
             self.assertEqual(latest[field], doc[field])
         # Validate the complete current promotion before comparing its retained source wording.
         prior_response = response_predecessor(self, latest)
+        # A later wording recast reworded the two bulletin rows, so their wording is read before it.
+        before_recast = recast_predecessor(self, latest)
         for field in ('observations', 'sources', 'media', 'creators', 'routes'):
             for row in doc[field]:
-                self.assertIn(row, prior_response[field] if field == 'sources' else latest[field])
+                self.assertIn(row, prior_response[field] if field == 'sources' else before_recast[field])
+        for field in ('observations', 'creators', 'routes'):
+            self.assertEqual(latest[field], before_recast[field])
+        # The current rows still hold every field no recast reaches, as the retained version had them.
+        held = ('id', 'name', 'source_id', 'url', 'kind', 'parent', 'status', 'time', 'place', 'roles',
+                'transformation')
+        for field in ('sources', 'media'):
+            live = {row['id']: row for row in latest[field]}
+            for row in doc[field]:
+                self.assertEqual({name: live[row['id']][name] for name in held if name in row},
+                                 {name: row[name] for name in held if name in row})
         prior_sha = '54ce2e5ef8f7a616c7766adde8d075e42e846a99e1a5e5f3ebfb4b34ca248a09'
         self.assertEqual(current['review']['previous_dossier_sha256'], prior_sha)
         prior = next(version for version in history['versions'] if version['dossier_sha256'] == prior_sha)

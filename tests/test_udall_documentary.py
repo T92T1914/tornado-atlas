@@ -6,6 +6,7 @@ from pathlib import Path
 import unittest
 from urllib.parse import parse_qs, urlsplit
 
+from recast_continuation_support import recast_predecessor
 from reviewed_continuation_support import retained_index_entry
 from response_continuation_support import response_index_entry
 from atlas.archive import dossiers, digest, validate_dossier
@@ -318,9 +319,18 @@ class UdallDocumentaryTests(unittest.TestCase):
         self.assertNotIn('download', links[0])
         self.assertFalse(any(tag in ['iframe', 'video', 'object', 'embed'] for tag, _ in self.article.elements))
         # Accepted predecessor is independent evidence of the retained contracts.
+        # A later wording recast reworded rows here, so the comparison reads the version that edge retained.
         previous = json.loads((ROOT / 'web/archive/udall-1955-9e17a19743779426b292.json').read_bytes())
+        retained = recast_predecessor(self, self.doc)
         for key in ['records', 'creators', 'media', 'reconstruction']:
-            self.assertEqual(self.doc[key], previous[key], key + ' remains unchanged')
+            self.assertEqual(retained[key], previous[key], key + ' remains unchanged')
+        self.assertEqual(self.doc['reconstruction'], previous['reconstruction'])
+        # The current rows still hold every field no recast reaches, as that older version had them.
+        held = ('id', 'name', 'source_id', 'url', 'kind', 'parent', 'status', 'time', 'place', 'roles',
+                'transformation')
+        for key in ['records', 'creators', 'media']:
+            self.assertEqual([{name: row[name] for name in held if name in row} for row in self.doc[key]],
+                             [{name: row[name] for name in held if name in row} for row in previous[key]])
         self.assertNotIn('nws-wichita-udall-east', {row['id'] for row in previous['sources']})
         self.assertIn('No complete aftermath photo pixels', next(row for row in previous['observations']
                                                                if row['id'] == 'original-image-limits')['limits'])
