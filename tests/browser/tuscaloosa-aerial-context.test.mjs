@@ -36,7 +36,7 @@ async function metadata(page,photo){
   assert.match(await page.locator('#photo-credit').textContent(),/Individual photographer unknown/);
   assert.equal(await page.locator('#photo-source').getAttribute('href'),survey);
   assert.equal(await page.locator('#photo-original').getAttribute('href'),base+'/'+asset(photo));
-  assert.match(await page.locator('#photo-original').textContent(),/metadata-stripped publication copy/);
+  assert.match(await page.locator('#photo-original').textContent(),/publication copy with its metadata removed/);
   assert.equal(new URL(page.url()).searchParams.get('photo'),photo.id);
   if(photo===aerial){
     assert.match(await page.locator('#photo-caption').textContent(),/Aerial View of Scope of Damage Path/);
