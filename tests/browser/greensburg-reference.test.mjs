@@ -9,7 +9,7 @@ import {fixture,base} from './harness.mjs';
 // This proposed revision must be reconciled with the final reviewed publisher
 // output before admission. A later metadata change is not an automatic repin.
 const GREEN={event:'greensburg-2007',observation:'kiowa-town-impact',source:'ncei-2007-retained',
- revision:'c4d47704a89025e2fc66e70ffe25eeaa30b9d77d863fc8abc55a6735f8bad937',
+ revision:'357484bef07c3db692eb03e569fb2b36bcd49f6ad1ab3c45948d9e5ba20fba12',
  title:'From homes south of town into Greensburg',
  sourceTitle:'NOAA NCEI Storm Events: two Greensburg county records',
  sourceURL:'https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2007_c20260323.csv.gz',
