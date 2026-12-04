@@ -246,7 +246,7 @@ class TuscaloosaTrainCarsTests(unittest.TestCase):
             self.assertIn(phrase, view.figure['data-photo-location'])
         for phrase in ('NWS BMX', 'Individual photographer and employment unknown.',
                        'decoded pixels, agency credit and printed date are unchanged',
-                       'Item-specific agency-material reuse basis', 'No government endorsement'):
+                       'Reuse rests on an inference that this particular item is agency material', 'No government endorsement'):
             self.assertIn(phrase, view.figure['data-photo-credit'])
         interpretation = ' '.join(view.interpretation)
         for phrase in ('not established', 'same railway or place', 'attributed', 'failure sequence',

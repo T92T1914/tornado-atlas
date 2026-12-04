@@ -52,15 +52,15 @@ function showFromLocation() {
     asset: link.href,
     alt: link.querySelector('img').alt,
     caption: figure.querySelector('figcaption').textContent,
-    location: contextImage ? figure.dataset.photoLocation : 'Source caption: April 27, 2011, 5:38 p.m., KBMX 0.5-degree product. The caption does not repeat a time-zone label. No independent alignment, raster registration or surface-wind measurement is assigned.',
+    location: contextImage ? figure.dataset.photoLocation : 'Source caption: April 27, 2011, 5:38 p.m., KBMX 0.5 degree product. The caption does not repeat a time-zone label. No independent alignment, raster registration or surface wind measurement is assigned.',
     credit: contextImage ? figure.dataset.photoCredit : 'Original National Weather Service Birmingham radar product, preserved unchanged. Individual image maker is not named. NWS material is not subject to copyright protection. No government endorsement is implied.',
     source: figure.dataset.photoSource || 'https://www.weather.gov/bmx/event_04272011tuscbirm',
-    license: figure.dataset.photoRightsLabel || 'Read the NWS material and third-party rights policy',
+    license: figure.dataset.photoRightsLabel || 'Read the NWS policy on its material and the rights of third parties',
     licenseUrl: figure.dataset.photoRights || 'https://www.weather.gov/disclaimer',
   });
   document.getElementById('photo-source').textContent = figure.dataset.photoSourceLabel || 'Original survey and image captions';
   document.getElementById('photo-original').textContent = figure.dataset.photoOriginalLabel || (photograph ?
-    'Open the metadata-stripped publication copy' : 'Open the original radar image');
+    'Open the publication copy with its metadata removed' : 'Open the original radar image');
 }
 for (const [id, link] of links) {
   link.addEventListener('click', event => {

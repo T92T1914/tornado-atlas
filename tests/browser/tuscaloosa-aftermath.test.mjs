@@ -29,7 +29,7 @@ async function photoText(page){
   assert.equal(/KBMX|5:38|county crossing|preserved unchanged/.test(await page.locator('#photo-dialog').textContent()),false);
   assert.equal(await page.locator('#photo-source').getAttribute('href'),survey);
   assert.equal(await page.locator('#photo-license').getAttribute('href'),'https://www.weather.gov/disclaimer');
-  assert.match(await page.locator('#photo-original').textContent(),/metadata-stripped publication copy/);
+  assert.match(await page.locator('#photo-original').textContent(),/publication copy with its metadata removed/);
   assert.ok((await page.locator('#photo-original').getAttribute('href')).endsWith(file));
 }
 for(const [width,appearance] of [[320,'dark'],[1280,'light']]){
