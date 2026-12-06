@@ -8,8 +8,9 @@ version that rewrites them to a fourth exact recast edge. Terms of the field kee
 their hyphen where the cited paper or the AMS Glossary writes one, and names,
 license identifiers, quoted titles and processing statements keep their form.
 Notes under a time, a place or a transformation record stay as they are, because
-a recast edge never reaches them. So do three sentences the exhibit seeds share
-with the dossier, since the archive adapter reads those seeds.
+this edge names none of them. So do three sentences the exhibit seeds share
+with the dossier, since the archive adapter reads those seeds. A fifth edge later
+rewrote both, and its own tests hold that version.
 """
 import copy
 import json
@@ -28,8 +29,8 @@ SHARED_PAGES = {'web/coverage.html', 'web/archive/index.json'}
 # Two of the old sentences also belong to the Blackwell and Joplin dossiers, so pages that hold every event keep them.
 SHARED_PHRASES = {'Original hosted-image identity is retained in each media transformation record.',
                   'No human review, camera-clock verification or spatial registration is claimed.'}
-# The archive adapter reads these exhibit seeds, and the curated record pins the adapter's digest. The dossier
-# keeps the sentences it shares with them, so the dossier and the exhibit stay in step.
+# The archive adapter reads these exhibit seeds, and the curated record pins the adapter's digest. This version
+# of the dossier keeps the sentences it shares with them, so the dossier and the exhibit stay in step.
 SEEDS = (('exhibits/el-reno-2013/observations.json',
           "The route map's top-left portion, including the labeled observation stops, was visually checked.", 2),
          ('exhibits/el-reno-2013/observations.json',

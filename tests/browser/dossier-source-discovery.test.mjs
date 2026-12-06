@@ -102,12 +102,16 @@ test('source filters keep shared URLs distinct and disclose missing coverage',as
   for(const id of ['nws-event','nwrt-loop']){
     const prior=beforeContext.entries.find(row=>row.event_id==='el-reno-2013'&&row.source.id===id);
     assert.ok(prior,'The original source row is retained');
-    assert.deepEqual(directory.entries.find(row=>row.event_id==='el-reno-2013'&&row.source.id===id).source,prior.source);
+    // A later wording recast rewrote the license note of the radar loop, as the exhibit seed now has it,
+    // and nothing else in either row.
+    const kept=id==='nwrt-loop'?{...prior.source,rights:prior.source.rights.replace('NWS public-domain information policy','NWS public domain information policy')}:prior.source;
+    assert.equal(JSON.stringify(kept)!==JSON.stringify(prior.source),id==='nwrt-loop');
+    assert.deepEqual(directory.entries.find(row=>row.event_id==='el-reno-2013'&&row.source.id===id).source,kept);
   }
   const photo=directory.entries.find(row=>row.event_id==='el-reno-2013'&&row.source.id==='nws-el-reno-roof-loss');
   assert.equal(photo.media,1);
   assert.equal(photo.observations,0);
-  assert.match(photo.source.locator,/photograph 4; collection explicitly credited to NWS\/NOAA survey personnel/);
+  assert.match(photo.source.locator,/photograph 4\. The collection is explicitly credited to NWS\/NOAA survey personnel/);
   await page.getByRole('searchbox',{name:'Search source cards'}).fill('No inspected source with this synthetic phrase');
   await follow(page,page.getByRole('button',{name:'Find sources',exact:true}));
   assert.equal(await page.locator('#source-results .archive-card').count(),0);

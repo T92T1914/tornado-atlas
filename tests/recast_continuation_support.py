@@ -1,6 +1,6 @@
 """Exact wording recast edges over dossier publications.
 
-El Reno has four of them, over its spaced publication. Greensburg, Udall and
+El Reno has five of them, over its spaced publication. Greensburg, Udall and
 Blackwell have one each, described after them. The El Reno dossier keeps
 copies of the labels written around the values Nick Nolte reported for his
 three photographs, and the timeline of the exhibit holds the same labels. Six
@@ -12,6 +12,10 @@ that rewrote the rest of that kind around his photographs, with the summary and
 three more records, and it is the first to name prose places outside the
 reader prose keys. The fourth edge admits the version that rewrote the same
 kind of wording in the rest of the dossier, with two reading route labels.
+The fifth edge admits the version that rewrote the notes under a time, a
+place and a transformation record, with the semicolons and compounds left in
+locators, source revisions and review notes. It is the first to name held
+notes and seed files, both described below.
 Each edge admits its version only when every
 changed string is its predecessor with the phrases that edge names replaced,
 each as often as that edge counts, and nothing else changed. The edges of an
@@ -443,6 +447,215 @@ RECAST_PROMOTIONS = {
             ('Normal-speed browser playback is a separate release control.',
              'Browser playback at normal speed is a separate release control.', 1),
         ),
+    }, {
+        'previous_file': 'archive/el-reno-2013-a8e2df981019736a0142.json',
+        'previous_wire': 'ebeb1c453e3701459aad5f63468707b004d34f094fa542bc5c11f5b2116c47b8',
+        'previous': 'a8e2df981019736a0142865325d1b3e11af30549f79ee26cf9aeef3b4f693e4c',
+        'current_file': 'archive/el-reno-2013-8bdcf08071e5956acdb9.json',
+        'current_wire': '5cb35c2d1f1284144e76c9af8e20c9abf4a7c5f16a3a5b486d5cbd88de9ff1b2',
+        'current': '8bdcf08071e5956acdb9bbbfde2abf9794406f391bede7bdce386d87290d48a4',
+        'previous_history_file': 'archive/el-reno-2013-history-01c3558ce34b53eaa897.json',
+        'previous_history_wire': 'eec6e077f9412abecb9e6d0e22797c90224c4ee12fed241cd89953fc7e623156',
+        'history_file': 'archive/el-reno-2013-history-8f547b6ea8bddb1fe07d.json',
+        'history_wire': 'ff0972e158d63d2b8205601dc0913dc8330082abaa902a0e84dd78b2b11c9052',
+        'previous_index_sha256': '944d3e850f0f6799e48c9c51b36430c202b9bf714aeb39b71fea1d7a6acb43d5',
+        'current_index_sha256': '7f091daf1d36020d09a589fd389570a6598ff8b518b702fc3fc87f40bf068911',
+        'candidate_sha256': 'f817e93b950e3af16d8ef2e7592285eb7326bb597a838daeebdd5f7d2de68dd3',
+        'strings': 95,
+        # Names of this event that a replacement has to carry over, besides the shared ones.
+        'names': (
+            'El Reno', 'Atlas', 'NWS', 'NOAA', 'EF3', 'EF5', 'UTC', 'PDF', 'OGV', 'MP4', 'GIF', 'IPTC', 'EXIF',
+            'OU REU', 'Figure', 'PTS', 'CDT', 'PM',
+        ),
+        # The semicolons, dashes and compounds the fourth edge left in the museum's own words.
+        # Its extra places are locators, source revisions and more review notes.
+        'prose_paths': (
+            ('sources', '*', 'locator'),
+            ('sources', '*', 'revision'),
+            ('observations', '*', 'locator'),
+            ('observations', '*', 'review'),
+            ('media', '*', 'locator'),
+            ('media', '*', 'review'),
+            ('media', '*', 'review', 'coverage'),
+            ('media', '*', 'review', 'metadata_limits'),
+            ('media', '*', 'review', 'opening_motion_review'),
+            ('media', '*', 'review', 'published_resource_provenance', 'scope'),
+            ('media', '*', 'review', 'source_comparison', 'inspection_basis'),
+            ('media', '*', 'review', 'source_comparison', 'limits', '*'),
+            ('media', '*', 'review', 'source_comparison', 'visibility_limits'),
+            ('media', '*', 'review', 'source_warning'),
+            ('media', '*', 'review', 'unreviewed'),
+        ),
+        # The first edge to name notes under a held key: place bases, time bases, one publication
+        # note, the transformation notes of three linked films and one alt text.
+        'held_notes': (
+            ('observations', '*', 'place', 'basis'),
+            ('observations', '*', 'time', 'capture', 'basis'),
+            ('observations', '*', 'time', 'event', 'basis'),
+            ('observations', '*', 'time', 'publication'),
+            ('media', '*', 'place', 'basis'),
+            ('media', '*', 'place', 'reported', 'basis'),
+            ('media', '*', 'time', 'alignment', 'basis'),
+            ('media', '*', 'transformation'),
+            ('media', '*', 'transformation', 'alt'),
+        ),
+        # Nine of the phrases also stand in these exhibit seed files, which changed with the dossier.
+        # Each row gives the file, its digest before and its digest after.
+        'seed_files': (
+            ('exhibits/el-reno-2013/appearance-timeline.json',
+             'db5c6470395b9e757298e7903d00a84f0a559efbc4276f72d5b56d93735266d7',
+             '5d8d7bbbd4be6f3ca16799a0229bb67c4dfef60cc2e8ebd906ab36cbc930ad8a'),
+            ('exhibits/el-reno-2013/observations.json',
+             '121f2f5a2c6f410f8ccdefb5418d3e8a6feede5089066ae367150b5ce98ef3d8',
+             '9a412737ec9aedc6073346aaedb700cb0e6984c931359a786d3f95fb8e6adfc8'),
+            ('exhibits/el-reno-2013/timeline-media.json',
+             '75668f0895fe2f7118c8787806751a67da1632da98e98e78f0ac45040fe392c5',
+             '621a5ff5b3e9ecc92be532f03f7a89bff24dcc0474f75f16986a2ddfa61293f5'),
+        ),
+        'recasts': (
+            ('Section 2, printed pages 2658 to 2659; Figure 4 panels a to c, page 2664; Figure 9 panels a to c, '
+             'page 2672; Figure 11 panels a to c, page 2677.',
+             'Section 2, printed pages 2658 to 2659. Figure 4 panels a to c, page 2664. Figure 9 panels a to '
+             'c, page 2672. Figure 11 panels a to c, page 2677.', 1),
+            ('NWS public-domain information policy, unless otherwise marked',
+             'NWS public domain information policy, unless otherwise marked', 1),
+            ('original PDF byte identity verified; this is an attributed scientific method example',
+             'original PDF byte identity verified. This is an attributed scientific method example', 1),
+            ('exact retained PDF rehashed; complete Figure 6 page',
+             'exact retained PDF rehashed. Complete Figure 6 page', 1),
+            ('Damage Photos, photograph 4; collection explicitly credited to NWS/NOAA survey personnel.',
+             'Damage Photos, photograph 4. The collection is explicitly credited to NWS/NOAA survey personnel.', 1),
+            ('retain their original separate review scope; no new footage sampling is claimed.',
+             'retain their original separate review scope. No new footage sampling is claimed.', 1),
+            ('thumbnails are hosted; embeddability does not grant republication rights.',
+             'thumbnails are hosted. Embeddability does not grant republication rights.', 1),
+            ('Both shipping encodes decoded fully; endpoints visually inspected.',
+             'Both shipping encodes decoded fully. Endpoints visually inspected.', 1),
+            ('The historical source title uses EF5; the final official El Reno damage rating is EF3.',
+             'The historical source title uses EF5. The final official El Reno damage rating is EF3.', 1),
+            ('A requested 120-second sample did not settle',
+             'A requested sample at 120 seconds did not settle', 1),
+            ('The requested 120-second sample did not settle.',
+             'The requested sample at 120 seconds did not settle.', 1),
+            ('Requested 120-second presentation did not settle.',
+             'Requested presentation at 120 seconds did not settle.', 1),
+            ('The file history describes an MP4-to-OGV conversion with a quality correction.',
+             'The file history describes a conversion from MP4 to OGV with a quality correction.', 1),
+            ('retains an early EF-5 label; the final official damage rating is EF3.',
+             'retains an early EF-5 label. The final official damage rating is EF3.', 2),
+            ('Figure 7 and caption, PDF page 11; measurement methods, pages 2 and 3.',
+             'Figure 7 and caption, PDF page 11. Measurement methods, pages 2 and 3.', 1),
+            ('Exact retained 11-page original PDF,',
+             'Exact retained original PDF of 11 pages,', 1),
+            ('Publication year 2014; retained original and selected inspection reviewed October 18, 2026.',
+             'Publication year 2014. Retained original and selected inspection reviewed October 18, 2026.', 1),
+            ('Attributed source text only; no registered point.',
+             'Attributed source text only, with no registered point.', 15),
+            ('Retained exhibit review; adapted without expanding inspection coverage.',
+             'Retained exhibit review, adapted without expanding inspection coverage.', 2),
+            ('does not replace the NWS 2.6-mile (about 4.2 km) maximum tornado width or final EF3 damage rating.',
+             'does not replace the NWS maximum tornado width of 2.6 miles (about 4.2 km) or final EF3 damage '
+             'rating.', 1),
+            ('Source-reported survey dates in Section 2. No observation-level clock registration.',
+             'Survey dates reported by the source in Section 2. No clock registration at the level of the '
+             'observation.', 1),
+            ('Original figure links only; no hosted or traced figure.',
+             'Original figure links only, with no hosted or traced figure.', 1),
+            ('Paper event identity; approximate passage and radar clock roles are attributed separately in the '
+             'account.',
+             'Paper event identity. Approximate passage and radar clock roles are attributed separately in the '
+             'account.', 1),
+            ('Section 2 collection-level survey date only.',
+             'Section 2 survey date only, at the level of the collection.', 1),
+            ('reported 23:24:52–23:24:55 UTC; radar comparison at 23:24:54.',
+             'reported 23:24:52 to 23:24:55 UTC. Radar comparison at 23:24:54.', 1),
+            ('Edge selection contributes reported 2–3 m/s velocity uncertainty.',
+             'Edge selection contributes a reported velocity uncertainty of 2 to 3 m/s.', 1),
+            ('Original paper and complete page 24 inspected; attributed paraphrase',
+             'Original paper and complete page 24 inspected. Attributed paraphrase', 1),
+            ('Figure 6 label; capture-clock and inter-source error unquantified.',
+             'Figure 6 label. Capture clock error and error between sources unquantified.', 1),
+            ('or tornado-position coordinate.',
+             'or coordinate of the tornado position.', 1),
+            ('Attributed publication facts and independent schematic only; no calibrated historical geometry or '
+             'continuous registration.',
+             'Attributed publication facts and independent schematic only, with no calibrated historical '
+             'geometry or continuous registration.', 1),
+            ('identified as Figure 10 in Section 4.3a on page 7; Figure 11 on page 7; methods page 3 and discussion '
+             'page 8.',
+             'identified as Figure 10 in Section 4.3a on page 7. Figure 11 on page 7. Methods page 3 and '
+             'discussion page 8.', 1),
+            ('2015 OU REU final-paper collection; exact publication day unestablished.',
+             '2015 OU REU collection of final papers. Exact publication day unestablished.', 1),
+            ('Published cross-section plane labels are not a camera, tornado or exact ground-strike position.',
+             'Published cross section plane labels are not a camera, tornado or exact ground strike position.', 1),
+            ("photograph in the account's image sequence; filename 053113time604tornado1.jpg.",
+             "photograph in the account's image sequence. Filename 053113time604tornado1.jpg.", 1),
+            ("The route map's top-left portion, including the labeled observation stops, was visually checked.",
+             "The route map's top left portion, including the labeled observation stops, was visually checked.", 2),
+            ('after the 6:05 PM sequence; filename 053113tornado609IMG2575highlyprocessed.jpg.',
+             'after the 6:05 PM sequence. Filename 053113tornado609IMG2575highlyprocessed.jpg.', 1),
+            ('beneath a low-contrast dark cloud boundary.',
+             'beneath a dark cloud boundary of low contrast.', 1),
+            (' seconds; paused sample, not an interval.',
+             ' seconds, a paused sample and not an interval.', 7),
+            ('GIF frame 151; wseNWRT_Reflectivity_20130531-230137_00.51.png',
+             'GIF frame 151, wseNWRT_Reflectivity_20130531-230137_00.51.png', 1),
+            ('does not itself state a time zone; this clock interpretation is explicit, not an independent '
+             'calibration.',
+             'does not itself state a time zone. This clock interpretation is explicit, not an independent '
+             'calibration.', 2),
+            ('exposed timber and debris in front; sections of the exterior walls remain standing.',
+             'exposed timber and debris in front. Sections of the exterior walls remain standing.', 1),
+            ('looking southwest or west; that description is not a calibrated camera position.',
+             'looking southwest or west. That description is not a calibrated camera position.', 1),
+            ('Inspected upload description only; numerical pose is unverified.',
+             'Inspected upload description only. Numerical pose is unverified.', 1),
+            ('External published watch-page link only.',
+             'External link only, to the published watch page.', 1),
+            ('identified by source card; inspection scope is recorded separately.',
+             'identified by source card. Inspection scope is recorded separately.', 1),
+            ('Source event association only; camera and feature coordinates remain unregistered.',
+             'Source event association only. Camera and feature coordinates remain unregistered.', 1),
+            ('remains an external source; the separately identified opening derivative is hosted by Atlas.',
+             'remains an external source. The separately identified opening derivative is hosted by Atlas.', 1),
+            ('Source event association only; the camera and observed features have no assigned coordinates.',
+             'Source event association only. The camera and observed features have no assigned coordinates.', 1),
+            ('120 ordered consecutive presentations; separate licensed teaching derivative recorded.',
+             '120 ordered consecutive presentations. Separate licensed teaching derivative recorded.', 1),
+            ('Ordinary source-page watch link to the licensed full archived film.',
+             'Ordinary source page watch link to the licensed full archived film.', 1),
+            ('independent camera witnesses; their shot correspondence has not been mapped.',
+             'independent camera witnesses. Their shot correspondence has not been mapped.', 1),
+            ('No camera or visible-feature coordinates are inferred.',
+             'No coordinates of the camera or of a visible feature are inferred.', 1),
+            ('External source-page film link. No Atlas-hosted video, still, generated imagery or automatic '
+             'third-party player request.',
+             'External source page film link. No video, still or generated imagery hosted by Atlas, and no '
+             "automatic request to a third party's player.", 1),
+            ('The comparison supplies original external links; private inspection screenshots and movie frames are '
+             'not hosted.',
+             'The comparison supplies original external links. Private inspection screenshots and movie frames '
+             'are not hosted.', 4),
+            ('The video decoded at 1920 by 1080; the saved presentation is',
+             'The video decoded at 1920 by 1080. The saved presentation is', 2),
+            ('External links only; no new hosting.',
+             'External links only, with no new hosting.', 1),
+            ('Only the readable whole second is retained; no fraction is inferred from playback metadata.',
+             'Only the readable whole second is retained. No fraction is inferred from playback metadata.', 2),
+            ('.jpg; complete published 1920 by 1080 JPEG,',
+             '.jpg, the complete published 1920 by 1080 JPEG,', 3),
+            ('Attributed recalled camera context only; no surveyed camera or tornado point.',
+             'Attributed recalled camera context only, with no surveyed camera or tornado point.', 3),
+            ('EXIF times have no authenticated UTC offset; the first retains raw IPTC',
+             'EXIF times have no authenticated UTC offset, and the first retains raw IPTC', 3),
+            ('Extended Commons edition; source PTS [0,4), stream 0:v:0; first 120 consecutive presentations.',
+             'Extended Commons edition. Source PTS [0,4), stream 0:v:0. First 120 consecutive presentations.', 1),
+            ('Original archive title retains early EF5; final official damage rating is EF3.',
+             'Original archive title retains early EF5. Final official damage rating is EF3.', 1),
+            ('Nonfatal source demux warning preserved; decoder and encoder returned successfully.',
+             'Nonfatal source demux warning preserved. Decoder and encoder returned successfully.', 1),
+        ),
     }),
     'greensburg-2007': ({
         'previous_file': 'archive/greensburg-2007-c4d47704a89025e2fc66.json',
@@ -785,10 +998,11 @@ PROSE_KEYS = {'access', 'account', 'basis', 'caption', 'clock_disposition', 'lim
 HELD_KEYS = {'alignment', 'capture', 'video', 'time', 'place', 'status', 'transformation', 'roles'}
 # An edge can name a note under a held key. These stay out of reach of every edge all the same: a status
 # and the roles of a row, and under any held key a clock value, a label or a value copied from a source,
-# the role of a place and the recipe that records what was done to a file.
+# the role of a place and the recipe that records what was done to a file. A value a source reports is
+# sealed with everything recorded under it but its basis note.
 SEALED_KEYS = {'status', 'roles'}
-SEALED_LEAVES = {'checked_visible_vst_labels', 'label', 'page_reported_range', 'recipe', 'reported_date',
-                 'reported_utc', 'role', 'utc', 'visible_label'}
+SEALED_LEAVES = {'checked_visible_vst_labels', 'label', 'page_reported_range', 'recipe', 'reported',
+                 'reported_date', 'reported_utc', 'role', 'utc', 'visible_label'}
 NUMBER = re.compile(r'\d+(?:[:.]\d+)*')
 # Names a recast has to carry over as they stand.
 NAMES = ('Nick Nolte', 'GoPro', 'Sony', 'HDR-PJ710V', 'GPS', 'Commons', 'JPEG', 'October')
@@ -837,6 +1051,15 @@ def recast(text, recasts, used=None):
     return text
 
 
+def reworded(value, recasts):
+    """value with every named phrase replaced in each of its strings."""
+    if isinstance(value, dict):
+        return {key: reworded(item, recasts) for key, item in value.items()}
+    if isinstance(value, list):
+        return [reworded(item, recasts) for item in value]
+    return recast(value, recasts) if isinstance(value, str) else value
+
+
 def admitted_path(path, patterns):
     """Whether path is one of the extra prose places an edge names. A star stands for a list position only."""
     return any(len(path) == len(pattern) and all(
@@ -845,9 +1068,14 @@ def admitted_path(path, patterns):
 
 
 def sealed(path):
-    """Whether no edge may change the string at path, whatever it names. path may hold stars for list positions."""
+    """Whether no edge may change the string at path, whatever it names. path may hold stars for list positions.
+
+    A value a source reports is sealed with everything recorded under it. Only the basis note beside it is the
+    museum's own sentence.
+    """
     keys = [part for part in path if isinstance(part, str) and part != '*']
-    return bool(SEALED_KEYS & set(keys)) or keys[-1] in SEALED_LEAVES
+    under_reported = 'reported' in keys[:-1] and keys[-1] != 'basis'
+    return bool(SEALED_KEYS & set(keys)) or keys[-1] in SEALED_LEAVES or under_reported
 
 
 def recast_paths(case, before, after, recasts, used, path=(), admitted=(), held=()):

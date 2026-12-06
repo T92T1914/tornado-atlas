@@ -1679,14 +1679,14 @@
           "title": "Storm Chase May 31, 2013: El Reno, Oklahoma Tornado",
           "url": "https://www.harkphoto.com/05312013.html",
           "original_url": "https://www.harkphoto.com/053113time604tornado1.jpg",
-          "locator": "First 6:04 PM photograph in the account's image sequence; filename 053113time604tornado1.jpg.",
+          "locator": "First 6:04 PM photograph in the account's image sequence. Filename 053113time604tornado1.jpg.",
           "access": "page_and_still_inspected",
           "accessed_on": "2026-09-21"
         },
         "review": {
           "reviewed_on": "2026-09-21",
           "status": "still_and_caption_inspected",
-          "coverage": "Full linked still, its caption and the surrounding account inspected. The route map's top-left portion, including the labeled observation stops, was visually checked. This is one photograph, not a continuous passage.",
+          "coverage": "Full linked still, its caption and the surrounding account inspected. The route map's top left portion, including the labeled observation stops, was visually checked. This is one photograph, not a continuous passage.",
           "not_reviewed": "Video or audio, original GPS data, EXIF, camera calibration and independent clock synchronization."
         },
         "source_time": {
@@ -1715,21 +1715,21 @@
       {
         "id": "ER13-HARK-PHOTO-609",
         "title": "An enhanced view west from Airport Road and Reno Road",
-        "visual_note": "A road and fields are visible beneath a low-contrast dark cloud boundary. This still does not establish motion or a circulation boundary.",
+        "visual_note": "A road and fields are visible beneath a dark cloud boundary of low contrast. This still does not establish motion or a circulation boundary.",
         "caption_note": "Hark identifies a highly enhanced image at 6:09 PM CDT, looking west from Airport Road and Reno Road.",
         "source": {
           "author": "William T. Hark",
           "title": "Storm Chase May 31, 2013: El Reno, Oklahoma Tornado",
           "url": "https://www.harkphoto.com/05312013.html",
           "original_url": "https://www.harkphoto.com/053113tornado609IMG2575highlyprocessed.jpg",
-          "locator": "6:09 PM CDT enhanced photograph after the 6:05 PM sequence; filename 053113tornado609IMG2575highlyprocessed.jpg.",
+          "locator": "6:09 PM CDT enhanced photograph after the 6:05 PM sequence. Filename 053113tornado609IMG2575highlyprocessed.jpg.",
           "access": "page_and_still_inspected",
           "accessed_on": "2026-09-21"
         },
         "review": {
           "reviewed_on": "2026-09-21",
           "status": "still_and_caption_inspected",
-          "coverage": "Full linked still, its caption and the surrounding account inspected. The route map's top-left portion, including the labeled observation stops, was visually checked. Enhancement is recorded from the author's caption.",
+          "coverage": "Full linked still, its caption and the surrounding account inspected. The route map's top left portion, including the labeled observation stops, was visually checked. Enhancement is recorded from the author's caption.",
           "not_reviewed": "Video or audio, original GPS data, EXIF, camera calibration, independent clock synchronization and an unprocessed version."
         },
         "source_time": {
@@ -2644,10 +2644,10 @@
     "original_sha256": "2c8ec05523dd1db897c38b67daae0f6770921135c6ddc2e34735bc40dfa93a7a",
     "retrieved_at": "2026-09-20T22:47:42.118469+00:00",
     "credit": "NOAA / National Weather Service, published NWRT phased-array radar loop",
-    "license": "NWS public-domain information policy, unless otherwise marked",
+    "license": "NWS public domain information policy, unless otherwise marked",
     "license_url": "https://www.weather.gov/disclaimer",
     "changes": "Twelve complete, composited GIF frames exported as lossless PNGs. No cropping or recoloring.",
-    "clock_basis": "Times are transcribed from the filename printed inside each radar frame and interpreted as UTC, consistent with the NWS event chronology. The printed label does not itself state a time zone; this clock interpretation is explicit, not an independent calibration.",
+    "clock_basis": "Times are transcribed from the filename printed inside each radar frame and interpreted as UTC, consistent with the NWS event chronology. The printed label does not itself state a time zone. This clock interpretation is explicit, not an independent calibration.",
     "interpretation": "Historical NWRT phased-array reflectivity, in dBZ. The abrupt echo edge is present in the original published image, not an Atlas crop. NWRT could scan a limited azimuth sector, but this image alone does not establish the exact sampled footprint or the cause of every empty pixel. An unobserved area is not an observation of no rain. The full legend and printed source label are retained. Only a preceding frame up to four minutes old is shown. This regional product is not a georegistered overlay or a surface wind measurement.",
     "max_age_seconds": 240,
     "frames": [
@@ -9251,7 +9251,7 @@
               ],
               "exposure_identity": "unknown",
               "reviewed_on": "2026-10-13",
-              "inspection_basis": "Root and independent reviewers inspected the complete paused browser presentation against the published first still. The video decoded at 1920 by 1080; the saved presentation is 1112 by 626. A composition callback does not establish the original camera exposure.",
+              "inspection_basis": "Root and independent reviewers inspected the complete paused browser presentation against the published first still. The video decoded at 1920 by 1080. The saved presentation is 1112 by 626. A composition callback does not establish the original camera exposure.",
               "reuse": "external_links_only",
               "rights_basis": "Original public watch page linked by the creator, and nearby timestamped link only. The separate Commons photograph license does not license this movie or these source stills.",
               "limits": [
@@ -9260,7 +9260,7 @@
                 "Requested locator, callback composition time and paused currentTime describe separate browser observations.",
                 "Camera pose, lens, physical width, depth and complete tornado boundary are unregistered.",
                 "Appearance between the separately reported photo instants remains unknown.",
-                "The comparison supplies original external links; private inspection screenshots and movie frames are not hosted."
+                "The comparison supplies original external links. Private inspection screenshots and movie frames are not hosted."
               ],
               "contract_sha256": "0a721e08247f1c47421165eca98dc771da20f3c62dd2b942b96a90443f806bc8"
             },
@@ -9350,14 +9350,14 @@
               "printed_clock": "23:10:59",
               "printed_utc": "2013-05-31T23:10:59Z",
               "reading_precision": "whole_second_label_readable",
-              "visibility_limits": "A Settings tooltip obscures some fractional clock digits. Only the readable whole second is retained; no fraction is inferred from playback metadata.",
+              "visibility_limits": "A Settings tooltip obscures some fractional clock digits. Only the readable whole second is retained. No fraction is inferred from playback metadata.",
               "scene_features": [
                 "Compatible left utility pole, immediate fence, smaller roadside poles and curved field horizon.",
                 "Compatible broad cloud scene. Illumination differs from the published second still, which is lit by lightning. Exact exposure remains unknown."
               ],
               "exposure_identity": "unknown",
               "reviewed_on": "2026-10-13",
-              "inspection_basis": "Root and an independent reviewer inspected the complete paused browser presentation against the published second still. The video decoded at 1920 by 1080; the saved presentation is 1168 by 657. The lookup fixed 22 seconds after the first reached the reported second. Some fractional digits were obscured, so numerical clock differences were unavailable.",
+              "inspection_basis": "Root and an independent reviewer inspected the complete paused browser presentation against the published second still. The video decoded at 1920 by 1080. The saved presentation is 1168 by 657. The lookup fixed 22 seconds after the first reached the reported second. Some fractional digits were obscured, so numerical clock differences were unavailable.",
               "reuse": "external_links_only",
               "rights_basis": "Original public watch page linked by the creator, and nearby timestamped link only. No movie, still or inspection screenshot hosting permission is inferred.",
               "limits": [
@@ -9366,7 +9366,7 @@
                 "Requested locator, callback composition time and paused currentTime describe separate browser observations.",
                 "Camera pose, lens, physical width, depth and complete tornado boundary are unregistered.",
                 "Appearance between the separately reported photo instants remains unknown.",
-                "The comparison supplies original external links; private inspection screenshots and movie frames are not hosted."
+                "The comparison supplies original external links. Private inspection screenshots and movie frames are not hosted."
               ],
               "contract_sha256": "0a721e08247f1c47421165eca98dc771da20f3c62dd2b942b96a90443f806bc8"
             },

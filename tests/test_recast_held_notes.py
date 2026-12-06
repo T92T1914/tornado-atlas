@@ -5,8 +5,8 @@ them when it writes each place out in full. These tests hold that rule on a
 small made up dossier, so they do not move when a real dossier takes a new
 version. An edge that names no held note is refused there as before. A status,
 the roles of a row, the role of a place, a clock value, a label copied from a
-source and a recipe stay out of reach whatever an edge names, and so does any
-string that is a single value and not prose.
+source, a value a source reports and a recipe stay out of reach whatever an
+edge names, and so does any string that is a single value and not prose.
 
 A sentence the dossier shares with an exhibit seed file changes in both. The
 edge names the file with its digest before and after, the dossier that lists
@@ -19,8 +19,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from recast_continuation_support import (explain_recast, recast, recast_history_changes, recast_paths, sealed,
-                                         seed_files_follow)
+from recast_continuation_support import (explain_recast, recast, recast_history_changes, recast_paths, reworded,
+                                         sealed, seed_files_follow)
 
 PREVIOUS_SHA = 'd' * 64
 CANDIDATE_SHA = 'c' * 64
@@ -70,8 +70,11 @@ def dossier():
             'time': {'alignment': {'basis': 'The printed label states no time zone.',
                                    'utc': '1900-05-01T23:01:37+00:00'},
                      'capture': {'label': 'frame 151; file_19000501.png',
+                                 'reported': 'about 2055 CST; source caption',
                                  'visible_label': 'Tue May 1 15:57:20 CDT 1900'}},
-            'place': {'basis': 'Source event association only; no coordinates.', 'role': 'unregistered'},
+            'place': {'basis': 'Source event association only; no coordinates.', 'role': 'unregistered',
+                      'reported': {'basis': 'Upload description only; the pose is unverified.',
+                                   'caption': 'North of the school; seen from the road.'}},
             'transformation': {'alt': 'A damaged house; the walls remain standing.',
                                'recipe': 'Cropped to 640 by 360; no other change.',
                                'asset': 'assets/example/house.jpg'},
@@ -85,14 +88,6 @@ def dossier():
         }],
         'provenance': {'inputs': {CONFIG: 'f' * 64, SEED: sha(OLD_SEED)}, 'publication_review': review},
     }
-
-
-def reworded(value, recasts):
-    if isinstance(value, dict):
-        return {key: reworded(item, recasts) for key, item in value.items()}
-    if isinstance(value, list):
-        return [reworded(item, recasts) for item in value]
-    return recast(value, recasts) if isinstance(value, str) else value
 
 
 def successor(previous, recasts=RECASTS):
@@ -154,6 +149,7 @@ class RecastHeldNotesTests(unittest.TestCase):
                         ('media', '*', 'time', 'alignment', 'utc'),
                         ('observations', '*', 'time', 'capture', 'reported_utc'),
                         ('media', '*', 'time', 'capture', 'label'),
+                        ('media', '*', 'time', 'capture', 'reported'),
                         ('media', '*', 'time', 'capture', 'visible_label'),
                         ('observations', '*', 'account')):
             with self.subTest(pattern=pattern), self.assertRaisesRegex(AssertionError, 'that is not sealed'):
@@ -163,6 +159,28 @@ class RecastHeldNotesTests(unittest.TestCase):
         self.assertTrue(sealed(('media', 0, 'time', 'capture', 'checked_visible_vst_labels', 2)))
         self.assertTrue(sealed(('media', '*', 'time', 'capture', 'checked_visible_vst_labels', '*')))
         self.assertFalse(sealed(('media', 0, 'transformation', 'alt')))
+        # What a source reports is sealed, as a value or as a list of values. The basis note beside it is not.
+        self.assertTrue(sealed(('observations', 0, 'place', 'reported')))
+        self.assertTrue(sealed(('media', 0, 'time', 'event', 'reported', 1)))
+        self.assertFalse(sealed(('media', 0, 'place', 'reported', 'basis')))
+        # Anything else recorded under a reported value is sealed with it.
+        self.assertTrue(sealed(('media', 0, 'place', 'reported', 'caption')))
+        self.assertTrue(sealed(('media', '*', 'place', 'reported', 'caption')))
+
+    def test_the_basis_beside_a_reported_place_can_be_named_and_nothing_else_under_it(self):
+        pair = ('Upload description only; the pose is unverified.',
+                'Upload description only. The pose is unverified.', 1)
+        note = ('media', '*', 'place', 'reported', 'basis')
+        spec = {**SPEC, 'recasts': RECASTS + (pair,), 'strings': 6}
+        with self.assertRaisesRegex(AssertionError, UNNAMED):
+            explain_recast(self, spec, self.previous, successor(self.previous, RECASTS + (pair,)))
+        paths, _ = explain_recast(self, {**spec, 'held_notes': HELD + (note,)}, self.previous,
+                                  successor(self.previous, RECASTS + (pair,)))
+        self.assertEqual(starred(paths), set(HELD) | {note})
+        caption = ('media', '*', 'place', 'reported', 'caption')
+        with self.assertRaisesRegex(AssertionError, 'that is not sealed'):
+            explain_recast(self, {**spec, 'held_notes': HELD + (note, caption)}, self.previous,
+                           successor(self.previous, RECASTS + (pair,)))
 
     def test_the_walk_refuses_a_sealed_place_even_when_it_is_handed_one(self):
         cases = {
@@ -170,6 +188,11 @@ class RecastHeldNotesTests(unittest.TestCase):
                          ('Cropped to 640 by 360; no other change.', 'Cropped to 640 by 360. No other change.', 1)),
             'a source label': (('media', '*', 'time', 'capture', 'label'),
                                ('frame 151; file_19000501.png', 'frame 151, file_19000501.png', 1)),
+            'a reported value': (('media', '*', 'time', 'capture', 'reported'),
+                                 ('about 2055 CST; source caption', 'about 2055 CST, source caption', 1)),
+            'a caption under a reported place': (
+                ('media', '*', 'place', 'reported', 'caption'),
+                ('North of the school; seen from the road.', 'North of the school, seen from the road.', 1)),
             'a clock label': (('media', '*', 'time', 'capture', 'visible_label'),
                               ('Tue May 1 15:57:20 CDT 1900', 'Tuesday May 1 15:57:20 CDT 1900', 1)),
             'a clock value': (('media', '*', 'time', 'alignment', 'utc'),
