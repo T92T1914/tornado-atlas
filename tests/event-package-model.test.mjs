@@ -118,7 +118,7 @@ test('synthetic second event uses the shared loader without historical claims',a
   delete data.appearance_timeline;
   next.schema_version=1;next.default_event='synthetic-test';next.events=[{id:'synthetic-test',title:'Synthetic fixture',documentary:'fixture.html',replay:'events/synthetic-test.json'}];
   manifest.event_id='synthetic-test';manifest.clock.time_zone='UTC';
-  data.exhibit.id='synthetic-test';data.timeline_media.event='synthetic-test';data.footage.event='synthetic-test';data.cameras.event='synthetic-test';data.reported_widths.event='synthetic-test';
+  data.exhibit.id='synthetic-test';data.timeline_media.event='synthetic-test';data.footage.event='synthetic-test';data.cameras.event='synthetic-test';data.reported_widths.event='synthetic-test';data.funnel_estimate.event='synthetic-test';
   const bytes=Buffer.from(JSON.stringify(data));
   manifest.bundle_sha256=Buffer.from(await webcrypto.subtle.digest('SHA-256',bytes)).toString('hex');
   const result=await loadEventPackage(null,fixture({'events.json':JSON.stringify(next),'events/synthetic-test.json':JSON.stringify(manifest),'data.json':bytes}));
@@ -131,12 +131,32 @@ test('reported widths that belong to another event stop the package before it re
   const bytes=Buffer.from(JSON.stringify(data));
   manifest.bundle_sha256=Buffer.from(await webcrypto.subtle.digest('SHA-256',bytes)).toString('hex');
   await assert.rejects(loadEventPackage('el-reno-2013',fixture({'events/el-reno-2013.json':JSON.stringify(manifest),'data.json':bytes})),/Reported widths belong to a different event/);
-  // A package with no such record still loads.
+  // An estimate is sized by the reported widths, so it cannot stay without them.
   delete data.reported_widths;
+  const alone=Buffer.from(JSON.stringify(data));
+  manifest.bundle_sha256=Buffer.from(await webcrypto.subtle.digest('SHA-256',alone)).toString('hex');
+  await assert.rejects(loadEventPackage('el-reno-2013',fixture({'events/el-reno-2013.json':JSON.stringify(manifest),'data.json':alone})),/needs the reported widths it is sized by/);
+  // A package with neither record still loads.
+  delete data.funnel_estimate;
   const plain=Buffer.from(JSON.stringify(data));
   manifest.bundle_sha256=Buffer.from(await webcrypto.subtle.digest('SHA-256',plain)).toString('hex');
   const loaded=await loadEventPackage('el-reno-2013',fixture({'events/el-reno-2013.json':JSON.stringify(manifest),'data.json':plain}));
   assert.equal(Object.hasOwn(loaded.data,'reported_widths'),false);
+  assert.equal(Object.hasOwn(loaded.data,'funnel_estimate'),false);
+});
+
+test('a funnel estimate that belongs to another event stops the package before it reaches the player',async()=>{
+  const manifest=structuredClone(config),data=JSON.parse(bundle);
+  data.funnel_estimate.event='joplin-2011';
+  const bytes=Buffer.from(JSON.stringify(data));
+  manifest.bundle_sha256=Buffer.from(await webcrypto.subtle.digest('SHA-256',bytes)).toString('hex');
+  await assert.rejects(loadEventPackage('el-reno-2013',fixture({'events/el-reno-2013.json':JSON.stringify(manifest),'data.json':bytes})),/funnel estimate belongs to a different event/);
+  // The reported widths stay a package of their own without the estimate.
+  delete data.funnel_estimate;
+  const plain=Buffer.from(JSON.stringify(data));
+  manifest.bundle_sha256=Buffer.from(await webcrypto.subtle.digest('SHA-256',plain)).toString('hex');
+  const loaded=await loadEventPackage('el-reno-2013',fixture({'events/el-reno-2013.json':JSON.stringify(manifest),'data.json':plain}));
+  assert.equal(loaded.data.reported_widths.widths.length,2);
 });
 
 test('chronology failure leaves no borrowed replay or partially accepted documentary data',async()=>{

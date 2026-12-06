@@ -59,6 +59,8 @@ class ReportedWidthTests(unittest.TestCase):
     def test_bundle_without_the_record_is_still_a_replay(self):
         bundle = copy.deepcopy(self.bundle)
         del bundle["reported_widths"]
+        # The estimate is sized by the widths, so it leaves with them.
+        del bundle["funnel_estimate"]
         validate_replay(self.config, bundle)
 
     def test_an_event_without_a_record_has_none(self):

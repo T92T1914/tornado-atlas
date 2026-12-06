@@ -285,6 +285,44 @@ the tag shows, so the page under the scene does not move.
 Photograph mode and the study modes keep only the center marker. A package
 without the record draws nothing and needs no change.
 
+## Funnel estimate in the scene
+
+A package that carries `reported_widths` may also carry `funnel_estimate`, a
+record of an estimated funnel surface for the clocks that have a reported
+width. El Reno has one, `exhibits/el-reno-2013/funnel-estimate.json`. The
+[design note](el-reno-funnel-estimate.md) gives the derivation, each
+assumption and what it costs. The estimate is not a reconstruction of the
+funnel's appearance and closes none of the gates of the
+[reconstruction plan](reconstruction-plan.md).
+
+The record has one accepted `kind`, `estimate`, one `surface`,
+`condensation_isobar`, one `sized_by`, `reported_widths_at_ground`, and one
+`placement`, `replay_center_position`. Its `profile` is a Burgers Rott vortex
+with its greatest speed in tenths of a metre per second, the radius of that
+speed in whole metres, a `source_id` that names one of the record's own
+sources and a locator. `top_metres` is the height the drawing stops at. The
+`tag`, `statement`, `assumption` and `limits` are what the visitor reads. Both
+validators refuse a tag or a statement that does not say estimate and name
+the source of the profile, a tag or an assumption without the word assumed,
+a statement without the profile's speed and radius, limits without
+the height of the top, and any of these texts that uses the word
+reconstruction. They also refuse an estimate in a package without reported
+widths, and a top at or above the fitted condensation level of any width.
+
+The record holds no width and no period. For a clock inside a reported
+period the player takes that period's width, fits the condensation level so
+that the surface meets the ground at that width and draws the surface as level
+rings from the ground ring to the top, in one ink at low opacity, with the top
+ring outlined. A scene narrower than 600 px draws 13 rings of 24 points and a
+wider one 25 rings of 48, on the same ground ring and with the same top. At
+every other clock it draws nothing. While the estimate is drawn the fixed
+funnel illustration is not, so two funnels never stand on one point. A tag
+inside the scene and a caption under it follow the rules of the reported
+width's tag and caption. The canvas names the caption among its descriptions,
+so a screen reader hears it. A control beside the illustration's control
+turns the estimate off, and it shows only for a package that has the record.
+Photograph mode and the study modes draw no estimate.
+
 ## Extending reviewed coverage
 
 Adding an index row alone does not create a replay. A new event needs its own

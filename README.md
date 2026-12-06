@@ -78,6 +78,14 @@ Wakimoto and colleagues report, about 500 m and then about 800 m, as dashed
 circles on the ground around the replay's center position. They are there for
 scale and are not footprints. Each is labeled with its source, its definition
 and how it was placed.
+In those same two periods the scene draws an estimated funnel surface in place
+of the illustration. It is the condensation pressure surface computed here
+from the vortex that
+Bluestein and colleagues (2018) fitted to radar data, sized so that it meets
+the ground at each reported width. It is labeled an estimate and is not a
+reconstruction of what the funnel looked like. The
+[design note](docs/el-reno-funnel-estimate.md) gives each assumption and what
+it costs.
 
 The replay also has an explicitly selected
 [synthetic ground view comparison](https://t92t1914.github.io/tornado-atlas/reconstruction.html?event=el-reno-2013&appearance_view=ground&ground_view=synthetic-front&t=120#replay-appearance).

@@ -1,7 +1,8 @@
 # El Reno: the funnel estimate in the replay
 
-This note says how the El Reno replay will draw an estimated funnel, before any
-of its code exists. The estimate is a shaded surface in the path scene, sized
+This note says how the El Reno replay draws an estimated funnel. I wrote it
+before any of the code and brought it up to date when the code landed. The
+estimate is a shaded surface in the path scene, sized
 from the two visible funnel widths Wakimoto and colleagues report and drawn
 only in the seconds those widths cover. It is an estimate. It is not a
 reconstruction of how the funnel looked, it takes no width, shape or wind from
@@ -53,7 +54,7 @@ V = 81.5 m per second, a = 800 m
 b = 1.2564312, the positive root of exp(b) = 1 + 2 * b
 ```
 
-The constant `b` is what puts the peak at `a`. A test will check the peak
+The constant `b` is what puts the peak at `a`. A test checks the peak
 instead of trusting the constant.
 
 ### 2. The pressure that profile implies
@@ -69,13 +70,13 @@ C    = V^2 * b / (2 * (1 - exp(-b))^2) = 8154.7 m^2 per s^2
 F(u) = (1 - exp(-u))^2 / u + 2 * integral from s = 1 to 2 of exp(-u * s) / s
 ```
 
-`F` falls steadily from `2 * ln 2` at the axis to zero far away. A test will
-compare this closed form with a direct numerical integral of `v^2 / r`.
+`F` falls steadily from `2 * ln 2` at the axis to zero far away. A test
+compares this closed form with a direct numerical integral of `v^2 / r`.
 
 ### 3. The condensation surface
 
 I take the surroundings to be at rest, with pressure falling with height as
-`rho * g * z` and one density through the shallow layer drawn. Air that is
+`rho * g * z` and one density from the ground up to the fitted level. Air that is
 lifted to the condensation level `h` reaches its condensation pressure there.
 Inside the vortex the pressure is already that low at a smaller height. The
 surface is where the two agree, and the density drops out.
@@ -85,7 +86,8 @@ D(R(z)) = g * (h - z),  g = 9.80665 m per s^2
 ```
 
 `R(z)` is the radius of the surface at height `z` above the ground. It is found
-by bisection, since `F` has one value for each radius. The surface is
+by bisection, since `F` falls steadily and so takes each value at one radius
+only. The surface is
 narrowest at the ground and widens with height, as Jischke and Parang (1978,
 page 86) expect of a funnel that is an isobar under a speed that does not
 change with height.
@@ -135,12 +137,12 @@ The estimate is sensitive to its assumptions, and a reader should know how
 much before trusting the picture.
 
 1. The first width was measured at an elevation angle of 2 degrees. At the
-   reported 4.95 km that is about 170 m above the level of the viewpoint, by my
+   reported 4.95 km that is about 173 m above the level of the viewpoint, by my
    arithmetic. I size the surface at the ground anyway, as the second width
    names no elevation at all. The model's own surface for the first period is
-   884 m wide at 170 m. If the 500 m belongs at 170 m instead, this model
+   890 m wide at 173 m. If the 500 m belongs at 173 m instead, this model
    cannot draw a funnel that reaches the ground at all. Its surface would end
-   about 74 m up. So the shape near the ground is the least certain part of
+   about 77 m up. So the shape near the ground is the least certain part of
    the picture.
 2. Bluestein and colleagues say the greatest wind of the symmetric circulation
    may have been only 70 m per second. With 70 in place of 81.5 the fitted
@@ -179,9 +181,9 @@ much before trusting the picture.
 The path scene is a canvas drawn in two dimensions through its own perspective
 projection, `sceneProject` in `web/reconstruction-model.mjs`. The page's WebGL
 canvas is the separate appearance plane, whose form has no metres and no place
-on the map. The estimate needs both, so it goes in the path scene. This departs
-from the wording of the step I was given, which expected a WebGL scene there.
-The scene the replay has is the one that carries scale.
+on the map. The estimate needs both, so it goes in the path scene. My first
+plan for this step expected a WebGL scene there. The scene that carries scale
+is this one.
 
 The surface is a stack of filled rings in one ink at low opacity, from the
 ground ring up to the top ring, with the top ring outlined to show the cut.
@@ -207,9 +209,9 @@ uses the word reconstruction.
 The numbers above belong to El Reno, so they live in the event package and not
 in the shared player. `exhibits/el-reno-2013/funnel-estimate.json` joins the
 bundle as `funnel_estimate`. It names its kind, `estimate`, the profile with
-its two values, its source and locator, the height of the top with its basis,
-and the sentences the caption uses. The build and the browser validate it with
-the same rules. The sizes still come from `reported_widths`, so an estimate
+its two values, its source and locator, the height of the top, and the
+sentences the tag and the caption use. The build and the browser validate it
+with the same rules. The sizes still come from `reported_widths`, so an estimate
 can never be drawn without a reported width behind it. A package without the
 record draws nothing and needs no change.
 
@@ -223,11 +225,15 @@ record draws nothing and needs no change.
    periods, the three seconds between them included. A surface inside each
    period, whose ground ring is within 1 percent of 500 m and of 800 m at the
    scale of the scene. The tag and the caption present with the words above
-   and without the word reconstruction. The lighter path at 390 px. Nothing in
-   photograph mode or a study mode.
-3. Mutants that must fail those tests: one that widens the surface by a tenth
-   and one that draws it five seconds past a period.
-4. The counts on the coverage page do not change. The estimate is not an
+   and without the word reconstruction. The lighter path at 390 px. At the
+   default width: the same ground width from another view, the control, the
+   whole second rule, nothing in photograph mode or a study mode, and a
+   package without the record.
+3. Mutants that must fail those tests: two that widen the surface by a tenth,
+   one that draws it five seconds past a period and one whose tag says
+   reconstruction. I ran them by hand. They are not part of the suite.
+4. A test holds that the appearance timeline still registers no window and
+   that the package declares the same coverage. The estimate is not an
    appearance window and is not counted as a reconstruction anywhere.
 
 ## Gates of the reconstruction plan that stay open

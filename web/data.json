@@ -10034,6 +10034,34 @@
       }
     ]
   },
+  "funnel_estimate": {
+    "schema": 1,
+    "event": "el-reno-2013",
+    "kind": "estimate",
+    "surface": "condensation_isobar",
+    "sized_by": "reported_widths_at_ground",
+    "placement": "replay_center_position",
+    "profile": {
+      "form": "burgers_rott",
+      "peak_speed_m_s": 81.5,
+      "peak_radius_m": 800,
+      "source_id": "bluestein-2018",
+      "locator": "Section 4, with Figure 9"
+    },
+    "top_metres": 450,
+    "sources": [
+      {
+        "id": "bluestein-2018",
+        "citation": "Bluestein and colleagues (2018)",
+        "url": "https://doi.org/10.1175/MWR-D-18-0073.1"
+      }
+    ],
+    "tag": "Estimate from the vortex fit of Bluestein and colleagues (2018). Assumed to meet the ground at the reported width.",
+    "statement": "An estimate of where condensation could reach, not an observed shape. It is the condensation pressure surface computed for this replay from the Burgers Rott vortex that Bluestein and colleagues (2018) fitted to radar data, with 81.5 m per second at about 800 m from the center.",
+    "assumption": "The vortex is assumed to be symmetric and in cyclostrophic balance, and the visible funnel is assumed to lie on that surface. The condensation level is not measured. It is set so that the surface meets the ground at the reported width.",
+    "limits": "The fit covers 23:24:01 to 23:26:11 UTC and the flow it was fitted to was strongly asymmetric. The surface is drawn to 450 m above the ground, about the greatest height that radar scanned, and its open top is not a cloud base. It is not a wind field, a footprint or a damage width.",
+    "reviewed_on": "2026-12-06"
+  },
   "reading": {
     "schema": 1,
     "event": "el-reno-2013",
