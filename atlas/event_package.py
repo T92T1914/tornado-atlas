@@ -12,6 +12,7 @@ from urllib.parse import urlsplit
 from .history import source_url
 from .cameras import validate_camera_context
 from .reported_widths import validate_reported_widths
+from .funnel_estimate import validate_funnel_estimate
 
 COVERAGE = {"positions": "published_minute_samples",
             "between_positions": "linear_longitude_latitude",
@@ -676,6 +677,9 @@ def validate_replay(config, bundle):
                                      bundle["footage"]["sources"])
     if bundle.get("reported_widths") is not None:
         validate_reported_widths(bundle["reported_widths"], config["event_id"], start, end)
+    # An estimate is sized by the reported widths, so it cannot stand without them.
+    if bundle.get("funnel_estimate") is not None:
+        validate_funnel_estimate(bundle["funnel_estimate"], config["event_id"], bundle.get("reported_widths"))
 
 
 def reviewed_index(root: Path):
