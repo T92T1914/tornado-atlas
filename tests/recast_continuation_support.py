@@ -32,6 +32,23 @@ from the publication review, which has to name the recast, and the index
 entry and the history have to extend the retained ones by exactly that step.
 Every other edit and every later promotion still gets no allowance.
 
+A time, a place and a transformation record also hold notes, and a visitor
+reads those like any other dossier prose. An edge may name such a note under
+its held key. It writes each place out in full and has to change every place
+it names. A status, the roles of a row, the role of a place, a clock value, a
+label or a value copied from a source and the recipe that records what was
+done to a file stay out of reach of every edge, whatever it names. A named
+note has to hold prose and not a single value, and its replacement keeps the
+digits and the names as any other does.
+
+Some sentences of a dossier also stand in the exhibit seed files, where the
+exhibit pages read them. An edge that rewrites one names each seed file with
+its digest before and after, and the seed changes in the same step. A dossier
+that lists a seed file as an input then names the new digest, which is the one
+change to its provenance such an edge may make. While that edge is the newest
+to touch a seed file, its tests hold the file to the new digest and show that
+putting the old phrases back gives the old one.
+
 The Greensburg dossier is authored in its exhibit folder and was published
 without a review of its own. Its edge rewrites the same kind of wording in its
 creator bases, source notes and observations, and the version it admits is the
@@ -763,9 +780,15 @@ RECAST_PROMOTIONS = {
 # inspection scope a visitor reads beside it.
 PROSE_KEYS = {'access', 'account', 'basis', 'caption', 'clock_disposition', 'limits', 'lineage', 'rights',
               'rights_basis'}
-# A recast never reaches a time, a place, a status, the roles of a row or a transformation record.
-# The provenance of the dossier is held apart from these, by its top level key.
+# Without a held note of its own, a recast never reaches a time, a place, a status, the roles of a row or
+# a transformation record. The provenance of the dossier is held apart from these, by its top level key.
 HELD_KEYS = {'alignment', 'capture', 'video', 'time', 'place', 'status', 'transformation', 'roles'}
+# An edge can name a note under a held key. These stay out of reach of every edge all the same: a status
+# and the roles of a row, and under any held key a clock value, a label or a value copied from a source,
+# the role of a place and the recipe that records what was done to a file.
+SEALED_KEYS = {'status', 'roles'}
+SEALED_LEAVES = {'checked_visible_vst_labels', 'label', 'page_reported_range', 'recipe', 'reported_date',
+                 'reported_utc', 'role', 'utc', 'visible_label'}
 NUMBER = re.compile(r'\d+(?:[:.]\d+)*')
 # Names a recast has to carry over as they stand.
 NAMES = ('Nick Nolte', 'GoPro', 'Sony', 'HDR-PJ710V', 'GPS', 'Commons', 'JPEG', 'October')
@@ -821,22 +844,30 @@ def admitted_path(path, patterns):
         for pattern in patterns)
 
 
-def recast_paths(case, before, after, recasts, used, path=(), admitted=()):
+def sealed(path):
+    """Whether no edge may change the string at path, whatever it names. path may hold stars for list positions."""
+    keys = [part for part in path if isinstance(part, str) and part != '*']
+    return bool(SEALED_KEYS & set(keys)) or keys[-1] in SEALED_LEAVES
+
+
+def recast_paths(case, before, after, recasts, used, path=(), admitted=(), held=()):
     """Return the path of every recast string, failing on any other kind of change.
 
     A string may change under a reader prose key, or at one of the extra places
-    in admitted, which only an edge that names them supplies.
+    in admitted, which only an edge that names them supplies. Under a held key
+    it may change only at one of the notes in held, which is never a sealed
+    place and always holds prose and not a single value.
     """
     where = '/'.join(map(str, path)) or 'dossier'
     case.assertIs(type(after), type(before), 'A recast edge keeps every JSON type: ' + where)
     if isinstance(before, dict):
         case.assertEqual(set(after), set(before), 'A recast edge keeps every key: ' + where)
-        return [found for key in before
-                for found in recast_paths(case, before[key], after[key], recasts, used, path + (key,), admitted)]
+        return [found for key in before for found in recast_paths(
+            case, before[key], after[key], recasts, used, path + (key,), admitted, held)]
     if isinstance(before, list):
         case.assertEqual(len(after), len(before), 'A recast edge keeps every list length: ' + where)
         return [found for index, (old, new) in enumerate(zip(before, after))
-                for found in recast_paths(case, old, new, recasts, used, path + (index,), admitted)]
+                for found in recast_paths(case, old, new, recasts, used, path + (index,), admitted, held)]
     if not isinstance(before, str):
         case.assertEqual(after, before, 'A recast edge changes strings only: ' + where)
         return []
@@ -846,9 +877,15 @@ def recast_paths(case, before, after, recasts, used, path=(), admitted=()):
         case.assertEqual(after, before, 'A recast edge changes only the phrases it names: ' + where)
         return []
     case.assertNotEqual(path[0], 'provenance', 'A recast edge cannot change provenance: ' + where)
-    case.assertFalse(HELD_KEYS & set(path), 'A recast edge cannot change a time, a place, a status or a role: ' + where)
-    case.assertTrue(path[-1] in PROSE_KEYS or admitted_path(path, admitted),
-                    'A recast edge may only change reader prose: ' + where)
+    if HELD_KEYS & set(path):
+        case.assertTrue(admitted_path(path, held),
+                        'A recast edge cannot change a time, a place, a status or a role: ' + where)
+        case.assertFalse(sealed(path), 'No recast edge reaches a status, a role, a clock value, a source label '
+                                       'or a recipe: ' + where)
+        case.assertRegex(before, r'\S\s+\S', 'A held note an edge names holds prose, not a single value: ' + where)
+    else:
+        case.assertTrue(path[-1] in PROSE_KEYS or admitted_path(path, admitted),
+                        'A recast edge may only change reader prose: ' + where)
     case.assertEqual(after, expected, 'A recast string is its predecessor with the named phrases replaced: ' + where)
     for index, hits in counted.items():
         used[index] = used.get(index, 0) + hits
@@ -908,13 +945,56 @@ def explain_recast(case, spec, previous, successor):
     else:
         for key in REVIEW_KEYS:
             view['provenance']['publication_review'][key] = old_review[key]
+    # A seed file that changed with the edge has a new digest, and a dossier that names the file as an
+    # input has to name that digest. No other input moves.
+    old_inputs, new_inputs = previous['provenance'].get('inputs', {}), view['provenance'].get('inputs', {})
+    for file, old_digest, new_digest in spec.get('seed_files', ()):
+        case.assertNotEqual(new_digest, old_digest, 'A named seed file changes: ' + file)
+        if file in old_inputs:
+            case.assertEqual(old_inputs[file], old_digest, 'The predecessor names the seed it was built from: ' + file)
+            case.assertEqual(new_inputs.get(file), new_digest,
+                             'The successor names the seed that changed with it: ' + file)
+            new_inputs[file] = old_digest
     used = {}
-    paths = recast_paths(case, previous, view, spec['recasts'], used, admitted=spec.get('prose_paths', ()))
+    held = tuple(spec.get('held_notes', ()))
+    for pattern in held:
+        case.assertTrue(HELD_KEYS & set(pattern) and not sealed(pattern),
+                        'A held note is a place under a held key that is not sealed: ' + '/'.join(pattern))
+    paths = recast_paths(case, previous, view, spec['recasts'], used,
+                         admitted=spec.get('prose_paths', ()), held=held)
+    reached = {tuple('*' if isinstance(part, int) else part for part in path) for path in paths}
+    case.assertEqual({pattern for pattern in reached if HELD_KEYS & set(pattern)}, set(held),
+                     'An edge names exactly the held notes it changes')
     case.assertEqual(len(paths), spec['strings'], 'The recast edge changes exactly its reviewed strings')
     case.assertEqual([used.get(index, 0) for index in range(len(spec['recasts']))],
                      [count for _, _, count in spec['recasts']],
                      'Each named phrase is replaced exactly as often as the edge counts')
     return paths, new_review
+
+
+def seed_files_follow(case, spec, root=ROOT):
+    """Hold every seed file an edge names to its pinned bytes and to the phrases of that edge.
+
+    Each file has the digest the edge pins. Putting the old phrases back gives
+    the digest it had before, so the file changed by those phrases and by
+    nothing else. This reads the files as they are now, so it holds only while
+    no later edge has changed them again. Returns how often each file holds a
+    new phrase.
+    """
+    counts = {}
+    for file, old_digest, new_digest in spec.get('seed_files', ()):
+        raw = (root / file).read_bytes()
+        case.assertEqual(hashlib.sha256(raw).hexdigest(), new_digest,
+                         'A seed file has the bytes its edge pins: ' + file)
+        text, hits = raw.decode('utf-8'), 0
+        for old, new, _ in spec['recasts']:
+            hits += text.count(new)
+            text = text.replace(new, old)
+        case.assertGreater(hits, 0, 'A named seed file holds a phrase of its edge: ' + file)
+        case.assertEqual(hashlib.sha256(text.encode('utf-8')).hexdigest(), old_digest,
+                         'A seed file is its predecessor with the named phrases replaced: ' + file)
+        counts[file] = hits
+    return counts
 
 
 def _recast_edge(case, current, spec, root, index_entry):
