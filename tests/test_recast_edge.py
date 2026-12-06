@@ -12,7 +12,7 @@ import unittest
 
 from atlas.archive import digest, dossiers
 from recast_continuation_support import (BASIS, RECAST_PROMOTIONS, ROOT, _recast_edge, canonical, explain_recast,
-                                         recast_boundary, recast_chain, recast_index_entry, recast_paths)
+                                         recast_boundary, recast_chain, recast_index_entry, recast_paths, reworded)
 from spacing_continuation_support import LATE_SPACING_PROMOTIONS
 
 EVENT = 'el-reno-2013'
@@ -79,6 +79,9 @@ class RecastEdgeTests(unittest.TestCase):
                 with self.subTest(page=page, phrase=old):
                     self.assertNotIn(old, text)
         labels = ('2013-05-31T23:10:37Z', '2013-05-31T23:10:59Z', '2013-05-31T23:12:02Z')
+        # Counted from the end of the chain, the fourth version comes fifth last whatever newer edges come later.
+        fourth = recast_chain(self, doc)[-5][0]
+        later = [pair for spec in RECAST_PROMOTIONS[EVENT][4:] for pair in spec['recasts']]
         for identity, label in zip(ROWS, labels):
             with self.subTest(row=identity):
                 row, before = self.media(doc, identity), self.media(previous, identity)
@@ -90,9 +93,18 @@ class RecastEdgeTests(unittest.TestCase):
                 self.assertIn('0, 22 and 85 seconds', row['review']['hosted_image']['creator_report']['clock_disposition'])
                 self.assertIn('0, 21 and 86 seconds', row['review']['hosted_image']['creator_report']['clock_disposition'])
                 # Everything but the recast prose is what it was: status, times, place, roles, link and file identity.
+                # That held as written through the fourth version.
                 for key in ('id', 'title', 'source_id', 'locator', 'status', 'time', 'place', 'kind', 'url', 'roles',
                             'parent', 'transformation'):
+                    self.assertEqual(self.media(fourth, identity)[key], before[key])
+                # The fifth edge then reached the locator and the place basis of these rows and nothing else in
+                # them. Those two are the old ones with the phrases that edge names replaced.
+                for key in ('id', 'title', 'source_id', 'status', 'time', 'kind', 'url', 'roles', 'parent',
+                            'transformation'):
                     self.assertEqual(row[key], before[key])
+                self.assertEqual({**row['place'], 'basis': None}, {**before['place'], 'basis': None})
+                self.assertEqual(row['locator'], reworded(before['locator'], later))
+                self.assertEqual(row['place']['basis'], reworded(before['place']['basis'], later))
                 image, old_image = row['review']['hosted_image'], before['review']['hosted_image']
                 for key in set(image) - {'caption', 'rights_basis', 'creator_report'}:
                     self.assertEqual(image[key], old_image[key])

@@ -70,14 +70,14 @@
         "title": "Storm Chase May 31, 2013: El Reno, Oklahoma Tornado",
         "url": "https://www.harkphoto.com/05312013.html",
         "original_url": "https://www.harkphoto.com/053113time604tornado1.jpg",
-        "locator": "First 6:04 PM photograph in the account's image sequence; filename 053113time604tornado1.jpg.",
+        "locator": "First 6:04 PM photograph in the account's image sequence. Filename 053113time604tornado1.jpg.",
         "access": "page_and_still_inspected",
         "accessed_on": "2026-09-21"
       },
       "review": {
         "reviewed_on": "2026-09-21",
         "status": "still_and_caption_inspected",
-        "coverage": "Full linked still, its caption and the surrounding account inspected. The route map's top-left portion, including the labeled observation stops, was visually checked. This is one photograph, not a continuous passage.",
+        "coverage": "Full linked still, its caption and the surrounding account inspected. The route map's top left portion, including the labeled observation stops, was visually checked. This is one photograph, not a continuous passage.",
         "not_reviewed": "Video or audio, original GPS data, EXIF, camera calibration and independent clock synchronization."
       },
       "source_time": {
@@ -103,21 +103,21 @@
     {
       "id": "ER13-HARK-PHOTO-609",
       "title": "An enhanced view west from Airport Road and Reno Road",
-      "visual_note": "A road and fields are visible beneath a low-contrast dark cloud boundary. This still does not establish motion or a circulation boundary.",
+      "visual_note": "A road and fields are visible beneath a dark cloud boundary of low contrast. This still does not establish motion or a circulation boundary.",
       "caption_note": "Hark identifies a highly enhanced image at 6:09 PM CDT, looking west from Airport Road and Reno Road.",
       "source": {
         "author": "William T. Hark",
         "title": "Storm Chase May 31, 2013: El Reno, Oklahoma Tornado",
         "url": "https://www.harkphoto.com/05312013.html",
         "original_url": "https://www.harkphoto.com/053113tornado609IMG2575highlyprocessed.jpg",
-        "locator": "6:09 PM CDT enhanced photograph after the 6:05 PM sequence; filename 053113tornado609IMG2575highlyprocessed.jpg.",
+        "locator": "6:09 PM CDT enhanced photograph after the 6:05 PM sequence. Filename 053113tornado609IMG2575highlyprocessed.jpg.",
         "access": "page_and_still_inspected",
         "accessed_on": "2026-09-21"
       },
       "review": {
         "reviewed_on": "2026-09-21",
         "status": "still_and_caption_inspected",
-        "coverage": "Full linked still, its caption and the surrounding account inspected. The route map's top-left portion, including the labeled observation stops, was visually checked. Enhancement is recorded from the author's caption.",
+        "coverage": "Full linked still, its caption and the surrounding account inspected. The route map's top left portion, including the labeled observation stops, was visually checked. Enhancement is recorded from the author's caption.",
         "not_reviewed": "Video or audio, original GPS data, EXIF, camera calibration, independent clock synchronization and an unprocessed version."
       },
       "source_time": {

@@ -46,7 +46,9 @@ FOOTAGE_PROMOTIONS = {
         'candidate_sha256': '718d5ef097b92019d24b0e027b9ff1d089d399572db5f3e434a0bb112f136946',
         'previous_footage_sha256': '4cc3ab95635d9b63a763dc5b635c8f53435eccad0d564cecc0f9d711b3f83860',
         'footage_sha256': 'a4ce45f396de55b4ae8ea8fad8cb5ca2ef8a942da980d0aef53e043492ec49fa',
-        'adapter_sha256': 'dda68a0d1415896010dee87fec773b34e834cbf3c336a9e8fd6b700f7095e84e',
+        # The projection as it stands today. It moved when the fifth recast edge rewrote sentences in two
+        # seed files, which changed no row this edge names.
+        'adapter_sha256': '6105cddb50a2776826a114acc24ad1c882a6747d65d71975c62aa0eb354f2d3c',
         # The leaves this edge changes, by row. Every one except the locator is
         # copied from the adapter's projection of the reviewed footage register.
         'changes': [

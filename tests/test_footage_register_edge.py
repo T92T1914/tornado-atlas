@@ -11,7 +11,7 @@ import unittest
 
 from atlas.archive import dossiers
 from citation_continuation_support import CITATION_PROMOTIONS, citation_boundary
-from recast_continuation_support import RECAST_PROMOTIONS, recast_boundary
+from recast_continuation_support import RECAST_PROMOTIONS, recast_boundary, recast_chain, reworded
 from footage_continuation_support import (FOOTAGE_PROMOTIONS, ROOT, _footage_edge, canonical, footage_boundary,
                                           footage_index_entry)
 from spacing_continuation_support import LATE_SPACING_PROMOTIONS, SPACING_PROMOTIONS, late_spacing_boundary
@@ -69,13 +69,24 @@ class FootageRegisterEdgeTests(unittest.TestCase):
         self.assertEqual(source['revision'], 'Reviewed 2026-11-17')
         self.assertIn('Which caption basis matches the true time is open.',
                       self.footage['provenance']['publication_review']['basis'])
-        # Sample times, positions and their temporal status are what they were.
+        # Sample times, positions and their temporal status are what they were. That held as written through
+        # the fourth recast version, which comes fifth last in the chain. The fifth recast edge then reworded
+        # the locator and the place basis of each sample by the phrases it names.
         previous = footage_boundary(self, doc)[0]
         before = {row['id']: row for row in previous['media']}
+        fourth = {row['id']: row for row in recast_chain(self, doc)[-5][0]['media']}
+        later = [pair for spec in RECAST_PROMOTIONS['el-reno-2013'][4:] for pair in spec['recasts']]
         for identity in ('robinson-0%d' % number for number in range(1, 8)):
             with self.subTest(sample=identity):
                 for key in ('locator', 'status', 'url', 'kind', 'place'):
+                    self.assertEqual(fourth[identity][key], before[identity][key])
+                for key in ('status', 'url', 'kind'):
                     self.assertEqual(media[identity][key], before[identity][key])
+                self.assertEqual({**media[identity]['place'], 'basis': None},
+                                 {**before[identity]['place'], 'basis': None})
+                for now, then in ((media[identity]['locator'], before[identity]['locator']),
+                                  (media[identity]['place']['basis'], before[identity]['place']['basis'])):
+                    self.assertEqual(now, reworded(then, later))
                 for key in ('video', 'alignment'):
                     self.assertEqual(media[identity]['time'][key], before[identity]['time'][key])
                 self.assertEqual(media[identity]['time']['capture']['reported_utc'],

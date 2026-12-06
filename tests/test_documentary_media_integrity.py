@@ -262,7 +262,7 @@ class DocumentaryMediaIntegrityTests(unittest.TestCase):
                         self.assertEqual(item['roles'], {'creator':'ray-bohac-short-archived-film', 'uploader':'bidgee-commons-short-film-transfer', 'rights_holder':'ray-bohac-short-archived-film'})
                         self.assertEqual(item['url'], 'https://commons.wikimedia.org/wiki/File:May_31,_2013_EF5_El_Reno,_OK_Tornado_showing_multiple_sub_vortices.ogv')
                         self.assertIsNone(item['parent'])
-                        self.assertEqual(item['transformation'], 'External source-page film link. No Atlas-hosted video, still, generated imagery or automatic third-party player request.')
+                        self.assertEqual(item['transformation'], "External source page film link. No video, still or generated imagery hosted by Atlas, and no automatic request to a third party's player.")
                     else:
                         self.assertEqual(item['kind'], 'video')
                         self.assertEqual(item['status']['rights'], 'links_only')
