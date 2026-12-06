@@ -388,7 +388,10 @@ for(const width of [390,1280]){
     await ready(page);
     assert.equal(await page.locator('#replay-follow').isChecked(),true);
     const label=page.locator('.replay-fatality-label'),funnel=page.locator('#replay-funnel-label'),tag=page.locator('#replay-width-label'),scene=page.locator('#replay-scene');
-    let withFunnel=0,withTag=0,withCenter=0;
+    // Inside a reported width period the funnel estimate stands in the
+    // illustration's place, and its tag sits under the width tag.
+    const estimate=page.locator('#replay-estimate-label');
+    let withFunnel=0,withTag=0,withCenter=0,withEstimate=0;
     for(const azimuth of [0,40])for(const seconds of [nearest-20,nearest,nearest+12,nearest+16,nearest+28,nearest+34])for(const distance of [3,6,12]){
       await page.locator('#replay-azimuth').fill(String(azimuth));
       await page.locator('#replay-time').fill(String(seconds));
@@ -401,6 +404,7 @@ for(const width of [390,1280]){
       assert.equal(overlap(box,{x:frameBox.x+diamond[0]-6,y:frameBox.y+diamond[1]-6,width:12,height:12}),false,`The label leaves its diamond uncovered ${where}.`);
       if(await funnel.isVisible()){withFunnel++;assert.equal(overlap(box,await funnel.boundingBox()),false,`The label is off the funnel label ${where}.`);}
       if(await tag.isVisible()){withTag++;assert.equal(overlap(box,await tag.boundingBox()),false,`The label is off the width tag ${where}.`);}
+      if(await estimate.isVisible()){withEstimate++;assert.equal(overlap(box,await estimate.boundingBox()),false,`The label is off the estimate tag ${where}.`);}
       const center=await page.evaluate(()=>window.marksFrame.center);
       if(center){withCenter++;assert.equal(overlap(box,{x:frameBox.x+center.x,y:frameBox.y+center.y-10,width:center.width,height:14}),false,`The label is off the center text ${where}.`);}
       const reach=Math.hypot(Math.max(box.x-(frameBox.x+diamond[0]),0,frameBox.x+diamond[0]-(box.x+box.width)),Math.max(box.y-(frameBox.y+diamond[1]),0,frameBox.y+diamond[1]-(box.y+box.height)));
@@ -408,6 +412,7 @@ for(const width of [390,1280]){
     }
     assert.ok(withFunnel>=6,`The funnel label and the fatality label were both in view ${withFunnel} times.`);
     assert.ok(withTag>=2,`The width tag and the fatality label were both in view ${withTag} times.`);
+    assert.ok(withEstimate>=2,`The estimate tag and the fatality label were both in view ${withEstimate} times.`);
     assert.ok(withCenter>=6,`The center text and the fatality label were both in view ${withCenter} times.`);
   });
 }

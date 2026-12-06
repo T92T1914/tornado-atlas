@@ -58,12 +58,14 @@
       <section id="replay-path-stage" class="replay-stage" aria-label="Historical path scene">
         <div class="replay-bar"><strong>Geographic position and recorded path</strong><span>GROUND REFERENCE</span></div>
         <div class="replay-scene-frame">
-        <canvas id="replay-scene" tabindex="0" role="img" aria-describedby="replay-basis replay-camera-status replay-damage-status replay-fatality-status replay-width-status replay-marks-count" aria-label="Three dimensional view of the documented El Reno path. Drag or use arrow keys to turn the scene. The following controls provide the same options."></canvas>
+        <canvas id="replay-scene" tabindex="0" role="img" aria-describedby="replay-basis replay-camera-status replay-damage-status replay-fatality-status replay-width-status replay-estimate-status replay-marks-count" aria-label="Three dimensional view of the documented El Reno path. Drag or use arrow keys to turn the scene. The following controls provide the same options."></canvas>
         <p id="replay-funnel-label" class="replay-funnel-label" hidden>Funnel illustration, not a reconstruction</p>
         <p id="replay-width-label" class="replay-width-label" hidden></p>
+        <p id="replay-estimate-label" class="replay-estimate-label" hidden></p>
         <div id="replay-fatality-labels"></div></div>
         <p id="replay-basis" class="replay-caption"></p>
         <p id="replay-width-status" class="replay-caption" hidden></p>
+        <p id="replay-estimate-status" class="replay-caption" hidden></p>
         <p id="replay-camera-key" class="replay-caption" hidden>Square and arrow: recorded observer.</p>
         <p id="replay-camera-offscreen" class="replay-caption" hidden>The recorded observer is outside this view. Whole path restores the overview. The sample's time and bearing remain available in the observer controls.</p>
         <p id="replay-damage-status" class="replay-caption" hidden></p>
@@ -83,6 +85,8 @@
         <label class="replay-check"><input id="replay-follow" type="checkbox" checked> Follow the center position</label>
         <label class="replay-check"><input id="replay-funnel" type="checkbox" checked> Show the funnel illustration</label>
         <p id="replay-funnel-help" class="replay-help">Turning this off leaves a position marker. Neither the funnel nor the marker measures the wind field. Orbit views are not recorded chaser viewpoints.</p>
+        <label id="replay-estimate-control" class="replay-check" hidden><input id="replay-estimate" type="checkbox" checked aria-describedby="replay-estimate-help"> Show the funnel estimate</label>
+        <p id="replay-estimate-help" class="replay-help" hidden>Where a source reports the width of the visible funnel, the scene draws an estimated surface in place of the illustration. It is an estimate from a fitted vortex, not an observed shape. Turning this off leaves those seconds to the illustration.</p>
         <section id="replay-camera" class="replay-observer" aria-labelledby="replay-camera-name" hidden>
           <h3 id="replay-camera-name">Recorded observer</h3>
           <label class="replay-check"><input id="replay-camera-enabled" type="checkbox"> Show recorded observer position and bearing</label>

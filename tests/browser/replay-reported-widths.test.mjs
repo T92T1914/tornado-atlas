@@ -84,6 +84,9 @@ for(const width of [390,1280]){
     const page=await fixture(t,{viewport:{width,height:900}});
     await watchScene(page);
     await open(page);
+    // The funnel estimate of these periods has its own test file. With it off
+    // the fixed illustration shares these clocks with the circle.
+    await page.locator('#replay-estimate').uncheck();
     const tag=page.locator('#replay-width-label'),caption=page.locator('#replay-width-status'),scene=page.locator('#replay-scene');
     assert.equal((await sceneView(page)).azimuth,0,'The scene looks north, so east to west is level on screen.');
     for(const [seconds,reported] of inside){

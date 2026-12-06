@@ -176,6 +176,10 @@ def build(*, refresh=False, destination: Path = ROOT / "web" / "data.json") -> d
     widths = load_reported_widths(ROOT, 'el-reno-2013')
     if widths is not None:
         result['reported_widths'] = widths
+    from .funnel_estimate import load_funnel_estimate
+    estimate = load_funnel_estimate(ROOT, 'el-reno-2013')
+    if estimate is not None:
+        result['funnel_estimate'] = estimate
     reading = json.loads((ROOT / "exhibits/el-reno-2013/reading.json").read_text(encoding="utf-8"))
     validate_reading(reading, result)
     result['reading'] = reading

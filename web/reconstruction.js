@@ -5,6 +5,7 @@ import {loadEventPackage,displayClock} from './event-package-model.mjs';
 import {localPoint, sceneProject, replaySeconds, replayURL, replayFunnel, observerGlyph, centerLabelX, sceneMarks, markAt, markStack, markLabelPlace, FATALITY_MARK_HALF} from './reconstruction-model.mjs';
 import {fatalityLabel} from './impact-model.mjs';
 import {reportedWidthAt, groundCircle, reportedWidthTag, reportedWidthCaption} from './reported-widths-model.mjs';
+import {estimateSurface, estimateDetail, ringInk, estimateRings, funnelEstimateTag, funnelEstimateCaption, ESTIMATE_BASIS} from './funnel-estimate-model.mjs';
 import {mountFootage} from './footage-view.mjs';
 import {mountReplayCamera} from './replay-camera-view.mjs';
 import {anchorAt,sourceLink} from './footage-model.mjs';
@@ -61,6 +62,16 @@ function showReportedWidth(tag,caption){
   if(widthStatus.hidden===Boolean(caption))widthStatus.hidden=!caption;
   setText(widthStatus,caption);
 }
+const estimateLabel=el('replay-estimate-label'),estimateStatus=el('replay-estimate-status');
+let estimateTagSize=null;
+// The estimated surface has its own tag and caption, shown by the same rules.
+// Both say that it is an estimate and name its source and its assumption.
+function showEstimate(tag,caption){
+  if(estimateLabel.hidden===Boolean(tag))estimateLabel.hidden=!tag;
+  setText(estimateLabel,tag);
+  if(estimateStatus.hidden===Boolean(caption))estimateStatus.hidden=!caption;
+  setText(estimateStatus,caption);
+}
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const groundStudyReturn=mountGroundStudyReturn();
 let drawPending=null, frame=null, clock=null, redraw=()=>{}, refresh=()=>{}, syncLocation=()=>{};
@@ -69,6 +80,7 @@ const requestDraw=()=>{if(drawPending===null) drawPending=requestAnimationFrame(
 // Measure the label again whenever its own box changes, for example when text is enlarged.
 new ResizeObserver(()=>{funnelLabelSize=null;requestDraw();}).observe(funnelLabel);
 new ResizeObserver(()=>{widthTagSize=null;requestDraw();}).observe(widthLabel);
+new ResizeObserver(()=>{estimateTagSize=null;requestDraw();}).observe(estimateLabel);
 function pause(){clock?.pause(performance.now());if(frame!==null) cancelAnimationFrame(frame);frame=null;el('replay-play').textContent='Play timeline';}
 function resetView(){const distance=Math.min(60,Math.max(24,43.2*canvas.clientHeight/canvas.clientWidth));for(const [key,value] of Object.entries({azimuth:0,elevation:48,distance}))el(`replay-${key}`).value=value;el('replay-follow').checked=false;requestDraw();}
 
@@ -230,6 +242,12 @@ async function start(){
   }
   const appearanceTimeline=data.appearance_timeline??null;
   const reportedWidths=data.reported_widths??null;
+  // An estimated funnel surface, for the clocks that have a reported width
+  // and for no other clock. Its control shows only where a package has one.
+  const funnelEstimate=reportedWidths?data.funnel_estimate??null:null;
+  el('replay-estimate-control').hidden=el('replay-estimate-help').hidden=!funnelEstimate;
+  const estimateShown=()=>Boolean(funnelEstimate&&reportedNow&&el('replay-estimate').checked&&!separateAppearance());
+  el('replay-estimate').addEventListener('input',()=>{lastText=null;refresh();});
   // Survey records and fatality records are marked in the scene only where
   // the inspector below can open them.
   const inspectable=event.id==='el-reno-2013'&&Boolean(data.survey&&data.survey_media);
@@ -725,7 +743,10 @@ async function start(){
     for(const point of positions){const p=project(localPoint(point.geometry.coordinates,origin));if(!p)continue;context.beginPath();context.arc(p.x,p.y,2.5,0,Math.PI*2);context.fillStyle=text;context.fill();}
     const marker=project(center);
     let funnelBase=null,funnelBody=null;
-    if(el('replay-funnel').checked&&!separateAppearance()){
+    // Where a width is reported the estimate stands in the illustration's
+    // place. Two funnels on one point would read as one drawing.
+    const estimateWidth=estimateShown()?reportedNow:null;
+    if(el('replay-funnel').checked&&!separateAppearance()&&!estimateWidth){
       // An outline of the form study's joined funnel as fixed artwork. Its size
       // and shape never follow a rating, a width record or the path envelope.
       // One ink color at low opacity, so the order of the rings does not change
@@ -748,6 +769,31 @@ async function start(){
       context.globalAlpha=1;
       funnelBase=project(funnel.base.map((v,i)=>v+center[i]));
     }
+    // The estimated surface for the width of this clock, as level rings from
+    // the ground ring, which has the reported width, to the top of the
+    // drawing. One ink at low opacity. A narrow scene draws fewer rings. It is
+    // an estimate from a fitted vortex and never an observed shape.
+    let estimateBox=null;
+    if(estimateWidth){
+      const detail=estimateDetail(rect.width),surface=estimateSurface(funnelEstimate,estimateWidth.metres,detail.rings);
+      const outlines=estimateRings(center,surface,detail.segments).map(ring=>ring.map(project));
+      if(outlines.every(outline=>outline.every(Boolean))){
+        context.fillStyle=text;context.globalAlpha=ringInk(detail.rings);
+        estimateBox={left:Infinity,right:-Infinity,top:Infinity,bottom:-Infinity};
+        for(const outline of outlines){
+          context.beginPath();outline.forEach((p,i)=>{if(i)context.lineTo(p.x,p.y);else context.moveTo(p.x,p.y);});
+          context.closePath();context.fill();
+          for(const p of outline){
+            estimateBox.left=Math.min(estimateBox.left,p.x);estimateBox.right=Math.max(estimateBox.right,p.x);
+            estimateBox.top=Math.min(estimateBox.top,p.y);estimateBox.bottom=Math.max(estimateBox.bottom,p.y);
+          }
+        }
+        // The last ring is the top. Its outline shows that the drawing is cut there.
+        context.globalAlpha=.55;context.strokeStyle=text;context.lineWidth=1;context.stroke();context.globalAlpha=1;
+      }
+    }
+    const estimateId=estimateWidth?estimateWidth.id:'';
+    if(canvas.dataset.funnelEstimate!==estimateId)canvas.dataset.funnelEstimate=estimateId;
     // A width that a source reports is drawn only inside its own period, as a
     // dashed circle of that diameter on the ground. Its center is the replay's
     // center position for this clock, which is not taken from the width's source.
@@ -772,6 +818,9 @@ async function start(){
     const widthRead=Boolean(reported)&&(!clock.playing||clock.rate===1);
     showReportedWidth(widthInView?reportedWidthTag(reported):'',
       widthRead?reportedWidthCaption(reportedWidths,reported,{published:current.published,inView:widthInView}):'');
+    const estimateInView=Boolean(estimateBox)&&estimateBox.right>=0&&estimateBox.left<=rect.width&&estimateBox.bottom>=0&&estimateBox.top<=rect.height;
+    showEstimate(estimateInView?funnelEstimateTag(funnelEstimate):'',
+      estimateWidth&&widthRead?funnelEstimateCaption(funnelEstimate,estimateWidth,{inView:estimateInView}):'');
     let centerText=null;
     if(marker){context.strokeStyle=text;context.lineWidth=2;context.beginPath();context.arc(marker.x,marker.y,7,0,Math.PI*2);context.stroke();context.fillStyle=text;context.font='12px '+getComputedStyle(canvas).fontFamily;
       const centerWidth=context.measureText('Center position').width,centerX=centerLabelX(marker.x,centerWidth,rect.width,widthBox);
@@ -780,11 +829,19 @@ async function start(){
     // The width tag is measured when its box changes, not in every frame.
     if(!widthLabel.hidden)widthTagSize??={width:widthLabel.offsetWidth,height:widthLabel.offsetHeight};
     const widthTag=widthLabel.hidden?null:{left:8,top:8,right:8+widthTagSize.width,bottom:8+widthTagSize.height};
+    // The estimate's tag goes under the width tag, or in its place.
+    let estimateTag=null;
+    if(!estimateLabel.hidden){
+      estimateTagSize??={width:estimateLabel.offsetWidth,height:estimateLabel.offsetHeight};
+      const top=widthTag?widthTag.bottom+4:8,transform=`translateY(${(top-8).toFixed(1)}px)`;
+      if(estimateLabel.style.transform!==transform)estimateLabel.style.transform=transform;
+      estimateTag={left:8,top,right:8+estimateTagSize.width,bottom:top+estimateTagSize.height};
+    }
     // A place off the other labels is taken while one is within reach. The
     // width circle is left clear while a place allows it.
     const view=[camera.azimuth,camera.elevation,camera.distance,...camera.focus,rect.width,rect.height].join(','),moving=view!==lastView;
     lastView=view;
-    placeFatalityLabels(rect,[funnelLabelBox,widthTag,centerText],[widthBox],moving);
+    placeFatalityLabels(rect,[funnelLabelBox,widthTag,estimateTag,centerText],[widthBox],moving);
     describeMarks(cursor);
     const glyph=observer?.visible?observerGlyph(observer.sample,origin,camera,rect.width,rect.height):null;
     canvas.dataset.observerVisible=String(Boolean(glyph));
@@ -827,9 +884,9 @@ async function start(){
     const key=`${Math.floor(clock.seconds)}:${current.published}:${new URL(location.href).searchParams.get('footage_source')}:${new URL(location.href).searchParams.get('footage')}`;
     if(key!==lastText)updateFootage(current.utc);
     updateAppearance();
-    el('replay-funnel').disabled=separateAppearance();
-    setText(el('replay-stage-kind'),groundView()?'SYNTHETIC APPEARANCE / HISTORICAL PATH':photoView()?'SOURCE APPEARANCE / CENTER POSITION':'DOCUMENTED PATH / ILLUSTRATIVE FUNNEL');
-    setText(el('replay-funnel-help'),groundView()?'The synthetic camera exercise above has no geographic or historical registration. This path view keeps only the separately recorded center marker.':photoView()?'Photograph mode keeps only the center marker in the geographic scene, including unknown appearance times. The source form above is a separate authored display plane. Neither marks a wind field or a recorded orbit viewpoint.':'Turning this off leaves a position marker. Neither the funnel nor the marker measures the wind field. Orbit views are not recorded chaser viewpoints.');
+    el('replay-funnel').disabled=el('replay-estimate').disabled=separateAppearance();
+    setText(el('replay-stage-kind'),groundView()?'SYNTHETIC APPEARANCE / HISTORICAL PATH':photoView()?'SOURCE APPEARANCE / CENTER POSITION':estimateShown()?'DOCUMENTED PATH / FUNNEL ESTIMATE':'DOCUMENTED PATH / ILLUSTRATIVE FUNNEL');
+    setText(el('replay-funnel-help'),groundView()?'The synthetic camera exercise above has no geographic or historical registration. This path view keeps only the separately recorded center marker.':photoView()?'Photograph mode keeps only the center marker in the geographic scene, including unknown appearance times. The source form above is a separate authored display plane. Neither marks a wind field or a recorded orbit viewpoint.':estimateShown()?'While the funnel estimate is drawn the illustration is not. Neither the estimate nor the marker measures the wind field. Orbit views are not recorded chaser viewpoints.':'Turning this off leaves a position marker. Neither the funnel nor the marker measures the wind field. Orbit views are not recorded chaser viewpoints.');
     el('replay-link').href=momentURL(location.href,separateAppearance()?clock.seconds:Math.floor(clock.seconds)).href;
     el('replay-time').step=separateAppearance()?'any':'1';
     el('replay-time').value=separateAppearance()?clock.seconds:Math.round(clock.seconds);
@@ -838,8 +895,8 @@ async function start(){
     const time=localStamp(current.utc);el('replay-clock').textContent=time;
     el('replay-time').setAttribute('aria-valuetext',time);
     el('replay-basis').textContent=current.published?
-      (separateAppearance()?'Published source minute position. The geographic scene shows only the center marker.':'Published source minute position. The funnel is an illustration, not a reconstruction.'):
-      `Position interpolated between ${positions[current.before].properties.display_time} and ${positions[current.after].properties.display_time}. ${separateAppearance()?'Only the center marker is shown; no photographic appearance is assigned by the path.':'Funnel appearance is not registered.'}`;
+      (separateAppearance()?'Published source minute position. The geographic scene shows only the center marker.':estimateShown()?`Published source minute position. ${ESTIMATE_BASIS}`:'Published source minute position. The funnel is an illustration, not a reconstruction.'):
+      `Position interpolated between ${positions[current.before].properties.display_time} and ${positions[current.after].properties.display_time}. ${separateAppearance()?'Only the center marker is shown; no photographic appearance is assigned by the path.':estimateShown()?`Funnel appearance is not registered. ${ESTIMATE_BASIS}`:'Funnel appearance is not registered.'}`;
     const media=data.timeline_media;
     const reader=el('replay-radar-reader');
     reader.hidden=media.event!=='el-reno-2013';
