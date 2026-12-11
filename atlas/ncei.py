@@ -10,6 +10,32 @@ import re
 from datetime import datetime, timedelta, timezone
 
 
+EARTH_RADIUS_MILES = 3958.8
+# A straight line between the endpoints can never be longer than the path. The ratio and the
+# extra mile leave room for the coarse coordinate rounding of older records.
+ENDPOINT_RATIO = 1.5
+ENDPOINT_MARGIN_MILES = 1.0
+
+
+def endpoint_distance_miles(begin: list[float], end: list[float]) -> float:
+    """Great circle distance between two [longitude, latitude] points on a spherical Earth."""
+    lon1, lat1, lon2, lat2 = map(math.radians, (begin[0], begin[1], end[0], end[1]))
+    h = math.sin((lat2 - lat1) / 2) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin((lon2 - lon1) / 2) ** 2
+    return 2 * EARTH_RADIUS_MILES * math.asin(min(1.0, math.sqrt(h)))
+
+
+def length_endpoint_notes(length: float | None, begin: list[float] | None, end: list[float] | None) -> list[str]:
+    """Say when the reported length and the reported endpoints disagree. Neither value is corrected."""
+    if length is None or begin is None or end is None:
+        return []
+    distance = endpoint_distance_miles(begin, end)
+    if length == 0 and distance > ENDPOINT_MARGIN_MILES:
+        return ["reported_length_zero_with_endpoints_over_a_mile_apart"]
+    if distance > ENDPOINT_RATIO * length + ENDPOINT_MARGIN_MILES:
+        return ["endpoints_farther_apart_than_reported_length"]
+    return []
+
+
 def normalize(row: dict[str, str]) -> dict:
     if row.get("EVENT_TYPE") != "Tornado":
         raise ValueError("Only explicitly classified tornado records may enter this adapter")
@@ -113,6 +139,7 @@ def normalize(row: dict[str, str]) -> dict:
         issues.append("replacement_character_in_published_text")
     begin_point, end_point = position("BEGIN"), position("END")
     length, width = number("TOR_LENGTH"), number("TOR_WIDTH")
+    issues.extend(length_endpoint_notes(length, begin_point, end_point))
     place = row.get("BEGIN_LOCATION") or row.get("CZ_NAME") or row.get("STATE") or "Unnamed record"
     year = int(row["YEAR"])
     return {

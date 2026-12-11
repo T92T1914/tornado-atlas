@@ -69,6 +69,38 @@ class NormalizationTests(unittest.TestCase):
         self.assertIsNone(result["dimensions"]["width_m"])
         self.assertGreaterEqual(len(result["quality_notes"]), 3)
 
+    def test_length_and_endpoint_disagreement_is_noted_without_correcting_either_value(self):
+        far = "endpoints_farther_apart_than_reported_length"
+        zero = "reported_length_zero_with_endpoints_over_a_mile_apart"
+        # The source values of ncei:5506242 (2006) and ncei:10013725 (1980).
+        cases = [
+            ({"TOR_LENGTH": "7", "BEGIN_LAT": "35.2", "BEGIN_LON": "-91.05",
+              "END_LAT": "35.16667", "END_LON": "-90.51667"}, [far]),
+            ({"TOR_LENGTH": "0", "BEGIN_LAT": "43.43", "BEGIN_LON": "-93.5",
+              "END_LAT": "43.45", "END_LON": "-93.47"}, [zero]),
+            # About 3.45 miles apart: inside the margin for 2 miles, outside it for 1.6 miles.
+            ({"TOR_LENGTH": "2", "BEGIN_LAT": "35", "BEGIN_LON": "-98",
+              "END_LAT": "35.05", "END_LON": "-98"}, []),
+            ({"TOR_LENGTH": "1.6", "BEGIN_LAT": "35", "BEGIN_LON": "-98",
+              "END_LAT": "35.05", "END_LON": "-98"}, [far]),
+            # Endpoints under a mile apart with a reported length of 0 stay unflagged.
+            ({"TOR_LENGTH": "0", "BEGIN_LAT": "35", "BEGIN_LON": "-98",
+              "END_LAT": "35.01", "END_LON": "-98"}, []),
+            # Without both endpoints or a length there is nothing to compare.
+            ({"TOR_LENGTH": "0", "END_LAT": "", "END_LON": ""}, []),
+            ({"TOR_LENGTH": ""}, []),
+        ]
+        for changes, expected in cases:
+            with self.subTest(changes=changes):
+                result = normalize(sample(**changes))
+                found = [note for note in result["quality_notes"] if note in (far, zero)]
+                self.assertEqual(found, expected)
+                self.assertEqual(result["dimensions"]["reported_length_miles"],
+                                 float(changes["TOR_LENGTH"]) if changes["TOR_LENGTH"] else None)
+                if changes.get("END_LAT"):
+                    self.assertEqual(result["spatial"]["end_point"],
+                                     [float(changes["END_LON"]), float(changes["END_LAT"])])
+
     def test_wrong_phenomenon_rejected(self):
         with self.assertRaises(ValueError):
             normalize(sample(EVENT_TYPE="Thunderstorm Wind"))
