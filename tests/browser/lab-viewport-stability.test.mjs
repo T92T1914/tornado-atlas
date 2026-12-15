@@ -81,7 +81,7 @@ const SPACED_PUBLICATIONS={
     "wire": "f2f4f092e6317cae482906f03f3afbf9ae353df03dd3a0d08b0f9f1f25ccfd76"
   }
 };
-// Later edges gave El Reno six more versions, oldest first. The footage register
+// Later edges gave El Reno seven more versions, oldest first. The footage register
 // edge changed the Robinson rows only, and a later spacing edge put spaces back
 // in two other source notes, so its reference item and that item's source stay exact.
 // A source citation edge gave Moore one more version. It adds a source and an
@@ -137,6 +137,13 @@ const LATER_PUBLICATIONS={
       "previous_wire": "87da53b9ef3c71ea654c7444d0668b4b8206d0f550e42513773a6e022acce695",
       "file": "el-reno-2013-a8e2df981019736a0142.json",
       "wire": "ebeb1c453e3701459aad5f63468707b004d34f094fa542bc5c11f5b2116c47b8"
+    },
+    {
+      "previous_file": "el-reno-2013-a8e2df981019736a0142.json",
+      "previous_wire": "ebeb1c453e3701459aad5f63468707b004d34f094fa542bc5c11f5b2116c47b8",
+      "file": "el-reno-2013-8bdcf08071e5956acdb9.json",
+      "wire": "5cb35c2d1f1284144e76c9af8e20c9abf4a7c5f16a3a5b486d5cbd88de9ff1b2",
+      "recast": "notes"
     }
   ],
   "blackwell-1955": [
@@ -162,7 +169,9 @@ const LATER_PUBLICATIONS={
 // what he reported, and a third rewrote the rest of that kind of wording. After
 // each, the reference item and that item's source differ from the earlier ones
 // by that edge's exact replacements only, and at least one of them changed. A fourth
-// recast reworded other rows and kept the reference item and its source exactly.
+// recast reworded other rows and kept the reference item and its source exactly. A fifth
+// reached the locator, the place basis and one review note of the reference item and the
+// locator of its source, and the notes list holds the phrases that touch them.
 // The forecast list holds the nine phrases the Udall and Blackwell edges share.
 const RECASTS={forecast:[
  ['A broad severe-weather forecast and its later caption',
@@ -235,6 +244,15 @@ const RECASTS={forecast:[
   'All 120 ordered source presentations inspected in 20 tiles of six frames at half scale, plus the endpoints at full size. An independent second reviewer repeated this coverage.'],
  ['; encoded endpoints inspected.',
   '. Encoded endpoints inspected.']
+],notes:[
+ ['retains an early EF-5 label; the final official damage rating is EF3.',
+  'retains an early EF-5 label. The final official damage rating is EF3.'],
+ ['.jpg; complete published 1920 by 1080 JPEG,',
+  '.jpg, the complete published 1920 by 1080 JPEG,'],
+ ['Attributed recalled camera context only; no surveyed camera or tornado point.',
+  'Attributed recalled camera context only, with no surveyed camera or tornado point.'],
+ ['EXIF times have no authenticated UTC offset; the first retains raw IPTC',
+  'EXIF times have no authenticated UTC offset, and the first retains raw IPTC']
 ]};
 const recastWith=pairs=>{
  const recast=value=>typeof value==='string'?pairs.reduce((text,[old,next])=>text.split(old).join(next),value):

@@ -6,10 +6,10 @@
   "original_sha256": "2c8ec05523dd1db897c38b67daae0f6770921135c6ddc2e34735bc40dfa93a7a",
   "retrieved_at": "2026-09-20T22:47:42.118469+00:00",
   "credit": "NOAA / National Weather Service, published NWRT phased-array radar loop",
-  "license": "NWS public-domain information policy, unless otherwise marked",
+  "license": "NWS public domain information policy, unless otherwise marked",
   "license_url": "https://www.weather.gov/disclaimer",
   "changes": "Twelve complete, composited GIF frames exported as lossless PNGs. No cropping or recoloring.",
-  "clock_basis": "Times are transcribed from the filename printed inside each radar frame and interpreted as UTC, consistent with the NWS event chronology. The printed label does not itself state a time zone; this clock interpretation is explicit, not an independent calibration.",
+  "clock_basis": "Times are transcribed from the filename printed inside each radar frame and interpreted as UTC, consistent with the NWS event chronology. The printed label does not itself state a time zone. This clock interpretation is explicit, not an independent calibration.",
   "interpretation": "Historical NWRT phased-array reflectivity, in dBZ. The abrupt echo edge is present in the original published image, not an Atlas crop. NWRT could scan a limited azimuth sector, but this image alone does not establish the exact sampled footprint or the cause of every empty pixel. An unobserved area is not an observation of no rain. The full legend and printed source label are retained. Only a preceding frame up to four minutes old is shown. This regional product is not a georegistered overlay or a surface wind measurement.",
   "max_age_seconds": 240,
   "frames": [

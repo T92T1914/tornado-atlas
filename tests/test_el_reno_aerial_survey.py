@@ -88,7 +88,7 @@ class ElRenoAerialSurveyTests(unittest.TestCase):
         self.assertIn('roughly 7 km', item['account'])
         self.assertIn('separate anticyclonic tornado', item['account'])
         self.assertIn('suggests rear-flank downdraft damage', item['account'])
-        self.assertIn('does not replace the NWS 2.6-mile (about 4.2 km)', item['limits'])
+        self.assertIn('does not replace the NWS maximum tornado width of 2.6 miles (about 4.2 km)', item['limits'])
         self.assertIn('final EF3 damage rating', item['limits'])
         official = json.loads((ROOT / 'exhibits/el-reno-2013/dossier.json').read_text(encoding='utf-8'))
         facts = {f['label']: f['value'] for f in official['facts']}

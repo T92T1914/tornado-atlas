@@ -32,7 +32,7 @@ for (const width of [390, 1280]) for (const appearance of ['dark', 'light']) {
     assert.match(await observation.textContent(), /roughly 7 km/);
     assert.match(await observation.textContent(), /separate anticyclonic tornado/);
     assert.match(await observation.textContent(), /suggests rear-flank downdraft damage/);
-    assert.match(await observation.textContent(), /does not replace the NWS 2.6-mile/);
+    assert.match(await observation.textContent(), /does not replace the NWS maximum tornado width of 2\.6 miles/);
     assert.equal(await page.locator('[id^="observation-"]').count(), 1);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
 
