@@ -56,7 +56,7 @@ class SiteEntryTest(unittest.TestCase):
         self.assertLess(page.index('<h1>El Reno'), page.index('id="enhancement-status"'))
         css = (ROOT / 'web/museum.css').read_text(encoding='utf-8')
         self.assertIn('@media (scripting: enabled) {#enhancement-status {display:none} '
-                      'body[data-exhibit-ready="error"] #enhancement-status {display:block}}', css)
+                      'body[data-exhibit-ready="error"] #enhancement-status {display:block;position:fixed;', css)
 
 
 if __name__ == '__main__':

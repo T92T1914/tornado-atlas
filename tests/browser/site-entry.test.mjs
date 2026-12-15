@@ -66,6 +66,8 @@ test('The El Reno notice stays visible when the exhibit reports a failure',async
   await page.waitForFunction(()=>document.body?.dataset.exhibitReady==='error');
   assert.equal((await firstScreen(page)).statusVisible,true);
   assert.match(await page.locator('#enhancement-status').textContent(),/could not finish loading/);
+  // The notice floats over the page, so showing it moves nothing, and presses reach the page under it.
+  assert.deepEqual(await page.locator('#enhancement-status').evaluate(node=>{const style=getComputedStyle(node);return [style.position,style.pointerEvents];}),['fixed','none']);
 });
 
 test('Every museum header fits a phone with the project links',async t=>{
