@@ -7,6 +7,8 @@ from .museum_reading import element, link, text
 ROUTES = ('atlas', 'index', 'joplin', 'blackwell', 'tuscaloosa', 'moore', 'udall', 'greensburg', 'dossier', 'coverage',
           'reconstruction', 'survey', 'radar-source', 'study', 'wind', 'japan', 'china', 'curator')
 PUBLIC_MUSEUM = 'https://t92t1914.github.io/tornado-atlas/'
+PROJECT_LINKS = (('Source on GitHub', 'https://github.com/T92T1914/tornado-atlas'),
+                 ('More projects', 'https://github.com/T92T1914'))
 
 
 def navigation(root, route):
@@ -28,9 +30,15 @@ def navigation(root, route):
         ('Japan source records', 'japan.html'), ('China source records', 'china.html')])
     def menu(label, content):
         return element('details', element('summary', text(label)+' '+element('span', '▾', aria_hidden='true')) + element('div', content, class_='museum-menu'), name='museum-navigation')
-    return element('nav', entry('Collection', 'atlas.html') + menu('Exhibits', exhibits)
-                   + menu('Explore', explore) + menu('Sources', evidence),
-                   class_='museum-nav', aria_label='Museum navigation')
+    museum = element('nav', entry('Collection', 'atlas.html') + menu('Exhibits', exhibits)
+                     + menu('Explore', explore) + menu('Sources', evidence),
+                     class_='museum-nav', aria_label='Museum navigation')
+    # The same two outside links head every project site. They come before the menus,
+    # so an open menu panel drops below every other header control.
+    outside = {'target': '_blank', 'rel': 'noopener noreferrer'} if route == 'curator' else {}
+    project = element('nav', ''.join(link(label, url, **outside) for label, url in PROJECT_LINKS),
+                      class_='project-links', aria_label='Project links')
+    return project + museum
 
 
 def publish(root, check=False):
