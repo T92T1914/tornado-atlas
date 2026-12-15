@@ -46,6 +46,19 @@ test('Without scripts the El Reno notice still explains what needs JavaScript',a
   assert.ok(screen.controls>=6&&screen.leadBottom<=screen.firstControl+1,JSON.stringify(screen));
 });
 
+test('With scripts the El Reno notice takes no room while the exhibit loads',async t=>{
+  const page=await fixture(t,{viewport:{width:390,height:844}});
+  let release;const held=new Promise(resolve=>release=resolve);
+  await page.route('**/data.json',async route=>{await held;await route.continue();});
+  await page.goto(base+'/index.html',{waitUntil:'domcontentloaded'});
+  assert.notEqual(await page.locator('body').getAttribute('data-exhibit-ready'),'true');
+  const loading=await page.locator('.passage-finder').evaluate(node=>node.getBoundingClientRect().top+scrollY);
+  assert.equal((await firstScreen(page)).statusVisible,false);
+  release();
+  await page.waitForFunction(()=>document.body?.dataset.exhibitReady==='true');
+  assert.equal(await page.locator('.passage-finder').evaluate(node=>node.getBoundingClientRect().top+scrollY),loading,'The search below the notice keeps its place when the exhibit becomes ready');
+});
+
 test('The El Reno notice stays visible when the exhibit reports a failure',async t=>{
   const page=await fixture(t,{viewport:{width:390,height:844}});
   await page.route('**/data.json',route=>route.fulfill({status:503,body:'controlled unavailable data'}));
@@ -61,5 +74,22 @@ test('Every museum header fits a phone with the project links',async t=>{
     await page.goto(base+'/'+route+'.html');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,route);
     assert.equal(await page.locator('header .project-links a').count(),2,route);
+  }
+});
+
+// Linux runners draw wider fallback fonts than Windows, so a header that fits here
+// can overflow there. A wide font at doubled text stands in for them.
+test('Museum headers fit 320 CSS pixels at doubled text in a wide font',async t=>{
+  const page=await fixture(t,{viewport:{width:320,height:900}});
+  for(const route of ['index','atlas','joplin','dossier','coverage','curator','china']){
+    await page.goto(base+'/'+route+'.html');
+    await page.addStyleTag({content:'*{font-family:Verdana,"DejaVu Sans",sans-serif!important}'});
+    const width=await page.evaluate(()=>{
+      const nodes=[document.body,...document.body.querySelectorAll('*')];
+      const sizes=nodes.map(node=>parseFloat(getComputedStyle(node).fontSize));
+      nodes.forEach((node,index)=>{node.style.fontSize=sizes[index]*2+'px';});
+      return document.documentElement.scrollWidth;
+    });
+    assert.ok(width<=321,route+' is '+width+' CSS pixels wide');
   }
 });

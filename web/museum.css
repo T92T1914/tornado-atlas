@@ -12,9 +12,11 @@ body>header {flex-wrap:wrap}
 .site-lead {margin:0;font-size:14px;line-height:1.5;letter-spacing:0;color:var(--muted)}
 .project-links,header nav.project-links {display:flex;flex-wrap:wrap;justify-content:flex-start;gap:0 18px;font-size:14px}
 .project-links a {display:block;min-height:44px;padding:10px 0;text-decoration:underline;text-underline-offset:4px}
-header .reading-appearance {margin:0}
-/* The status stays visible while the exhibit loads, after a failure and without scripts, and is hidden once the exhibit reports it is ready. */
-body[data-exhibit-ready="true"] #enhancement-status {display:none}
+header .reading-appearance {margin:0;min-width:0;max-width:100%}
+/* In the header the control shares a row with the menus, so its select may shrink below its widest option. */
+header .reading-appearance select {min-width:0;max-width:100%}
+/* With scripts the notice stays out of the layout from the first paint and appears only if loading fails, so nothing above the reading moves when the exhibit becomes ready. Without scripts it stays. */
+@media (scripting: enabled) {#enhancement-status {display:none} body[data-exhibit-ready="error"] #enhancement-status {display:block}}
 .museum-entrance {padding:30px 0 40px}
 .museum-entrance h1 {font:clamp(34px,5vw,58px)/1.1 Georgia,serif;margin:12px 0 20px}
 .museum-entrance>p {max-width:68ch;font-size:17px;line-height:1.7}
