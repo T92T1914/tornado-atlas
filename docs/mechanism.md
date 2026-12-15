@@ -51,3 +51,31 @@ or silently regenerating missing files. A new presentation render is not a new
 application or scientific execution. Which image a receiving page actually selects, how readable it is there and
 visitor font fallback remain separate checks.
 
+## Collection overview
+
+The README opens on a second figure drawn by the same renderer from
+[atlas-overview.json](atlas-overview.json). It states what the Atlas holds, with
+the years each source covers:
+
+1. NOAA records of the United States catalogue, and how many of them have a
+   position on the map.
+2. Cases of the Japan Meteorological Agency, and how many it classifies as
+   tornadoes.
+3. Cases of the China database.
+4. The tornadoes that have an exhibit and a source dossier.
+
+Each count is of source records as published, not of physical tornadoes. One
+tornado can have several records, such as one for each county it crossed.
+
+`tests/test_atlas_overview.py` reads the counts and years from
+`web/catalogue/index.json`, `web/jma-cases/index.json`,
+`web/china-cases/index.json` and `exhibits/events.json`. It compares them with
+the figure config, with the lines the rendering receipt records, and with the
+numbers in the README alt text. A rebuild that changes a count fails the test
+until the figure is drawn again.
+
+The overview lists its three parts side by side, with no arrows and no step
+numbers, because they are not a route. Its cards share one line pitch, so rows
+line up across them, and in the narrow layout each card is as tall as its own
+lines. Its receipt is `atlas-overview-rendering.json`, and `--check` covers both
+figures. The images live under `docs/` because only the README shows them.

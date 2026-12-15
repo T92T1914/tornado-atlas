@@ -1,0 +1,51 @@
+{
+  "id": "atlas-overview-20261215",
+  "basis_revision": "d9f4c5320e44397aeac45fa227dc6067ae918d07",
+  "kind": "collection overview",
+  "title": "Tornado Atlas",
+  "subtitle": "A museum of historical tornadoes",
+  "footer": "Counts of source records as of December 2026. One tornado can have several.",
+  "output_prefix": "docs/atlas-overview-obscur",
+  "arrows": false,
+  "adapter": {
+    "source": "docs/obscur-tokens.json",
+    "roles": {
+      "canvas": "#000000",
+      "panel": "#151515",
+      "text": "#ffffff",
+      "muted": "#cccccc",
+      "line": "#999999"
+    }
+  },
+  "source_paths": [
+    "docs/mechanism.md"
+  ],
+  "panels": [
+    {
+      "title": "United States",
+      "lines": [
+        "80,318 NOAA records",
+        "79,142 on the map",
+        "1950 to 2025"
+      ]
+    },
+    {
+      "title": "Japan and China",
+      "lines": [
+        "2,914 JMA cases",
+        "1,577 tornadoes",
+        "1961 to 2026",
+        "738 China cases",
+        "2003 to 2019"
+      ]
+    },
+    {
+      "title": "Tornado exhibits",
+      "lines": [
+        "7 tornadoes",
+        "1955 to 2013",
+        "Source dossiers"
+      ]
+    }
+  ]
+}

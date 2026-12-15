@@ -18,7 +18,7 @@
     "docs/ground-view-reconstruction.md": "3311e22aef0c18338a69f7badcc2e29371ea3bb71469da5dc67ad64a46188930",
     "docs/mechanism.json": "7bbb307603e859e141ca8074ee0ce0942479b5d8f3174283498f2692e2556915",
     "docs/obscur-tokens.json": "ed5d464e5b4ff40b532c3a38f0474c7cab5a1c5cb1b97ba85eca3cad51de4f6a",
-    "tools/render_mechanism.py": "2cdd5e12d5ecd24eda0e84ac20876b8cbb81246cdf1ec8d0162f92d6b439db94"
+    "tools/render_mechanism.py": "4f16dc619a369c1ef0afa28ec0e7f703a6f04b01b551f936c020466187a7fd02"
   },
   "fonts": {
     "Regular": {

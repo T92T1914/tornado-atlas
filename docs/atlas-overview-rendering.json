@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "kind": "collection overview",
+  "basis_revision": "d9f4c5320e44397aeac45fa227dc6067ae918d07",
+  "application_or_scientific_execution": false,
+  "adapter": {
+    "source": "docs/obscur-tokens.json",
+    "roles": {
+      "canvas": "#000000",
+      "panel": "#151515",
+      "text": "#ffffff",
+      "muted": "#cccccc",
+      "line": "#999999"
+    }
+  },
+  "inputs_sha256_lf": {
+    "docs/atlas-overview.json": "0ad98f2a42db4bba74437e00847cb7025abc161ce31633ab3178d0e2460838d7",
+    "docs/mechanism.md": "e606a610dc17fcfc838d5233abf6a89e4ce3a31ad4d9775b60918308fafa6aed",
+    "docs/obscur-tokens.json": "ed5d464e5b4ff40b532c3a38f0474c7cab5a1c5cb1b97ba85eca3cad51de4f6a",
+    "tools/render_mechanism.py": "4f16dc619a369c1ef0afa28ec0e7f703a6f04b01b551f936c020466187a7fd02"
+  },
+  "fonts": {
+    "Regular": {
+      "filename": "Inter-Regular.ttf",
+      "weight": 400,
+      "sha256": "40d692fce188e4471e2b3cba937be967878f631ad3ebbbdcd587687c7ebe0c82"
+    },
+    "SemiBold": {
+      "filename": "Inter-SemiBold.ttf",
+      "weight": 600,
+      "sha256": "78a843fade9d4612a5567302fb595b56976eb5fcebf4fea5a5912d638bafcde3"
+    },
+    "Bold": {
+      "filename": "Inter-Bold.ttf",
+      "weight": 700,
+      "sha256": "288316099b1e0a47a4716d159098005eef7c0066921f34e3200393dbdb01947f"
+    }
+  },
+  "renderer": {
+    "matplotlib": "3.11.1",
+    "fonttools": "4.63.0",
+    "backend": "Agg"
+  },
+  "layouts": {
+    "wide": {
+      "width": 1800,
+      "height": 825,
+      "labels_within_canvas": 17,
+      "card_height": 445.85123697916663,
+      "rendered_body_lines": [
+        [
+          "80,318 NOAA records",
+          "79,142 on the map",
+          "1950 to 2025"
+        ],
+        [
+          "2,914 JMA cases",
+          "1,577 tornadoes",
+          "1961 to 2026",
+          "738 China cases",
+          "2003 to 2019"
+        ],
+        [
+          "7 tornadoes",
+          "1955 to 2013",
+          "Source dossiers"
+        ]
+      ],
+      "rendered_footer_lines": [
+        "Counts of source records as of December 2026. One tornado can have several."
+      ],
+      "height_rule": "actual font bounds, measured-width wrapping and fixed padding/gaps",
+      "minimum_font_points": 30.0,
+      "minimum_font_pixels_at_100dpi": 41.666666666666664
+    },
+    "narrow": {
+      "width": 960,
+      "height": 1696,
+      "labels_within_canvas": 19,
+      "card_height": 474.41975911458326,
+      "rendered_body_lines": [
+        [
+          "80,318 NOAA records",
+          "79,142 on the map",
+          "1950 to 2025"
+        ],
+        [
+          "2,914 JMA cases",
+          "1,577 tornadoes",
+          "1961 to 2026",
+          "738 China cases",
+          "2003 to 2019"
+        ],
+        [
+          "7 tornadoes",
+          "1955 to 2013",
+          "Source dossiers"
+        ]
+      ],
+      "rendered_footer_lines": [
+        "Counts of source records as of",
+        "December 2026. One tornado can",
+        "have several."
+      ],
+      "height_rule": "actual font bounds, measured-width wrapping and fixed padding/gaps",
+      "minimum_font_points": 33.0,
+      "minimum_font_pixels_at_100dpi": 45.833333333333336
+    }
+  },
+  "outputs_sha256": {
+    "docs/atlas-overview-obscur-wide.png": "220b377bed144eff23183ef17b3c4d6f95541c99fb47ee1604ee3abce806a89a",
+    "docs/atlas-overview-obscur-wide.svg": "3f9cd6b1e0d0bda2ec68f925e134fe6b5e91858a6a04985ecd4d8224f99c5490",
+    "docs/atlas-overview-obscur-narrow.png": "5f558051d20f634766dff721668c15ee70c64d60d3717ff614db3ba9c7a43b21",
+    "docs/atlas-overview-obscur-narrow.svg": "046dac0525a6b1dde1534da0e6fe14ccdd84126b3337f45865d000c7ac56296c"
+  }
+}
