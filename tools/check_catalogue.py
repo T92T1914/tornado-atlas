@@ -7,6 +7,7 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root))
+from atlas.ncei import length_endpoint_notes
 from atlas.publication import check_site_budget, location_review, load_catalogue_aliases
 
 annotations = load_catalogue_aliases(root)
@@ -20,6 +21,9 @@ assert len({row['id'] for row in records}) == len(records)
 assert set(reviews).issubset({row['id'] for row in records}), 'Review references an unavailable source record'
 cache = {}
 counts = {}
+LENGTH_NOTES = ('endpoints_farther_apart_than_reported_length',
+                'reported_length_zero_with_endpoints_over_a_mile_apart')
+length_counts = dict.fromkeys(LENGTH_NOTES, 0)
 for row in records:
     target = (folder / row['detail_file']).resolve()
     assert target.is_relative_to(folder.resolve()), 'Detail file escaped publication directory'
@@ -43,6 +47,12 @@ for row in records:
         assert review['reported_start'] == detail['spatial']['begin_point']
         assert review['reported_end'] == detail['spatial']['end_point']
         assert review['source_sha256'] == detail['provenance']['sha256']
+    # The length notes say only that two source values disagree, so they must follow those values.
+    flagged = [note for note in detail['quality_notes'] if note in LENGTH_NOTES]
+    assert flagged == length_endpoint_notes(detail['dimensions']['reported_length_miles'],
+                                            detail['spatial']['begin_point'], detail['spatial']['end_point'])
+    for note in flagged:
+        length_counts[note] += 1
     point = row['point']
     assert point is None or (len(point)==2 and -180<=point[0]<=180 and -90<=point[1]<=90)
     counts[str(row['year'])] = counts.get(str(row['year']),0)+1
@@ -51,3 +61,5 @@ assert sum(len(value) for value in cache.values()) == len(records), 'Unindexed d
 size = check_site_budget(root / 'web')
 print(f'Static catalogue verified: {len(records)} records, {len(cache)} immutable detail files.')
 print(f'Published tree: {size} bytes, inside the publication budget.')
+for note, count in length_counts.items():
+    print(f'Records noted {note.replace("_", " ")}: {count}.')
