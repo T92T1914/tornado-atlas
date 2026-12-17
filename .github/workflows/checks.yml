@@ -167,7 +167,10 @@ jobs:
     name: Verify full browser journeys (${{ matrix.engine }}, ${{ matrix.part }}/${{ matrix.total }})
     needs: verify-source
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    # Each limit is one and a half times the longest passing shard of its engine, scaled
+    # by the number of shards and rounded up to the next five minutes.
+    # tests/test_browser_matrix.py holds the measurements.
+    timeout-minutes: ${{ matrix.timeout }}
     strategy:
       fail-fast: false
       max-parallel: 2
@@ -177,30 +180,42 @@ jobs:
             channel: chrome
             part: 1
             total: 3
+            timeout: 25
           - engine: chromium
             channel: chrome
             part: 2
             total: 3
+            timeout: 25
           - engine: chromium
             channel: chrome
             part: 3
             total: 3
+            timeout: 25
           - engine: webkit
             channel: ''
             part: 1
-            total: 2
+            total: 3
+            timeout: 25
           - engine: webkit
             channel: ''
             part: 2
-            total: 2
+            total: 3
+            timeout: 25
+          - engine: webkit
+            channel: ''
+            part: 3
+            total: 3
+            timeout: 25
           - engine: firefox
             channel: ''
             part: 1
             total: 2
+            timeout: 30
           - engine: firefox
             channel: ''
             part: 2
             total: 2
+            timeout: 30
     concurrency:
       group: atlas-verify-browser-${{ matrix.engine }}-${{ matrix.part }}-of-${{ matrix.total }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
       cancel-in-progress: ${{ github.event_name == 'pull_request' }}
