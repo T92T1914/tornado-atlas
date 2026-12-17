@@ -1,0 +1,75 @@
+{
+  "id": "atlas-overview-20261215",
+  "basis_revision": "d9f4c5320e44397aeac45fa227dc6067ae918d07",
+  "kind": "collection overview",
+  "title": "Tornado Atlas",
+  "subtitle": "A museum of historical tornadoes",
+  "footer": "Counts of source records as of December 2026. One tornado can have several.",
+  "output_prefix": "docs/atlas-overview-obscur",
+  "arrows": false,
+  "adapter": {
+    "source": "docs/obscur-tokens.json",
+    "roles": {
+      "canvas": "#000000",
+      "panel": "#151515",
+      "text": "#ffffff",
+      "muted": "#cccccc",
+      "line": "#999999"
+    }
+  },
+  "source_paths": [
+    "docs/mechanism.md"
+  ],
+  "panels": [
+    {
+      "title": "United States",
+      "figures": [
+        {
+          "value": "80,318",
+          "unit": "records from 1950 to 2025",
+          "source": "NOAA Storm Events Database"
+        },
+        {
+          "value": "79,142",
+          "unit": "records with a map position",
+          "source": "NOAA Storm Events Database"
+        }
+      ]
+    },
+    {
+      "title": "Japan",
+      "figures": [
+        {
+          "value": "2,914",
+          "unit": "cases from 1961 to 2026",
+          "source": "Japan Meteorological Agency"
+        },
+        {
+          "value": "1,577",
+          "unit": "cases classified as tornadoes",
+          "source": "Japan Meteorological Agency"
+        }
+      ]
+    },
+    {
+      "title": "China",
+      "figures": [
+        {
+          "value": "738",
+          "unit": "cases from 2003 to 2019",
+          "source": "Zhang and colleagues, version 2"
+        }
+      ]
+    },
+    {
+      "title": "Tornado exhibits",
+      "figures": [
+        {
+          "value": "7",
+          "unit": "tornadoes from 1955 to 2013",
+          "source": "Source dossiers in the Atlas"
+        }
+      ]
+    }
+  ]
+}

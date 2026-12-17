@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "kind": "collection overview",
+  "basis_revision": "d9f4c5320e44397aeac45fa227dc6067ae918d07",
+  "application_or_scientific_execution": false,
+  "adapter": {
+    "source": "docs/obscur-tokens.json",
+    "roles": {
+      "canvas": "#000000",
+      "panel": "#151515",
+      "text": "#ffffff",
+      "muted": "#cccccc",
+      "line": "#999999"
+    }
+  },
+  "inputs_sha256_lf": {
+    "docs/atlas-overview.json": "0b08885502776e12c99a6aedf774954160a72ee859451b55574927b31af28b99",
+    "docs/mechanism.md": "39a79d2ff03696072e20e3404eb6ae55fe45c7be935d1f06a83b7c847503eea5",
+    "docs/obscur-tokens.json": "ed5d464e5b4ff40b532c3a38f0474c7cab5a1c5cb1b97ba85eca3cad51de4f6a",
+    "tools/render_mechanism.py": "6e174e91042bb73540c6c079da2b27021bc9bc8ea6a0f4e7c14c8ca11e3f87eb"
+  },
+  "fonts": {
+    "Regular": {
+      "filename": "Inter-Regular.ttf",
+      "weight": 400,
+      "sha256": "40d692fce188e4471e2b3cba937be967878f631ad3ebbbdcd587687c7ebe0c82"
+    },
+    "SemiBold": {
+      "filename": "Inter-SemiBold.ttf",
+      "weight": 600,
+      "sha256": "78a843fade9d4612a5567302fb595b56976eb5fcebf4fea5a5912d638bafcde3"
+    },
+    "Bold": {
+      "filename": "Inter-Bold.ttf",
+      "weight": 700,
+      "sha256": "288316099b1e0a47a4716d159098005eef7c0066921f34e3200393dbdb01947f"
+    }
+  },
+  "renderer": {
+    "matplotlib": "3.11.1",
+    "fonttools": "4.63.0",
+    "backend": "Agg"
+  },
+  "layouts": {
+    "wide": {
+      "width": 1800,
+      "height": 1297,
+      "labels_within_canvas": 25,
+      "card_height": 557.8763020833334,
+      "rendered_body_lines": [
+        [
+          "80,318",
+          "records from 1950 to 2025",
+          "NOAA Storm Events Database",
+          "79,142",
+          "records with a map position",
+          "NOAA Storm Events Database"
+        ],
+        [
+          "2,914",
+          "cases from 1961 to 2026",
+          "Japan Meteorological Agency",
+          "1,577",
+          "cases classified as tornadoes",
+          "Japan Meteorological Agency"
+        ],
+        [
+          "738",
+          "cases from 2003 to 2019",
+          "Zhang and colleagues, version 2"
+        ],
+        [
+          "7",
+          "tornadoes from 1955 to 2013",
+          "Source dossiers in the Atlas"
+        ]
+      ],
+      "rendered_footer_lines": [
+        "Counts of source records as of December 2026. One tornado can have several."
+      ],
+      "height_rule": "actual font bounds, measured-width wrapping and fixed padding/gaps",
+      "minimum_font_points": 30.0,
+      "minimum_font_pixels_at_100dpi": 41.666666666666664,
+      "figure_style": {
+        "title": [
+          [
+            "Bold",
+            40.0
+          ]
+        ],
+        "values": [
+          [
+            "Bold",
+            40.0
+          ]
+        ],
+        "units_and_sources": [
+          [
+            "Regular",
+            30.0
+          ]
+        ]
+      }
+    },
+    "narrow": {
+      "width": 960,
+      "height": 2436,
+      "labels_within_canvas": 27,
+      "card_height": 581.4033203124998,
+      "rendered_body_lines": [
+        [
+          "80,318",
+          "records from 1950 to 2025",
+          "NOAA Storm Events Database",
+          "79,142",
+          "records with a map position",
+          "NOAA Storm Events Database"
+        ],
+        [
+          "2,914",
+          "cases from 1961 to 2026",
+          "Japan Meteorological Agency",
+          "1,577",
+          "cases classified as tornadoes",
+          "Japan Meteorological Agency"
+        ],
+        [
+          "738",
+          "cases from 2003 to 2019",
+          "Zhang and colleagues, version 2"
+        ],
+        [
+          "7",
+          "tornadoes from 1955 to 2013",
+          "Source dossiers in the Atlas"
+        ]
+      ],
+      "rendered_footer_lines": [
+        "Counts of source records as of",
+        "December 2026. One tornado can",
+        "have several."
+      ],
+      "height_rule": "actual font bounds, measured-width wrapping and fixed padding/gaps",
+      "minimum_font_points": 33.0,
+      "minimum_font_pixels_at_100dpi": 45.833333333333336,
+      "figure_style": {
+        "title": [
+          [
+            "Bold",
+            40.0
+          ]
+        ],
+        "values": [
+          [
+            "Bold",
+            40.0
+          ]
+        ],
+        "units_and_sources": [
+          [
+            "Regular",
+            33.0
+          ]
+        ]
+      }
+    }
+  },
+  "outputs_sha256": {
+    "docs/atlas-overview-obscur-wide.png": "aa7aa3c72531709afe16a37e91b45e40e683c4f2d1dfbe253a8c9bfc208b95fe",
+    "docs/atlas-overview-obscur-wide.svg": "cb6cb02b4431bcf05ca434a3dca73f4b985e75a3a3b0e7cc1948e2cd3053fef3",
+    "docs/atlas-overview-obscur-narrow.png": "bb7d107ee50f2d533e5c2d3749a459f71ef33cc6b513c599989ce5e4e9463d93",
+    "docs/atlas-overview-obscur-narrow.svg": "242bb64bd19ebb7242f7d9b2cf04de4778dfaa17792c7525d5b60e94ba020c42"
+  }
+}
