@@ -118,80 +118,148 @@ def render_figure(directory: Path, config_path: Path, receipt_path: Path) -> Non
             if current:
                 lines.append(current)
             return lines
-        card_width = 864 if narrow else 500
-        body_size, title_size = (33, 34) if narrow else (30, 32)
-        body_lines = [[line for paragraph in p["lines"]
-                       for line in wrapped(paragraph, body_size, card_width - 56)]
-                      for p in config["panels"]]
-        # A route numbers its steps. An overview lists parts with no order.
-        route = config.get("arrows", True)
-        headings = [(str(i + 1) + "  " if route else "") + p["title"] for i, p in enumerate(config["panels"])]
-        if route:
-            title_heights = [measured_height(heading, title_size, "SemiBold") for heading in headings]
+        figure_style = None
+        if config.get("arrows", True):
+            # A route numbers its steps and joins them with arrows.
+            card_width = 864 if narrow else 500
+            body_size, title_size = (33, 34) if narrow else (30, 32)
+            body_lines = [[line for paragraph in p["lines"]
+                           for line in wrapped(paragraph, body_size, card_width - 56)]
+                          for p in config["panels"]]
+            title_heights = [measured_height(str(i + 1) + "  " + p["title"], title_size, "SemiBold")
+                             for i, p in enumerate(config["panels"])]
             line_heights = [[measured_height(line, body_size) for line in lines] for lines in body_lines]
-        else:
-            # Cards side by side share one line pitch and set text on a baseline,
-            # so rows line up across cards whatever letters each line holds.
-            title_heights = [measured_height("Hg", title_size, "SemiBold")] * len(headings)
-            line_heights = [[measured_height("Hg", body_size)] * len(lines) for lines in body_lines]
-            title_cap = measured_height("H", title_size, "SemiBold")
-            body_cap = measured_height("H", body_size)
-        # Extra padding is real layout room, not a relaxed admission boundary.
-        card_heights = [64 + title_heights[i] + 20 + sum(line_heights[i]) + 14 * max(0, len(lines) - 1)
-                        for i, lines in enumerate(body_lines)]
-        card_height = max(card_heights)
-        # A stacked overview sizes each card to its own lines. A route keeps equal steps.
-        stacked = card_heights if narrow and not route else [card_height] * len(card_heights)
-        if narrow:
-            # Derive the stack from the actual font, never a font-size multiplier.
-            title_y = 45
-            subtitle_y = title_y + measured_height(config["title"], 40, "Bold") + 20
-            card_top = subtitle_y + measured_height(config["subtitle"], 33) + 32
-            footer_y = (card_top + len(config["panels"]) * card_height if route else card_top + sum(stacked)) \
-                + 24 * (len(config["panels"]) - 1) + 40
-            footer_lines = wrapped(config["footer"], 33, width - 2 * margin, "SemiBold")
-            footer_height = sum(measured_height(line, 33, "SemiBold") for line in footer_lines) + 14 * (len(footer_lines) - 1)
-            height = max(height, int(footer_y + footer_height + 49))
-            fig.set_size_inches(width / 100, height / 100)
-            ax.set_ylim(height, 0)
-        else:
-            footer_lines = [config["footer"]]
-            title_y, subtitle_y = 50, 140
-            footer_y = max(680, 240 + card_height + 40)
-            height = max(height, int(footer_y + measured_height(config["footer"], 30, "SemiBold") + 49))
-            fig.set_size_inches(width / 100, height / 100)
-            ax.set_ylim(height, 0)
-        label(margin, title_y, config["title"], 40, "Bold")
-        label(margin, subtitle_y, config["subtitle"], 33 if narrow else 30, color=roles["muted"])
-        for index, panel in enumerate(config["panels"]):
-            x = margin if narrow else margin + 578 * index
-            if narrow and not route:
-                y = card_top + sum(stacked[:index]) + 24 * index
+            # Extra padding is real layout room, not a relaxed admission boundary.
+            card_height = max(64 + title_heights[i] + 20 + sum(line_heights[i])
+                              + 14 * max(0, len(lines) - 1)
+                              for i, lines in enumerate(body_lines))
+            if narrow:
+                # Derive the stack from the actual font, never a font-size multiplier.
+                title_y = 45
+                subtitle_y = title_y + measured_height(config["title"], 40, "Bold") + 20
+                card_top = subtitle_y + measured_height(config["subtitle"], 33) + 32
+                footer_y = card_top + len(config["panels"]) * card_height + 24 * (len(config["panels"]) - 1) + 40
+                footer_lines = wrapped(config["footer"], 33, width - 2 * margin, "SemiBold")
+                footer_height = sum(measured_height(line, 33, "SemiBold") for line in footer_lines) + 14 * (len(footer_lines) - 1)
+                height = max(height, int(footer_y + footer_height + 49))
+                fig.set_size_inches(width / 100, height / 100)
+                ax.set_ylim(height, 0)
             else:
+                footer_lines = [config["footer"]]
+                title_y, subtitle_y = 50, 140
+                footer_y = max(680, 240 + card_height + 40)
+                height = max(height, int(footer_y + measured_height(config["footer"], 30, "SemiBold") + 49))
+                fig.set_size_inches(width / 100, height / 100)
+                ax.set_ylim(height, 0)
+            label(margin, title_y, config["title"], 40, "Bold")
+            label(margin, subtitle_y, config["subtitle"], 33 if narrow else 30, color=roles["muted"])
+            for index, panel in enumerate(config["panels"]):
+                x = margin if narrow else margin + 578 * index
                 y = card_top + index * (card_height + 24) if narrow else 240
-            w, h = card_width, stacked[index]
-            ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=18",
-                                       facecolor=roles["panel"], edgecolor=roles["line"], linewidth=2))
-            first_label = len(labels)
-            if route:
-                label(x + 28, y + 32, headings[index], title_size, "SemiBold")
-            else:
-                label(x + 28, y + 32 + title_cap, headings[index], title_size, "SemiBold", va="baseline")
-            line_y = y + 32 + title_heights[index] + 20
-            for line_index, line in enumerate(body_lines[index]):
-                if route:
+                w, h = card_width, card_height
+                ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=18",
+                                           facecolor=roles["panel"], edgecolor=roles["line"], linewidth=2))
+                first_label = len(labels)
+                label(x + 28, y + 32, str(index + 1) + "  " + panel["title"], title_size, "SemiBold")
+                line_y = y + 32 + title_heights[index] + 20
+                for line_index, line in enumerate(body_lines[index]):
                     label(x + 28, line_y, line, body_size)
-                else:
-                    label(x + 28, line_y + body_cap, line, body_size, va="baseline")
-                line_y += line_heights[index][line_index] + 14
-            card_labels.append((labels[first_label:], x, y, w, h))
-            if index < 2 and route:
-                start, end = ((480, y + h + 3), (480, y + h + 21)) if narrow else ((x + w + 12, 420), (x + 566, 420))
-                ax.annotate("", xy=end, xytext=start,
-                            arrowprops={"arrowstyle": "-|>", "color": roles["text"], "lw": 2.5, "mutation_scale": 18})
-        for line in footer_lines:
-            label(margin, footer_y, line, 33 if narrow else 30, "SemiBold", roles["muted"])
-            footer_y += measured_height(line, 33 if narrow else 30, "SemiBold") + 14
+                    line_y += line_heights[index][line_index] + 14
+                card_labels.append((labels[first_label:], x, y, w, h))
+                if index < 2:
+                    start, end = ((480, y + h + 3), (480, y + h + 21)) if narrow else ((x + w + 12, 420), (x + 566, 420))
+                    ax.annotate("", xy=end, xytext=start,
+                                arrowprops={"arrowstyle": "-|>", "color": roles["text"], "lw": 2.5, "mutation_scale": 18})
+            for line in footer_lines:
+                label(margin, footer_y, line, 33 if narrow else 30, "SemiBold", roles["muted"])
+                footer_y += measured_height(line, 33 if narrow else 30, "SemiBold") + 14
+        else:
+            # An overview lists parts with no order. Each count is a figure: the number in
+            # Bold at the size of the title, its unit and its source in Regular below it.
+            # A card stacks its figures at full width, so a source name keeps to one line.
+            body_size, heading_size, value_size = (33, 34, 40) if narrow else (30, 32, 40)
+            gap, figure_gap = 24, 28
+            figure_style = {"value_face": "Bold", "value_weight": FACES["Bold"], "value_points": value_size,
+                            "title_points": 40, "unit_face": "Regular", "source_face": "Regular"}
+            card_width = 864 if narrow else (width - 2 * margin - gap) // 2
+            text_width = card_width - 56
+            def ascent(size, face="Regular"):
+                # Height of the line box above the baseline. Setting each line on a baseline
+                # this far below its slot keeps rows level across cards whatever letters they hold.
+                item = ax.text(0, 0, "Hg", fontsize=size, fontproperties=fonts[face], va="baseline")
+                box = item.get_window_extent(probe_renderer)
+                item.remove()
+                return box.y1 - ax.transData.transform((0, 0))[1]
+            heading_h, heading_up = measured_height("Hg", heading_size, "SemiBold"), ascent(heading_size, "SemiBold")
+            value_h, value_up = measured_height("Hg", value_size, "Bold"), ascent(value_size, "Bold")
+            body_h, body_up = measured_height("Hg", body_size), ascent(body_size)
+            panels = []
+            for panel in config["panels"]:
+                if not panel["figures"]:
+                    raise ValueError("An overview card needs a figure: " + panel["title"])
+                figures = []
+                for item in panel["figures"]:
+                    if measured_size(item["value"], value_size, "Bold")[0] > text_width:
+                        raise ValueError("A figure value cannot fit its card: " + item["value"])
+                    figures.append((item["value"], wrapped(item["unit"], body_size, text_width),
+                                    wrapped(item["source"], body_size, text_width)))
+                panels.append(figures)
+            def figure_height(figure):
+                count = len(figure[1]) + len(figure[2])
+                return value_h + 12 + count * body_h + 14 * (count - 1)
+            card_heights = [32 + heading_h + 24 + sum(figure_height(f) for f in figures)
+                            + figure_gap * (len(figures) - 1) + 32 for figures in panels]
+            card_height = max(card_heights)
+            body_lines = [[line for value, unit, source in figures for line in (value, *unit, *source)]
+                          for figures in panels]
+            if narrow:
+                title_y = 45
+                subtitle_y = title_y + measured_height(config["title"], 40, "Bold") + 20
+                card_top = subtitle_y + measured_height(config["subtitle"], 33) + 32
+                # A stacked card is as tall as its own figures.
+                places = []
+                y = card_top
+                for card_h in card_heights:
+                    places.append((margin, y, card_h))
+                    y += card_h + gap
+            else:
+                title_y, subtitle_y, card_top = 50, 140, 240
+                # Cards sit two to a row, and the cards of a row share its height.
+                places = []
+                y = card_top
+                for row in range(0, len(card_heights), 2):
+                    row_h = max(card_heights[row:row + 2])
+                    for index in range(row, min(row + 2, len(card_heights))):
+                        places.append((margin + (index - row) * (card_width + gap), y, row_h))
+                    y += row_h + gap
+            footer_y = y - gap + 40
+            footer_size = 33 if narrow else 30
+            footer_lines = wrapped(config["footer"], footer_size, width - 2 * margin, "SemiBold")
+            footer_height = sum(measured_height(line, footer_size, "SemiBold") for line in footer_lines) + 14 * (len(footer_lines) - 1)
+            height = int(footer_y + footer_height + 49)
+            fig.set_size_inches(width / 100, height / 100)
+            ax.set_ylim(height, 0)
+            label(margin, title_y, config["title"], 40, "Bold")
+            label(margin, subtitle_y, config["subtitle"], 33 if narrow else 30, color=roles["muted"])
+            for index, (panel, figures) in enumerate(zip(config["panels"], panels)):
+                x, y, h = places[index]
+                w = card_width
+                ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=18",
+                                           facecolor=roles["panel"], edgecolor=roles["line"], linewidth=2))
+                first_label = len(labels)
+                label(x + 28, y + 32 + heading_up, panel["title"], heading_size, "SemiBold", va="baseline")
+                top = y + 32 + heading_h + 24
+                for value, unit, source in figures:
+                    label(x + 28, top + value_up, value, value_size, "Bold", va="baseline")
+                    line_y = top + value_h + 12
+                    for line, color in [(line, roles["text"]) for line in unit] + [(line, roles["muted"]) for line in source]:
+                        label(x + 28, line_y + body_up, line, body_size, color=color, va="baseline")
+                        line_y += body_h + 14
+                    top += figure_height((value, unit, source)) + figure_gap
+                card_labels.append((labels[first_label:], x, y, w, h))
+            for line in footer_lines:
+                label(margin, footer_y, line, footer_size, "SemiBold", roles["muted"])
+                footer_y += measured_height(line, footer_size, "SemiBold") + 14
         canvas = FigureCanvasAgg(fig)
         canvas.draw()
         renderer = canvas.get_renderer()
@@ -211,6 +279,8 @@ def render_figure(directory: Path, config_path: Path, receipt_path: Path) -> Non
                            "height_rule": "actual font bounds, measured-width wrapping and fixed padding/gaps",
                            "minimum_font_points": min(item.get_fontsize() for item in labels),
                            "minimum_font_pixels_at_100dpi": min(item.get_fontsize() for item in labels) * 100 / 72}
+        if figure_style:
+            layouts[layout]["figure_style"] = figure_style
         description = json.dumps({"kind": kind, "panels": config["panels"],
                                   "footer": config["footer"], "application_or_scientific_execution": False}, sort_keys=True)
         for ext in ("png", "svg"):

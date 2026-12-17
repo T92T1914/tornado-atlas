@@ -4,7 +4,7 @@ An interactive museum of historical tornadoes, built around source records, docu
 
 <a href="https://t92t1914.github.io/tornado-atlas/atlas.html"><picture>
   <source media="(min-width: 900px)" srcset="docs/atlas-overview-obscur-wide.png">
-  <img src="docs/atlas-overview-obscur-narrow.png" width="960" alt="Tornado Atlas, a museum of historical tornadoes. United States: 80,318 NOAA records from 1950 to 2025, 79,142 of them with a position on the map. Japan and China: 2,914 cases of the Japan Meteorological Agency from 1961 to 2026, 1,577 of them classified as tornadoes, and 738 cases of a China database from 2003 to 2019. Tornado exhibits: source dossiers on 7 tornadoes from 1955 to 2013. Counts are of source records as of December 2026, and one tornado can have several.">
+  <img src="docs/atlas-overview-obscur-narrow.png" width="960" alt="Tornado Atlas, a museum of historical tornadoes. United States: 80,318 records from 1950 to 2025 in the NOAA Storm Events Database, 79,142 of them with a map position. Japan: 2,914 cases of the Japan Meteorological Agency from 1961 to 2026, 1,577 of them classified as tornadoes. China: 738 cases from 2003 to 2019 in version 2 of the database of Zhang and colleagues. Tornado exhibits: source dossiers on 7 tornadoes from 1955 to 2013. Counts are of source records as of December 2026, and one tornado can have several.">
 </picture></a>
 
 The counts are read from the published catalogue, the Japan and China indexes

@@ -57,11 +57,11 @@ The README opens on a second figure drawn by the same renderer from
 [atlas-overview.json](atlas-overview.json). It states what the Atlas holds, with
 the years each source covers:
 
-1. NOAA records of the United States catalogue, and how many of them have a
-   position on the map.
+1. Records of the NOAA Storm Events Database in the United States catalogue,
+   and how many of them have a position on the map.
 2. Cases of the Japan Meteorological Agency, and how many it classifies as
    tornadoes.
-3. Cases of the China database.
+3. Cases of version 2 of the China database of Zhang and colleagues.
 4. The tornadoes that have an exhibit and a source dossier.
 
 Each count is of source records as published, not of physical tornadoes. One
@@ -74,8 +74,12 @@ the figure config, with the lines the rendering receipt records, and with the
 numbers in the README alt text. A rebuild that changes a count fails the test
 until the figure is drawn again.
 
-The overview lists its three parts side by side, with no arrows and no step
-numbers, because they are not a route. Its cards share one line pitch, so rows
-line up across them, and in the narrow layout each card is as tall as its own
-lines. Its receipt is `atlas-overview-rendering.json`, and `--check` covers both
-figures. The images live under `docs/` because only the README shows them.
+The overview has four cards, with no arrows and no step numbers, because they
+are not a route. Each count is a figure, set in Inter Bold at the size of the
+title, with its unit and its source in Regular below it, as rule 2 of the Obscur
+infographic rules asks. A card stacks its figures at full width. The wide layout
+sets the cards two to a row, and the narrow layout stacks them, each as tall as
+its own figures. Every line sits on a baseline at a shared pitch, so rows line
+up across cards. Its receipt is `atlas-overview-rendering.json`, which records
+the face and size of the figures, and `--check` covers both figures. The images
+live under `docs/` because only the README shows them.

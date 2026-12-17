@@ -29,18 +29,31 @@ class AtlasOverviewTests(unittest.TestCase):
         # Each exhibit title ends with the year of its tornado.
         storms = [int(re.search(r"(\d{4})$", event["title"]).group(1))
                   for event in load("exhibits/events.json")["events"]]
+        noaa, jma_name = "NOAA Storm Events Database", "Japan Meteorological Agency"
         cls.expected = [
-            {"title": "United States", "lines": [
-                f"{us['current_source_records']:,} NOAA records", f"{mapped:,} on the map",
-                f"{years[0]} to {years[-1]}"]},
-            {"title": "Japan and China", "lines": [
-                f"{jma['source_cases']:,} JMA cases", f"{jma['classified_tornado_records']:,} tornadoes",
-                f"{min(jma['occurrence_years'])} to {max(jma['occurrence_years'])}",
-                f"{china['source_cases']:,} China cases",
-                f"{min(china['occurrence_years'])} to {max(china['occurrence_years'])}"]},
-            {"title": "Tornado exhibits", "lines": [
-                f"{len(storms)} tornadoes", f"{min(storms)} to {max(storms)}", "Source dossiers"]},
+            {"title": "United States", "figures": [
+                {"value": f"{us['current_source_records']:,}",
+                 "unit": f"records from {years[0]} to {years[-1]}", "source": noaa},
+                {"value": f"{mapped:,}", "unit": "records with a map position", "source": noaa}]},
+            {"title": "Japan", "figures": [
+                {"value": f"{jma['source_cases']:,}",
+                 "unit": f"cases from {min(jma['occurrence_years'])} to {max(jma['occurrence_years'])}",
+                 "source": jma_name},
+                {"value": f"{jma['classified_tornado_records']:,}", "unit": "cases classified as tornadoes",
+                 "source": jma_name}]},
+            {"title": "China", "figures": [
+                {"value": f"{china['source_cases']:,}",
+                 "unit": f"cases from {min(china['occurrence_years'])} to {max(china['occurrence_years'])}",
+                 "source": "Zhang and colleagues, version 2"}]},
+            {"title": "Tornado exhibits", "figures": [
+                {"value": f"{len(storms)}", "unit": f"tornadoes from {min(storms)} to {max(storms)}",
+                 "source": "Source dossiers in the Atlas"}]},
         ]
+
+    @staticmethod
+    def words(panel):
+        return " ".join(part for item in panel["figures"]
+                        for part in (item["value"], item["unit"], item["source"]))
 
     def test_figure_counts_match_the_published_data(self):
         self.assertEqual(self.config["panels"], self.expected)
@@ -50,7 +63,21 @@ class AtlasOverviewTests(unittest.TestCase):
         for layout in ("wide", "narrow"):
             rendered = receipt["layouts"][layout]["rendered_body_lines"]
             self.assertEqual([" ".join(lines) for lines in rendered],
-                             [" ".join(panel["lines"]) for panel in self.expected])
+                             [self.words(panel) for panel in self.expected])
+
+    def test_each_count_is_a_bold_figure_at_title_size(self):
+        # Rule 2 of the infographic rules: a number in Bold 700 at title size, with its
+        # unit and its source in Regular below it.
+        for panel in self.config["panels"]:
+            for item in panel["figures"]:
+                self.assertRegex(item["value"], r"^\d[\d,]*$")
+                self.assertNotRegex(item["unit"] + item["source"], r"^\d[\d,]*$")
+        receipt = load("docs/atlas-overview-rendering.json")
+        for layout in ("wide", "narrow"):
+            style = receipt["layouts"][layout]["figure_style"]
+            self.assertEqual((style["value_face"], style["value_weight"]), ("Bold", 700))
+            self.assertEqual(style["value_points"], style["title_points"])
+            self.assertEqual((style["unit_face"], style["source_face"]), ("Regular", "Regular"))
 
     def test_figure_is_an_overview_without_a_route(self):
         self.assertIs(self.config["arrows"], False)
@@ -68,7 +95,7 @@ class AtlasOverviewTests(unittest.TestCase):
         alt = re.search(r'<img src="docs/atlas-overview-obscur-narrow\.png"[^>]* alt="([^"]+)"', readme).group(1)
         numbers = set(re.findall(r"(?<![\d,])\d[\d,]*(?![\d,])", alt.replace(", ", " ")))
         for panel in self.expected:
-            for number in re.findall(r"\d[\d,]*", " ".join(panel["lines"])):
+            for number in re.findall(r"\d[\d,]*", self.words(panel)):
                 self.assertIn(number, numbers)
 
 
