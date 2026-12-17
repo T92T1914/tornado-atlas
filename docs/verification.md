@@ -409,3 +409,25 @@ unresolved, with no 404 or 410 responses. The report retains redirects and
 dates for each link. No claim that every reachable page supports every assertion is
 made. Detailed source use and the unreviewed leads to original footage are recorded
 in [the documentary evidence note](../research/documentary-evidence-2026-09-20.md).
+
+## Length and endpoint notes in the catalogue
+
+On December 4, 2026 the importer began noting two kinds of disagreement between
+a record's reported length and its reported endpoints. A straight line between
+two points can never be longer than the path that joins them, so a record whose
+endpoints lie more than 1.5 times its reported length plus one mile apart gets
+the note "endpoints farther apart than reported length". The ratio and the extra
+mile leave room for the coarse coordinate rounding of older records. A record
+that reports a length of 0 while its endpoints lie more than a mile apart gets
+"reported length zero with endpoints over a mile apart". Distances are great
+circle distances on a sphere of radius 3,958.8 miles. Neither source value is
+corrected or hidden, and the record card shows the note beside the parser notes
+it already showed.
+
+The catalogue was rebuilt from the same 76 NOAA revisions the published index
+cites, read from the retained raw files by their SHA-256 hashes. A rebuild with
+the earlier code first reproduced the published catalogue byte for byte. Of the
+80,318 records, 890 carry the first note and 272 the second, the same counts a
+separate read only scan of the earlier publication found. `tools/check_catalogue.py`
+now recomputes both notes for every record, fails when a detail file's length
+notes disagree with the length and endpoints it records, and prints both counts.
