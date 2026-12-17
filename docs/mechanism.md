@@ -79,7 +79,8 @@ are not a route. Each count is a figure, set in Inter Bold at the size of the
 title, with its unit and its source in Regular below it, as rule 2 of the Obscur
 infographic rules asks. A card stacks its figures at full width. The wide layout
 sets the cards two to a row, and the narrow layout stacks them, each as tall as
-its own figures. Every line sits on a baseline at a shared pitch, so rows line
-up across cards. Its receipt is `atlas-overview-rendering.json`, which records
-the face and size of the figures, and `--check` covers both figures. The images
+its own figures. Every line sits on a baseline at a shared pitch, so two cards
+whose figures wrap to the same number of lines keep their rows level. Its receipt is `atlas-overview-rendering.json`, which records
+the face and size of the title and the figures as drawn, and `--check` covers
+both renderings. The images
 live under `docs/` because only the README shows them.

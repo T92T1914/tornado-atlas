@@ -176,11 +176,9 @@ def render_figure(directory: Path, config_path: Path, receipt_path: Path) -> Non
         else:
             # An overview lists parts with no order. Each count is a figure: the number in
             # Bold at the size of the title, its unit and its source in Regular below it.
-            # A card stacks its figures at full width, so a source name keeps to one line.
+            # A card stacks its figures at full width, which leaves room for a source name on one line.
             body_size, heading_size, value_size = (33, 34, 40) if narrow else (30, 32, 40)
             gap, figure_gap = 24, 28
-            figure_style = {"value_face": "Bold", "value_weight": FACES["Bold"], "value_points": value_size,
-                            "title_points": 40, "unit_face": "Regular", "source_face": "Regular"}
             card_width = 864 if narrow else (width - 2 * margin - gap) // 2
             text_width = card_width - 56
             def ascent(size, face="Regular"):
@@ -240,7 +238,9 @@ def render_figure(directory: Path, config_path: Path, receipt_path: Path) -> Non
             fig.set_size_inches(width / 100, height / 100)
             ax.set_ylim(height, 0)
             label(margin, title_y, config["title"], 40, "Bold")
+            title_item = labels[-1]
             label(margin, subtitle_y, config["subtitle"], 33 if narrow else 30, color=roles["muted"])
+            value_items, note_items = [], []
             for index, (panel, figures) in enumerate(zip(config["panels"], panels)):
                 x, y, h = places[index]
                 w = card_width
@@ -251,15 +251,24 @@ def render_figure(directory: Path, config_path: Path, receipt_path: Path) -> Non
                 top = y + 32 + heading_h + 24
                 for value, unit, source in figures:
                     label(x + 28, top + value_up, value, value_size, "Bold", va="baseline")
+                    value_items.append(labels[-1])
                     line_y = top + value_h + 12
                     for line, color in [(line, roles["text"]) for line in unit] + [(line, roles["muted"]) for line in source]:
                         label(x + 28, line_y + body_up, line, body_size, color=color, va="baseline")
+                        note_items.append(labels[-1])
                         line_y += body_h + 14
                     top += figure_height((value, unit, source)) + figure_gap
                 card_labels.append((labels[first_label:], x, y, w, h))
             for line in footer_lines:
                 label(margin, footer_y, line, footer_size, "SemiBold", roles["muted"])
                 footer_y += measured_height(line, footer_size, "SemiBold") + 14
+            # The receipt records the style as drawn, read back from the labels themselves.
+            files = {record["filename"]: face for face, record in font_records.items()}
+            def drawn(items):
+                return sorted({(files[Path(item.get_fontproperties().get_file()).name], item.get_fontsize())
+                               for item in items})
+            figure_style = {"title": drawn([title_item]), "values": drawn(value_items),
+                            "units_and_sources": drawn(note_items)}
         canvas = FigureCanvasAgg(fig)
         canvas.draw()
         renderer = canvas.get_renderer()

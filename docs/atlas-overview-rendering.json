@@ -15,9 +15,9 @@
   },
   "inputs_sha256_lf": {
     "docs/atlas-overview.json": "0b08885502776e12c99a6aedf774954160a72ee859451b55574927b31af28b99",
-    "docs/mechanism.md": "586bff855e12ace0724e4af2b5556118e2b8754d3add0f3da35e1bd3bc9ea1af",
+    "docs/mechanism.md": "39a79d2ff03696072e20e3404eb6ae55fe45c7be935d1f06a83b7c847503eea5",
     "docs/obscur-tokens.json": "ed5d464e5b4ff40b532c3a38f0474c7cab5a1c5cb1b97ba85eca3cad51de4f6a",
-    "tools/render_mechanism.py": "5b136cdd16e2fabefbe227ff8909e9748933136dac9da785c9b573e65a59edfc"
+    "tools/render_mechanism.py": "6e174e91042bb73540c6c079da2b27021bc9bc8ea6a0f4e7c14c8ca11e3f87eb"
   },
   "fonts": {
     "Regular": {
@@ -82,12 +82,24 @@
       "minimum_font_points": 30.0,
       "minimum_font_pixels_at_100dpi": 41.666666666666664,
       "figure_style": {
-        "value_face": "Bold",
-        "value_weight": 700,
-        "value_points": 40,
-        "title_points": 40,
-        "unit_face": "Regular",
-        "source_face": "Regular"
+        "title": [
+          [
+            "Bold",
+            40.0
+          ]
+        ],
+        "values": [
+          [
+            "Bold",
+            40.0
+          ]
+        ],
+        "units_and_sources": [
+          [
+            "Regular",
+            30.0
+          ]
+        ]
       }
     },
     "narrow": {
@@ -132,12 +144,24 @@
       "minimum_font_points": 33.0,
       "minimum_font_pixels_at_100dpi": 45.833333333333336,
       "figure_style": {
-        "value_face": "Bold",
-        "value_weight": 700,
-        "value_points": 40,
-        "title_points": 40,
-        "unit_face": "Regular",
-        "source_face": "Regular"
+        "title": [
+          [
+            "Bold",
+            40.0
+          ]
+        ],
+        "values": [
+          [
+            "Bold",
+            40.0
+          ]
+        ],
+        "units_and_sources": [
+          [
+            "Regular",
+            33.0
+          ]
+        ]
       }
     }
   },

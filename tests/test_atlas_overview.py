@@ -67,17 +67,19 @@ class AtlasOverviewTests(unittest.TestCase):
 
     def test_each_count_is_a_bold_figure_at_title_size(self):
         # Rule 2 of the infographic rules: a number in Bold 700 at title size, with its
-        # unit and its source in Regular below it.
+        # unit and its source in Regular below it. The receipt reads the style back
+        # from the drawn labels.
+        receipt = load("docs/atlas-overview-rendering.json")
+        self.assertEqual(receipt["fonts"]["Bold"]["weight"], 700)
+        for layout in ("wide", "narrow"):
+            style = receipt["layouts"][layout]["figure_style"]
+            (title_face, title_points), = style["title"]
+            self.assertEqual(style["values"], [["Bold", title_points]])
+            self.assertEqual([face for face, points in style["units_and_sources"]], ["Regular"])
         for panel in self.config["panels"]:
             for item in panel["figures"]:
                 self.assertRegex(item["value"], r"^\d[\d,]*$")
-                self.assertNotRegex(item["unit"] + item["source"], r"^\d[\d,]*$")
-        receipt = load("docs/atlas-overview-rendering.json")
-        for layout in ("wide", "narrow"):
-            style = receipt["layouts"][layout]["figure_style"]
-            self.assertEqual((style["value_face"], style["value_weight"]), ("Bold", 700))
-            self.assertEqual(style["value_points"], style["title_points"])
-            self.assertEqual((style["unit_face"], style["source_face"]), ("Regular", "Regular"))
+                self.assertNotIn(item["value"], item["unit"] + " " + item["source"])
 
     def test_figure_is_an_overview_without_a_route(self):
         self.assertIs(self.config["arrows"], False)
