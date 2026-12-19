@@ -1,5 +1,6 @@
 {
   "name": "tornado-atlas-verification",
+  "version": "0.1.0",
   "private": true,
   "scripts": {
     "test:browser": "node --test --test-concurrency=1 tests/browser/*.test.mjs"
