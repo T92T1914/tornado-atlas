@@ -1,13 +1,15 @@
-"""The two entry pages say what the Atlas is before any control, and every header links the project."""
+"""The two entry pages say what the Atlas is before any control, every header links the project and every page links the Atlas icon."""
 import re
 from pathlib import Path
 import unittest
+from xml.etree import ElementTree
 
 from atlas.museum_navigation import PROJECT_LINKS, ROUTES
 
 ROOT = Path(__file__).resolve().parents[1]
 ENTRIES = ('index', 'atlas')
 TITLE = '<title>Tornado Atlas | Trinidy Farris</title>'
+ICON = '<link rel="icon" href="favicon.svg" type="image/svg+xml">'
 
 
 def header(route):
@@ -50,6 +52,33 @@ class SiteEntryTest(unittest.TestCase):
                 after = after[after.index('</nav>') + len('</nav>'):]
                 for control in ('<a ', '<select', '<button', '<input', '<details'):
                     self.assertNotIn(control, after)
+
+    def test_every_museum_page_links_the_atlas_icon_once_in_its_head(self):
+        # Without an icon link a browser asks for /favicon.ico at the root of the host,
+        # which the published site does not have, so every page names the Atlas icon.
+        for route in ROUTES:
+            with self.subTest(route=route):
+                page = (ROOT / 'web' / (route + '.html')).read_text(encoding='utf-8')
+                self.assertEqual(page.count(ICON), 1)
+                self.assertLess(page.index(ICON), page.index('</head>'))
+                self.assertEqual(page.count('rel="icon"'), 1)
+
+    def test_atlas_icon_is_drawn_in_obscur_tokens(self):
+        icon = (ROOT / 'web/favicon.svg').read_text(encoding='utf-8')
+        root = ElementTree.fromstring(icon)
+        self.assertEqual(root.tag, '{http://www.w3.org/2000/svg}svg')
+        self.assertEqual(root.get('viewBox'), '0 0 64 64')
+        self.assertEqual(root.findtext('{http://www.w3.org/2000/svg}title'), 'Tornado Atlas')
+        # Obscur has no hue: canvas black, text white and the divider gray.
+        self.assertEqual(set(re.findall(r'#[0-9a-fA-F]{3,8}\b', icon)), {'#000000', '#ffffff', '#505050'})
+        paints = {node.get(name) for node in root.iter() for name in ('fill', 'stroke', 'color') if node.get(name)}
+        self.assertEqual(paints, {'#000000', '#ffffff', '#505050', 'none'})
+        self.assertNotIn('style', icon)
+        # A dark field with a light mark reads against both light and dark browser chrome.
+        field = root.find('{http://www.w3.org/2000/svg}rect')
+        self.assertEqual((field.get('fill'), field.get('stroke')), ('#000000', '#505050'))
+        self.assertNotIn('<script', icon)
+        self.assertNotIn('href', icon)
 
     def test_status_notice_follows_the_storm_name_and_quiets_when_ready(self):
         page = (ROOT / 'web/index.html').read_text(encoding='utf-8')
