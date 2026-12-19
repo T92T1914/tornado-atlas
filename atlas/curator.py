@@ -24,7 +24,7 @@ from .publication import write_bytes
 MAX_BODY = 2_000_000
 MAX_DRAFT = 250_000
 ID = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*\Z')
-ASSETS = {'curator.html', 'curator.mjs', 'curator.css', 'style.css', 'appearance.css', 'appearance.js', 'museum.css'}
+ASSETS = {'curator.html', 'curator.mjs', 'curator.css', 'style.css', 'appearance.css', 'appearance.js', 'museum.css', 'favicon.svg'}
 
 
 class Conflict(ValueError):
@@ -538,7 +538,7 @@ def server(app, port=0):
                     name = 'curator.html' if parsed.path == '/' else parsed.path[1:]
                     if write or name not in ASSETS:
                         return self.send(404, {'error': 'Not found'})
-                    kind = {'.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript'}[Path(name).suffix]
+                    kind = {'.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.svg': 'image/svg+xml'}[Path(name).suffix]
                     return self.send(200, (app.root / 'web' / name).read_bytes(), kind + '; charset=utf-8')
                 if not secrets.compare_digest(self.headers.get('X-Curator-Token', ''), app.token):
                     return self.send(403, {'error': 'Open the local session URL printed by the curator command'})

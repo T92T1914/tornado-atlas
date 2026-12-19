@@ -109,7 +109,10 @@ async function observeAllocations(page){
  });
  return async()=>{
   assert.deepEqual(await page.evaluate(()=>window.__greensburgAllocation),{objectURLs:0,images:0});
-  assert.deepEqual(requests.filter(r=>['image','media'].includes(r.kind)||r.url.startsWith('blob:')||new URL(r.url).origin!==new URL(base).origin),[],'No image, media, Blob or original-provider request for source-only evidence');
+  // Firefox fetches the page icon named in the head as an image. It is the site's own icon and
+  // not evidence, so only that one file is left out. Every other image still fails here.
+  const evidence=requests.filter(r=>!(r.kind==='image'&&r.url===base+'/favicon.svg'));
+  assert.deepEqual(evidence.filter(r=>['image','media'].includes(r.kind)||r.url.startsWith('blob:')||new URL(r.url).origin!==new URL(base).origin),[],'No image, media, Blob or original-provider request for source-only evidence');
   assert.equal(requests.filter(r=>r.url===base+'/archive/index.json').length,1);
   assert.equal(requests.filter(r=>r.url===base+'/archive/greensburg-2007-'+GREEN.revision.slice(0,20)+'.json').length,1);
  };

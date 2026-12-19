@@ -347,7 +347,7 @@ def render_page(rows, root=ROOT):
     from .museum_navigation import navigation
     esc = html.escape
     output = ['<!doctype html><html lang="en" data-appearance="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
-              '<title>Tornado Atlas | Evidence coverage</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="appearance.css"><link rel="stylesheet" href="coverage.css"><script src="appearance.js"></script><script type="module" src="coverage-view.mjs"></script><link rel="stylesheet" href="museum.css"></head>',
+              '<title>Tornado Atlas | Evidence coverage</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="appearance.css"><link rel="stylesheet" href="coverage.css"><script src="appearance.js"></script><script type="module" src="coverage-view.mjs"></script><link rel="stylesheet" href="museum.css"></head>',
               '<body><a class="skip" href="#coverage-content">Skip to coverage</a><header><a class="brand" href="atlas.html">TORNADO ATLAS</a>',
               '<div class="reading-appearance"><label for="reading-appearance">Appearance</label><select id="reading-appearance" disabled><option value="dark" selected>Obscur</option><option value="light">Clair</option><option value="system">Auto</option></select><small id="reading-appearance-help">Changing appearance requires JavaScript.</small></div>',
               '<!-- museum-navigation -->'+navigation(root, 'coverage')+'<!-- /museum-navigation --></header>',

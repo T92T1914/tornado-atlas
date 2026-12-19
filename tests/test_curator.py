@@ -379,6 +379,8 @@ class CuratorTests(unittest.TestCase):
         status, raw = request('GET', '/museum.css')
         self.assertEqual(status, 200)
         self.assertEqual(raw, (ROOT / 'web/museum.css').read_bytes())
+        # The curator page links the museum icon, so the local server serves that one file too.
+        self.assertEqual(request('GET', '/favicon.svg'), (200, (ROOT / 'web/favicon.svg').read_bytes()))
         self.assertEqual(request('GET', '/api/session')[0], 200)
         status, raw = request('POST', '/api/new', {'id': 'event-copy', 'kind': 'event', 'target': self.base['id']})
         self.assertEqual(status, 201)
