@@ -79,12 +79,32 @@ test('Every museum header fits a phone with the project links',async t=>{
   }
 });
 
+// A fetch still running when page.goto leaves a page is cut off, and WebKit reports
+// the cut as an uncaught page error ("... due to access control checks."). The atlas
+// map asks for land.json after its scripts start, so a test that walks several pages
+// with scripts waits here until no fetch or XHR has run for a quiet interval.
+function fetchQuiet(page,{quiet=300,limit=8000}={}){
+  const kinds=new Set(['fetch','xhr']),pending=new Set();let last=Date.now();
+  page.on('request',request=>{if(kinds.has(request.resourceType())){pending.add(request);last=Date.now();}});
+  const done=request=>{if(pending.delete(request))last=Date.now();};
+  page.on('requestfinished',done);page.on('requestfailed',done);
+  return async route=>{
+    // The interval also starts at the call, so a fetch that starts just after load still counts.
+    const started=Date.now();last=Math.max(last,started);
+    while(pending.size||Date.now()-last<quiet){
+      assert.ok(Date.now()-started<limit,route+' still has fetches running: '+[...pending].map(request=>new URL(request.url()).pathname).join(', '));
+      await new Promise(resolve=>setTimeout(resolve,50));
+    }
+  };
+}
+
 // Linux runners draw wider fallback fonts than Windows, so a header that fits here
 // can overflow there. A wide font at doubled text stands in for them.
 test('Museum headers fit 320 CSS pixels at doubled text in a wide font',async t=>{
-  const page=await fixture(t,{viewport:{width:320,height:900}});
+  const page=await fixture(t,{viewport:{width:320,height:900}}),settled=fetchQuiet(page);
   for(const route of ['index','atlas','joplin','dossier','coverage','curator','china']){
     await page.goto(base+'/'+route+'.html');
+    await settled(route);
     await page.addStyleTag({content:'*{font-family:Verdana,"DejaVu Sans",sans-serif!important}'});
     const width=await page.evaluate(()=>{
       const nodes=[document.body,...document.body.querySelectorAll('*')];
@@ -93,5 +113,9 @@ test('Museum headers fit 320 CSS pixels at doubled text in a wide font',async t=
       return document.documentElement.scrollWidth;
     });
     assert.ok(width<=321,route+' is '+width+' CSS pixels wide');
+    // The atlas page unpacks and indexes the whole catalogue before it asks for land.json,
+    // and a slow runner can pass the quiet interval inside that work. The page has run it
+    // by the time evaluate returns, so a second wait catches the fetch before page.goto.
+    await settled(route);
   }
 });
