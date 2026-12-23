@@ -132,7 +132,7 @@ new IntersectionObserver(entries => {
   inView=entries[0].isIntersecting && entries[0].intersectionRatio>=.4;
   if(!inView){const wasRunning=running;stop('Paused while most of the scene is out of view');if(wasRunning)lab?.changed();}else requestFrame();
 }, {threshold:[0,.4]}).observe(canvas);
-canvas.addEventListener('webglcontextlost',event => {event.preventDefault();fail('Graphics context lost; waiting for recovery');});
+canvas.addEventListener('webglcontextlost',event => {event.preventDefault();fail('Graphics context lost, waiting for recovery');});
 canvas.addEventListener('webglcontextrestored',initialize);
 function sequenceReadout() {
   canvas.dataset.lightingStyle=formationSelected()?lightingStyle:'legacy';

@@ -82,7 +82,7 @@ async function showSources(index){
     const source=row.source,card=element('article',undefined,'archive-card');
     card.append(element('p',row.event_title,'eyebrow'),element('h2',source.title),element('p','Locator: '+source.locator),
       element('p','Inspection scope: '+source.access),element('p','Source revision: '+source.revision),element('p','Rights: '+source.rights),
-      element('p',`${row.observations} linked observations; ${row.media} linked media records.`),
+      element('p',`${row.observations} linked observations and ${row.media} linked media records.`),
       link('Open source and its evidence',route({event:row.event_id,source:source.id,revision:row.dossier_sha256})+'#source-'+source.id),
       document.createTextNode(' '),link('Read original source',source.url));
     grid.append(card);
@@ -184,7 +184,7 @@ async function showRecord(index,id){
   const related=index.events.filter(e=>e.records.includes(id));host.append(element('h2','Reviewed event association'));
   for(const e of related)host.append(link(e.title,route({event:e.id})));
   if(!related.length)host.append(element('p','No reviewed canonical event association is published. Further media and historical research have not been completed for this record. No reconstruction is claimed.'));
-  host.append(element('h2','Original source narrative'),...String(r.narrative||'No narrative was reported.').split('||').map(text=>element('p',text,'source-narrative')),element('h2','Source and measurements'),link('Open the original NOAA source file',r.provenance.source_url),element('p',`Source ID ${r.source_record_id}; episode ${r.source_episode_id}; CSV logical record ${r.provenance.csv_record}; revision ${r.provenance.snapshot_id}.`),element('p','Reported endpoints do not establish a surveyed path, camera location or visible funnel width. Original units and source clock convention are retained.'));
+  host.append(element('h2','Original source narrative'),...String(r.narrative||'No narrative was reported.').split('||').map(text=>element('p',text,'source-narrative')),element('h2','Source and measurements'),link('Open the original NOAA source file',r.provenance.source_url),element('p',`Source ID ${r.source_record_id}, episode ${r.source_episode_id}, CSV logical record ${r.provenance.csv_record}, revision ${r.provenance.snapshot_id}.`),element('p','Reported endpoints do not establish a surveyed path, camera location or visible funnel width. Original units and source clock convention are retained.'));
   for(const [label,value] of [['Source times',r.time],['Geometry and location review',{...r.spatial,review:r.location_review||null}],['Rating and original units',{rating:r.rating,dimensions:r.dimensions}],['Reported impacts',r.impacts],['Continuation and parser limits',{continuation:r.continuation,quality_notes:r.quality_notes}],['Source provenance',r.provenance]])host.append(detail(label,value));
   const button=element('button','Download source record metadata');
   // Create only a local export of the selected public record. Revoke it after navigation.

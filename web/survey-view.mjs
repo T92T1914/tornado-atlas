@@ -65,7 +65,7 @@ export function mountSurvey(survey, geometry, media, openPhoto, places = [], pag
   order.value=route?initial.order:'records';order.disabled=!route;
   orderLabel.append(order);
   options.append(orderLabel);
-  if(route) host.append(el('p',`The stored NWS center line is approximately ${route.lengthKm.toFixed(1)} km long. Path order places each survey feature beside its nearest line segment. It follows the stored vertices, including loops; it does not establish when damage occurred.`,'fineprint'));
+  if(route) host.append(el('p',`The stored NWS center line is approximately ${route.lengthKm.toFixed(1)} km long. Path order places each survey feature beside its nearest line segment. It follows the stored vertices, including loops. It does not establish when damage occurred.`,'fineprint'));
   const workspace=el('div',null,'survey-workspace'), mapPanel=el('div',null,'survey-map-panel'), inspector=el('div',null,'survey-inspector');
   workspace.append(mapPanel,inspector);host.append(workspace);
 
@@ -222,7 +222,7 @@ export function mountSurvey(survey, geometry, media, openPhoto, places = [], pag
       detail.append(surveyPhotos(point,media,openPhoto));
     } else detail.append(el('p','No original photograph is linked in the preserved attachment response for this record.','survey-photo-empty'));
     detail.append(el('p','Recorded assessment','eyebrow'),el('p',point.degree),
-      el('p',`${point.coordinates[1].toFixed(5)}°N, ${Math.abs(point.coordinates[0]).toFixed(5)}°W. Surveyed feature location; camera position and positional accuracy are not established here.`,'fineprint'));
+      el('p',`${point.coordinates[1].toFixed(5)}°N, ${Math.abs(point.coordinates[0]).toFixed(5)}°W. Surveyed feature location. Camera position and positional accuracy are not established here.`,'fineprint'));
     if(route) {
       const position=route.positions.get(point.id);
       const comparison=el('p',`Nearest mapped segment: its calculated nearest point is approximately ${position.coordinates[1].toFixed(3)}°N, ${Math.abs(position.coordinates[0]).toFixed(3)}°W, ${position.alongKm.toFixed(1)} km along the stored line and ${position.offsetKm.toFixed(1)} km from this surveyed feature. This local planar calculation is a browsing aid, not an impact time, instantaneous width or wind measurement.`,'fineprint');
@@ -279,9 +279,9 @@ export function mountSurvey(survey, geometry, media, openPhoto, places = [], pag
   const methodology=el('details'), summary=el('summary','Source, coverage and interpretation');
   const queryLink=el('a','Inspect the bounded NWS query ↗');queryLink.href=survey.source.query_url;queryLink.target='_blank';queryLink.rel='noopener';
   methodology.append(summary,el('p',survey.time_note),el('p',survey.note),el('p',survey.status_note),
-    el('p',`${survey.queried_count} regional records retrieved; ${survey.included_count} fall inside or on the outline and ${survey.outside_count} are outside. Counts are survey records, not unique buildings or casualties.`),
+    el('p',`${survey.queried_count} regional records retrieved. ${survey.included_count} fall inside or on the outline and ${survey.outside_count} are outside. Counts are survey records, not unique buildings or casualties.`),
     el('p','EF labels are individual assessments. TSTM/Wind is the source’s thunderstorm-wind classification. N/A and UNKNOWN have no EF rating. None is converted into a tornado wind speed.'),
-    el('p',`Snapshot: ${survey.source.retrieved_at.slice(0,10)}. Coordinates preserved; local map projection is approximate. The recorded storm-date field is used to retrieve the regional survey, not to animate failures.`),queryLink,
+    el('p',`Snapshot: ${survey.source.retrieved_at.slice(0,10)}. Coordinates preserved. The local map projection is approximate. The recorded storm-date field is used to retrieve the regional survey, not to animate failures.`),queryLink,
     el('p',media.source.association),el('p',media.source.rights));
   if(route) {
     const pathSource=el('a','Inspect the original NWS center line and outline');pathSource.href=route.source.source_url;pathSource.target='_blank';pathSource.rel='noopener';

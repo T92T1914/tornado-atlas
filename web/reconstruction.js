@@ -525,7 +525,7 @@ async function start(){
       sourceLink.textContent='Inspect this full image, source and item permission';sourceLink.className='source-record-link';
       const story=document.createElement('a');story.href='index.html#documentary-'+sample.id;story.textContent='Return to this image in the El Reno story';
       section.append(movie,document.createTextNode(' · '),sourceLink,document.createTextNode(' · '),story);host.append(section);
-      field('Full documentary JPEG identity',image.original_url+'; '+image.width+' × '+image.height+'; '+image.bytes+' bytes; SHA256 '+image.sha256);
+      field('Full documentary JPEG identity',image.original_url+', '+image.width+' × '+image.height+', '+image.bytes+' bytes, SHA256 '+image.sha256);
       field('Full copy permission',image.rights_basis);
     }
     if(sample.source_comparison){
@@ -896,7 +896,7 @@ async function start(){
     el('replay-time').setAttribute('aria-valuetext',time);
     el('replay-basis').textContent=current.published?
       (separateAppearance()?'Published source minute position. The geographic scene shows only the center marker.':estimateShown()?`Published source minute position. ${ESTIMATE_BASIS}`:'Published source minute position. The funnel is an illustration, not a reconstruction.'):
-      `Position interpolated between ${positions[current.before].properties.display_time} and ${positions[current.after].properties.display_time}. ${separateAppearance()?'Only the center marker is shown; no photographic appearance is assigned by the path.':estimateShown()?`Funnel appearance is not registered. ${ESTIMATE_BASIS}`:'Funnel appearance is not registered.'}`;
+      `Position interpolated between ${positions[current.before].properties.display_time} and ${positions[current.after].properties.display_time}. ${separateAppearance()?'Only the center marker is shown. No photographic appearance is assigned by the path.':estimateShown()?`Funnel appearance is not registered. ${ESTIMATE_BASIS}`:'Funnel appearance is not registered.'}`;
     const media=data.timeline_media;
     const reader=el('replay-radar-reader');
     reader.hidden=media.event!=='el-reno-2013';

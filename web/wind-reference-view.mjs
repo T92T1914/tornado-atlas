@@ -55,7 +55,7 @@ export function attachContinuousReference(document){
       get('wind-reference-status').dataset.state=missed?'missed-exceedance':'available';
       get('wind-reference-status').textContent=missed?
         'The continuous assumed field exceeds capacity, but none of the 481 samples does. The sampled component state misses this brief exceedance. Its graph and table remain unchanged.':
-        reference.capacityExceeded?'The continuous assumed field exceeds capacity. The sampled component follows only its sampled loads; its first failing sample is not an exact crossing time.':
+        reference.capacityExceeded?'The continuous assumed field exceeds capacity. The sampled component follows only its sampled loads. Its first failing sample is not an exact crossing time.':
         'The continuous assumed field does not strictly exceed capacity in this finite window. Equality does not count as an exceedance. These results describe this idealization, not a real component.';
       try{
         const key=JSON.stringify([field.peak,field.radius,field.background,field.travel,field.offset,field.area,field.coefficient,field.density??1.225,threshold,capacity]);

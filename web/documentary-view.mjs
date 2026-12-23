@@ -22,7 +22,7 @@ export function mountDocumentary(data,media,cameras,svg,project,start,end,seek,f
     if(latest) warning.append(el('p',localStamp(latest.issued)),el('strong',latest.title),el('p',latest.summary),link('Read the original bulletin',latest.source));
     else warning.append(el('p','No reviewed bulletin issued by this time.'));
     radar.replaceChildren(el('h4','Radar available'));
-    radar.append(el('p',r?localStamp(r.frame.utc):'No frame within the preceding four minutes.'),el('p','Regional reflectivity. Available frames remain discrete; intermediate images are not generated.','fineprint'));
+    radar.append(el('p',r?localStamp(r.frame.utc):'No frame within the preceding four minutes.'),el('p','Regional reflectivity. Available frames remain discrete, and intermediate images are not generated.','fineprint'));
     camera.replaceChildren(el('h4','Camera evidence'));
     if(recorded&&source){
       camera.append(el('p',`${source.creator} · ${localStamp(recorded.utc)}`),el('p','Checked video clock. Camera position and bearing are not registered.','fineprint'));

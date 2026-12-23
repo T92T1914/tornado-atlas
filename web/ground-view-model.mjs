@@ -36,7 +36,7 @@ export function funnelSimulationAt(seconds,id){
   const u=(seconds-GROUND_DEMO.start)/(GROUND_DEMO.end-GROUND_DEMO.start),smooth=u*u*(3-2*u);
   return {...original,shape:{base:.42+.23*smooth,flare:.70-.12*smooth,bend:.10},
     reference:null,motionModel:'kinematic-v1',
-    reason:'Procedural condensation, rising helical detail, low circulating dust and a separately moving cloud base. Authored scene units and motion; no historical El Reno appearance or physical wind is registered.'};
+    reason:'Procedural condensation, rising helical detail, low circulating dust and a separately moving cloud base. Authored scene units and motion. No historical El Reno appearance or physical wind is registered.'};
 }
 
 export function formationSimulationAt(seconds,id){

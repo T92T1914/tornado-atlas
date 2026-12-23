@@ -64,6 +64,6 @@ export async function mountTuscaloosaDamageMap(section, {onSelect, onGroup, onSt
     drag.textContent = dragging ? 'Disable map dragging' : 'Enable map dragging';
     drag.setAttribute('aria-pressed', String(dragging));
   });
-  onStatus('NWS estimated footprint and individual survey accounts. Local geography is reference context; no impact clock or wind field.');
+  onStatus('NWS estimated footprint and individual survey accounts. Local geography is reference context, with no impact clock or wind field.');
   return {data, records, map};
 }

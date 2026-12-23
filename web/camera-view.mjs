@@ -17,7 +17,7 @@ export function mountCamera(manifest, svg, project, start, end, seek) {
     option.textContent = `${localStamp(sample.utc)} · ${sample.azimuth}°`; menu.append(option);
   }
   el('camera-method').textContent = manifest.method + ' ' + manifest.limits;
-  el('camera-count').textContent = `${samples.length} recorded samples within this timeline; ${manifest.samples.length} preserved in the source excerpt.`;
+  el('camera-count').textContent = `${samples.length} recorded samples fall within this timeline, out of ${manifest.samples.length} preserved in the source excerpt.`;
   el('camera-source').href = manifest.source;
   menu.addEventListener('change', () => {if (menu.value) seek((Date.parse(menu.value)-start)/1000);});
   let lastUtc = null, lastKey = null;

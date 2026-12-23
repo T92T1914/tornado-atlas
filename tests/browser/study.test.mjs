@@ -110,7 +110,7 @@ for(const scenario of [
   await page.waitForFunction(()=>document.querySelector('#motion').textContent==='Pause motion');
   await page.evaluate(()=>window.studyContextTest.extension.loseContext());
   await page.locator('#scene-failure:visible').waitFor();
-  const message='Graphics context lost; waiting for recovery';
+  const message='Graphics context lost, waiting for recovery';
   await page.locator('#sequence-time').fill('0.6');
   await assertUnavailable(page,message);
   await page.evaluate(()=>window.studyContextTest.extension.restoreContext());
