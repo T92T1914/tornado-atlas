@@ -10,7 +10,7 @@ export function mountTimelineMedia(manifest, photos, openPhoto) {
     function updateAge() {
       if (!ageLabel || !match) return;
       const age=Math.floor(match.ageSeconds);
-      const text=`${Math.floor(age/60)} min ${age%60} sec before the selected time. Latest curated preceding frame; the image does not update every second.`;
+      const text=`${Math.floor(age/60)} min ${age%60} sec before the selected time. Latest curated preceding frame. The image does not update every second.`;
       if (ageLabel.textContent !== text) ageLabel.textContent=text;
     }
     if (key === renderedKey) {updateAge();return;}

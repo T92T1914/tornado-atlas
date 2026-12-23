@@ -20,7 +20,7 @@ export function mountNotebookPhotographs(notebook, container) {
       element('h4', photo.title),
       element('p', `Inspected still: ${photo.visual_note}`),
       element('p', `Author caption: ${photo.caption_note}`),
-      element('p', `Author time: ${photo.source_time.label}. Minute precision; clock calibration unverified and time accuracy unknown.`),
+      element('p', `Author time: ${photo.source_time.label}. Minute precision, with clock calibration unverified and time accuracy unknown.`),
       element('p', `Named place in the caption: ${photo.place.label}. This is not a registered camera position.`),
       element('p', `Image processing: ${photo.processing.note}`),
       element('p', photo.uncertainty),
@@ -33,9 +33,9 @@ export function mountNotebookPhotographs(notebook, container) {
     review.append(element('summary', 'What was inspected and what remains unknown'),
       element('p', `${photo.source.author} · ${photo.source.title}`),
       element('p', `Source locator: ${photo.source.locator}`),
-      element('p', `Accessed ${photo.source.accessed_on}; reviewed ${photo.review.reviewed_on}. ${photo.review.coverage}`),
+      element('p', `Accessed ${photo.source.accessed_on} and reviewed ${photo.review.reviewed_on}. ${photo.review.coverage}`),
       element('p', `Not reviewed: ${photo.review.not_reviewed}`),
-      element('p', `${photo.rights.notice} Credited links only; no image is copied or embedded here.`));
+      element('p', `${photo.rights.notice} Credited links only. No image is copied or embedded here.`));
     card.append(review);
     container.append(card);
   }

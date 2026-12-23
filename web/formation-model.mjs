@@ -14,7 +14,7 @@ export function formationAt(seconds,{visibility='ordinary',flow=true}={}){
   return {model:'genesis-v1',seconds,progress:u,circulation,condensation,dust,erosion,flow,
     shape:{base:.19+.27*smooth(.2,.52,u)-.28*erosion,flare:.48+.12*smooth(.15,.5,u)-.12*erosion,bend:.07+.30*erosion},
     extent:1,
-    stage:u<.16?'Circulation before a continuous visible funnel':u<.42?'Patchy condensation and separate surface dust':u<.65?'A developed illustrative tornado':u<.97?'Thinning condensation and weakening circulation':'Condensation gone; this study ends',
+    stage:u<.16?'Circulation before a continuous visible funnel':u<.42?'Patchy condensation and separate surface dust':u<.65?'A developed illustrative tornado':u<.97?'Thinning condensation and weakening circulation':'Condensation gone, and this study ends',
   };
 }
 

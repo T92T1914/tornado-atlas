@@ -19,7 +19,7 @@ export function mountGeography(svg,project,host) {
   label.append(select);controls.append(label);
   const note=document.createElement('p');note.className='fineprint geography-note';note.textContent='Modern USGS reference map, not conditions on the tornado date.';
   const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Map sources and interpretation';details.append(summary);
-  const explanation=document.createElement('p');explanation.textContent='Roads, buildings and terrain are modern reference geography from USGS The National Map. The historical outline covers the whole event. The center line interpolates between published observations; it is not the changing funnel boundary. ';
+  const explanation=document.createElement('p');explanation.textContent='Roads, buildings and terrain are modern reference geography from USGS The National Map. The historical outline covers the whole event. The center line interpolates between published observations. It is not the changing funnel boundary. ';
   const source=document.createElement('a');source.href='https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer';source.textContent='USGS sources and attribution';source.target='_blank';source.rel='noopener';explanation.append(source);details.append(explanation);
   const imageSource=document.createElement('a');imageSource.textContent='Open displayed reference image';imageSource.target='_blank';imageSource.rel='noopener';imageSource.hidden=true;
   const imageSourceLine=document.createElement('p');imageSourceLine.append(imageSource);details.append(imageSourceLine);
@@ -35,14 +35,14 @@ export function mountGeography(svg,project,host) {
     const size=basemapRasterSize(bounds,svg.clientWidth||view[2],svg.clientHeight||view[3],globalThis.devicePixelRatio||1);
     return {url:basemapRequest(mode,bounds,size.width),size};
   }
-  const loaded=(mode,size)=>{status.textContent=`Modern USGS ${mode==='streets'?'roads and towns':'terrain'} geography loaded.`+(size.capped?' Reference image density is bounded; path overlays remain vector.':'');};
+  const loaded=(mode,size)=>{status.textContent=`Modern USGS ${mode==='streets'?'roads and towns':'terrain'} geography loaded.`+(size.capped?' Reference image density is bounded. Path overlays remain vector.':'');};
   async function refresh() {
     clearTimeout(timer);timer=null;const mode=select.value;
     note.hidden=mode==='none';
     if(mode==='none') {invalidate();clear();status.textContent='Reference geography hidden. Historical evidence only.';return;}
     if(!visible){invalidate();if(displayedMode!==mode)clear();return;}
     let request;
-    try{request=requestFor(mode);}catch(error){invalidate();clear();status.textContent='USGS geography could not be loaded. Historical evidence only; change the layer to retry.';return;}
+    try{request=requestFor(mode);}catch(error){invalidate();clear();status.textContent='USGS geography could not be loaded. Historical evidence only. Change the layer to retry.';return;}
     if(!request){invalidate();if(displayedMode!==mode)clear();status.textContent='Reference geography waits until the map has a visible size.';return;}
     if(request.url===displayedKey&&displayedMode===mode){invalidate();loaded(mode,request.size);return;}
     if(request.url===pendingKey)return;
@@ -58,15 +58,15 @@ export function mountGeography(svg,project,host) {
       const img=document.createElementNS(ns,'image');
       for(const [k,v] of Object.entries(attributes)) img.setAttribute(k,v);
       let settled=false;
-      const imageTimeout=setTimeout(()=>{settled=true;img.remove();if(token===generation){pendingKey=null;clear();status.textContent='USGS imagery timed out. Historical evidence only; change the layer to retry.';}},15000);
+      const imageTimeout=setTimeout(()=>{settled=true;img.remove();if(token===generation){pendingKey=null;clear();status.textContent='USGS imagery timed out. Historical evidence only. Change the layer to retry.';}},15000);
       cancelImage=()=>{settled=true;clearTimeout(imageTimeout);if(img.style.visibility==='hidden')img.remove();};
       img.addEventListener('load',()=>{clearTimeout(imageTimeout);if(settled||token!==generation){img.remove();return;}settled=true;layer.replaceChildren(img);img.style.removeProperty('visibility');displayedMode=mode;displayedKey=request.url;pendingKey=null;imageSource.href=attributes.href;imageSource.hidden=false;svg.classList.add('has-basemap');loaded(mode,request.size);},{once:true});
-      img.addEventListener('error',()=>{clearTimeout(imageTimeout);if(settled||token!==generation)return;settled=true;img.remove();pendingKey=null;clear();status.textContent='USGS imagery unavailable. Historical evidence only; change the layer to retry.';},{once:true});
+      img.addEventListener('error',()=>{clearTimeout(imageTimeout);if(settled||token!==generation)return;settled=true;img.remove();pendingKey=null;clear();status.textContent='USGS imagery unavailable. Historical evidence only. Change the layer to retry.';},{once:true});
       // Keep the preceding image visible until the new one has loaded.
       if(token===generation) {img.style.visibility='hidden';layer.append(img);} else clearTimeout(imageTimeout);
     } catch(error) {
       if(token!==generation)return;
-      pendingKey=null;clear();status.textContent='USGS geography could not be loaded. Historical evidence only; change the layer to retry.';
+      pendingKey=null;clear();status.textContent='USGS geography could not be loaded. Historical evidence only. Change the layer to retry.';
     } finally {clearTimeout(timeout);}
   }
   select.addEventListener('change',refresh);

@@ -122,6 +122,6 @@ export function revisionComparisonSection(comparison,link){
     card.append(grid);section.append(card);
   }
   section.append(make('h3','Recorded successor publication review'),make('p',review.basis),
-    make('p',review.reviewed_at+'; reviewer kind: '+review.reviewer_kind),identities);
+    make('p',review.reviewed_at+', reviewer kind: '+review.reviewer_kind),identities);
   return section;
 }
