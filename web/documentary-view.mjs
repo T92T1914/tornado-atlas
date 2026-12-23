@@ -25,7 +25,7 @@ export function mountDocumentary(data,media,cameras,svg,project,start,end,seek,f
     radar.append(el('p',r?localStamp(r.frame.utc):'No frame within the preceding four minutes.'),el('p','Regional reflectivity. Available frames remain discrete, and intermediate images are not generated.','fineprint'));
     camera.replaceChildren(el('h4','Camera evidence'));
     if(recorded&&source){
-      camera.append(el('p',`${source.creator} · ${localStamp(recorded.utc)}`),el('p','Checked video clock. Camera position and bearing are not registered.','fineprint'));
+      camera.append(el('p',`${source.creator} · ${localStamp(recorded.utc)}`),el('p','The time is read from the clock shown in the video. The place of the camera and the direction it faced have not been established.','fineprint'));
       const jump=el('a','View the original footage below');jump.href='#registered-footage';camera.append(jump);
     }else camera.append(el('p','No checked video frame assigned to this second.','fineprint'));
     camera.append(el('p',c?`Separate camera: Tim Marshall · ${localStamp(c.frame.utc)} · ${c.frame.azimuth}°`:'No Marshall position sample within the preceding 90 seconds.'),el('p','Marshall entries contain published position and bearing only.','fineprint'));

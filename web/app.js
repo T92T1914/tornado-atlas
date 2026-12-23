@@ -135,7 +135,7 @@ async function main() {
     });
     const image = anchor.querySelector('img');
     const failed = () => {
-      anchor.replaceChildren(node('span', 'Photograph unavailable. Open the preserved original or use the credited source below.'));
+      anchor.replaceChildren(node('span', 'Photograph unavailable. Open the original or use the credited source below.'));
     };
     image.addEventListener('error', failed, {once:true});
     if (image.complete && !image.naturalWidth) failed();
@@ -165,7 +165,7 @@ async function main() {
       `https://www.youtube.com/watch?v=${observation.video}&t=${Math.floor(observation.start_seconds)}s`));
     const details = node('details');
     details.append(node('summary', 'What is still unresolved'),
-      node('p', 'Historical time and camera location are not registered. ' + observation.next));
+      node('p', 'The historical time of this view and the place of the camera have not been established. ' + observation.next));
     card.append(details);
     byId('observations').append(card);
   }

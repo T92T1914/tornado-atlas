@@ -48,11 +48,12 @@ def photo_figure(photo, index, hero=False):
     if photo.get('creator_url'):
         caption += p('Original creator title: '+photo['creator_title']+'. The historical title uses EF5. The final NWS damage rating is EF3.', class_='fineprint')
         caption += link('Original creator page and caption', photo['creator_url'])
-    presentation = ('Original photograph preserved and displayed in full frame. '
-        if len(versions) == 1 and versions[0]['file'] == photo['file']
-        else 'Reading versions resized and JPEG compressed from the preserved original. ')
+    unchanged = len(versions) == 1 and versions[0]['file'] == photo['file']
+    presentation = 'Shown here whole and unchanged. ' if unchanged else 'Shown here resized from the original. '
     caption += p(presentation + photo['timing_note'], class_='fineprint')
-    caption += link('Open the preserved full resolution photograph', photo['file'])
+    caption += link('Open the original photograph at full size', photo['file']) + ' · ' + (
+        link('Read the record of this photograph', photo['record_url']) if unchanged
+        else link('Read how this copy was made', photo['record_url']))
     return element('figure', image_link + element('figcaption', caption))
 
 
@@ -86,7 +87,7 @@ def documentary_photographs(bundle):
             continue
         report = samples[0]['hosted_image']['creator_report']
         content = element('h3', 'Three moments in Nick Nolte’s El Reno account')
-        content += p('Discrete documentary observations attributed to their creator. These full published GoPro exports retain their complete location, time and copyright marks.')
+        content += p('Three separate moments, each as its creator reported it. Nick Nolte identifies each published image as a frame from his GoPro recording. Each is shown whole with its location, time and copyright marks.')
         content += p(report['limits'])
         content += element('details', element('summary', 'Camera and publication context') + p(report['lineage']) + p(report['viewpoint']))
         for sample in samples:
@@ -104,12 +105,9 @@ def documentary_photographs(bundle):
             caption = p(image['caption']) + p(image['creator']+' · '+image['rights_basis'])
             caption += element('p', link('Open the unchanged full resolution JPEG', image['asset'])+' · '
                 +link('Original full JPEG at the creator’s site', image['original_url'])+' · '
-                +link('Source and item permission', record)+' · '+link('Read this reported instant in the player',player))
+                +link('Source record and permission', record)+' · '+link('Read this reported instant in the player',player))
             caption += element('p', link('Movie guide reported by the creator: '+guide['movie_locator'],guide['movie_url']+'&t='+str(guide['movie_seconds'])+'s')
-                +' (navigation guide, not a source frame number or calibrated UTC).')
-            caption += element('details', element('summary','Identity and clock limits')
-                +p('Unchanged '+str(image['width'])+' × '+str(image['height'])+' JPEG, '+str(image['bytes'])+' bytes, SHA256 '+image['sha256'])
-                +p(guide['clock_disposition']))
+                +' (a guide to the place in the film, not a frame number or a checked UTC time).')
             content += element('figure',view+element('figcaption',caption),id='documentary-'+sample['id'])
         groups.append(element('section',content,id='nolte-documentary-photographs',class_='documentary-media'))
     return ''.join(groups)
@@ -124,9 +122,9 @@ def documentary_motion(clip):
     content += p('Play this short, silent passage, then pause and move through it with the video controls. It stays still until you choose to play.')
     content += '<button type="button" hidden data-clip-action>Play short clip</button><p data-clip-status role="status">The silent clip plays only when selected. Native video controls and original links remain available.</p>'
     content += element('figure', video + element('figcaption',
-        p('Ray Bohac · Silent opening passage, preserved in full frame. Shortened and compressed from the archived extended film.') + element('details', element('summary', 'How this clip was prepared') + p(clip['recipe'])) + element('p', link('Archived extended film', clip['source_url'])+' · '+link('CC BY 3.0',clip['license_url'])+' · '+link('Clip, parent and reuse record',clip['record_url']))))
+        p('Ray Bohac · The opening four seconds of the archived extended film, shown in full frame. The clip is cut from the film, has no sound and is compressed for the web.') + element('p', link('Archived extended film', clip['source_url'])+' · '+link('CC BY 3.0',clip['license_url'])+' · '+link('Read the record of this clip, its source film and its reuse',clip['record_url']))))
     content += p('Follow the tree beside the dark lowering, the roadside pole and the vehicle mirror. As the view shifts and tilts, the tree moves from in front of the lower region toward its right side. The pole crosses the view. These foreground changes help explain why the visible outline can change without supplying a measurement of the tornado’s growth.',id='bohac-motion-description')
-    content += p('The controls show elapsed time in this clip, not UTC. The 120 consecutive source presentations occupy 4.004 seconds at the original cadence. Camera motion, perspective, obstruction and storm evolution are not separated here. This passage supplies no calibrated viewpoint, physical dimensions or historical appearance interval.',id='bohac-motion-limits')
+    content += p('The controls show elapsed time in this clip, not UTC. The clip runs for four seconds at the speed of the archived film. Camera motion, perspective, obstruction and the change in the storm itself are not separated here. This passage gives no checked viewpoint and no physical dimensions, and it is not matched to the historical clock.',id='bohac-motion-limits')
     content += element('p',link('Open the MP4 clip',clip['assets'][0]['asset'])+' · '+link('Open the WebM clip',clip['assets'][1]['asset']))
     return content
 
@@ -176,7 +174,7 @@ def regions(bundle):
         + p('Open the original photograph and read Reid’s account of this earlier view. The photograph remains at its creator’s publication.')
         + element('p', link('Open Reid’s original photograph', observation['original_url'])+' · '
             + link('Read the creator’s account and caption', observation['account_url']))
-        + p('The caption supplies a reported minute. The exposure second, camera clock accuracy and calibrated viewpoint remain unknown.', class_='fineprint')
+        + p('The caption gives a reported minute. The second of the exposure, the accuracy of the camera clock, the exact place of the camera and the direction it faced remain unknown.', class_='fineprint')
         + element('p', link('Open the appearance study in the simulator', 'reconstruction.html?event=el-reno-2013#replay-reported-appearance')))
     result['hero-photograph'] = photo_figure(photos[0], 0, True)
     result['storm-photographs'] = ''.join(photo_figure(photo, index) for index, photo in enumerate(photos))

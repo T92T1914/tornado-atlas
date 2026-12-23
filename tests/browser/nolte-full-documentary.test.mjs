@@ -88,7 +88,7 @@ for(const width of [320,1280])test('Nolte full documentary story, checked images
  await capture(page,'nolte-story-'+width,page.locator('#documentary-nolte-231037 img'));
  await page.locator('#nolte-documentary-photographs h3').scrollIntoViewIfNeeded();await capture(page,'nolte-story-context-'+width);
  const articleURL=page.url();
- const link=page.locator('#documentary-nolte-231059 a').filter({hasText:'Source and item permission'});
+ const link=page.locator('#documentary-nolte-231059 a').filter({hasText:'Source record and permission'});
  const destination=await link.getAttribute('href');mark('nolte_item_source',base+'/'+destination);
  await Promise.all([page.waitForURL(base+'/'+destination),link.click()]);
  const source=page.locator('#media-nolte-231059-full-documentary');await source.waitFor();

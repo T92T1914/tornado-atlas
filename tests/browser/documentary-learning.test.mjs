@@ -50,7 +50,7 @@ for(const width of [320,1280])test('controlled documentary motion and source jou
  assert.match(await region.locator('[role=status]').textContent(),/Passage ended/);
  await play.click();await page.waitForFunction(()=>!document.querySelector('[data-documentary-clip]').paused);
  await page.evaluate(()=>window.dispatchEvent(new PageTransitionEvent('pagehide')));assert.equal(await video.evaluate(v=>v.paused),true,'Leaving retires playback');
- await region.getByRole('link',{name:'Clip, parent and reuse record'}).click();const card=page.locator('#media-bohac-opening-documentary-motion');await card.waitFor();
+ await region.getByRole('link',{name:'Read the record of this clip, its source film and its reuse'}).click();const card=page.locator('#media-bohac-opening-documentary-motion');await card.waitFor();
  assert.match(await card.textContent(),/bohac-archived-extended-film/);assert.match(await card.textContent(),/unregistered/);
  await page.goBack();await region.waitFor();assert.equal(await video.evaluate(v=>v.paused),true);
 });

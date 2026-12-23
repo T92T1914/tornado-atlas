@@ -46,7 +46,7 @@ export function mountTimelineMedia(manifest, photos, openPhoto) {
         img.src=photo.reading_versions.find(row=>row.width===1280).file;
         img.srcset=photo.reading_versions.map(row=>`${row.file} ${row.width}w`).join(', ');
         img.sizes='(min-width: 1081px) 50vw, 100vw';
-        add('p','Reading version resized and JPEG compressed. Enlargement opens the preserved original.');
+        add('p','Shown here resized. Enlarging opens the original photograph.');
       }
     }
     img.addEventListener('error',()=>{button.replaceChildren(document.createTextNode('Image unavailable. Read the source below.'));button.disabled=true;},{once:true});
