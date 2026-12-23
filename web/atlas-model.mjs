@@ -84,7 +84,7 @@ export function yearCoverage(years) {
   const sorted=[...new Set(years.map(Number))].sort((a,b)=>a-b);
   if (!sorted.length) return 'No years';
   const ranges=[]; let first=sorted[0],last=first;
-  const push=()=>ranges.push(first===last?String(first):`${first}–${last}`);
+  const push=()=>ranges.push(first===last?String(first):`${first} to ${last}`);
   for (const year of sorted.slice(1)) {
     if (year===last+1) last=year;
     else {push(); first=last=year;}

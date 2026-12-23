@@ -38,6 +38,15 @@ class SiteEntryTest(unittest.TestCase):
                 for control in ('<nav', '<details', '<select', '<button', '<input', 'role="status"', '<noscript'):
                     self.assertNotIn(control, before)
 
+    def test_pages_write_ranges_in_words(self):
+        # Left out: the coverage page repeats dossier records and reported clock
+        # labels. The exhibit text of El Reno and Joplin sets their time and page
+        # ranges, and El Reno credits an institution whose name holds a dash.
+        for route in sorted(set(ROUTES) - {'coverage', 'index', 'joplin'}):
+            with self.subTest(route=route):
+                page = (ROOT / f'web/{route}.html').read_text(encoding='utf-8')
+                self.assertEqual(re.findall('.{0,20}[\u2013\u2014].{0,20}', page), [])
+
     def test_every_museum_header_links_the_project_once(self):
         for route in ROUTES:
             with self.subTest(route=route):
