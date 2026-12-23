@@ -8226,7 +8226,7 @@
       "source": "https://cimss.ssec.wisc.edu/satellite-blog/archives/13130",
       "rights": "https://www.ssec.wisc.edu/disclaimer/",
       "credit": "Provided courtesy of Space Science and Engineering Center, University of Wisconsin-Madison. Terra MODIS imagery; comparison published by Scott Bachmeier. No ground photographer applies to satellite observations.",
-      "limits": "The source resolution is 250 meters. This comparison shows change at landscape scale, not individual building damage. Different illumination, water glint, vegetation and image coverage also affect the appearance. The original publisher aligned these views. The museum has not aligned them to survey grade. Browser framing and the original annotation are retained. Two source GIF frames were decoded to PNG without cropping or retouching. Noncommercial use under SSEC terms.",
+      "limits": "The source resolution is 250 meters. This comparison shows change at landscape scale, not individual building damage. Different illumination, water glint, vegetation and image coverage also affect the appearance. The original publisher aligned these views. The museum has not aligned them to survey grade. Browser framing and the original annotation are retained. The two frames are shown without cropping or retouching. Noncommercial use under SSEC terms.",
       "original_url": "https://cimss.ssec.wisc.edu/satellite-blog/wp-content/uploads/sites/5/2013/06/130514-0602_modis_truecolor_el_reno_tornado_path_before_after_anim.gif",
       "original_asset": "assets/el-reno-2013/modis-comparison-source.gif",
       "original_sha256": "0350fe1ac3427e1a05c910763f4c701dd600e7fdcc2888a628bdc3dfff4ef03c",
@@ -10075,14 +10075,14 @@
         "title": "May 31, 2013: El Reno, Oklahoma tornado",
         "publisher": "William T. Reid / Stormbruiser",
         "url": "https://stormbruiser.com/chase/2013/05/31/may-31-2013-el-reno-ok-tornado/",
-        "use": "Complete published 4178 photograph and the creator’s 6:04 PM CDT caption inspected. Supports a specific independently authored, coarse light taper schematic. The reported minute is not an exact exposure second or replay interval. Camera pose, lens and crop remain unregistered. Earlier group optics are not transferred. Copyright photograph is linked at its original publication, not copied into the exhibit."
+        "use": "Photograph 4178 and its 6:04 PM CDT caption support one coarse schematic of a light taper, drawn independently. The reported minute is not an exact exposure second or replay interval. The position and direction of the camera, its lens and any crop have not been established. Lens details given for earlier photographs are not applied to this one. The photograph is under copyright and is linked at its original publication, not copied into the exhibit."
       },
       {
         "group": "Original photographs and accounts",
         "title": "Storm Chase May 31, 2013: El Reno, Oklahoma Tornado",
         "publisher": "William T. Hark",
         "url": "https://www.harkphoto.com/05312013.html",
-        "use": "Two inspected photographs with separate visual notes and attributed caption times and named places. Their clocks and camera positions remain unregistered. Copyright images are linked, not copied."
+        "use": "Two photographs with separate visual notes, attributed caption times and named places. Neither the accuracy of their clocks nor the positions of their cameras has been established. The images are under copyright and are linked, not copied."
       },
       {
         "group": "Official records",
@@ -10103,7 +10103,7 @@
         "title": "A Multiscale Overview of the El Reno, Oklahoma, Tornadic Supercell of 31 May 2013",
         "publisher": "Bluestein, Snyder and Houser / Weather and Forecasting (2015)",
         "url": "https://doi.org/10.1175/WAF-D-14-00152.1",
-        "use": "The abstract supports the opening account of the environment and companion tornado. Full methods have not been rechecked for numerical reconstruction in this update."
+        "use": "The abstract supports the opening account of the environment and companion tornado. Full methods have not been rechecked for numerical reconstruction."
       },
       {
         "group": "Official records",
@@ -10131,14 +10131,14 @@
         "title": "El Reno wedge photograph, May 31, 2013",
         "publisher": "Daniel Rodriguez / Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:El_Reno_EF-5_Tornado_Wedge.jpg",
-        "use": "Original photograph, attribution and CC BY 2.0 reuse terms. Its historical filename retains an EF5 label. The final official damage rating is EF3. Exact time and viewpoint are not registered here."
+        "use": "Original photograph, attribution and CC BY 2.0 reuse terms. Its historical filename retains an EF5 label. The final official damage rating is EF3. Its exact time and viewpoint have not been established."
       },
       {
         "group": "Photographs",
         "title": "El Reno tornado photograph, May 31, 2013",
         "publisher": "Daniel Rodriguez / Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:El_Reno_EF-5_Tornado.jpg",
-        "use": "The second preserved photograph and its CC BY 2.0 attribution. This view has not been synchronized with the map. The creator’s original Flickr caption places the camera approximately north of Banner Road and 15th Street. Exact coordinates, viewing direction and the camera clock remain unregistered."
+        "use": "The second preserved photograph and its CC BY 2.0 attribution. This view has not been synchronized with the map. The creator’s original Flickr caption places the camera approximately north of Banner Road and 15th Street. The exact coordinates, the viewing direction and the accuracy of the camera clock have not been established."
       },
       {
         "group": "Remembrance and reporting",
@@ -10180,7 +10180,7 @@
         "title": "Locating and synchronizing storm imagery",
         "publisher": "American Meteorological Society",
         "url": "https://ams.confex.com/ams/27SLS/webprogram/Paper254094.html",
-        "use": "A conference abstract describing the registration of chaser imagery. It guides the proposed method. It does not establish that this exhibit has already registered its photographs or reconstructed the storm."
+        "use": "A conference abstract describing how chaser imagery can be located and synchronized. It guides the proposed method. It does not establish that this exhibit has already placed its photographs in time and space or reconstructed the storm."
       },
       {
         "group": "Imagery and methods",
@@ -10208,42 +10208,42 @@
         "title": "May 2013 Oklahoma tornadoes and flash flooding: service assessment",
         "publisher": "National Weather Service",
         "url": "https://www.weather.gov/media/publications/assessments/13oklahoma_tornadoes.pdf",
-        "use": "Storm environment, public response and vehicle fatality context. Sections on the event overview and storm chasing inspected."
+        "use": "Storm environment, public response and vehicle fatality context, from the sections on the event overview and storm chasing."
       },
       {
         "group": "Research and reconstruction",
         "title": "The Role of Multiple-Vortex Tornado Structure in Causing Storm Researcher Fatalities",
         "publisher": "Wurman, Kosiba, Robinson and Marshall, 2014",
         "url": "https://doi.org/10.1175/BAMS-D-13-00221.1",
-        "use": "Coordinates of recovery sites and the distinction between circulation boundaries. Indexed selected passages checked. Figures not inspected."
+        "use": "Coordinates of recovery sites and the distinction between circulation boundaries, from selected passages read in a search index, not on the published pages. Its figures were not examined."
       },
       {
         "group": "Research and reconstruction",
         "title": "Crowdsourcing the El Reno 2013 Tornado",
         "publisher": "Seimon and colleagues, 2016",
         "url": "https://doi.org/10.1175/BAMS-D-15-00174.1",
-        "use": "Methods for video time correction and georeferencing. The full article text was read on 2026-11-11. Its figure images were not opened."
+        "use": "Methods for video time correction and georeferencing, from the full text of the article. Its figure images were not opened."
       },
       {
         "group": "Meteorology and reconstruction",
         "title": "Tornadogenesis and Early Tornado Evolution in the El Reno, Oklahoma, Supercell on 31 May 2013",
         "publisher": "American Meteorological Society / Monthly Weather Review",
         "url": "https://repository.library.noaa.gov/view/noaa/32207/noaa_32207_DS1.pdf",
-        "use": "Found through Consensus, then checked against the abstract and selected opening methods of the primary PDF hosted by NOAA. Supports the formation account. Full figures and the complete analysis have not been audited here."
+        "use": "Supports the formation account, from the abstract and selected parts of the opening methods. Its figures and the complete analysis were not checked."
       },
       {
         "group": "Meteorology and reconstruction",
         "title": "The Multiple-Vortex Structure of the El Reno, Oklahoma, Tornado on 31 May 2013",
         "publisher": "American Meteorological Society / Monthly Weather Review",
         "url": "https://doi.org/10.1175/MWR-D-18-0073.1",
-        "use": "Consensus full abstract record read and publisher metadata checked. Supports the summary of secondary vortices. Direct access to the full text failed in this review, and no numerical tracks were extracted."
+        "use": "Supports the summary of secondary vortices, from the abstract only. The full text was not read, and no numerical tracks were taken from it."
       },
       {
         "group": "Meteorology and reconstruction",
         "title": "Aerial Damage Survey of the 2013 El Reno Tornado Combined with Mobile Radar Data",
         "publisher": "American Meteorological Society / Monthly Weather Review",
         "url": "https://doi.org/10.1175/MWR-D-15-0367.1",
-        "use": "Consensus returned a truncated abstract. Only its complete opening claims support the discussion of field swaths, imagery and radar. Publisher full text was unavailable in that earlier abstract review, and the unfinished conclusion was not used. Later, on October 1, 2026 UTC, selected text on pages 1 to 4 of the PDF hosted by NOAA and complete rendered pages 3 and 4 were inspected, including the aerial method and Figures 1 and 2. Other pages and figures remain outside that inspection. The event dossier records the exact PDF identity and copyright limits. October 16: retained original PDF identity and complete page 8 / Figure 6 inspected for the reported 23:05:10 UTC dark downward component. A separately reviewed independent partial schematic leaves camera geometry, opposite outline, both continuations and all intervening instants unknown. No figure is hosted."
+        "use": "The opening claims of its abstract support the discussion of field swaths, imagery and radar. Pages 3 and 4, read whole, support the aerial method with Figures 1 and 2. Page 8 supports a dark downward component seen in Figure 6, which the paper labels 23:05:10 UTC. An independent partial schematic, reviewed separately, leaves the camera geometry, the opposite outline, both continuations and all intervening instants unknown. Figures 22 and 23 have their own entry. The rest of the paper was not read for this entry. No figure of the paper is copied here."
       },
       {
         "group": "Geography and imagery",
@@ -10271,28 +10271,28 @@
         "title": "El Reno vehicle discussion",
         "publisher": "Stormtrack participants",
         "url": "https://stormtrack.org/threads/el-reno-question.27366/",
-        "use": "First page and firsthand replies inspected. Clock alignment and vehicle identities are contested. Original videos have not been fully reviewed here, and this does not establish a named fatality coordinate."
+        "use": "The first page and the firsthand replies were read. Clock alignment and vehicle identities are contested. The original videos have not been fully reviewed, and this does not establish a named fatality coordinate."
       },
       {
         "group": "Community research leads",
         "title": "Footage from behind TWISTEX",
         "publisher": "Reddit community",
         "url": "https://www.reddit.com/r/tornado/comments/1931iok/",
-        "use": "A route to attributed original footage, not independently verified movement or the coordinate of a death site. Post discussion inspected. Full video not reviewed."
+        "use": "A route to attributed original footage, not independently verified movement or the coordinate of a death site. The discussion of the post was read, and the full video was not reviewed."
       },
       {
-        "group": "Original footage and registration",
+        "group": "Original footage and placing views",
         "title": "Original El Reno dashcam sequence",
         "publisher": "Dan Robinson / Storm Highway",
         "url": "https://www.youtube.com/watch?v=MxgU1QcFMJM",
-        "use": "Original creator upload and visible CDT clock, checked at discrete paused moments. The video is linked to the historical clock only at those observations. No continuous synchronization, reconstruction of camera coordinates or independent GPS audit is claimed."
+        "use": "Original creator upload and visible CDT clock, read at separate paused moments. The video is linked to the historical clock only at those observations. No continuous synchronization, reconstruction of camera coordinates or independent GPS audit is claimed."
       },
       {
-        "group": "Original footage and registration",
+        "group": "Original footage and placing views",
         "title": "Field recording and georeferencing guidance",
         "publisher": "El Reno Survey Project",
         "url": "https://el-reno-survey.net/data-collection-recommendations/",
-        "use": "Accurate clocks, landmarks, location records and camera geometry explain what makes a view useful for registration."
+        "use": "Accurate clocks, landmarks, location records and camera geometry explain what makes it possible to place a view in time and space."
       },
       {
         "group": "Community research leads",
@@ -10309,46 +10309,46 @@
         "use": "Full name, age 35, Hinton background and date of death. This does not locate the fatal incident."
       },
       {
-        "group": "Original footage and registration",
+        "group": "Original footage and placing views",
         "title": "5/31/13 - Genesis and Intensification of the El Reno tornado",
         "publisher": "TornadoCentral",
         "url": "https://www.youtube.com/watch?v=EFwJAlg0qWc",
-        "use": "Metadata on the watch page, the opening copyright card and separate paused player positions near 75 and 145 seconds inspected on October 11, 2026 UTC. The opening card attributes copyright to Jeff Snyder. Camera operation and the lineage of the original file remain unverified. The whole video and audio have not been reviewed. No UTC alignment, calibrated camera, visible width or continuous appearance interval is supplied. Ordinary external watch link only. Source video and inspection screenshots are not hosted."
+        "use": "The opening card attributes copyright to Jeff Snyder. Camera operation and the lineage of the original file remain unverified. Only the opening card and two paused views were read, and the whole video and audio have not been reviewed. No UTC alignment, calibrated camera, visible width or continuous appearance interval is supplied. The video plays only from its publisher, by link or in its player, and no copy is kept here."
       },
       {
         "group": "Photographs",
         "title": "Nick Nolte’s El Reno photograph, May 31, 2013",
         "publisher": "Nick Nolte / Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:El_Reno,_OK_EF3_Tornado_2013-05-31.jpg",
-        "use": "Attribution as original work and the CC BY-SA 3.0 source notice inspected. Complete original photograph inspected and preserved unchanged. Source labels for the camera clock and the approximate viewpoint are unregistered here."
+        "use": "The original photograph, preserved unchanged, with its attribution as original work and its CC BY-SA 3.0 notice. The source labels a camera clock time and an approximate viewpoint, and neither has been established independently."
       },
       {
         "group": "Original photographs and accounts",
         "title": "May 31st, 2013 El Reno tornado",
         "publisher": "David Conrady, YouTube publication account",
         "url": "https://www.youtube.com/watch?v=s-W92EOU138",
-        "use": "Opening paused presentation inspected: road, white SUV, storm beyond and overhead obstruction. The creator’s account of later travel is attributed separately, not inspected as footage. A requested later sample did not settle. Complete film and audio remain unreviewed, and historical timing and viewpoint are unregistered. Ordinary original watch link only. Source video, frames and audio are not hosted."
+        "use": "The opening view, paused, shows a road, a white SUV, the storm beyond and an obstruction overhead. The creator’s account of later travel is attributed separately and was not reviewed as footage. Only that one view was read, the complete film and audio remain unreviewed, and its historical timing and viewpoint have not been established. The film is linked at its original publication, and no copy is kept here."
       },
       {
         "group": "Scientific studies",
         "publisher": "Wakimoto and colleagues · Monthly Weather Review, 2016",
         "title": "Tracked dust/debris feature and radar comparison",
         "url": "https://repository.library.noaa.gov/view/noaa/32144/noaa_32144_DS1.pdf#page=24",
-        "use": "Attributed Figures 22 and 23 method example, not a newly registered Atlas observation or permission to reproduce figures."
+        "use": "An attributed example of method from Figures 22 and 23, not a new observation by this exhibit and not permission to reproduce the figures."
       },
       {
         "group": "Scientific studies",
         "publisher": "James J. Coy and Kristin M. Calhoun, 2015 OU REU final paper",
         "title": "A Comparison of Lightning Flashes Observed by Ground-Based Detection Networks and Video",
         "url": "https://caps.ou.edu/reu/reu15/finalpapers/Coy-finalpaper.pdf#page=6",
-        "use": "Comparison of reported detections with video confirmation. Selected original pages inspected. Underlying film and rows remain unacquired. No figures reproduced or Atlas clock correction derived."
+        "use": "Comparison of reported detections with video confirmation, from selected pages. The underlying film and data rows were not obtained. No figure is reproduced and no clock correction is derived from it."
       },
       {
         "group": "Research and storm observations",
         "title": "Large Charge Moment Change Lightning in an Oklahoma Mesoscale Convective System",
         "publisher": "Timothy J. Lang and colleagues, 2014 conference paper, NASA NTRS archive",
         "url": "https://ntrs.nasa.gov/api/citations/20140011687/downloads/20140011687.pdf#page=11",
-        "use": "Figure 7 reported lightning event and distinct flash/radar time labels. Methods define the electrical integration over the first two milliseconds. Inspection of selected pages, with no independent optical match, camera calibration or hosted source figure."
+        "use": "The lightning event reported in Figure 7, with its separate time labels for flash and radar. The methods define the electrical integration over the first two milliseconds. Selected pages were read. There is no independent optical match and no camera calibration, and the figure is not copied here."
       }
     ]
   },
