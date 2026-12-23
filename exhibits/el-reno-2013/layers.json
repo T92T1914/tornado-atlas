@@ -15,7 +15,7 @@
       "media": []
     },
     "appearance": {
-      "basis": "Reported published samples and photographs linked to their sources remain discrete documentary records. No intermediate visual observation or registered appearance interval is supplied. Two contexts from original movies retain readable clock labels from the source near separately reported photo instants. Exact shared exposure is unknown and no appearance between samples is supplied.",
+      "basis": "Reported published samples and photographs linked to their sources remain discrete documentary records. No visual observation between them is supplied, and no stretch of appearance is tied to a known time and camera position. Two contexts from original movies retain readable clock labels from the source near separately reported photo instants. Exact shared exposure is unknown and no appearance between samples is supplied.",
       "observations": [
         "photogrammetry-figure-samples",
         "wakimoto-2016-dust-feature-radar-comparison"
@@ -42,7 +42,7 @@
       ]
     },
     "gaps": {
-      "basis": "Keep the inherited record of figure inspection, discrete visual samples and aerial damage interpretation separate from an admitted appearance interval or visible funnel width. The full pinned dossier retains the other source and registration limits. The field example keeps radar time, approximate passage and later aerial collection distinct. The roadside opening and creator’s later description remain external documentary context with unregistered timing and viewpoint. The Figure 7 lightning event retains separate flash and radar clock precision, with no identified independent optical exposure or calibrated camera correspondence.",
+      "basis": "Keep the inherited record of figure inspection, discrete visual samples and aerial damage interpretation separate from an admitted appearance interval or visible funnel width. The full pinned dossier retains the other limits on the sources and on their times and viewpoints. The field example keeps radar time, approximate passage and later aerial collection distinct. The roadside opening and creator’s later description remain external documentary context whose timing and viewpoint have not been established. The Figure 7 lightning event retains separate flash and radar clock precision, with no identified independent optical exposure or calibrated camera correspondence.",
       "observations": [
         "photogrammetry-figure-samples",
         "intake-wakimoto-aerial-envelope-2016",

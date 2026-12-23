@@ -230,7 +230,7 @@
     "source": "https://cimss.ssec.wisc.edu/satellite-blog/archives/13130",
     "rights": "https://www.ssec.wisc.edu/disclaimer/",
     "credit": "Provided courtesy of Space Science and Engineering Center, University of Wisconsin-Madison. Terra MODIS imagery; comparison published by Scott Bachmeier. No ground photographer applies to satellite observations.",
-    "limits": "The source resolution is 250 meters. This comparison shows change at landscape scale, not individual building damage. Different illumination, water glint, vegetation and image coverage also affect the appearance. The original publisher aligned these views. The museum has not registered them to survey grade. Browser framing and the original annotation are retained. Two source GIF frames were decoded to PNG without cropping or retouching. Noncommercial use under SSEC terms.",
+    "limits": "The source resolution is 250 meters. This comparison shows change at landscape scale, not individual building damage. Different illumination, water glint, vegetation and image coverage also affect the appearance. The original publisher aligned these views. The museum has not aligned them to survey grade. Browser framing and the original annotation are retained. Two source GIF frames were decoded to PNG without cropping or retouching. Noncommercial use under SSEC terms.",
     "original_url": "https://cimss.ssec.wisc.edu/satellite-blog/wp-content/uploads/sites/5/2013/06/130514-0602_modis_truecolor_el_reno_tornado_path_before_after_anim.gif",
     "original_asset": "assets/el-reno-2013/modis-comparison-source.gif",
     "original_sha256": "0350fe1ac3427e1a05c910763f4c701dd600e7fdcc2888a628bdc3dfff4ef03c",
