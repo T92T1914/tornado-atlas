@@ -297,7 +297,7 @@ def coverage_rows(root=ROOT):
                     appearance['basis'] += (f' {partial_count} samples include a separately admitted source-linked '
                                             'coarse open-margin interpretation. Physical shape, extent and numeric '
                                             'camera fields remain null. These forms have no duration and leave '
-                                            'every unsampled instant unknown; they are not continuous video intervals.')
+                                            'every unsampled instant unknown. They are not continuous video intervals.')
             photo_sources = {source['id']:source for source in timeline['photo_sources']}
             def photo_url(sequence, sample):
                 seconds = int((utc(sample['reported_utc'])-utc(config['clock']['start_utc'])).total_seconds())

@@ -34,7 +34,7 @@ PROJECT_MADE = {
        for layout in ('wide', 'narrow') for ext in ('png', 'svg')},
     **{f'assets/ground-view-demo/synthetic-{camera}-{second}.svg':
        (f'web/assets/ground-view-demo/synthetic-{camera}-{second}.svg',
-        f'Camera synthetic-{camera}, shared-player second {second}. No historical source image')
+        f'Camera synthetic-{camera}, shared player second {second}. No historical source image')
        for camera in ('front', 'oblique') for second in (120, 130, 140)},
 }
 

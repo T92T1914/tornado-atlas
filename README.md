@@ -12,12 +12,12 @@ and the exhibit manifest as of December 2026.
 [Explore the atlas](https://t92t1914.github.io/tornado-atlas/atlas.html) or see
 [how the figure is drawn](docs/mechanism.md#collection-overview).
 
-I have always been interested in tornadoes. I wanted a place where I could look up a storm, follow where it went, see the evidence behind its history, and eventually explore a reconstruction of what it looked like. This project is how I am starting to build that.
+The museum is a place to look up a storm, follow where it went, see the evidence behind its history, and eventually explore a reconstruction of what it looked like. This project is the start of that work.
 
-The long term goal is to animate individual tornadoes so you can watch them unfold
-along their documented paths, with their changing appearance reconstructed where
-photographs and footage support it. I am starting with the most infamous storms
-and working outward. One shared playback system will support separate event
+The long term goal is to animate individual tornadoes as they unfold along their
+documented paths, with their changing appearance reconstructed where photographs
+and footage support it. The work starts with the most infamous storms and moves
+outward. One shared playback system will support separate event
 packages, so the collection can grow without rebuilding the application for
 every tornado. The [reconstruction plan](docs/reconstruction-plan.md)
 explains the approach and what still needs to be built.
@@ -441,7 +441,7 @@ The first import requires a network connection. It discovers the latest publishe
 
 The [Japan source record browser](https://t92t1914.github.io/tornado-atlas/japan.html) presents 2,914 retained JMA cases, of which 1,577 are explicitly classified as tornadoes. They come from the revision JMA last modified on October 13, 2026, and the [revision record](research/jma-revision-2026-11-13.md) lists what changed from the September 30 revision. The browser's default view shows those tornado records. Other gusts and uncertain phenomena remain available through the phenomenon filter. Japanese place names, F/JEF intervals, missing states and scope of shared counts remain distinct. Search, selected records and the phone's results/record view can be bookmarked. Coordinates remain source fields without an assumed map datum or reconstructed track. These are counts of source records, not unique physical storms or complete national coverage.
 
-The [China source record browser](https://t92t1914.github.io/tornado-atlas/china.html) presents the 738 cases of version 2 of a research database of mainland China tornadoes from 2003 to 2019, published by Zhang and colleagues under CC BY 4.0. Each position is labeled as the authors' geocoded point for a place description, 47 cases give only an approximate date range, and times stay UTC+8 as recorded. The database says its place names, time notes and damage descriptions come from a national yearbook. I found no reuse terms for it on its publisher's pages or in web searches, and the only general notice on those pages is a website footer that reserves all rights, so the browser leaves those columns out. The [record of the yearbook's reuse terms](research/yearbook-reuse-terms-2026-11-22.md) lists what was read. A case is found by its year, date or label. No case is drawn on the map. `py -3.11 -m atlas publish-china --source FILE` checks the retained file's MD5 and SHA-256 and rebuilds `web/china-cases/index.json`.
+The [China source record browser](https://t92t1914.github.io/tornado-atlas/china.html) presents the 738 cases of version 2 of a research database of mainland China tornadoes from 2003 to 2019, published by Zhang and colleagues under CC BY 4.0. Each position is labeled as the authors' geocoded point for a place description, 47 cases give only an approximate date range, and times stay UTC+8 as recorded. The database says its place names, time notes and damage descriptions come from a national yearbook. No reuse terms for it were found on its publisher's pages or in web searches, and the only general notice on those pages is a website footer that reserves all rights, so the browser leaves those columns out. The [record of the yearbook's reuse terms](research/yearbook-reuse-terms-2026-11-22.md) lists what was read. A case is found by its year, date or label. No case is drawn on the map. `py -3.11 -m atlas publish-china --source FILE` checks the retained file's MD5 and SHA-256 and rebuilds `web/china-cases/index.json`.
 
 Retain a record with **Add record to comparison**, then browse and add a second case. Their full source fields and provenance stay available together, including the separate F/JEF scales, reported bounds and uncertainties. The pair stays in the view link while filters or selected records change. The comparison does not combine shared casualty counts or derive wind speeds from damage ratings. On a phone, the two source cards stack vertically.
 
@@ -463,7 +463,7 @@ The nine survey photographs are also included. `py -3.11 -m atlas.damage` verifi
 
 ## Why the evidence stays visible
 
-A rating does not tell us the shape of a funnel. A damage outline does not show the storm's appearance at every instant. An edited video's clock does not necessarily match the time of the event.
+A rating does not give the shape of a funnel. A damage outline does not show the storm's appearance at every instant. An edited video's clock does not necessarily match the time of the event.
 
 The project therefore keeps raw source records separate from curated exhibits. Unknown values stay unknown. F, EF, IF and JEF ratings retain their original scale. Revised source files do not erase previous snapshots. The first exhibit preserves a disagreement between a narrative's ending time and tabulated records instead of selecting one without an explanation.
 
@@ -547,10 +547,10 @@ by publisher, title and evidence note, or narrowed to a collection.
 
 ## Engineering behind the museum
 
-This is where my interest in tornadoes meets data and software engineering.
-I have to preserve what a source actually says, build repeatable imports, keep
-uncertain associations visible and make a large record collection usable on a
-phone as well as a desktop.
+The museum applies data and software engineering to the record of tornadoes.
+The work has to preserve what a source actually says, build repeatable imports,
+keep uncertain associations visible and make a large record collection usable on
+a phone as well as a desktop.
 
 - **Data pipelines and provenance.** The [catalogue importer](atlas/catalogue.py) and [publication layer](atlas/publication.py) separate source records, revisions and browser output.
 - **Interactive applications.** The [shared playback model](web/playback-model.mjs) connects historical time with the views that have evidence at that moment.

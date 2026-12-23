@@ -45,7 +45,7 @@
   ],
   "observation_register": "observations.json",
   "coverage": {
-    "video_review": "Pecos Hank's description and available captions read; two paused visual samples are documented in the footage notebook. No continuous video or audio audit. TornadoTRX English caption text was also retrieved and read, with transcription errors and an abrupt ending recorded; no continuous audiovisual audit.",
+    "video_review": "Pecos Hank's description and available captions were read, and two paused visual samples are documented in the footage notebook. No continuous video or audio audit. TornadoTRX English caption text was also retrieved and read, with transcription errors and an abrupt ending recorded. No continuous audiovisual audit was made.",
     "frame_registration": "Separate Dan Robinson dashcam samples now have a visible source-clock correspondence. Pecos Hank samples remain without historical time or camera position. No continuous video synchronization or measured speed or width is inferred.",
     "caption_discrepancy": "Caption near 5:43 says EF5; current description and NWS final rating say EF3. Audio has not been independently checked.",
     "geometry": "Original NWS KMZ preserved, hashed and converted to GeoJSON; source coordinate sequences retained.",

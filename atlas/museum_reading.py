@@ -72,7 +72,7 @@ def simulator_early_region(bundle):
             + link('Read the creator’s account and caption', observation['account_url'])+' · '
             + link('Compare the later appearance study', 'reconstruction.html?event=el-reno-2013&t=1241&appearance_view=photo&appearance_photo=wakimoto-visible-condensation#replay-appearance'))
         + element('details', element('summary', 'What this view can tell us')
-            + p('The photograph supports a coarse visible form, not measured tornado height, radius, ground contact or the extent of damaging wind. The earlier group’s camera lens is not assigned to this relocated view. The original photograph remains at its creator publication; source pixels are not hosted here.'))
+            + p('The photograph supports a coarse visible form, not measured tornado height, radius, ground contact or the extent of damaging wind. The earlier group’s camera lens is not assigned to this relocated view. The original photograph remains at its creator publication. Source pixels are not hosted here.'))
         + '<script type="application/json" id="early-condensation-record">'+record+'</script>')
 
 
@@ -108,7 +108,7 @@ def documentary_photographs(bundle):
             caption += element('p', link('Movie guide reported by the creator: '+guide['movie_locator'],guide['movie_url']+'&t='+str(guide['movie_seconds'])+'s')
                 +' (navigation guide, not a source frame number or calibrated UTC).')
             caption += element('details', element('summary','Identity and clock limits')
-                +p('Unchanged '+str(image['width'])+' × '+str(image['height'])+' JPEG; '+str(image['bytes'])+' bytes; SHA256 '+image['sha256'])
+                +p('Unchanged '+str(image['width'])+' × '+str(image['height'])+' JPEG, '+str(image['bytes'])+' bytes, SHA256 '+image['sha256'])
                 +p(guide['clock_disposition']))
             content += element('figure',view+element('figcaption',caption),id='documentary-'+sample['id'])
         groups.append(element('section',content,id='nolte-documentary-photographs',class_='documentary-media'))
