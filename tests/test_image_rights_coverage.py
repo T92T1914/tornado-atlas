@@ -28,6 +28,7 @@ PROJECT_MADE = {
     'mechanism-obscur-wide.png': ('docs/mechanism-rendering.json', 'web/mechanism-obscur-wide.png'),
     'mechanism-obscur-wide.svg': ('docs/mechanism-rendering.json', 'web/mechanism-obscur-wide.svg'),
     'share-preview.png': ('docs/sharing-card.json', 'web/share-preview.png'),
+    'favicon.svg': ('web/favicon.svg', 'Tornado Atlas icon, drawn for this project in the Obscur tokens. No source image.'),
     **{f'assets/joplin-2011/segments-obscur-{layout}.{ext}':
        ('docs/joplin-segments-rendering.json', f'web/assets/joplin-2011/segments-obscur-{layout}.{ext}')
        for layout in ('wide', 'narrow') for ext in ('png', 'svg')},
