@@ -18,6 +18,7 @@ export function mountSurveyReplay({event,config,data}){
   document.title=`${event.title} survey time replay | Tornado Atlas`;
   el('replay-title').textContent=`${event.title}: survey time replay`;
   el('replay-eyebrow').textContent='PUBLISHED DAMAGE OUTLINE / ESTIMATED TIME ANCHORS';
+  el('replay-footer-note').textContent='A published damage outline with estimated time anchors. No funnel, no width and no wind.';
   el('replay-introduction').textContent='The outline is the damage path a source published. Each timed position places a time that a survey printed on a midline computed from that outline, and is an estimate. Between two timed positions the marker is interpolated.';
   el('replay-documentary').textContent=`Read the page of printed times for ${event.title}`;
   const skip=document.querySelector('a.skip');
@@ -70,7 +71,7 @@ export function mountSurveyReplay({event,config,data}){
     // A pinned row carries its clock label in the package. A stretch has no pin, so its label is the same minute of its printed time.
     const label=pin?pin.display_time:minuteLabel.format(new Date(row.utc));
     const printed=make('p',`${row.place_as_printed}. Printed time ${row.time_as_printed}. Clock label ${label}.`,'anchor-row-printed');
-    const placed=make('p',`${placementWords(row.placement)}. ${row.reference}. ${rowDistance(row)}`,'replay-help anchor-row-placed');
+    const placed=make('p',`${placementWords(row.placement)}. ${closed(row.reference)} ${rowDistance(row)}`,'replay-help anchor-row-placed');
     const locator=make('p',`Printed in: ${closed(row.locator)}`,'replay-help anchor-row-locator');
     const button=make('button',`Go to ${row.label}`);button.type='button';
     button.addEventListener('click',()=>seek(rowSeconds(row)));

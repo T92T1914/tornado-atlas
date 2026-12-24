@@ -49,6 +49,8 @@ const closed=words=>/\."*$/.test(words)?words:words+'.';
 async function quoted(page,scope){
   return page.locator(scope+' .anchor-note').evaluateAll(nodes=>nodes.map(node=>[node.dataset.note,[...node.querySelectorAll('q')].map(mark=>mark.textContent)]));
 }
+// A quotation mark is drawn before each such sentence: the element opens with one and no rule turns the marks off.
+const marksDrawn=(page,scope)=>page.locator(scope+' q').evaluateAll(nodes=>nodes.map(node=>getComputedStyle(node,'::before').content!=='none'&&getComputedStyle(node).quotes!=='none'));
 const statementsOf=notes=>notes.map(note=>[note.id,note.kind==='source_statement'?note.values.map(value=>value.value):[]]);
 const visibleNotes=page=>page.locator('#anchor-notes .anchor-note:visible').evaluateAll(nodes=>nodes.map(node=>node.dataset.note));
 async function noteText(page,id){return (await page.locator(`#anchor-notes .anchor-note[data-note="${id}"]`).innerText()).replace(/\s+/g,' ');}
@@ -185,6 +187,10 @@ for(const width of [390,1280]){
     assert.equal(await page.locator('#anchor-notes .anchor-note > h3').count(),notes.length);
     assert.deepEqual(await quoted(page,'#anchor-notes'),statementsOf(notes));
     assert.equal((await quoted(page,'#anchor-notes')).flatMap(([,marks])=>marks).length,3);
+    assert.deepEqual(await marksDrawn(page,'#anchor-notes'),[true,true,true]);
+    // The footer of the shared page speaks of this replay and not of a reconstruction.
+    assert.equal(await page.locator('#replay-footer-note').textContent(),'A published damage outline with estimated time anchors. No funnel, no width and no wind.');
+    assert.doesNotMatch(await page.locator('main').innerText()+await page.locator('footer').innerText(),/reconstruction/i);
     // The legend names the filled pin the scene draws beside the marker.
     assert.match(await page.locator('#anchor-legend').innerText(),/Pinned row beside the marker, or the row the marker is on/);
     for(const pin of pins){
@@ -221,7 +227,7 @@ for(const width of [390,1280]){
       const {state,status}=await seek(page,seconds(row.utc));
       assert.equal(state.basis,'interpolation',row.id);
       assert.ok(Number(state.alongM)>=row.range_m[0]&&Number(state.alongM)<=row.range_m[1],row.id);
-      assert.ok(status.includes(`The marker is inside the stretch of ${named(row)}. That row has no pinned position. The stretch is placed from this feature: ${row.reference}.`),status);
+      assert.ok(status.includes(`The marker is inside the stretch of ${named(row)}. That row has no pinned position. The stretch is placed from this feature: ${closed(row.reference)}`),status);
     }
     // Row 2 names an area. Its stretch is what the outer limit of the 2010 Census town encloses, and the status says so.
     const bridgeCreek=await seek(page,21*60);
@@ -317,6 +323,62 @@ test('The Bridge Creek and Moore replay plays, pauses, links a moment and steps 
   assert.equal(await page.locator('#anchor-azimuth').inputValue(),'-5');
 });
 
+test('The speed control shows the rate the clock starts with when a browser restores another choice',async t=>{
+  const page=await fixture(t);
+  // A browser that restores a form after a reload hands the page its control with another option chosen.
+  await page.route(url=>url.pathname.endsWith('/reconstruction.html'),async route=>{
+    const response=await route.fetch(),html=await response.text();
+    const restored=html.replace(/(<select id="anchor-rate">.*?)<option value="15">(.*?)<option value="60" selected>/s,'$1<option value="15" selected>$2<option value="60">');
+    assert.notEqual(restored,html,'The restored choice was written into the page');
+    await route.fulfill({response,body:restored});
+  });
+  await opened(page,'event='+A9);
+  assert.equal(await page.locator('#anchor-rate').inputValue(),'60');
+  assert.deepEqual(await page.locator('#anchor-rate option:checked').evaluateAll(nodes=>nodes.map(node=>node.value)),['60']);
+});
+
+// The swatch of the filled pin is filled with the color of the text, and the swatch of the open pin is not.
+// In forced colors that color is a system color, which the browser leaves in place.
+async function pinSwatches(page){
+  return page.evaluate(()=>{
+    const fill=selector=>getComputedStyle(document.querySelector(selector)).backgroundColor;
+    const probe=document.createElement('span');probe.style.cssText='forced-color-adjust:none;color:CanvasText';document.body.append(probe);
+    return {open:fill('#anchor-legend .anchor-key-pin:not(.anchor-key-beside)'),filled:fill('#anchor-legend .anchor-key-beside'),
+      text:getComputedStyle(document.documentElement).color,systemText:getComputedStyle(probe).color};
+  });
+}
+test('The legend fills the swatch of the filled pin and leaves the swatch of the open pin empty',async t=>{
+  const page=await fixture(t);
+  await opened(page,'event='+A9);
+  const {open,filled}=await pinSwatches(page);
+  assert.match(open,/^rgba\(\d+, \d+, \d+, 0\)$/);
+  assert.match(filled,/^rgb\(/);
+});
+test('The legend keeps its filled pin apart from its open pin in forced colors',
+  {skip:process.env.ATLAS_BROWSER_ENGINE==='webkit'?'Forced-colors emulation is unavailable in this WebKit fixture':false},async t=>{
+  const page=await fixture(t,{forcedColors:'active'});
+  await opened(page,'event='+A9);
+  const {open,filled,systemText}=await pinSwatches(page);
+  assert.equal(filled,systemText);
+  assert.notEqual(filled,open);
+});
+
+test('A reference that ends on a period of its own gets no second one in the row list or beside the clock',async t=>{
+  const page=await fixture(t);
+  const bundle=structuredClone(synthetic.bundle);
+  const row=bundle.anchor_rows.rows.find(candidate=>candidate.placement==='stretch');
+  row.reference='Limit of the town, east of Main Rd.';
+  const raw=Buffer.from(JSON.stringify(bundle)+'\n','utf8');
+  const config={...synthetic.config,bundle_sha256:createHash('sha256').update(raw).digest('hex')};
+  await serve(page,{bundle:raw,config});
+  await opened(page,'event=synthetic-survey');
+  const placed=await page.locator(`#anchor-rows > li[data-row="${row.id}"] .anchor-row-placed`).textContent();
+  assert.ok(placed.includes('. Limit of the town, east of Main Rd. '),placed);
+  assert.doesNotMatch(placed,/\.\./);
+  const {status}=await seek(page,facts({config,bundle}).seconds(row.utc));
+  assert.ok(status.endsWith('The stretch is placed from this feature: Limit of the town, east of Main Rd.'),status);
+});
+
 test('A survey anchor package whose pin says observed never reaches the page',async t=>{
   const page=await fixture(t);
   const bundle=structuredClone(synthetic.bundle);
@@ -374,7 +436,7 @@ for(const width of [390,1280]){
     // A sentence of a paper stands in quotation marks, with the marks drawn. A printed figure does not.
     const marks=await quoted(page,'#source-differences');
     assert.deepEqual(marks,[...statementsOf(notes.filter(note=>note.kind==='source_conflict')),...statementsOf(notes.filter(note=>note.kind==='source_statement'))]);
-    assert.notEqual(await page.locator('#source-differences q').first().evaluate(node=>getComputedStyle(node,'::before').content),'none');
+    assert.deepEqual(await marksDrawn(page,'#source-differences'),[true,true,true]);
     assert.deepEqual(await page.locator('#source-differences :is(h2,h3,h4)').evaluateAll(nodes=>nodes.map(node=>node.localName)),
       ['h2','h3','h3','h3','h3','h3','h3','h4','h4']);
     assert.equal(await page.locator('a.skip').textContent(),'Skip to the printed times');

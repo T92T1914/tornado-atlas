@@ -57,7 +57,7 @@ export function statusText(track,marker){
   }
   for(const id of marker.stretches){
     const stretch=row(id);
-    words+=` The marker is inside the stretch of ${named(stretch)}. That row has no pinned position. The stretch is placed from this feature: ${stretch.reference}.`;
+    words+=` The marker is inside the stretch of ${named(stretch)}. That row has no pinned position. The stretch is placed from this feature: ${closed(stretch.reference)}`;
   }
   return words;
 }

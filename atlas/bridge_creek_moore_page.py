@@ -4,7 +4,7 @@ The page is written from the bundle and from the sentences of
 `exhibits/bridge-creek-moore-1999/page.json`. Every row, every note and every
 digest on it comes from the bundle or the manifest, so the page prints no row
 and no note the package does not hold. The sentences of the seed take their
-times, counts and lengths from the bundle. The rating and the count of killed
+times, counts and lengths from the bundle and the manifest. The rating and the count of killed
 in the opening are words of the seed, which names the page that gives them.
 The page needs no script to be read.
 """
@@ -138,6 +138,7 @@ def render(root, bundle=None):
         "stretch_labels": " and ".join(row["label"] for row in stretches),
         "midline_km": kilometres(midline["properties"]["cumulative_m"][-1]),
         "conflicts": sum(note["kind"] == "source_conflict" for note in notes),
+        "reference_files": len(config["placement_sources"]),
     }
     sections = seed["sections"]
     replay = "reconstruction.html?" + urlencode({"event": EVENT})

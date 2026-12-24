@@ -30,7 +30,7 @@
         "Tornado Atlas computes a midline of that outline, {midline_km} km long, and places each time on it. The package records the method as follows."
       ],
       "after": [
-        "The table above names the feature each row is placed from. The reference features come from seven files of the 2010 TIGER/Line Shapefiles of the Census Bureau.",
+        "The table above names the feature each row is placed from. The reference features come from {reference_files} files of the 2010 TIGER/Line Shapefiles of the Census Bureau.",
         "Between two pinned rows the replay moves its marker along the midline at one speed. That movement is interpolation. No source gives a position between printed times.",
         "The replay draws the outline, the midline, the pinned rows and the stretches. It draws no funnel, no width and no wind. It is a replay of printed times on a path and not a reconstruction of how the tornado looked."
       ]
@@ -46,7 +46,7 @@
     "sources": {
       "heading": "Sources",
       "before": [
-        "The outline comes from one NWS file and the reference features from seven Census files. Each file is named with its SHA-256, the digest of the bytes the package was built from."
+        "The outline comes from one NWS file and the reference features from {reference_files} Census files. Each file is named with its SHA-256, the digest of the bytes the package was built from."
       ]
     }
   },

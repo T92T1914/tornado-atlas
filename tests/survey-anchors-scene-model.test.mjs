@@ -42,6 +42,9 @@ test('a stretch that holds the marker is named with its printed time',()=>{
   const stretch=track.rows.get('row-2');
   assert.equal(inside.endsWith(` The marker is inside the stretch of Row 2, Synthetic place Row 2, printed 0004. That row has no pinned position. The stretch is placed from this feature: ${stretch.reference}.`),true);
   assert.ok(stretch.reference.length>10);
+  // A reference that ends on a period of its own gets no second one.
+  const ended={...track,rows:new Map([...track.rows].map(([id,row])=>[id,id==='row-2'?{...row,reference:'Limit of the town, east of Main Rd.'}:row]))};
+  assert.equal(statusText(ended,markerAt(track,240)).endsWith(' The stretch is placed from this feature: Limit of the town, east of Main Rd.'),true);
   assert.doesNotMatch(statusText(track,markerAt(track,121)),/stretch/);
   assert.doesNotMatch(statusText(track,markerAt(track,400)),/stretch/);
 });

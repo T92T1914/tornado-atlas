@@ -169,6 +169,11 @@ class BridgeCreekMoorePageTests(unittest.TestCase):
         self.assertIn('13 rows are pinned to one point of the midline. Row 2 and Row 12 each name an area', self.text)
         self.assertIn('computes a midline of that outline, 59.65 km long', self.text)
         self.assertIn('different values for 5 quantities', self.text)
+        # The count of Census files comes from the manifest, and no sentence of the seed types a count of files.
+        self.assertEqual(len(self.config['placement_sources']), 7)
+        self.assertIn('The reference features come from 7 files of the 2010 TIGER/Line Shapefiles', self.text)
+        self.assertIn('the reference features from 7 Census files.', self.text)
+        self.assertNotRegex(authored, r'(?i)\b(?:\d+|two|three|four|five|six|seven|eight|nine|ten) (?:Census )?files\b')
         self.assertEqual(sum('Table 2' in row['locator'] for row in rows), 13)
         self.assertEqual([row['label'] for row in rows if row['along_m'] is None], ['Row 2', 'Row 12'])
         midline = next(feature for feature in self.bundle['geometry']['features']
