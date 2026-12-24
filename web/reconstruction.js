@@ -125,6 +125,15 @@ async function start(){
     el('replay-readiness').hidden=false;
     return;
   }
+  // A version 3 package moves its marker along a computed midline between estimated pins.
+  // The scene below draws published minute positions only, so it must not open one.
+  if(config.schema_version===3){
+    document.title=`${event.title} survey time replay | Tornado Atlas`;
+    el('replay-title').textContent=`${event.title}: survey time replay`;
+    el('replay-eyebrow').textContent='DOCUMENTARY AVAILABLE / REPLAY NOT DRAWN ON THIS PAGE';
+    el('replay-introduction').textContent='The documentary is available. This page does not draw the replay registered for this event.';
+    throw new Error('This replay places the times a survey printed along a damage path. This page does not draw that kind of replay yet. The documentary remains available from the atlas.');
+  }
   if(!context) throw new Error('The scene cannot start in this browser. The source map and historical account remain available.');
   const localStamp=displayClock(config.clock.time_zone),features=data.geometry.features;
   let sharedPhotoViewer=null;

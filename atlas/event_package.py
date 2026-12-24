@@ -13,6 +13,7 @@ from .history import source_url
 from .cameras import validate_camera_context
 from .reported_widths import validate_reported_widths
 from .funnel_estimate import validate_funnel_estimate
+from .survey_anchors import SURVEY_COVERAGE, SURVEY_ROLES, validate_survey_anchors
 
 COVERAGE = {"positions": "published_minute_samples",
             "between_positions": "linear_longitude_latitude",
@@ -599,13 +600,16 @@ def validate_index(index):
 
 
 def validate_replay(config, bundle):
-    fields(config, ("schema_version", "event_id", "bundle", "clock", "geography_source", "coverage"), "replay")
-    if type(config["schema_version"]) is not int or config["schema_version"] not in (1, 2):
+    # Version 3 places times a survey printed. Versions 1 and 2 keep their fields and their rules.
+    survey = isinstance(config, dict) and type(config.get("schema_version")) is int and config["schema_version"] == 3
+    fields(config, ("schema_version", "event_id", "bundle", "clock", "geography_source", "coverage")
+           + (("placement_sources",) if survey else ()), "replay")
+    if type(config["schema_version"]) is not int or config["schema_version"] not in (1, 2, 3):
         raise ValueError("Unsupported replay version")
     if config["event_id"] != bundle["exhibit"]["id"]:
         raise ValueError("Replay and exhibit identities differ")
     asset_path(config["bundle"], "json")
-    coverage = COVERAGE if config["schema_version"] == 1 else TIMELINE_COVERAGE
+    coverage = {1: COVERAGE, 2: TIMELINE_COVERAGE, 3: SURVEY_COVERAGE}[config["schema_version"]]
     if config["coverage"] != coverage:
         raise ValueError("Unsupported coverage; historical appearance needs a reviewed schema")
     if config["schema_version"] == 1 and "appearance_timeline" in bundle:
@@ -633,7 +637,7 @@ def validate_replay(config, bundle):
     if any(bundle["geometry"]["source"].get(key) != value for key, value in source.items()):
         raise ValueError("Geography source differs from reviewed package")
     kinds = {kind: [] for kind in ("Point", "LineString", "Polygon")}
-    roles = {"Point": "published_center_position", "LineString": "published_center_path", "Polygon": "published_tornado_outline"}
+    roles = SURVEY_ROLES if survey else {"Point": "published_center_position", "LineString": "published_center_path", "Polygon": "published_tornado_outline"}
     for feature in bundle["geometry"]["features"]:
         kind = feature["geometry"]["type"]
         if kind not in kinds or feature["properties"].get("role") != roles[kind]:
@@ -645,11 +649,11 @@ def validate_replay(config, bundle):
         raise ValueError("Replay requires timed points, one path and one outline")
     stamps = [utc(point["properties"]["utc"]) for point in kinds["Point"]]
     if any(not isinstance(point["properties"].get("display_time"), str) or not point["properties"]["display_time"].strip() for point in kinds["Point"]):
-        raise ValueError("Source positions need their reviewed display labels")
+        raise ValueError("An anchor position needs a plain display label" if survey else "Source positions need their reviewed display labels")
     if stamps[0] != start or stamps[-1] != end or any(a >= b for a, b in zip(stamps, stamps[1:])):
-        raise ValueError("Clock does not match ordered source positions")
+        raise ValueError("The clock does not match the ordered anchor positions" if survey else "Clock does not match ordered source positions")
     if any(stamp.second or stamp.microsecond for stamp in stamps):
-        raise ValueError("Minute coverage cannot imply subminute observations")
+        raise ValueError("Survey anchor times need whole minute UTC" if survey else "Minute coverage cannot imply subminute observations")
     for feature in bundle["geometry"]["features"]:
         coordinates = feature["geometry"]["coordinates"]
         kind = feature["geometry"]["type"]
@@ -672,6 +676,9 @@ def validate_replay(config, bundle):
             raise ValueError("Footage anchor does not identify the supported source")
         if not start <= utc(anchor["utc"]) <= end:
             raise ValueError("Footage anchor outside geographic coverage")
+    if survey:
+        validate_survey_anchors(config, bundle, start, end)
+        return
     if config["schema_version"] == 2:
         validate_appearance_timeline(bundle.get("appearance_timeline"), config["event_id"], start, end,
                                      bundle["footage"]["sources"])

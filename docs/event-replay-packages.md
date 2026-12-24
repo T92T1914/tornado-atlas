@@ -323,6 +323,113 @@ so a screen reader hears it. A control beside the illustration's control
 turns the estimate off, and it shows only for a package that has the record.
 Photograph mode and the study modes draw no estimate.
 
+## Survey time anchors
+
+Replay manifest version 3 admits a storm whose sources print times at named
+places and publish no timed positions. Its design is in the
+[note on survey time anchors](bridge-creek-moore-survey-anchors.md), written
+for the tornado the NWS labels A9. No package uses version 3 yet. An authored
+fixture, `tests/fixtures/survey-anchors-synthetic.json`, exercises both
+validators, and nothing in it is a historical record. Versions 1 and 2 keep
+their fields and their rules, so the El Reno package does not change.
+
+A version 3 manifest carries the fields of version 2 and `placement_sources`,
+the address and SHA-256 of each file a position was placed from, apart from
+the geography source. It admits one coverage.
+
+```json
+"coverage": {
+  "positions": "survey_time_anchors",
+  "between_positions": "outline_midline_constant_speed",
+  "camera": "free_orbit",
+  "appearance": "none"
+}
+```
+
+The geometry has three roles. One Polygon is the `published_damage_outline`.
+One LineString is the `derived_outline_midline`, a line the build computes
+from that outline. It carries `derivation`, a statement of how it was
+computed, and `cumulative_m`, one distance in metres for each vertex, which
+starts at zero and rises. Two or more Points are `estimated_anchor_position`.
+Each names its `row`, gives a whole minute in `utc` with its `display_time`
+label, and carries `along_m`, its distance along the midline, and a `basis`
+of `estimate`. The first and the last stand at the two ends of the midline
+and at the two bounds of the clock.
+
+The bundle member `anchor_rows` lists every printed row in `rows`, pinned or
+not, and every leg between two neighboring pins in `legs`. A row holds a
+short label, the place and the time as printed, the normalized UTC minute, a
+locator, its `placement`, a `reference` in the museum's words, the files and
+features it was placed from, its distance or the range of its stretch, the
+width of the outline there and a `basis` of `estimate`. `placement` is one of
+`outline_tip`, `line_crossing`, `edge_contact`, `junction_point` and
+`stretch`. A stretch has a range and no pin. A leg names the two pins it
+joins, its length in metres and a `basis` of `interpolation`.
+
+The member `clock_notes` holds what the sources say differently, or say about
+their own times. A `source_conflict` gives at least two values that differ,
+each with its locator, and has no field that prefers one. A
+`source_statement` gives one or more quoted values with their locators. Each
+note is shown always, between two pinned rows, or while the marker is inside
+a named stretch.
+
+Both validators refuse each of the following.
+
+1. A pin or a row whose basis is not `estimate`, and a leg whose basis is not
+   `interpolation`.
+2. A row label, a row reference, the name of a feature a row was placed from
+   or the display label of a pin that uses the word observed, surveyed or
+   measured.
+3. A pin that lies more than 0.000005 degrees from the point of the midline at
+   its own distance, a pin whose time or distance does not rise from the pin
+   before it, and a midline that does not run from the first pin to the last.
+4. A point without a row, a pinned row without a point, and a stretch whose
+   range does not hold the marker at the first second of its printed minute.
+5. An outline tip placed from anything but the outline, any other row that
+   names no placement source, and a file the manifest does not declare.
+6. A leg that does not join two neighboring pins, or whose length differs
+   from their distances by more than 0.01 m.
+7. A bundle that holds `appearance_timeline`, `reported_widths` or
+   `funnel_estimate`, even as null.
+8. Any other combination of the four coverage values, and any field the
+   schema does not name, such as a width on a pin or a rating on a row.
+
+The two tolerances are software limits. Neither is a historical uncertainty.
+The fixture lists 59 such changes with a phrase of the message each validator
+gives, and 3 changes that stay inside a limit, which both validators still
+admit. `tests/test_survey_anchors.py` and
+`tests/survey-anchors-model.test.mjs` apply every one. These checks hold a
+package to its own declarations. They do not show that a placement is right.
+
+The three words are looked for as whole words in ASCII letters. The text of a
+clock note is not read for them, because a note may report what a source
+measured. The publication validator shares its first feature checks with
+version 2. A feature that lacks its properties or its time stops the build
+there with a Python error and not with one of the messages above.
+
+The distance and the position of the marker are computed the same way in
+`atlas/survey_anchors.py` and in `web/survey-anchors-model.mjs`. The distance
+along the midline is linear in time between the two pins around the clock,
+which is one speed for each leg, and at the second of a pin it is that pin's
+own distance. The position is linear in longitude and latitude inside the
+midline segment that holds that distance. The distances are the ones the
+package carries and are never worked out again from the coordinates, and a
+test compares the two implementations at 87 clocks of the fixture. What the
+marker says about itself is worked out in the browser module alone. For the
+first second of a pin's printed minute the marker carries the basis of that
+pin. At every other second it carries the basis of its leg, the two rows on
+either side and any stretch that holds it.
+
+The player does not draw a version 3 package yet. Its scene would draw the
+pins as published minute positions, so `reconstruction.html` refuses the
+package. It says that the replay places the times a survey printed along a
+damage path and that the page does not draw that kind of replay yet. It
+replaces the introduction about published center positions and shows no
+scene. A browser test holds that at 390 and 1280 px. Two rules of the design
+note are not checked yet, because they belong to members that admit only El
+Reno today. They are the rule that a chapter names the UTC minute of a pin,
+and the two counts of injured in the history member.
+
 ## Extending reviewed coverage
 
 Adding an index row alone does not create a replay. A new event needs its own
@@ -494,7 +601,7 @@ previous current dossier and changes no historical accounts or classifications.
 
 Appearance timeline version 3 extends the version 2 photographic sample with a
 required nullable `partial_form`. Versions 1 and 2 retain their existing fields
-and meanings. Replay manifests remain version 2. The same appearance input,
+and meanings. A replay manifest that carries one remains version 2. The same appearance input,
 bundle build, hashed manifest, browser loader and PlaybackClock are used.
 
 A form that is not null names an independently authored visible margin in a normalized

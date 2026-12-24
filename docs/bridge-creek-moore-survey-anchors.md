@@ -3,10 +3,12 @@
 This note defines how a geographic replay of the tornado the NWS labels A9,
 which crossed Bridge Creek, Moore and southeast Oklahoma City on May 3 and 4,
 1999 UTC, carries the times its damage survey printed. It was written before
-any of the code, and nothing it describes exists yet. It defines a new
-coverage for the replay contract, the method that puts the printed times on
-the damage path, what that placement costs where the path was wide, and why
-movement between the placed times is labeled interpolation.
+any of the code. The validators of the new coverage exist now, as
+[the package guide](event-replay-packages.md#survey-time-anchors) describes.
+The package, its build and its scene do not. The note defines a new coverage
+for the replay contract, the method that puts the printed times on the damage
+path, what that placement costs where the path was wide, and why movement
+between the placed times is labeled interpolation.
 
 No source read so far gives a center line or timed positions for A9 as
 coordinates. The NWS damage path is a filled polygon with one start time and
@@ -146,12 +148,15 @@ A bundle member `anchor_rows` lists every row, pinned or not. Each row carries
 the place and the time as printed, the normalized UTC minute, its locator in
 the paper, its `placement`, the file and feature it was placed from with that
 file's SHA-256, its distance along the midline in metres or the range of
-distances of its stretch, and a `basis` of `estimate`. A member `clock_notes`
-holds the notes described below, each with every value and its locator. The
-validators refuse a row with any other basis, a row whose text calls its
-position observed, surveyed or measured, a pin whose time or distance does not
-rise from the pin before it, a point without a row and an unpinned row whose
-stretch does not hold the marker at its printed time.
+distances of its stretch, and a `basis` of `estimate`. The same member lists
+every leg between two neighboring pins, each with its length and a `basis` of
+`interpolation`. A member `clock_notes` holds the notes described below, each
+with every value and its locator. The validators refuse a row with any other
+basis, a leg with any other basis, a row whose label, reference, placement
+feature or display label calls its position observed, surveyed or measured,
+a pin whose time or distance does not rise from the pin before it, a point
+without a row and an unpinned row whose stretch does not hold the marker at
+its printed time.
 
 The replay validator reads the `timeline_media`, `footage` and optional
 `cameras` members of every package, and version 3 keeps those rules. Three
