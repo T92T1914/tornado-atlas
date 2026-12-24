@@ -10,12 +10,18 @@ caption loses its statement of change or a link it owes, when the dossier
 loses a value the captions dropped, and when the record stops matching the
 seed, the served files and the tool that makes the copies.
 
-Five seeds (the article, the visitor guide, the layer notes, the documentary
-record and the exhibit summary) and the sentences written on the page itself
-also no longer call a view registered. They say in plain words what is and
-is not established about its time, its camera and its place, and the last
-test here fails when the word returns to them. The source list and the seeds
-the research dossier repeats are outside that test.
+Six seeds (the article, the visitor guide, the layer notes, the documentary
+record, the exhibit summary and the source list) and the sentences written on
+the page itself also no longer call a view registered. They say in plain words what is and
+is not established about its time, its camera and its place, and a test here
+fails when the word returns to them. The seeds the research dossier repeats
+are outside that test.
+
+The notes of the source list say what each source contributes and, in one
+plain sentence where it matters, how much of it was read. The working log of
+each reading is held by a second research record, and the last tests here
+fail when a log entry returns to a note and when that record stops quoting
+the notes the page shows.
 """
 
 import datetime
@@ -34,7 +40,16 @@ REGIONS = ('hero-photograph', 'storm-photographs', 'early-condensation', 'docume
 SCRIPTS = ('app.js', 'timeline-media.mjs', 'documentary-view.mjs')
 BY_3 = 'https://creativecommons.org/licenses/by/3.0/'
 PLAIN_SEEDS = {'history.json': 'history', 'visitor-guide.json': 'visitor_guide', 'documentary.json': 'documentary',
-               'dossier.json': 'exhibit', 'layers.json': None}
+               'dossier.json': 'exhibit', 'reading.json': 'reading', 'layers.json': None}
+SOURCES = ROOT / 'research' / 'el-reno-page-sources-2026-12-23.md'
+SOURCES_URL = 'https://github.com/T92T1914/tornado-atlas/blob/main/research/el-reno-page-sources-2026-12-23.md'
+# Entries of a reading log: what was opened, when and through which service,
+# and which working files were kept or hosted. A source note keeps none of
+# them. It may still say that a work is linked and not copied.
+LOG = (r'(?i:\binspect(?:ed|ion)\b)|\bConsensus\b|\bhosted\b|\bwatch link only\b|\bin this (?:update|review)\b'
+       r'|\bdid not settle\b|\b(?:October|November|December) \d+(?:, 2026\b|:)|\b2026-\d\d-\d\d\b|\bscreenshots?\b|\bdecoded\b')
+# The notes as they stood on the page, which the record must keep word for word.
+OLD_NOTES_SHA256 = 'ae2b611f9c28389006ed8f197e89afac2615a8b200a85413c42d1f6f9ff6d579'
 REGISTERED = r'\b(?:un|co)?regist(?:er|ers|ered|ering|ration|rations)\b'
 
 # The listed notes. Each pattern names wording that says how a served file was
@@ -274,6 +289,52 @@ class ElRenoPageNotes(unittest.TestCase):
         self.assertIsNotNone(re.search(REGISTERED, 'Two coregistered views.', flags=re.I))
         self.assertEqual(list(_strings({'label': 'Unregistered', 'url': 'https://example.org/registration'})), ['Unregistered'])
         self.assertIsNotNone(re.search(REGISTERED, 'Those samples do not register an appearance.', flags=re.I))
+
+    def test_the_source_notes_hold_no_reading_log(self):
+        seed = json.loads((ROOT / 'exhibits/el-reno-2013/reading.json').read_text(encoding='utf-8'))
+        self.assertEqual(len(seed['sources']), 40)
+        for source in seed['sources']:
+            with self.subTest(source=source['title'][:50]):
+                self.assertEqual(re.findall(LOG, source['use']), [])
+                self.assertEqual(_notes_in(source['use']), [])
+                self.assertIsNone(re.search(REGISTERED, source['group'], flags=re.I))
+        listed = _visible(_region(self.page, 'source-register'))
+        self.assertEqual(re.findall(LOG, listed), [])
+        self.assertEqual(listed.count(seed['sources'][24]['use']), 1)
+        self.assertNotRegex(self.bundle['documentary']['comparison']['limits'], LOG)
+        for entry in ('Selected original pages inspected.', 'Inspection of selected pages.', 'Found through a Consensus search.',
+                      'No figure is hosted.', 'Ordinary external watch link only.', 'Not rechecked in this update.',
+                      'Access failed in this review.', 'A requested later sample did not settle.', 'Read on October 1, 2026 UTC.',
+                      'October 16: page 8 read.', 'The full article text was read on 2026-11-11.', 'Two screenshots were kept.',
+                      'Two frames were decoded to PNG.'):
+            with self.subTest(entry=entry):
+                self.assertIsNotNone(re.search(LOG, entry))
+        self.assertIsNone(re.search(LOG, 'The preserved March 23, 2026 revision supplies the event record. Selected pages were read.'))
+
+    def test_the_source_record_quotes_the_notes_the_page_shows(self):
+        seed = json.loads((ROOT / 'exhibits/el-reno-2013/reading.json').read_text(encoding='utf-8'))
+        notes = {source['url']: source for source in seed['sources']}
+        record = SOURCES.read_text(encoding='utf-8')
+        entries = re.findall(r'^## (.+)\n\n<(\S+)>\n\nThe note until December 23, 2026\n\n> (.+)\n\nThe note now\n\n> (.+)$', record, flags=re.M)
+        self.assertEqual(len(entries), 22)
+        self.assertEqual(len({url for _, url, _, _ in entries}), 22)
+        for title, url, before, now in entries:
+            with self.subTest(source=title[:50]):
+                self.assertEqual(notes[url]['title'], title)
+                self.assertEqual(notes[url]['use'], now)
+                self.assertNotEqual(before, now)
+        kept = hashlib.sha256('\n'.join(before for _, _, before, _ in entries).encode('utf-8')).hexdigest()
+        self.assertEqual(kept, OLD_NOTES_SHA256)
+        table = re.findall(r'^\| ([^|]+) \| "([^"]+)" \| "([^"]+)" \|$', record, flags=re.M)
+        self.assertEqual([until for _, until, _ in table], ['Original footage and registration',
+            'Two source GIF frames were decoded to PNG without cropping or retouching.', 'Each source entry records its inspection scope.'])
+        rows = {where: now for where, _, now in table}
+        self.assertEqual(sorted(rows), ['Foot of the page', 'Name of a source collection', 'Satellite comparison, limits'])
+        self.assertEqual(sum(source['group'] == rows['Name of a source collection'] for source in seed['sources']), 3)
+        self.assertIn(rows['Satellite comparison, limits'], self.bundle['documentary']['comparison']['limits'])
+        self.assertEqual(self.page.count(rows['Foot of the page']), 1)
+        intro = re.findall(r'<p class="section-intro">.*?</p>', self.page, flags=re.S)
+        self.assertEqual(sum(part.count(f'href="{SOURCES_URL}"') for part in intro), 1)
 
 
 if __name__ == '__main__':
