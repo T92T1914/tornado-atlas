@@ -18,6 +18,7 @@ import json
 from pathlib import Path
 
 from atlas.archive import digest, dossiers
+from adapter_wording_support import with_older_adapter_words
 from citation_continuation_support import citation_boundary, citation_index_entry
 from recast_continuation_support import RECAST_PROMOTIONS, recast_boundary, recast_index_entry
 
@@ -48,8 +49,10 @@ FOOTAGE_PROMOTIONS = {
         'footage_sha256': 'a4ce45f396de55b4ae8ea8fad8cb5ca2ef8a942da980d0aef53e043492ec49fa',
         # The projection as it stands today. It moved when the fifth recast edge rewrote sentences in two
         # seed files, which changed no row this edge names, and again when the sixth reworded four
-        # sentences of the footage register itself, two of which the projection carries.
-        'adapter_sha256': 'e489a6f3f20b7121d91f44fbeadbf1b489749dee1abfbd6abfd7d687fde4ab2b',
+        # sentences of the footage register itself, two of which the projection carries. It moved a
+        # third time when the adapter took the reviewed words for five sentences. Two of them stand
+        # in every sample row this edge names, in its locator and in the basis of its place.
+        'adapter_sha256': '5bb90b51750846418bf61d6cb0facfe4bfd581f2a0b1f32c108467130586652f',
         # The leaves this edge changes, by row. Every one except the locator is
         # copied from the adapter's projection of the reviewed footage register.
         'changes': [
@@ -107,6 +110,8 @@ def projected_dossier(case, spec, root=ROOT):
     A later recast edge may reword sentences of the register. The register then has the bytes that edge
     pins. With the phrases of every such edge put back it has the digest this edge reviewed, and the
     projection comes back with the same phrases put back, which is what the reviewed register projected.
+    The adapter itself later took reviewed words for five sentences. Those five phrases are put back
+    first, which is their place while no edge of the register after that step rewords one of them.
     """
     edges = later_recasts()
     raw = (root / FOOTAGE).read_bytes()
@@ -121,7 +126,7 @@ def projected_dossier(case, spec, root=ROOT):
     case.assertEqual(digest(adapter), spec['adapter_sha256'], 'The adapter projection changed')
     curated = json.loads((root / 'research/archive-curated/el-reno-2013.json').read_bytes())
     case.assertEqual(curated['adapter_sha256'], spec['adapter_sha256'], 'The curated dossier is pinned to this projection')
-    return as_reviewed(adapter, edges)
+    return as_reviewed(with_older_adapter_words(adapter), edges)
 
 
 def _row(doc, kind, identity):

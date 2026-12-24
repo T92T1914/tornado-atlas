@@ -1,0 +1,125 @@
+"""The step in which the archive adapter took the reviewed words for five sentences.
+
+The archive builds its own view of El Reno, Joplin and Blackwell from
+research/archive-dossiers.json, from exhibit seed files and from sentences
+written in atlas/archive.py. That view is called the projection of the event
+here, and those three are the seeded events. The fifth El Reno recast edge
+rewrote five sentences of the projection in the reviewed dossier, and the
+adapter went on writing the older words. In this step the configuration file
+and the code took the words of that edge.
+
+Each of the three curated records names the projection it sits on, so each
+names a new one. The El Reno record took it through a reviewed version, which
+the seventh El Reno recast edge holds. The Joplin and Blackwell records took
+it by a change of their adapter_sha256 field alone, with no promotion. Their
+dossiers keep the older words, and the digest the configuration file had when
+they were reviewed, until their next versions.
+
+ADAPTER_WORDING records the step: the time of its review, the five phrases,
+the digest of the configuration file before and after, and the digest of each
+projection before and after. With the older words and the older digest of the
+configuration file put back, a projection has the digest its curated record
+named before. So the step changed those five sentences and that one digest.
+
+That can be shown only while a curated record still names the projection this
+step left. Later work moves a projection again, when it changes a seed file,
+the configuration file, the record aliases or the archive code, and the record
+then takes the new projection through a review of its own. record_at_step tells the two apart. A record that names
+another projection has to carry a review later than this step, and the tests
+of that review hold it from there.
+"""
+import json
+from datetime import datetime
+from pathlib import Path
+
+from atlas.archive import digest, dossiers
+
+ROOT = Path(__file__).resolve().parents[1]
+CONFIG = 'research/archive-dossiers.json'
+ADAPTER_WORDING = {
+    # When the El Reno version of this step was reviewed. The history of that dossier records the same time.
+    'reviewed_at': '2026-12-24T13:47:34.314649+00:00',
+    # The configuration file, its digest before and its digest after.
+    'config': (CONFIG,
+               'fd176be458b5f7663cd11e20532b36bcc0cfc459ed46e94de15a20bf864512b4',
+               '72dd3cbb7a0ec97e81fe1ba74bab92259d4e33d7eb41ed3bf9bcab0de2d441f0'),
+    # Old wording and new wording, as the fifth El Reno recast edge names them. The first three stand in
+    # the configuration file, and atlas/archive.py writes the second and the third as defaults as well.
+    # The last two come from atlas/archive.py alone, which writes them around the position of a video
+    # sample and around the number and the label of a radar frame.
+    'recasts': (
+        ('Section 2, printed pages 2658 to 2659; Figure 4 panels a to c, page 2664; Figure 9 panels a to c, '
+         'page 2672; Figure 11 panels a to c, page 2677.',
+         'Section 2, printed pages 2658 to 2659. Figure 4 panels a to c, page 2664. Figure 9 panels a to c, '
+         'page 2672. Figure 11 panels a to c, page 2677.'),
+        ('Attributed source text only; no registered point.',
+         'Attributed source text only, with no registered point.'),
+        ('Retained exhibit review; adapted without expanding inspection coverage.',
+         'Retained exhibit review, adapted without expanding inspection coverage.'),
+        (' seconds; paused sample, not an interval.',
+         ' seconds, a paused sample and not an interval.'),
+        ('GIF frame 151; wseNWRT_Reflectivity_20130531-230137_00.51.png',
+         'GIF frame 151, wseNWRT_Reflectivity_20130531-230137_00.51.png'),
+    ),
+    # For each seeded event: the digest of its projection before the step and the digest after.
+    'events': {
+        'el-reno-2013': ('e489a6f3f20b7121d91f44fbeadbf1b489749dee1abfbd6abfd7d687fde4ab2b',
+                         '5bb90b51750846418bf61d6cb0facfe4bfd581f2a0b1f32c108467130586652f'),
+        'joplin-2011': ('1d53026636f7970d3954388a97dfaa9753ec7fc8b70c9f8606db332a9e770460',
+                        '0cdae89f1f7483d1b2bdcc7abdd135dcb060fdf59e7fb1eddae33058fd2df289'),
+        'blackwell-1955': ('51d56cb1f0c100423c8748081cd95e1be2da642ab1bbda16cf808777b9c9aed5',
+                           '8dbba0c9834bb4c2f0def395e680a93c1b8dabacf30eed1e99e8a2f9686e0b5f'),
+    },
+}
+
+
+def put_back(value, pairs):
+    """value with the new wording of each pair replaced by its old wording, in every string it holds."""
+    if isinstance(value, dict):
+        return {key: put_back(item, pairs) for key, item in value.items()}
+    if isinstance(value, list):
+        return [put_back(item, pairs) for item in value]
+    if isinstance(value, str):
+        for old, new in pairs:
+            value = value.replace(new, old)
+    return value
+
+
+def with_older_adapter_words(value):
+    """value with the five sentences in the words the adapter wrote before this step."""
+    return put_back(value, ADAPTER_WORDING['recasts'])
+
+
+def review_time(stamp):
+    """The time a review records, as a value that orders."""
+    return datetime.fromisoformat(stamp.replace('Z', '+00:00'))
+
+
+def record_at_step(case, event, root=ROOT, wording=ADAPTER_WORDING):
+    """Whether the curated record of event still names the projection the adapter step left.
+
+    It fails for a record that names another projection and carries no review
+    later than the step, because nothing would then account for the move.
+    """
+    record = json.loads((root / 'research/archive-curated' / (event + '.json')).read_bytes())
+    if record['adapter_sha256'] == wording['events'][event][1]:
+        return True
+    reviewed, step = review_time(record['review']['reviewed_at']), review_time(wording['reviewed_at'])
+    case.assertGreater(reviewed, step, 'A record that left the adapter step was reviewed after it: ' + event)
+    return False
+
+
+def projection_before(case, event, root=ROOT, wording=ADAPTER_WORDING):
+    """Return two projections of event: the one of today and the one before the adapter step.
+
+    It is for an event whose record is still at the step. It fails unless the
+    projection of today has the digest the adapter step left, and unless that
+    projection with the older words and the older digest of the configuration
+    file has the digest the curated record named before.
+    """
+    today = next(doc for doc in dossiers(root, include_curated=False) if doc['id'] == event)
+    before, after = wording['events'][event]
+    case.assertEqual(digest(today), after, 'The projection is the one the adapter step left: ' + event)
+    older = put_back(today, tuple(wording['recasts']) + (tuple(wording['config'][1:]),))
+    case.assertEqual(digest(older), before, 'The adapter step changed only the sentences it names: ' + event)
+    return today, older

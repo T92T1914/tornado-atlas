@@ -14,9 +14,9 @@ ROOT = Path(__file__).resolve().parents[1]
 class ArchiveTests(unittest.TestCase):
     def test_retained_single_source_projection_keeps_its_reviewed_identity(self):
         expected = {
-            'el-reno-2013': 'e489a6f3f20b7121d91f44fbeadbf1b489749dee1abfbd6abfd7d687fde4ab2b',
-            'joplin-2011': '1d53026636f7970d3954388a97dfaa9753ec7fc8b70c9f8606db332a9e770460',
-            'blackwell-1955': '51d56cb1f0c100423c8748081cd95e1be2da642ab1bbda16cf808777b9c9aed5',
+            'el-reno-2013': '5bb90b51750846418bf61d6cb0facfe4bfd581f2a0b1f32c108467130586652f',
+            'joplin-2011': '0cdae89f1f7483d1b2bdcc7abdd135dcb060fdf59e7fb1eddae33058fd2df289',
+            'blackwell-1955': '8dbba0c9834bb4c2f0def395e680a93c1b8dabacf30eed1e99e8a2f9686e0b5f',
         }
         self.assertEqual({doc['id']: digest(doc) for doc in dossiers(include_curated=False) if doc['id'] in expected}, expected)
 

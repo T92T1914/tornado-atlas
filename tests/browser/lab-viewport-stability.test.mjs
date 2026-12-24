@@ -81,7 +81,7 @@ const SPACED_PUBLICATIONS={
     "wire": "f2f4f092e6317cae482906f03f3afbf9ae353df03dd3a0d08b0f9f1f25ccfd76"
   }
 };
-// Later edges gave El Reno eight more versions, oldest first. The footage register
+// Later edges gave El Reno nine more versions, oldest first. The footage register
 // edge changed the Robinson rows only, and a later spacing edge put spaces back
 // in two other source notes, so its reference item and that item's source stay exact.
 // A source citation edge gave Moore one more version. It adds a source and an
@@ -150,6 +150,12 @@ const LATER_PUBLICATIONS={
       "previous_wire": "5cb35c2d1f1284144e76c9af8e20c9abf4a7c5f16a3a5b486d5cbd88de9ff1b2",
       "file": "el-reno-2013-66eb662b280018119c29.json",
       "wire": "118f7cb30003766bd83397fe7268ba67a10bf29fb4f0bcadcdfe55d86bd02767"
+    },
+    {
+      "previous_file": "el-reno-2013-66eb662b280018119c29.json",
+      "previous_wire": "118f7cb30003766bd83397fe7268ba67a10bf29fb4f0bcadcdfe55d86bd02767",
+      "file": "el-reno-2013-2364ebd07646b58ec0c6.json",
+      "wire": "cc726406efc5d9bbbd85d0501eea7d6868b2e9341879c0ea2963637b1fca1bbd"
     }
   ],
   "blackwell-1955": [
@@ -178,7 +184,8 @@ const LATER_PUBLICATIONS={
 // recast reworded other rows and kept the reference item and its source exactly. A fifth
 // reached the locator, the place basis and one review note of the reference item and the
 // locator of its source, and the notes list holds the phrases that touch them. A sixth
-// recast reworded other rows and kept both exactly.
+// recast reworded other rows and kept both exactly. A seventh changed no row at all. It
+// names the new digest of the configuration file among the inputs of the dossier.
 // The forecast list holds the nine phrases the Udall and Blackwell edges share.
 const RECASTS={forecast:[
  ['A broad severe-weather forecast and its later caption',
