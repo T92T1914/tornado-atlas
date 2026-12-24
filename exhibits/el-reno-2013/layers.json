@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "event_id": "el-reno-2013",
-  "dossier_sha256": "2364ebd07646b58ec0c6175944da1a60cbebb6ba1e96563c6c8858e3b7a4b46d",
+  "dossier_sha256": "d038ea5d8b351e91eabdf2448ae9c5eef4215d2e84ce43e5ccfdd0de337961bc",
   "survey": {
     "sha256": "9debefd1218685e3f91562622d05e5dba24148de588c2064f44f8f30f5241b1c",
     "basis": "The existing NWS survey selection, checked against its source, retains 336 outcomes inside or on the published outline. Its storm and survey dates do not establish individual impact times."

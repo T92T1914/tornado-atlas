@@ -22,8 +22,9 @@ const reviewed = JSON.parse(reviewedBytes.toString('utf8'));
 const spacedBytes = await readFile(new URL('../../web/archive/joplin-2011-bbea762ba1a842484b4f.json', import.meta.url));
 assert.equal(createHash('sha256').update(spacedBytes).digest('hex'), 'b9eabfcd3d794e438f7c43d5bc8618ce04685aa24bf0bf4c0dff2b2ec604f5a0');
 const spaced = JSON.parse(spacedBytes.toString('utf8'));
-// The current download is the version after it, a wording recast. Beside the museum's own prose
-// the two versions hold the same values, and each reworded sentence keeps its numbers.
+// The version after it is a wording recast, and the current download holds every row of that
+// version. Beside the museum's own prose the spaced version and the recast hold the same values,
+// and each reworded sentence keeps its numbers.
 const recastBytes = await readFile(new URL('../../web/archive/joplin-2011-c580b983243cd30eee54.json', import.meta.url));
 assert.equal(createHash('sha256').update(recastBytes).digest('hex'), 'a8cabeec87bd10cb2e5bfb1106827c040b0faf5b7c3a3e505aa0bd1ef1055a88');
 const recast = JSON.parse(recastBytes.toString('utf8'));

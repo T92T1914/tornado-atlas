@@ -81,7 +81,7 @@ const SPACED_PUBLICATIONS={
     "wire": "f2f4f092e6317cae482906f03f3afbf9ae353df03dd3a0d08b0f9f1f25ccfd76"
   }
 };
-// Later edges gave El Reno nine more versions, oldest first. The footage register
+// Later edges gave El Reno ten more versions, oldest first. The footage register
 // edge changed the Robinson rows only, and a later spacing edge put spaces back
 // in two other source notes, so its reference item and that item's source stay exact.
 // A source citation edge gave Moore one more version. It adds a source and an
@@ -102,6 +102,12 @@ const LATER_PUBLICATIONS={
       "file": "joplin-2011-c580b983243cd30eee54.json",
       "wire": "a8cabeec87bd10cb2e5bfb1106827c040b0faf5b7c3a3e505aa0bd1ef1055a88",
       "recast": "friskey"
+    },
+    {
+      "previous_file": "joplin-2011-c580b983243cd30eee54.json",
+      "previous_wire": "a8cabeec87bd10cb2e5bfb1106827c040b0faf5b7c3a3e505aa0bd1ef1055a88",
+      "file": "joplin-2011-a491da0b1786231ed42c.json",
+      "wire": "f3c3f21c53944cc194779dd15f9221c63828223a5c00a3a0d1097b298570f954"
     }
   ],
   "moore-2013": [
@@ -170,6 +176,12 @@ const LATER_PUBLICATIONS={
       "previous_wire": "118f7cb30003766bd83397fe7268ba67a10bf29fb4f0bcadcdfe55d86bd02767",
       "file": "el-reno-2013-2364ebd07646b58ec0c6.json",
       "wire": "cc726406efc5d9bbbd85d0501eea7d6868b2e9341879c0ea2963637b1fca1bbd"
+    },
+    {
+      "previous_file": "el-reno-2013-2364ebd07646b58ec0c6.json",
+      "previous_wire": "cc726406efc5d9bbbd85d0501eea7d6868b2e9341879c0ea2963637b1fca1bbd",
+      "file": "el-reno-2013-d038ea5d8b351e91eabd.json",
+      "wire": "f3cb20199206ae3cded469becfe84bd361b3d725f9c4bcb07664ae93a8e4a5c9"
     }
   ],
   "blackwell-1955": [
@@ -185,6 +197,12 @@ const LATER_PUBLICATIONS={
       "file": "blackwell-1955-d80ed51936e78a547773.json",
       "wire": "17133007f31e0b15dc55bb3f8cc448b121bc2d3d9ab10cb21a73477ff43665b0",
       "recast": "aerial"
+    },
+    {
+      "previous_file": "blackwell-1955-d80ed51936e78a547773.json",
+      "previous_wire": "17133007f31e0b15dc55bb3f8cc448b121bc2d3d9ab10cb21a73477ff43665b0",
+      "file": "blackwell-1955-27618bc8d5a5bfd1ff7e.json",
+      "wire": "3a0bdba412806a86fa371ecbbb68a51cfcf5a8397dd66a08c33b2a564418c1b5"
     }
   ],
   "udall-1955": [
@@ -213,7 +231,9 @@ const LATER_PUBLICATIONS={
 // reached the locator, the place basis and one review note of the reference item and the
 // locator of its source, and the notes list holds the phrases that touch them. A sixth
 // recast reworded other rows and kept both exactly. A seventh changed no row at all. It
-// names the new digest of the configuration file among the inputs of the dossier.
+// names the new digest of the configuration file among the inputs of the dossier. An eighth
+// changed no row either. The dossier lists its own entry of that file from then on, and the
+// newest step of Joplin and of Blackwell is the same one.
 // The forecast list holds the nine phrases the first Udall and Blackwell edges share. The aerial
 // and document lists hold the phrases of the second edges that touch each reference item.
 const RECASTS={forecast:[

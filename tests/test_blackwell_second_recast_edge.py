@@ -326,13 +326,9 @@ class BlackwellSecondRecastEdgeTests(unittest.TestCase):
         # Udall is not built from that file, and its edge names no seed file.
         self.assertNotIn('seed_files', self.edges[UDALL][0])
         self.assertNotIn(CONFIG, self.edges[UDALL][3]['provenance']['inputs'])
-        # While the file has the bytes the newest Blackwell edge names for it, the chain puts every later
-        # edge back first and then finds the three sentences of this edge in seven places. A later version
-        # of another event built from the file may change it.
-        pins = [new for edge in RECAST_PROMOTIONS[BLACKWELL] for file, _, new in edge.get('seed_files', ())
-                if file == CONFIG]
-        if hashlib.sha256((ROOT / CONFIG).read_bytes()).hexdigest() == pins[-1]:
-            self.assertEqual(seed_files_chain(self, RECAST_PROMOTIONS[BLACKWELL])[1], {CONFIG: 7})
+        # The chain reads the retained copy of the whole file, which no later version changes, and finds the
+        # three sentences of this edge in seven places.
+        self.assertEqual(seed_files_chain(self, RECAST_PROMOTIONS[BLACKWELL])[1], {CONFIG: 7})
         # An edge that leaves the file out no longer explains the version, and neither does another digest.
         without = {key: value for key, value in spec.items() if key != 'seed_files'}
         with self.assertRaisesRegex(AssertionError, 'changes only the phrases it names'):

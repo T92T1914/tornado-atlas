@@ -22,7 +22,7 @@ from pathlib import Path
 from atlas.archive import digest, dossiers
 from recast_continuation_support import (HELD_KEYS, PROSE_KEYS, RECAST_PROMOTIONS, ROOT, _recast_edge, canonical,
                                          explain_recast, recast_chain, recast_history_changes, seed_files_chain,
-                                         seed_files_follow)
+                                         seed_files_follow, seed_path)
 
 EVENT = 'el-reno-2013'
 SEEDS = ('exhibits/el-reno-2013/appearance-timeline.json', 'exhibits/el-reno-2013/footage.json',
@@ -237,9 +237,9 @@ class DossierRegisteredRecastEdgeTests(unittest.TestCase):
         self.assertLessEqual(set(FIFTH_SEED_HITS) | set(SEEDS), named)
         with tempfile.TemporaryDirectory() as folder:
             for file in named:
-                target = Path(folder) / file
+                target = Path(folder) / seed_path(file)
                 target.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(ROOT / file, target)
+                shutil.copyfile(ROOT / seed_path(file), target)
             seed_files_chain(self, self.specs, Path(folder))
             target = Path(folder) / 'exhibits/el-reno-2013/timeline-media.json'
             target.write_bytes(target.read_bytes().replace(b'georegistered', b'registered', 1))

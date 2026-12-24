@@ -17,7 +17,6 @@ value a source reports and every processing statement. The Joplin page repeats
 some of these sentences, and it has to use the words of the dossier.
 """
 import copy
-import hashlib
 import html
 import json
 import re
@@ -27,7 +26,7 @@ from atlas.archive import digest, dossiers
 from adapter_wording_support import ADAPTER_WORDING
 from recast_continuation_support import (BASIS, HELD_KEYS, PROSE_KEYS, RECAST_PROMOTIONS, ROOT, _recast_edge, canonical,
                                          explain_recast, held_fields, held_notes_put_back, recast_chain,
-                                         seed_files_chain)
+                                         seed_files_chain, seed_text, text_digest)
 from spacing_continuation_support import SPACING_PROMOTIONS
 
 EVENT = 'joplin-2011'
@@ -237,13 +236,14 @@ class JoplinRecastEdgeTests(unittest.TestCase):
         self.assertEqual({file: (old, new) for file, old, new in spec['seed_files']},
                          {file: (before[file], after[file]) for file in (CONFIG, CHRONOLOGY)})
         self.assertIn(ADAPTER_WORDING['config'], spec['seed_files'])
-        # While both files have the bytes the newest Joplin edge names for them, the chain puts every later edge
-        # back first, reaches the bytes each file had before, and finds a phrase with a count of 0 in one of them.
+        # The configuration file is read from the retained copy. While every other file has the bytes the newest
+        # Joplin edge names for it, the chain puts every later edge back first, reaches the bytes each file had
+        # before, and finds a phrase with a count of 0 in one of them.
         pins = {}
         for edge in RECAST_PROMOTIONS[EVENT]:
             pins.update({file: new for file, _, new in edge.get('seed_files', ())})
-        self.assertEqual(set(pins), {CONFIG, CHRONOLOGY})
-        if all(hashlib.sha256((ROOT / file).read_bytes()).hexdigest() == new for file, new in pins.items()):
+        self.assertLessEqual({CONFIG, CHRONOLOGY}, set(pins))
+        if all(text_digest(seed_text(file)) == new for file, new in pins.items()):
             self.assertEqual(seed_files_chain(self, RECAST_PROMOTIONS[EVENT])[0], SEED_HITS)
         # An edge that leaves out one file no longer explains the version, and neither does an older digest.
         for file in (CONFIG, CHRONOLOGY):
@@ -258,8 +258,8 @@ class JoplinRecastEdgeTests(unittest.TestCase):
                 explain_recast(self, spec, self.previous, stale)
 
     def test_the_seed_and_the_dossier_say_the_shared_sentences_in_the_same_words(self):
-        # The archive writes the entries of the chronology into the dossier, so while the record names the
-        # projection of today every string both hold in one of the new phrases is the same string.
+        # The archive writes the entries of the chronology into the dossier as observations, so while the record
+        # names the projection of today every such string both hold in one of the new phrases is the same string.
         built = next(doc for doc in dossiers(ROOT, include_curated=False) if doc['id'] == EVENT)
         self.assertEqual(json.loads((ROOT / RECORD).read_bytes())['adapter_sha256'], digest(built))
         seed = [text for _, text in strings(json.loads((ROOT / CHRONOLOGY).read_bytes()))]
@@ -267,7 +267,7 @@ class JoplinRecastEdgeTests(unittest.TestCase):
         held = {text for _, text in strings(self.docs[EVENT])}
         shared = 0
         for path, text in strings(built):
-            if path[0] == 'provenance' or not any(new in text for _, new, _ in self.spec['recasts']):
+            if path[0] != 'observations' or not any(new in text for _, new, _ in self.spec['recasts']):
                 continue
             shared += 1
             with self.subTest(place=path):

@@ -9,8 +9,8 @@ of the configuration file, and by nothing else. Each record names the
 projection of today. The adapter and the reviewed El Reno dossier say each
 sentence in the same words.
 
-A test of the sixth edge holds the newest El Reno dossier to the bytes of
-every input it lists, and the configuration file is one of them. So El Reno
+A test of the sixth edge held the newest El Reno dossier to the bytes of
+every input it listed, and the configuration file was one of them. So El Reno
 took a version of its own that names the new digest. The second class holds
 that version to a seventh exact recast edge, the first that changes no
 sentence of a dossier. The three sentences of the configuration file enter it
@@ -22,18 +22,18 @@ them. Each has since taken the new words and the new digest in a version of
 its own.
 """
 import copy
-import hashlib
 import json
 import shutil
 import tempfile
 import unittest
 from pathlib import Path
 
-from adapter_wording_support import (ADAPTER_WORDING, CONFIG, projection_before, put_back, record_at_step,
-                                     review_time)
+from adapter_wording_support import (ADAPTER_WORDING, CONFIG, listing_the_whole_file, projection_before, put_back,
+                                     record_at_step, review_time)
 from atlas.archive import digest, dossiers
 from recast_continuation_support import (RECAST_PROMOTIONS, ROOT, _recast_edge, canonical, explain_recast,
-                                         recast_chain, seed_files_chain, seed_files_follow)
+                                         recast_chain, seed_files_chain, seed_files_follow, seed_path, seed_text,
+                                         text_digest)
 from test_dossier_registered_recast_edge import LEFT_IN_SEEDS, SEED_HITS, SEEDS, keys, said, strings
 
 EVENT = 'el-reno-2013'
@@ -91,12 +91,11 @@ class AdapterWordingTests(unittest.TestCase):
         history = json.loads((ROOT / 'web' / seventh['history_file']).read_bytes())
         version = next(row for row in history['versions'] if row['dossier_sha256'] == seventh['current'])
         self.assertEqual(version['review']['reviewed_at'], ADAPTER_WORDING['reviewed_at'])
-        # While the configuration file has the bytes of the step, it holds the first three and not the last two.
-        raw = (ROOT / CONFIG).read_bytes()
-        if hashlib.sha256(raw).hexdigest() == ADAPTER_WORDING['config'][2]:
-            text = raw.decode('utf-8')
-            self.assertEqual([text.count(new) for _, new in RECASTS], [1, 3, 3, 0, 0])
-            self.assertFalse(any(old in text for old, _ in RECASTS))
+        # The retained configuration file has the bytes of the step. It holds the first three and not the last two.
+        text = seed_text(CONFIG)
+        self.assertEqual(text_digest(text), ADAPTER_WORDING['config'][2])
+        self.assertEqual([text.count(new) for _, new in RECASTS], [1, 3, 3, 0, 0])
+        self.assertFalse(any(old in text for old, _ in RECASTS))
 
     def test_each_projection_moved_by_the_five_sentences_and_one_digest(self):
         _, old_config, new_config = ADAPTER_WORDING['config']
@@ -204,7 +203,7 @@ class AdapterWordingTests(unittest.TestCase):
             today, reviewed = self.built[event], self.reviewed[event]
             for path, text in strings(today):
                 self.assertFalse(any(old in text for old, _ in RECASTS), 'The adapter writes none of the older words')
-            if reviewed['provenance']['inputs'][CONFIG] == old_config:
+            if reviewed['provenance']['inputs'].get(CONFIG) == old_config:
                 # A dossier that names the older digest holds each note in the older words wherever the adapter
                 # writes it. Rows a later version adds do not change that.
                 for path, text in strings(today):
@@ -212,8 +211,8 @@ class AdapterWordingTests(unittest.TestCase):
                         with self.subTest(event=event, place=path):
                             self.assertEqual(same_place(today, reviewed, path), put_back(text, notes))
             else:
-                # A dossier that names another digest was reviewed after the step. It holds each note in the
-                # words the adapter writes, wherever the adapter writes it.
+                # A dossier that names another digest, or an entry of the file, was reviewed after the step. It
+                # holds each note in the words the adapter writes, wherever the adapter writes it.
                 places = [(path, text) for path, text in strings(today) if any(new in text for _, new in notes)]
                 self.assertTrue(places)
                 for path, text in places:
@@ -245,9 +244,11 @@ class ConfigurationDigestEdgeTests(unittest.TestCase):
             entry = next(item for item in index['events'] if item['id'] == EVENT)
         self.current_entry = entry
         self.previous, self.entry = chain[-7]
-        # Live pages follow the newest version. Once a newer edge exists, its own tests compare them.
-        self.newest = len(self.specs) == 7
-        # The inputs keep the bytes this version names until a later edge names seed files of its own.
+        # Live pages follow the newest version. Once a newer edge changes a sentence, its own tests compare
+        # them.
+        self.newest = not any(spec['strings'] for spec in self.specs[7:])
+        # The inputs keep the bytes this version names until a later edge names seed files of its own. The
+        # configuration file is held to the retained copy of the whole file, which this version lists.
         self.seeds_stand = not any(spec.get('seed_files') for spec in self.specs[7:])
 
     def test_this_edge_extends_the_registered_recast(self):
@@ -302,14 +303,15 @@ class ConfigurationDigestEdgeTests(unittest.TestCase):
         after = self.current['provenance']['inputs']
         for file, pinned in after.items():
             with self.subTest(input=file):
-                self.assertEqual(hashlib.sha256((ROOT / file).read_bytes()).hexdigest(), pinned)
+                self.assertEqual(text_digest(seed_text(file)), pinned)
         self.assertEqual(seed_files_follow(self, self.spec), CONFIG_HITS)
         # The archive builds its own view of the event from the same inputs, and the curated record pins it.
+        # A later version lists the entry of the event in place of the whole file and changes nothing else.
         adapter = next(doc for doc in dossiers(ROOT, include_curated=False) if doc['id'] == EVENT)
-        self.assertEqual(adapter['provenance']['inputs'], after)
+        self.assertEqual(listing_the_whole_file(adapter)['provenance']['inputs'], after)
         curated = json.loads((ROOT / 'research/archive-curated/el-reno-2013.json').read_bytes())
         self.assertEqual(curated['adapter_sha256'], digest(adapter))
-        self.assertEqual(digest(curated['dossier']), self.spec['current'])
+        self.assertEqual(digest(curated['dossier']), self.specs[-1]['current'])
 
     def test_the_configuration_file_is_held_to_the_three_sentences(self):
         # This holds whatever later edges do to the file, since each of them is put back first.
@@ -329,11 +331,11 @@ class ConfigurationDigestEdgeTests(unittest.TestCase):
         named = {file for spec in self.specs for file, _, _ in spec.get('seed_files', ())}
         with tempfile.TemporaryDirectory() as folder:
             for file in named:
-                target = Path(folder) / file
+                target = Path(folder) / seed_path(file)
                 target.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(ROOT / file, target)
+                shutil.copyfile(ROOT / seed_path(file), target)
             seed_files_chain(self, self.specs, Path(folder))
-            target = Path(folder) / CONFIG
+            target = Path(folder) / seed_path(CONFIG)
             text = target.read_text(encoding='utf-8')
             self.assertIn('with no registered point', text)
             target.write_bytes(text.replace('with no registered point', 'with no point', 1).encode('utf-8'))
@@ -395,9 +397,9 @@ class ConfigurationDigestEdgeTests(unittest.TestCase):
     def test_the_live_pages_keep_what_the_edges_before_this_one_compared(self):
         if not self.newest:
             return
-        # The sixth edge compared the live pages while it was the newest. This edge is the newest now and
-        # carries its checks. No page of the museum and no seed file holds an old phrase of the sixth edge,
-        # and the El Reno page and its data hold every one of its ten new phrases.
+        # The sixth edge compared the live pages while it was the newest. No later edge has changed a
+        # sentence, so this edge carries its checks. No page of the museum and no seed file holds an old
+        # phrase of the sixth edge, and the El Reno page and its data hold every one of its ten new phrases.
         sixth = self.specs[5]
         pages = ('web/index.html', 'web/data.json', 'web/coverage.html', 'web/archive/index.json',
                  'research/archive-curated/el-reno-2013.json') + SEEDS

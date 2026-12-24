@@ -271,9 +271,9 @@ class ArchiveContractTests(unittest.TestCase):
             source_path.write_text(json.dumps(config), encoding='utf-8')
             (root / 'research/record-aliases.json').write_text('{}', encoding='utf-8')
             first = dossiers(root)[0]
-            old_bytes = source_path.read_bytes()
-            self.assertEqual(first['provenance']['inputs']['research/archive-dossiers.json'],
-                             hashlib.sha256(old_bytes).hexdigest())
+            self.assertEqual(first['provenance']['inputs']['research/archive-dossiers.json#synthetic-contract'],
+                             digest(json.loads(source_path.read_bytes())[0]))
+            self.assertNotIn('research/archive-dossiers.json', first['provenance']['inputs'])
             config[0]['summary'] = 'Synthetic revision 2.'
             source_path.write_text(json.dumps(config), encoding='utf-8')
             second = dossiers(root)[0]
