@@ -1,7 +1,7 @@
 """Exact wording recast edges over dossier publications.
 
-El Reno has seven of them, over its spaced publication. Greensburg, Udall and
-Blackwell have one each, described after them. The El Reno dossier keeps
+El Reno has seven of them, over its spaced publication. Greensburg has one, and
+Udall and Blackwell have two each, described after them. The El Reno dossier keeps
 copies of the labels written around the values Nick Nolte reported for his
 three photographs, and the timeline of the exhibit holds the same labels. Six
 of those phrases were hyphenated compounds, and the first edge admits the
@@ -88,6 +88,15 @@ Blackwell dossiers hold the rows of the second 1955 forecast document word for
 word, so the Blackwell edge rewrites the nine phrases the two share, where the
 rows of its two bulletins hold them, and leaves the rest of that dossier for a
 later edge.
+
+The second Blackwell edge rewrites the rest of that dossier, in locators,
+revisions, review notes, titles and one route label, and in fifteen notes
+under a place, a time or a transformation record, with each place named. It
+names research/archive-dossiers.json as a seed file with the digests of the
+adapter step, because the dossier names the new digest from that version on.
+The El Reno locator of that step enters with a count of 0. The second Udall
+edge rewrites the four notes its first edge left, two of them in the row both
+dossiers hold.
 
 Historical preservation tests read the predecessor this module returns. Current
 source, media, rights and reading tests keep reading the current dossier.
@@ -1059,7 +1068,45 @@ RECAST_PROMOTIONS = {
             ('without a new survey, original-edition comparison or clock calibration.',
              'without a new survey, a comparison with the original edition or a clock calibration.', 1),
         ),
-    },),
+    }, {
+        'previous_file': 'archive/udall-1955-0a9e6770c39b8597521b.json',
+        'previous_wire': '565c301037d468f25cb67a81d420955b2155b3db28638102b6c23ecc5e417276',
+        'previous': '0a9e6770c39b8597521b5d060d11a37c20357151be70bd473600419f4243ac31',
+        'current_file': 'archive/udall-1955-3fb81acfc9200aa2fd9b.json',
+        'current_wire': 'eb839ed5d50552d555e2e756fba1bce18521ea549fc8756df189a1d06e86d399',
+        'current': '3fb81acfc9200aa2fd9b87a829c50c0b528d9a942955e8a2a3ca9ca0c035f203',
+        'previous_history_file': 'archive/udall-1955-history-54cc2a7a50b7ff4c0629.json',
+        'previous_history_wire': 'f4d46a9af954e3c24b2fa108d660ea3a59b2b0fc2cf4e7796e818ded565e14c5',
+        'history_file': 'archive/udall-1955-history-a4f9c6d42b2cd669ca9f.json',
+        'history_wire': '3cd1442ffca72ddd6e3d9b38d27c79fe2cbb8a443574e78ffb03645273538dce',
+        'previous_index_sha256': '85c53320cfc487026efd705db3936c2392a4383d780be1f996f25211ea905630',
+        'current_index_sha256': 'b730ea029988c905d3e0a3b2ad8090acf213d09bfe223f3bb9a114948f9e26e0',
+        'candidate_sha256': '05bbb129e79d521981be30637a7ad542331b521731db9a85b82056d52626feab',
+        'strings': 4,
+        # Names of this event that a replacement has to carry over, besides the shared ones.
+        'names': (
+            'Udall', 'Blackwell', 'NWS', 'Atlas',
+        ),
+        # The four notes under a place or a transformation record that the first edge left: three
+        # place bases and the alt text of the forecast document, which Blackwell holds word for word.
+        'held_notes': (
+            ('observations', '*', 'place', 'basis'),
+            ('media', '*', 'place', 'basis'),
+            ('media', '*', 'transformation', 'alt'),
+        ),
+        'recasts': (
+            ('Attributed document wording only; no registered location, warning polygon or camera point.',
+             'Attributed document wording only, with no registered location, warning polygon or camera point.', 1),
+            ('Typewritten severe-weather forecast with an overtyped issue time and immediate-broadcast request, '
+             'above a later caption dated May 25, 1955.',
+             'Typewritten severe weather forecast with an overtyped issue time and a request for immediate '
+             'broadcast, above a later caption dated May 25, 1955.', 1),
+            ('Source-reported qualitative viewpoint only.',
+             'Qualitative viewpoint only, as reported by the source.', 1),
+            ('Attributed source wording; no surveyed point or camera registration.',
+             'Attributed source wording, with no surveyed point or camera registration.', 1),
+        ),
+    }),
     'blackwell-1955': ({
         'previous_file': 'archive/blackwell-1955-de028afdf56eed787a3e.json',
         'previous_wire': '7c44f21d1f8279ec4e3988f167361a34db6612e5caab96300f72f2e5cd5f1030',
@@ -1114,7 +1161,264 @@ RECAST_PROMOTIONS = {
             ('No human warning-receipt study, time calibration or spatial registration is claimed.',
              'No human study of warning receipt, no time calibration and no spatial registration is claimed.', 2),
         ),
-    },),
+    }, {
+        'previous_file': 'archive/blackwell-1955-730bdb2c3d4a4b825b70.json',
+        'previous_wire': 'b556ca45f4eada0027fbf8cd6f3386619f85b3dbbd872337e0b434c248dea062',
+        'previous': '730bdb2c3d4a4b825b70cc88448a20147713f98b3bdc1fff5464dcdf4544db6b',
+        'current_file': 'archive/blackwell-1955-d80ed51936e78a547773.json',
+        'current_wire': '17133007f31e0b15dc55bb3f8cc448b121bc2d3d9ab10cb21a73477ff43665b0',
+        'current': 'd80ed51936e78a547773f6b675c97b0bf5c5d3d586930a7a7a5ed2204c032266',
+        'previous_history_file': 'archive/blackwell-1955-history-25653a34cc1603630466.json',
+        'previous_history_wire': 'f07fe18c4c3649ae86ae12934d18645d734d08cc038064c699d09cabe7f66058',
+        'history_file': 'archive/blackwell-1955-history-739c91bbf9c0a4c2648d.json',
+        'history_wire': '7f5b43ba30f1ba38c7450ee1ae70acd2d7e4844697165eaa38226b4c937b3721',
+        'previous_index_sha256': 'd0e6ec7bd42b3ccb3c0b9385b810855b5690e0f80c5a1180aa535cf3578ac7e7',
+        'current_index_sha256': 'cb1e1fe962263371aa099c626c2b10fcf39c2d6949283cd369788dfbb036abea',
+        'candidate_sha256': 'c7a35fdf8c94c5ad2a125a1ec80bd7dff8a4b4cd07e22a114b6ea8e01f883b87',
+        'strings': 81,
+        # Names of this event that a replacement has to carry over, besides the shared ones.
+        'names': (
+            'Blackwell', 'Udall', 'Atlas', 'NWS', 'NOAA', 'NARA', 'UTC', 'PDF', 'OCR', 'HTML', 'AI', 'Tonkawa',
+            'Winfield', 'Kansas', 'Missouri', 'Arkansas', 'Doug Speheger', 'Journal-Tribune', 'PD-USGov', 'SHA256',
+            'SHA-256', 'Photo', 'FLORA58', 'Norman', 'Wichita', 'Em5HbYt0Fsk', 'CST', 'CDT', 'FY', 'Post', 'Bennett',
+        ),
+        # The first edge reached the two bulletins only. This one takes the compounds and semicolons
+        # left in the museum's own words: locators, revisions, review notes, titles and one route label.
+        'prose_paths': (
+            ('routes', '*', 'label'),
+            ('sources', '*', 'locator'),
+            ('sources', '*', 'revision'),
+            ('sources', '*', 'title'),
+            ('observations', '*', 'locator'),
+            ('observations', '*', 'review'),
+            ('observations', '*', 'title'),
+            ('media', '*', 'locator'),
+            ('media', '*', 'review'),
+            ('media', '*', 'review', 'unreviewed'),
+            ('media', '*', 'title'),
+        ),
+        # Notes under a place, a time or a transformation record, which a visitor reads as prose:
+        # ten place bases, one note on the precision of a time and four alt texts.
+        'held_notes': (
+            ('observations', '*', 'place', 'basis'),
+            ('observations', '*', 'time', 'capture', 'precision'),
+            ('media', '*', 'place', 'basis'),
+            ('media', '*', 'transformation', 'alt'),
+        ),
+        # The archive builds its own view of the event from this configuration file. Since the adapter
+        # step, the file holds the place note and the review note in the words of this edge. The edge
+        # names the file, and from this version the dossier names its new digest. The row gives the
+        # file, its digest before and its digest after.
+        'seed_files': (
+            ('research/archive-dossiers.json',
+             'fd176be458b5f7663cd11e20532b36bcc0cfc459ed46e94de15a20bf864512b4',
+             '72dd3cbb7a0ec97e81fe1ba74bab92259d4e33d7eb41ed3bf9bcab0de2d441f0'),
+        ),
+        # The last phrase has a count of 0. It is a locator of an El Reno row in the configuration file,
+        # which has one digest for all of its events.
+        'recasts': (
+            ('Photo 7, close-up of the Blackwell Tornado Memorial.',
+             'Photo 7, a close view of the Blackwell Tornado Memorial.', 1),
+            ('NWS Wichita archive, First Warning Issued link; complete surviving 609 by 409 pixel image.',
+             'NWS Wichita archive, First Warning Issued link. Complete surviving 609 by 409 pixel image.', 2),
+            ('Exact original publication identified by source card; inspection scope is recorded separately.',
+             'Exact original publication identified by source card. Inspection scope is recorded separately.', 2),
+            ('BLACKWELL, OKLAHOMA section, concluding debris-pattern paragraph.',
+             'BLACKWELL, OKLAHOMA section, concluding paragraph on the debris pattern.', 1),
+            ('BLACKWELL, OKLAHOMA, first two witness paragraphs; EIGHT MILES WEST OF ARKANSAS CITY, KANSAS, the '
+             'Post and Bennett accounts and source comparison.',
+             'BLACKWELL, OKLAHOMA, first two witness paragraphs. EIGHT MILES WEST OF ARKANSAS CITY, KANSAS, '
+             'the Post and Bennett accounts and source comparison.', 1),
+            ('Summary, building-survey paragraph; damage-map legend credits Doug Speheger (NWS/Norman) and May 29 '
+             'and May 30, 1955 Blackwell Journal-Tribune editions.',
+             'Summary, paragraph on the building survey. The legend of the damage map credits Doug Speheger '
+             '(NWS/Norman) and May 29 and May 30, 1955 Blackwell Journal-Tribune editions.', 1),
+            ('Photos of the Memorial Dedication on May 25, 2005; Photo 7, close-up of the memorial, credited NWS '
+             'Norman.',
+             'Photos of the Memorial Dedication on May 25, 2005. Photo 7, a close view of the memorial, '
+             'credited NWS Norman.', 1),
+            ('Exact original-publication video ID Em5HbYt0Fsk.',
+             'Exact video ID of the original publication, Em5HbYt0Fsk.', 1),
+            ('No human review, camera-clock verification or spatial registration is claimed.',
+             'No human review, camera clock verification or spatial registration is claimed.', 2),
+            ('Retained exhibit review; adapted without expanding inspection coverage.',
+             'Retained exhibit review, adapted without expanding inspection coverage.', 2),
+            ('No full-resolution pixel-by-pixel or human review is claimed.',
+             'No pixel by pixel review at full resolution and no human review is claimed.', 1),
+            ('Full video, audio, unsettled requested samples, camera-original files and historical registration.',
+             'Full video, audio, unsettled requested samples, original camera files and historical '
+             'registration.', 1),
+            ('Retained original-caption and institutional-policy text qualification only. Complete-pixel inspection '
+             'and reuse permission remain unestablished.',
+             'Retained qualification of the original caption and institutional policy text only. Complete '
+             'pixel inspection and reuse permission remain unestablished.', 2),
+            ('Original-print coverage, original framing and digitization completeness were not established.',
+             'Original framing, digitization completeness and coverage of the original print were not '
+             'established.', 2),
+            ('Current official HTML selected summary/table inspected; existing clocks, map and immutable '
+             'predecessor retained.',
+             'Current official HTML selected summary/table inspected. Existing clocks, map and immutable '
+             'predecessor retained.', 1),
+            ('Fresh inspection on October 15, 2026: official HTML summary and tornado table, selected parent-storm '
+             'sequence and Tonkawa qualifier.',
+             'Fresh inspection on October 15, 2026: official HTML summary and tornado table, selected parent '
+             'storm sequence and Tonkawa qualifier.', 1),
+            ('A severe-thunderstorm bulletin that names Blackwell',
+             'A severe thunderstorm bulletin that names Blackwell', 2),
+            ('An archive caption for railroad-yard damage',
+             'An archive caption for railroad yard damage', 1),
+            ('Read the power-system damage study',
+             'Read the power system damage study', 1),
+            ('Interior FY1955 annual report: Blackwell power-system study',
+             'Interior FY1955 annual report: Blackwell power system study', 1),
+            ('Accessed 2026-09-21; the selected witness sequence was rechecked in the identified retained October '
+             '21 HTML during October 30, 2026 local time, not a newly recovered original edition.',
+             'Accessed 2026-09-21. The selected witness sequence was rechecked in the identified retained '
+             'October 21 HTML during October 30, 2026 local time, not a newly recovered original edition.', 1),
+            ('Original hosted-image identity is retained in each media transformation record.',
+             'The identity of the original hosted image is retained in each media transformation record.', 2),
+            ('Original JPEG SHA256 c62b7be89218b8307f5c0dd78d4e37781623ea01dcc2ec9cf589fc270fa9a065; 75625 bytes.',
+             'Original JPEG SHA256 c62b7be89218b8307f5c0dd78d4e37781623ea01dcc2ec9cf589fc270fa9a065, 75625 '
+             'bytes.', 1),
+            ('This identifies the inspected response version, not an original-print or historical hosting revision.',
+             'This identifies the inspected response version, not a revision of the original print or a '
+             'historical hosting revision.', 2),
+            ('The file page associates the record with 25 May 1955; that date is not adopted as an exposure time.',
+             'The file page associates the record with 25 May 1955. That date is not adopted as an exposure '
+             'time.', 1),
+            ('Original camera-file identity and complete edit lineage are unestablished. This is an enhanced '
+             'aftermath edition with upscaling, noise reduction and AI-interpolated frames; not unchanged original '
+             'storm-motion evidence.',
+             'The identity of the original camera file and the complete edit lineage are unestablished. This '
+             'is an enhanced aftermath edition with upscaling, noise reduction and frames interpolated by AI. '
+             'It is not unchanged original evidence of storm motion.', 1),
+            ('FY ended June 30, 1955; exact publication day unestablished.',
+             'FY ended June 30, 1955. Exact publication day unestablished.', 1),
+            ('Retained OCR response SHA-256 d8c64dc077c7b8ce9a83c0ada5309e6d870d4f52c477b26be7bf7f20241260ed; '
+             '1007439 bytes',
+             'Retained OCR response SHA-256 d8c64dc077c7b8ce9a83c0ada5309e6d870d4f52c477b26be7bf7f20241260ed, '
+             '1007439 bytes', 1),
+            ('Attributed document wording only; no registered location, warning polygon or camera point.',
+             'Attributed document wording only, with no registered location, warning polygon or camera point.', 2),
+            ('Source event association only; camera and feature coordinates remain unregistered.',
+             'Source event association only. Camera and feature coordinates remain unregistered.', 2),
+            ('Attributed source text only; no registered point.',
+             'Attributed source text only, with no registered point.', 5),
+            ('Attributed source wording; no surveyed point or camera registration.',
+             'Attributed source wording, with no surveyed point or camera registration.', 1),
+            ('Approximate source label; instrument time checks absent.',
+             'Approximate source label. Instrument time checks absent.', 1),
+            ('Historical map of eastern Blackwell with a street grid and red, blue and green damage contours; the '
+             'complete legend credits the newspaper survey and Doug Speheger.',
+             'Historical map of eastern Blackwell with a street grid and red, blue and green damage contours. '
+             'The complete legend credits the newspaper survey and Doug Speheger.', 1),
+            ('Typewritten severe-weather bulletin with a line extending the area to Blackwell, Winfield and '
+             'eastward, followed by river information.',
+             'Typewritten severe weather bulletin with a line extending the area to Blackwell, Winfield and '
+             'eastward, followed by river information.', 1),
+            ('Typewritten severe-weather forecast with an overtyped issue time and immediate-broadcast request, '
+             'above a later caption dated May 25, 1955.',
+             'Typewritten severe weather forecast with an overtyped issue time and a request for immediate '
+             'broadcast, above a later caption dated May 25, 1955.', 1),
+            ('Aerial black-and-white view of destroyed houses, debris-covered streets and damaged trees in '
+             'Blackwell.',
+             'Aerial black and white view of destroyed houses, damaged trees and streets covered in debris in '
+             'Blackwell.', 1),
+            ('The original event page credits Photo 7, the memorial close-up, to NWS Norman.',
+             'The original event page credits Photo 7, the close view of the memorial, to NWS Norman.', 1),
+            ('The damage-map legend credits the smoothed contours to Doug Speheger (NWS/Norman).',
+             'The legend of the damage map credits the smoothed contours to Doug Speheger (NWS/Norman).', 1),
+            ('Current provider of the historical weather-document images in its Udall archival collection.',
+             'Current provider of the images of historical weather documents in its Udall archival collection.', 1),
+            ('NARA is the archival provider; the individual photographer is unidentified.',
+             'NARA is the archival provider. The individual photographer is unidentified.', 1),
+            ('Its close-up photograph shows the memorial inscription and flowers.',
+             'Its photograph, a close view, shows the memorial inscription and flowers.', 1),
+            ('The document reports morning thunderstorms and rain amounts, explicitly adds Blackwell to Winfield '
+             'and areas eastward to a severe-thunderstorm area, and reports an Arkansas River observation at 11.15 '
+             'AM.',
+             'The document reports morning thunderstorms and rain amounts, explicitly adds Blackwell to '
+             'Winfield and areas eastward to a severe thunderstorm area, and reports an Arkansas River '
+             'observation at 11.15 AM.', 1),
+            ('Its upper annotation identifies the storm date and a night-time label, while the photographic scene '
+             'is daylight.',
+             'Its upper annotation identifies the storm date and a nighttime label, while the photographic '
+             'scene is daylight.', 1),
+            ('The railroad-yard, Blackwell and May 25, 1955 associations come from the archive caption.',
+             'The associations with a railroad yard, Blackwell and May 25, 1955 come from the archive caption.', 1),
+            ('The fire-response, Blackwell and May 25, 1955 associations come from the archive caption.',
+             'The associations with a fire response, Blackwell and May 25, 1955 come from the archive caption.', 1),
+            ('Southwestern Power Administration supplied engineering services to study electric-distribution damage '
+             'and estimate temporary-repair costs.',
+             'Southwestern Power Administration supplied engineering services to study damage to electric '
+             'distribution and estimate the costs of temporary repair.', 1),
+            ('A north-side account describes quiet, a roar and a return to shelter.',
+             'An account from the north side describes quiet, a roar and a return to shelter.', 1),
+            ('Farther north near Arkansas City, accounts put brief quiet between two strong-wind episodes, with '
+             'damage before the lull in one and after it in another.',
+             'Farther north near Arkansas City, accounts put brief quiet between two episodes of strong wind, '
+             'with damage before the lull in one and after it in another.', 1),
+            ('The noon ending cannot be assigned to the later Blackwell-area addition.',
+             'The noon ending cannot be assigned to the later addition of the Blackwell area.', 1),
+            ('The camera, street-level coordinates, individual failure times and photographer remain unregistered.',
+             'The camera, street level coordinates, individual failure times and photographer remain '
+             'unregistered.', 1),
+            ('Camera calibration, physical size, continuity, structure-failure order and historical appearance '
+             'registration remain unestablished.',
+             'Camera calibration, physical size, continuity, historical appearance registration and the order '
+             'of structure failures remain unestablished.', 1),
+            ('The whole returned JPEG was inspected, but complete original-print coverage remains unknown.',
+             'The whole returned JPEG was inspected, but complete coverage of the original print remains '
+             'unknown.', 2),
+            ('Parent-storm continuity does not make Blackwell and Udall one continuous funnel.',
+             'Continuity of the parent storm does not make Blackwell and Udall one continuous funnel.', 1),
+            ('The passage gives no resulting estimate, outage duration, repair-completion date or damage map.',
+             'The passage gives no resulting estimate, outage duration, repair completion date or damage map.', 1),
+            ('They establish no pressure-defined eye, safe interval, precise diameter or calibrated UTC. Original '
+             'source-clock disagreements remain unresolved.',
+             'They establish no safe interval, precise diameter, calibrated UTC or eye defined by pressure. '
+             'Original source clock disagreements remain unresolved.', 1),
+            ('Complete original-print coverage remains unknown.',
+             'Complete coverage of the original print remains unknown.', 2),
+            ('Ordinary watch-page access and exact playable metadata inspected October 12, 2026.',
+             'Ordinary watch page access and exact playable metadata inspected October 12, 2026.', 1),
+            ('Further seeks timed out; no challenge or access control was bypassed.',
+             'Further seeks timed out. No challenge or access control was bypassed.', 1),
+            ('The selected power-system passage agrees with the earlier OCR account. The complete 456-page report '
+             'and original engineering study have not been reviewed.',
+             'The selected passage on the power system agrees with the earlier OCR account. The complete '
+             'report of 456 pages and the original engineering study have not been reviewed.', 1),
+            ('No report page, map or cited third-party work is republished.',
+             'No report page, map or cited third party work is republished.', 1),
+            ('NWS government-material policy permits reuse except separately credited third-party material. The '
+             'NWS-authored map is preserved unchanged with its newspaper lineage.',
+             'NWS policy on government material permits reuse except separately credited third party material. '
+             'The map authored by NWS is preserved unchanged with its newspaper lineage.', 1),
+            ('Original photograph credited NWS Norman, without a third-party copyright annotation.',
+             'Original photograph credited NWS Norman, without a third party copyright annotation.', 1),
+            ('Image-hosting, derivative and repository-deposit permission not established. Legacy archive policy '
+             'requires specified-use approval; current policy requires rights-holder permission and credit.',
+             'Image hosting, derivative and repository deposit permission not established. Legacy archive '
+             'policy requires approval for a specified use. Current policy requires permission of the rights '
+             'holder and credit.', 2),
+            ('The item supplied through the NARA/Commons cooperation lists PD-USGov, attributing federal '
+             'official-duty work.',
+             'The item supplied through the NARA/Commons cooperation lists PD-USGov, attributing federal work '
+             'done as an official duty.', 1),
+            ('Individual photographer and exact capture time are unestablished; no blanket government-hosted-image '
+             'permission is inferred.',
+             'Individual photographer and exact capture time are unestablished. No blanket permission for '
+             'images hosted by the government is inferred.', 1),
+            ('Copyright remains with its owners; this is not a republishing license.',
+             'Copyright remains with its owners. This is not a republishing license.', 1),
+            ('Atlas supplies attributed paraphrase and source links, with no report-page image hosted.',
+             'Atlas supplies attributed paraphrase and source links, with no image of a report page hosted.', 1),
+            ('Section 2, printed pages 2658 to 2659; Figure 4 panels a to c, page 2664; Figure 9 panels a to c, '
+             'page 2672; Figure 11 panels a to c, page 2677.',
+             'Section 2, printed pages 2658 to 2659. Figure 4 panels a to c, page 2664. Figure 9 panels a to '
+             'c, page 2672. Figure 11 panels a to c, page 2677.', 0),
+        ),
+    }),
 }
 # Only strings under these reader prose keys may be recast. The access note of a source is the
 # inspection scope a visitor reads beside it.
@@ -1451,6 +1755,47 @@ def recast_boundary(case, current, root=ROOT, index_entry=None):
 
 def recast_predecessor(case, current, root=ROOT):
     return recast_boundary(case, current, root)[0]
+
+
+# The fields of a row that no edge reaches, apart from the notes an edge names under a time, a place or a
+# transformation record.
+ROW_HELD = ('id', 'name', 'source_id', 'url', 'href', 'kind', 'parent', 'status', 'time', 'place', 'roles',
+            'transformation')
+
+
+def held_notes_put_back(doc, specs=None):
+    """A copy of doc with each note its recast edges name under a held key in the words it had before them.
+
+    Only a string at a place an edge names in held_notes is touched, and only
+    by the phrases of that edge, newest edge first. Everything else under a
+    time, a place or a transformation record comes back as doc has it, so a
+    comparison with an older version still fails on any other change there.
+    Without specs every edge of the event is undone, which suits the newest
+    dossier. A version in the middle of the chain passes the edges to undo.
+    """
+    def walk(value, path, patterns, pairs):
+        if isinstance(value, dict):
+            return {key: walk(item, path + (key,), patterns, pairs) for key, item in value.items()}
+        if isinstance(value, list):
+            return [walk(item, path + (index,), patterns, pairs) for index, item in enumerate(value)]
+        if isinstance(value, str) and admitted_path(path, patterns):
+            for old, new, _ in pairs:
+                value = value.replace(new, old)
+        return value
+    restored = copy.deepcopy(doc)
+    for spec in reversed(RECAST_PROMOTIONS.get(doc['id'], ()) if specs is None else specs):
+        if spec.get('held_notes'):
+            restored = walk(restored, (), spec['held_notes'], spec['recasts'])
+    return restored
+
+
+def held_fields(row):
+    """The fields of row that ROW_HELD lists.
+
+    Compare them on rows of held_notes_put_back, so a note an edge names does
+    not count as a difference.
+    """
+    return {name: row[name] for name in ROW_HELD if name in row}
 
 
 def recast_index_entry(case, entry, root=ROOT):

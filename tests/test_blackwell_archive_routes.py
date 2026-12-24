@@ -6,6 +6,7 @@ import re
 import unittest
 
 from atlas.archive import digest, dossiers, validate_dossier
+from recast_continuation_support import held_fields, held_notes_put_back, recast_predecessor
 
 ROOT = Path(__file__).resolve().parents[1]
 PRIOR = ROOT / 'web/archive/blackwell-1955-cc230959464007bb4cbc.json'
@@ -88,9 +89,16 @@ class BlackwellArchiveRouteTests(unittest.TestCase):
                          {source + '-caption' for source in IDS} | {row[2] for row in ITEMS})
         items = {row['id']: row for row in selected}
         prior = {row['id']: row for row in self.qualified_prior['observations']}
+        # Later wording recasts reworded the review and the place note of both caption rows and the title of
+        # one, so the rows are compared as they stood before the first recast. The current rows still hold
+        # every field no recast reaches, once the place note is put back to the words it had before the edge
+        # that names it.
+        before_recast = {row['id']: row for row in recast_predecessor(self, self.doc)['observations']}
+        restored = {row['id']: row for row in held_notes_put_back(self.doc)['observations']}
         for identifier in IDS:
             item = items[identifier + '-caption']
-            self.assertEqual(item, prior[item['id']])
+            self.assertEqual(before_recast[item['id']], prior[item['id']])
+            self.assertEqual(held_fields(restored[item['id']]), held_fields(prior[item['id']]))
             self.assertEqual(item['time']['retrieval'], '2026-10-06')
             self.assertIsNone(item['time']['video'])
             self.assertEqual(item['id'], identifier + '-caption')
@@ -105,7 +113,7 @@ class BlackwellArchiveRouteTests(unittest.TestCase):
             self.assertIn('May 25, 1955', item['time']['event']['reported'])
             self.assertIn('not a capture clock', item['time']['event']['precision'])
             self.assertIn('not an independent visual description', item['limits'])
-            self.assertIn('Complete-pixel inspection', item['review'])
+            self.assertIn('Complete pixel inspection', item['review'])
 
     def test_online_preview_samples_keep_null_registration_and_links_only_rights(self):
         observations = {row['id']: row for row in self.doc['observations']}
@@ -134,7 +142,7 @@ class BlackwellArchiveRouteTests(unittest.TestCase):
                 self.assertIn(text, item['locator'])
             for text in (str(width) + ' by 150', str(byte_count) + ' bytes', sha256):
                 self.assertIn(text, sources[source_id]['revision'])
-            self.assertIn('complete original-print coverage remains unknown', item['limits'])
+            self.assertIn('complete coverage of the original print remains unknown', item['limits'])
             self.assertIn('Image hosting and derivative permission are not established', item['limits'])
             self.assertIn('entire returned JPEG rectangle', item['review'])
         self.assertIn('does not establish individual rail cars',
@@ -152,7 +160,7 @@ class BlackwellArchiveRouteTests(unittest.TestCase):
             self.assertIn('October 6, 2026', source['access'])
             self.assertIn('On October 10, 2026', source['access'])
             self.assertIn('entire returned small online JPEG', source['access'])
-            self.assertIn('Complete original-print coverage remains unknown', source['access'])
+            self.assertIn('Complete coverage of the original print remains unknown', source['access'])
             self.assertIn('Photographer and copyright holder unknown', source['rights'])
             self.assertIn('permission not established', source['rights'])
             self.assertIn('one archive stream', source['agent_processing'])
@@ -178,7 +186,7 @@ class BlackwellArchiveRouteTests(unittest.TestCase):
             self.assertEqual(item.count('observation=' + identifier + '-caption#observation-' + identifier + '-caption'), 1)
         self.assertIn('October 10, 2026', section)
         self.assertIn('original prints have not been inspected', section)
-        self.assertIn('Complete original-print coverage', section)
+        self.assertIn('complete coverage of the original print', section)
         self.assertIn('not the photographer', section)
         self.assertIn('FLORA58 captions are excluded', section)
         self.assertIn('does not establish the fire', section)

@@ -130,7 +130,7 @@ class QualifiedSourcePreservation(unittest.TestCase):
         for identity in ('d8c64dc077c7b8ce9a83c0ada5309e6d870d4f52c477b26be7bf7f20241260ed',
                          '5a9ecfa9dbec58097aa2be7b7fb5a70dcc8b3fc7cf83b727971a659d5d461cdd'):
             self.assertIn(identity, source['revision'])
-        for unknown in ('resulting estimate', 'outage duration', 'repair-completion date', 'exact study date'):
+        for unknown in ('resulting estimate', 'outage duration', 'repair completion date', 'exact study date'):
             self.assertIn(unknown.lower(), obs['limits'].lower())
         self.assertEqual(obs['time'], next(row for row in accepted('blackwell-1955')['observations'] if row['id'] == obs['id'])['time'])
         self.assertIsNone(obs['time']['alignment'])

@@ -43,7 +43,7 @@ async function checkSource(page,item,target) {
   assert.match(await source.textContent(),/Complete image pixels were not visually inspected during that caption qualification/);
   assert.match(await source.textContent(),/October 6, 2026/);
   assert.match(await source.textContent(),/On October 10, 2026/);
-  assert.match(await source.textContent(),/Complete original-print coverage remains unknown/);
+  assert.match(await source.textContent(),/Complete coverage of the original print remains unknown/);
   const original=source.locator('a').first();
   assert.equal(await original.getAttribute('href'),gallery);
   assert.equal(await original.getAttribute('target'),'_blank');
@@ -103,7 +103,7 @@ for (const [width, appearance] of [[320, 'dark'], [1280, 'light']]) {
       const card=page.locator('#observation-'+item.preview);
       const text=await card.textContent();
       assert.match(text,item.account);assert.match(text,item.limits);
-      assert.match(text,/complete original-print coverage remains unknown/);
+      assert.match(text,/complete coverage of the original print remains unknown/);
       assert.match(text,/Image hosting and derivative permission are not established/);
       for(const value of ['published','observed sample','unregistered','reviewed available','links only']) {
         assert.ok((await card.locator('dd').allTextContents()).includes(value),value);
@@ -148,7 +148,7 @@ test('Blackwell original archive context remains useful without scripts at enlar
   assert.match(await page.locator('#archive-prints').textContent(), /FLORA58 captions are excluded/);
   assert.match(await page.locator('#archive-prints').textContent(), /does not establish the fire/);
   assert.match(await page.locator('#archive-prints').textContent(), /October 10, 2026/);
-  assert.match(await page.locator('#archive-prints').textContent(), /Complete original-print coverage/);
+  assert.match(await page.locator('#archive-prints').textContent(), /complete coverage of the original print/);
   assert.equal(await page.locator('#archive-prints img, #archive-prints iframe').count(), 0);
   await page.locator('p,li,h2,h3,a').evaluateAll(nodes => {
     const sizes = nodes.map(node => parseFloat(getComputedStyle(node).fontSize));

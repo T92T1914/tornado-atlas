@@ -182,7 +182,7 @@ class ResponseReadingTests(unittest.TestCase):
     def test_three_new_accounts_keep_their_source_kind_and_locations(self):
         specs = [('moore-2013', 'moore-response-weather-support', 'nws-event-hub', ('Warren Theater', 'May 21', '7 a.m.', '7 p.m.')),
                  ('udall-1955', 'udall-directional-damage-comparison', 'nws-wichita-storm-report', ('southwest', 'northeast', 'railway', 'water tower')),
-                 ('blackwell-1955', 'blackwell-witness-weather-sequences', 'nws-wichita', ('southern Blackwell', 'north-side', 'Arkansas City', 'before', 'after'))]
+                 ('blackwell-1955', 'blackwell-witness-weather-sequences', 'nws-wichita', ('southern Blackwell', 'north side', 'Arkansas City', 'before', 'after'))]
         for event, item, source, facts in specs:
             row = next(row for row in self.docs[event]['observations'] if row['id'] == item)
             self.assertEqual(row['source_id'], source)
