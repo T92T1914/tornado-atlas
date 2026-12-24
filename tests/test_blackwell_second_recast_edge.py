@@ -157,9 +157,9 @@ class BlackwellSecondRecastEdgeTests(unittest.TestCase):
                     self.assertIsNone(re.search('[–—]', new))
                     self.assertEqual([word for word in COMPOUND.findall(new) if word not in KEPT], [])
         # No page of either event and no reviewed record may still hold an old phrase. The coverage page
-        # lists every event, so it is held to the phrases no other dossier still has, which are 59 of the
-        # 72 today and more once another dossier is recast. The authored Udall dossier and the retained
-        # snapshots keep the old wording, since reviews name their digest.
+        # lists every event, so it is held to the phrases no other dossier still has, which were 59 of the
+        # 72 when these edges were reviewed and are more once another dossier is recast. The authored Udall
+        # dossier and the retained snapshots keep the old wording, since reviews name their digest.
         pages = {page: (ROOT / page).read_text(encoding='utf-8')
                  for page in ('web/udall.html', 'web/blackwell.html', 'web/archive/index.json',
                               'research/archive-curated/udall-1955.json',

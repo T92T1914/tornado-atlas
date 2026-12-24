@@ -1,11 +1,11 @@
 """Exact wording recast edges over dossier publications.
 
-El Reno has seven of them, over its spaced publication. Greensburg has one, and
-Udall and Blackwell have two each, described after them. The El Reno dossier keeps
-copies of the labels written around the values Nick Nolte reported for his
-three photographs, and the timeline of the exhibit holds the same labels. Six
-of those phrases were hyphenated compounds, and the first edge admits the
-version that rewrote them. Three more sentences about his
+El Reno has seven of them, over its spaced publication. Greensburg and Joplin
+have one each, and Udall and Blackwell have two each, described after them. The
+El Reno dossier keeps copies of the labels written around the values Nick Nolte
+reported for his three photographs, and the timeline of the exhibit holds the
+same labels. Six of those phrases were hyphenated compounds, and the first edge
+admits the version that rewrote them. Three more sentences about his
 permission and what he reported held the same kind of wording, and the second
 edge admits the version that rewrote those. The third edge admits the version
 that rewrote the rest of that kind around his photographs, with the summary and
@@ -97,6 +97,14 @@ adapter step, because the dossier names the new digest from that version on.
 The El Reno locator of that step enters with a count of 0. The second Udall
 edge rewrites the four notes its first edge left, two of them in the row both
 dossiers hold.
+
+The Joplin edge rewrites the same kind of wording across its dossier, with the
+notes under a place, a time or a transformation record named place by place. It
+is the first recast edge of that dossier, and it names two seed files. One is the
+chronology of the exhibit. Four phrases of the edge stand there as well, and
+two more are notes the dossier does not repeat, which enter with a count of 0.
+The other is research/archive-dossiers.json, with the digests of the adapter
+step, as in the second Blackwell edge.
 
 Historical preservation tests read the predecessor this module returns. Current
 source, media, rights and reading tests keep reading the current dossier.
@@ -1419,6 +1427,495 @@ RECAST_PROMOTIONS = {
              'c, page 2672. Figure 11 panels a to c, page 2677.', 0),
         ),
     }),
+    'joplin-2011': ({
+        'previous_file': 'archive/joplin-2011-bbea762ba1a842484b4f.json',
+        'previous_wire': 'b9eabfcd3d794e438f7c43d5bc8618ce04685aa24bf0bf4c0dff2b2ec604f5a0',
+        'previous': 'bbea762ba1a842484b4fd887ec830a1bc897ed5d8e5f5a75ffcf1ebae080ebc7',
+        'current_file': 'archive/joplin-2011-c580b983243cd30eee54.json',
+        'current_wire': 'a8cabeec87bd10cb2e5bfb1106827c040b0faf5b7c3a3e505aa0bd1ef1055a88',
+        'current': 'c580b983243cd30eee54e1164aa393d29aca6d0b33d88e60140273779b16d8a1',
+        'previous_history_file': 'archive/joplin-2011-history-2d379396a30a776dda4a.json',
+        'previous_history_wire': '607ae3a158994608cf0ff9980c6f444f99672c1d7517390bb840bdfb5a07f854',
+        'history_file': 'archive/joplin-2011-history-6609f94a7514863a90a2.json',
+        'history_wire': 'cf57523e6b8429e63ef2dbaec4d1b49bb6c6c91e3b8e48cf25932d0d1b21ec8c',
+        'previous_index_sha256': '5b3d7001f54f1eec8928408fe7ec7455e4f63b268350f5267c0384646acf9cdc',
+        'current_index_sha256': 'fa9a97681f241c89c9000b1ba54c27d018b7f9ca690ad728a8c748c1a32f3fbc',
+        'candidate_sha256': 'e19480d81cdbb0f9b214b02197049d93edf10e72a4874dd51032509dc2a34bed',
+        'strings': 176,
+        # Names of this event that a replacement has to carry over, besides the shared ones.
+        'names': (
+            'Joplin', 'Atlas', 'NWS', 'NOAA', 'NIST', 'NCEI', 'NASA', 'USACE', 'FEMA', 'DVIDS', 'ASTER', 'UTC',
+            'PDF', 'HTML', 'CSV', 'SHA256', 'SHA-256', 'Commons', 'StoryMap', 'Mercy', 'Barbe', 'Walden', 'Jasper',
+            'Newton', 'Daniel Friskey', 'EF4', 'EF5', 'CST-6', 'ICC 500', 'PD-US-NOAA-NWS', 'CC0 1.0', 'GeoEye',
+            'Pictometry', 'PMCID', 'PMC6179717', 'PMID22860277', 'wuU-nFuIZN4', 'Behavioral Health Unit',
+            'Government Publishing Office', 'PUBLIC DOMAIN', 'US Government', 'United States', 'Missouri Medicine',
+            'Schifferdecker', 'KXXgtHdF_en4ssVYWzmEc', 'szDSBShpJu2viH3LcSxFJ', 'n-rqrZkA', 'r-i9Qn1h', 'n-LgSNwt',
+            'r-p5Yzjt', 'NFPA', 'VIRIN', 'IP',
+        ),
+        # Locators, revisions, review notes and titles, which the museum wrote and a visitor reads.
+        'prose_paths': (
+            ('sources', '*', 'locator'),
+            ('sources', '*', 'revision'),
+            ('sources', '*', 'title'),
+            ('observations', '*', 'locator'),
+            ('observations', '*', 'review'),
+            ('observations', '*', 'title'),
+            ('media', '*', 'locator'),
+            ('media', '*', 'review'),
+            ('media', '*', 'review', 'coverage'),
+            ('media', '*', 'review', 'unreviewed'),
+        ),
+        # Notes under a place, a time or a transformation record, which a visitor reads as prose:
+        # 16 place bases, three bases of an event time, three publication notes and five alt texts.
+        'held_notes': (
+            ('observations', '*', 'place', 'basis'),
+            ('observations', '*', 'time', 'event', 'basis'),
+            ('observations', '*', 'time', 'publication'),
+            ('media', '*', 'place', 'basis'),
+            ('media', '*', 'time', 'publication'),
+            ('media', '*', 'transformation', 'alt'),
+        ),
+        # Two of the three files the archive builds its own view of the event from. The configuration file
+        # changed in the adapter step, in its El Reno and Blackwell parts, and this version names its
+        # new digest. The chronology of the exhibit changes with this edge. Each row gives the file,
+        # its digest before and its digest after.
+        'seed_files': (
+            ('research/archive-dossiers.json',
+             'fd176be458b5f7663cd11e20532b36bcc0cfc459ed46e94de15a20bf864512b4',
+             '72dd3cbb7a0ec97e81fe1ba74bab92259d4e33d7eb41ed3bf9bcab0de2d441f0'),
+            ('exhibits/joplin-2011/chronology.json',
+             '06ce11dc9da3135727378abe30cd5f6e294f25647e49b38ede889737c36e2b88',
+             '7831098e6022d9bb24a763c654925d1d06d5adfc1205adf6f3d0302bf9a0968a'),
+        ),
+        # The last three phrases have a count of 0. The first of them is a locator of an El Reno row in the
+        # configuration file, which has one digest for all of its events. The other two are notes of the
+        # chronology that the dossier does not repeat.
+        'recasts': (
+            ('It does not predict a future street-level track.',
+             'It does not predict a future track at street level.', 1),
+            ('A three-minute siren alert sounds for Jasper County and Joplin.',
+             'A three minute siren alert sounds for Jasper County and Joplin.', 1),
+            ('A second three-minute alert sounds.',
+             'A second three minute alert sounds.', 1),
+            ('This combined report entry does not supply a separate building-impact clock or an instantaneous wind '
+             'field.',
+             'This combined report entry does not supply a separate building impact clock or an instantaneous '
+             'wind field.', 1),
+            ('Attributed source text only; no registered point.',
+             'Attributed source text only, with no registered point.', 13),
+            ('Retained exhibit review; adapted without expanding inspection coverage.',
+             'Retained exhibit review, adapted without expanding inspection coverage.', 7),
+            ('Quality assurance during FEMA-assigned debris removal',
+             'Quality assurance during debris removal assigned by FEMA', 1),
+            ("Provider-reported openings in Mercy's history",
+             "Openings reported by the provider in Mercy's history", 1),
+            ('School-campus shelter provisions in the 2018 code editions',
+             'School campus shelter provisions in the 2018 code editions', 1),
+            ('Two reported whole-track lengths',
+             'Two reported lengths of the whole track', 1),
+            ('NIST retrospective: warning interpretation and rain-obscured visibility',
+             'NIST retrospective: warning interpretation and visibility obscured by rain', 1),
+            ('Complete Commons original frame, retained privately, with the public full-frame 1280 by 569 pixel '
+             'display derivative.',
+             'Complete Commons original frame, retained privately, with the public 1280 by 569 pixel display '
+             'derivative of the full frame.', 1),
+            ('Complete returned 1000 by 716 public display preview; exact retained response bytes. This is not the '
+             'full-resolution original.',
+             'Complete returned 1000 by 716 public display preview, exact retained response bytes. This is not '
+             'the full resolution original.', 1),
+            ('Complete linked source display: [1606, 1606]; primary page download link. Not raw instrument data.',
+             'Complete linked source display: [1606, 1606]. Primary page download link. Not raw instrument '
+             'data.', 1),
+            ('Exact original publication identified by source card; inspection scope is recorded separately.',
+             'Exact original publication identified by source card. Inspection scope is recorded separately.', 1),
+            ('Complete selected agency resource szDSBShpJu2viH3LcSxFJ.jpeg; image node n-rqrZkA, resource r-i9Qn1h.',
+             'Complete selected agency resource szDSBShpJu2viH3LcSxFJ.jpeg. Image node n-rqrZkA, resource '
+             'r-i9Qn1h.', 1),
+            ('Complete selected agency resource KXXgtHdF_en4ssVYWzmEc.jpeg; image node n-LgSNwt, resource r-p5Yzjt.',
+             'Complete selected agency resource KXXgtHdF_en4ssVYWzmEc.jpeg. Image node n-LgSNwt, resource '
+             'r-p5Yzjt.', 1),
+            ('Section 3.3.2.1, printed page 210 (PDF page 274); Figure 3-123, printed page 211 (PDF page 275).',
+             'Section 3.3.2.1, printed page 210 (PDF page 274). Figure 3-123, printed page 211 (PDF page 275).', 1),
+            ('Section 3.3.2.2, printed pages 210 and 213 (PDF pages 274 and 277); Figure 3-124, printed page 212 '
+             '(PDF page 276).',
+             'Section 3.3.2.2, printed pages 210 and 213 (PDF pages 274 and 277). Figure 3-124, printed page '
+             '212 (PDF page 276).', 1),
+            ('paragraph following the successive-sirens discussion.',
+             'paragraph following the discussion of successive sirens.', 1),
+            ('component services and the Walden modular opening; journal pages 172 to 174.',
+             'component services and the Walden modular opening, journal pages 172 to 174.', 2),
+            ('narratives and shared endpoint/time boundaries; episode 49972.',
+             'narratives and shared endpoint/time boundaries. Episode 49972.', 1),
+            ('Jasper event 296617 narrative; compare NWS July 2011 assessment, printed page 1, source '
+             'nws-assessment.',
+             'Jasper event 296617 narrative. Compare NWS July 2011 assessment, printed page 1, source '
+             'nws-assessment.', 1),
+            ('final Newton event 296620 begin/end; source zone CST-6.',
+             'final Newton event 296620 begin/end. Source zone CST-6.', 1),
+            ('Siren-response finding and methods: printed pages',
+             'Siren response finding and methods: printed pages', 1),
+            ('First-siren distinction: Section 3, printed page 13',
+             'First siren distinction: Section 3, printed page 13', 1),
+            ('Sections 3.3.2.1 and 3.3.2.2, printed pages 210 to 213 (PDF pages 274 to 277); Figures 3-123 and '
+             '3-124.',
+             'Sections 3.3.2.1 and 3.3.2.2, printed pages 210 to 213 (PDF pages 274 to 277). Figures 3-123 and '
+             '3-124.', 1),
+            ('Opening survivor-interview photograph, its NIST credit',
+             'Opening photograph of a survivor interview, its NIST credit', 1),
+            ('Section 3.2.1.1, printed pages 96 to 99 (PDF pages 160 to 163); Figures 3-9, 3-10 and 3-11. '
+             'Source-specific copyright statement: PDF page 4.',
+             'Section 3.2.1.1, printed pages 96 to 99 (PDF pages 160 to 163). Figures 3-9, 3-10 and 3-11. '
+             'Copyright statement specific to the source: PDF page 4.', 1),
+            ('Section 2.2, printed page 28 (PDF page 92); complete Figure 2-7 and caption, printed page 29 (PDF '
+             'page 93); Section 2.3.1, printed page 30 (PDF page 94). Report-specific rights: PDF page 4.',
+             'Section 2.2, printed page 28 (PDF page 92). Complete Figure 2-7 and caption, printed page 29 '
+             '(PDF page 93). Section 2.3.1, printed page 30 (PDF page 94). Rights specific to the report: PDF '
+             'page 4.', 1),
+            ('File history and structured-data inception.',
+             'File history and structured data inception.', 1),
+            ('successive sirens, northern-storm news coverage and rain-obscured visual confirmation.',
+             'successive sirens, northern storm news coverage and visual confirmation obscured by rain.', 1),
+            ('caption, Image Info, item-specific PUBLIC DOMAIN notice and exposed public display preview.',
+             "caption, Image Info, the item's own PUBLIC DOMAIN notice and exposed public display preview.", 1),
+            ('policy sections on historical/newsworthy use, non-endorsement and separate rights.',
+             'policy sections on historical/newsworthy use, nonendorsement and separate rights.', 1),
+            ('download link and current source-page date labels; complete linked returned display inspected October '
+             '7, 2026 UTC.',
+             'download link and current date labels of the source page. Complete linked returned display '
+             'inspected October 7, 2026 UTC.', 1),
+            ('Exact original-publication video ID wuU-nFuIZN4.',
+             'Exact video ID of the original publication, wuU-nFuIZN4.', 1),
+            ('2011 source revision c20260323; episode 49972; event IDs 296616, 296617 and 296620; CSV records '
+             '37525, 37526 and 37530.',
+             '2011 source revision c20260323, episode 49972. Event IDs 296616, 296617 and 296620. CSV records '
+             '37525, 37526 and 37530.', 1),
+            ('No human review, camera-clock verification or spatial registration is claimed.',
+             'No human review, camera clock verification or spatial registration is claimed.', 1),
+            ('The image and source-specific rights statement were inspected separately from inferred failure '
+             'mechanisms.',
+             'The image and the rights statement specific to the source were inspected separately from '
+             'inferred failure mechanisms.', 2),
+            ('No full-report review or new historical registration is claimed.',
+             'No review of the full report and no new historical registration is claimed.', 1),
+            ('The complete figure and adjacent measurement-limit passages were visually inspected. Source-reported '
+             'labels and interpretations stay attributed. No raw-radar, near-surface wind, optical calibration or '
+             'full-report verification is claimed.',
+             'The complete figure and the adjacent passages on measurement limits were visually inspected. '
+             'Labels and interpretations reported by the source stay attributed. No verification of raw radar, '
+             'wind near the surface, optical calibration or the full report is claimed.', 1),
+            ('Primary metadata, item-specific rights assertion and current policy reviewed October 6, 2026.',
+             "Primary metadata, the item's own rights assertion and current policy reviewed October 6, 2026.", 2),
+            ('Visible damage is an image observation; the refuge and hospital-function findings remain attributed '
+             'to NIST. Reuse was separately qualified on the selected agency-declared basis.',
+             'Visible damage is an image observation. The findings on refuge and hospital function remain '
+             'attributed to NIST. Reuse was separately qualified on the selected basis the agency declares.', 2),
+            ('The opening title identifies May 22, 2011/Joplin; the later sample shows',
+             'The opening title identifies May 22, 2011/Joplin. The later sample shows', 2),
+            ('Full video, audio, unsettled requested samples, camera-original files and historical registration.',
+             'Full video, audio, unsettled requested samples, original camera files and historical '
+             'registration.', 1),
+            ('mortality explanation or response-clock registration is claimed.',
+             'mortality explanation or response clock registration is claimed.', 1),
+            ('mortality explanation or alert-clock registration is claimed.',
+             'mortality explanation or alert clock registration is claimed.', 1),
+            ('This source review does not establish independent provider-record, interview, clinical or historical '
+             'reconstruction validation.',
+             'This source review does not establish independent provider record, interview, clinical or '
+             'historical reconstruction validation.', 4),
+            ('Text-only qualification, not PDF/image inspection, independent service audit or integrated release '
+             'acceptance.',
+             'Qualification of text only, not PDF/image inspection, independent service audit or integrated '
+             'release acceptance.', 2),
+            ('The code texts, local ordinances and individual-building compliance were not reviewed.',
+             'The code texts, local ordinances and the compliance of individual buildings were not reviewed.', 1),
+            ('This source reports later changes; it does not replace the original school-case findings or their '
+             'missing occupancy and selection evidence.',
+             'This source reports later changes. It does not replace the original school case findings or '
+             'their missing occupancy and selection evidence.', 1),
+            ('No new human review, raw-data import or physical reconstruction.',
+             'No new human review, raw data import or physical reconstruction.', 3),
+            ('Government Publishing Office copy retrieved 2026-09-30T09:21:08.562665+00:00; original PDF SHA-256',
+             'Government Publishing Office copy retrieved 2026-09-30T09:21:08.562665+00:00. Original PDF '
+             'SHA-256', 1),
+            ('Original hosted-image identity is retained in each media transformation record.',
+             'The identity of the original hosted image is retained in each media transformation record.', 1),
+            ('Retained Government Publishing Office copy acquired September 30, 2026 UTC; PDF SHA-256',
+             'Retained Government Publishing Office copy acquired September 30, 2026 UTC. PDF SHA-256', 2),
+            ('No retained raw HTML identity or full-original byte identity is claimed.',
+             'No retained raw HTML identity and no byte identity of the full original is claimed.', 1),
+            ('67d01b39991050aa409f8e5ff24156873b6ff6342b072be83bd986455c1ec0f0;',
+             '67d01b39991050aa409f8e5ff24156873b6ff6342b072be83bd986455c1ec0f0.', 1),
+            ('May 31, 2011 article; page reports June 12, 2026 as its later update, not the image acquisition.',
+             'May 31, 2011 article. The page reports June 12, 2026 as its later update, not the image '
+             'acquisition.', 2),
+            ('Missouri Medicine 109(3):172-174; PMCID PMC6179717, PMID22860277.',
+             'Missouri Medicine 109(3):172-174, PMCID PMC6179717, PMID22860277.', 1),
+            ('Original camera-file identity and complete edit lineage are unestablished.',
+             'The identity of the original camera file and the complete edit lineage are unestablished.', 1),
+            ('df78c412cad3084025e47bd5a9873640f3d39bf55d62d747a09003d3128b313b; source data SHA256',
+             'df78c412cad3084025e47bd5a9873640f3d39bf55d62d747a09003d3128b313b. Source data SHA256', 1),
+            ('8c28031659db5d046b78eb1b510cbeb8a794855c385e52556a48afb1015f19ae; High School JPEG SHA256',
+             '8c28031659db5d046b78eb1b510cbeb8a794855c385e52556a48afb1015f19ae. High School JPEG SHA256', 1),
+            ('labels do not establish item exposure or first-publication times.',
+             'labels do not establish times of item exposure or first publication.', 1),
+            ('5cb4fa5773233d9fc7003c5bcda86d0e8416c45516722366ada21656ec8d8981; 96797 bytes,',
+             '5cb4fa5773233d9fc7003c5bcda86d0e8416c45516722366ada21656ec8d8981, 96797 bytes,', 1),
+            ('be3b40cd098a879be12c2c3e614700560bd537e6178bba8b1aaf099f665dda40; retrieved September 20, 2026.',
+             'be3b40cd098a879be12c2c3e614700560bd537e6178bba8b1aaf099f665dda40, retrieved September 20, 2026.', 1),
+            ('Source event association only; camera and feature coordinates remain unregistered.',
+             'Source event association only. Camera and feature coordinates remain unregistered.', 1),
+            ('This names the depicted building, not the camera position; no tour pin is assigned as a viewpoint.',
+             'This names the depicted building, not the camera position. No tour pin is assigned as a '
+             'viewpoint.', 2),
+            ('Report investigation scope; no building failure time registered.',
+             'Report investigation scope, with no building failure time registered.', 2),
+            ('Source standard-time labels with an explicit civil daylight-time conversion; accuracy unestablished.',
+             'Source labels in standard time with an explicit conversion to civil daylight time. Accuracy '
+             'unestablished.', 1),
+            ('NIST page last updated July 14, 2023; created July 6, 2016.',
+             'NIST page last updated July 14, 2023, created July 6, 2016.', 2),
+            ('Two people stand amid broken timber and damaged household fixtures; NIST identifies the scene as a '
+             'team member interviewing a tornado survivor.',
+             'Two people stand amid broken timber and damaged household fixtures. NIST identifies the scene as '
+             'a team member interviewing a tornado survivor.', 1),
+            ('North-facing side of a hospital tower after the tornado, with many damaged windows and roof-level '
+             'structures,',
+             'North side of a hospital tower after the tornado, with many damaged windows and roof level '
+             'structures,', 1),
+            ('NIST arrows and a hook-echo label mark the 2248 UTC pair.',
+             'NIST arrows and a hook echo label mark the 2248 UTC pair.', 1),
+            ('Two people in hard hats and high-visibility clothing working with papers beside a street,',
+             'Two people in hard hats and high visibility clothing working with papers beside a street,', 1),
+            ('False-color satellite image of Joplin,',
+             'False color satellite image of Joplin,', 1),
+            ('credits the survivor-interview photograph to NIST.',
+             'credits the survivor interview photograph to NIST.', 1),
+            ('Figure 2-7 credits NOAA as its radar-image source and NIST for enhancements.',
+             'Figure 2-7 credits NOAA as the source of its radar images and NIST for enhancements.', 1),
+            ('Current file-history row for the storm photograph,',
+             'Current file history row for the storm photograph,', 1),
+            ('File-history row for the damage photograph,',
+             'File history row for the damage photograph,', 1),
+            ('Commons file-history row names this uploader',
+             'Commons file history row names this uploader', 1),
+            ('Original item credits the image creation to these two people; no biography or exclusive data '
+             'ownership inferred.',
+             'Original item credits the image creation to these two people. No biography or exclusive data '
+             'ownership inferred.', 1),
+            ('damaged roof-level construction and debris in the foreground.',
+             'damaged roof level construction and debris in the foreground.', 1),
+            ('NIST uses this south-side photograph to compare several intact fifth-floor windows with damaged '
+             'windows above and below. The report identifies the fifth-floor Behavioral Health Unit windows as '
+             'breakage resistant.',
+             'NIST uses this photograph of the south side to compare several intact windows on the fifth floor '
+             'with damaged windows above and below. The report identifies the windows of the Behavioral Health '
+             'Unit on the fifth floor as breakage resistant.', 1),
+            ('Seven source-labeled snapshots show',
+             'Seven snapshots labeled by the source show', 1),
+            ('This helps visitors distinguish storm-scale rotation evidence from direct wind measurements at '
+             'damaged buildings.',
+             'This helps visitors distinguish evidence of rotation at the scale of the storm from direct wind '
+             'measurements at damaged buildings.', 1),
+            ('Two foreground people in hard hats and high-visibility clothing work with papers or clipboards.',
+             'Two foreground people in hard hats and high visibility clothing work with papers or clipboards.', 1),
+            ('a partly open-roof building and hauling equipment appear in the wider scene. Names and '
+             'quality-assurance roles belong',
+             'hauling equipment and a building with a partly open roof appear in the wider scene. Names and '
+             'quality assurance roles belong', 1),
+            ('The complete false-color satellite display shows',
+             'The complete false color satellite display shows', 1),
+            ('The source associates the light-brown track with the May 22 tornado.',
+             'The source associates the light brown track with the May 22 tornado.', 1),
+            ('shows damaged windows and roof-level structures behind wrecked vehicles,',
+             'shows damaged windows and roof level structures behind wrecked vehicles,', 1),
+            ('sounding in one three-minute burst and then stopping.',
+             'sounding in one burst of three minutes and then stopping.', 1),
+            ('primarily to funnel-cloud reports west of Joplin.',
+             'primarily to funnel cloud reports west of Joplin.', 1),
+            ('The USACE-credited caption describes',
+             'The caption credited to USACE describes', 1),
+            ('as quality-assurance staff sharing notes on FEMA-assigned debris removal after the Joplin tornado.',
+             'as quality assurance staff sharing notes on debris removal assigned by FEMA after the Joplin '
+             'tornado.', 1),
+            ('a temporary 60-bed field hospital within a week.',
+             'a temporary field hospital of 60 beds within a week.', 1),
+            ('by the morning of May 29, 2011; component emergency-department readiness by mid-August and full '
+             'component operation in early October,',
+             'by the morning of May 29, 2011. The article also reports component emergency department '
+             'readiness by the middle of August and full component operation in early October,', 1),
+            ('The early-2015 permanent hospital remained planned.',
+             'The permanent hospital planned for early 2015 remained a plan.', 1),
+            ('Mercy reports a 60-bed temporary tent hospital opening on May 28, 2011; a modular hospital replacing '
+             'the field hospital in August 2011; and a pre-cast concrete hospital opening in 2012.',
+             'Mercy reports a temporary tent hospital of 60 beds opening on May 28, 2011, a modular hospital '
+             'replacing the field hospital in August 2011, and a precast concrete hospital opening in 2012.', 1),
+            ('to include ICC 500-compliant tornado shelters.',
+             'to include tornado shelters that comply with ICC 500.', 1),
+            ('to building-safety considerations for selecting',
+             'to building safety considerations for selecting', 1),
+            ('These attributed whole-track statements remain separate.',
+             'These attributed statements about the whole track remain separate.', 1),
+            ("It is not a storm-time view or evidence of either person's warning or shelter experience. The "
+             'original available still is only 288 by 216 pixels; enlargement cannot recover absent detail.',
+             "It is not a view from the time of the storm or evidence of either person's warning or shelter "
+             'experience. The original available still is only 288 by 216 pixels. Enlargement cannot recover '
+             'absent detail.', 1),
+            ('registered optical appearance or street-level wind measurements.',
+             'registered optical appearance or wind measurements at street level.', 1),
+            ('NIST separately used damage-based inference and a wind model fitted to observed tree falls to '
+             'estimate near-surface winds.',
+             'NIST separately used both inference from damage and a wind model fitted to observed tree falls '
+             'to estimate winds near the surface.', 1),
+            ('Atlas does not use that pairing to change its NWS-based chronology.',
+             'Atlas does not use that pairing to change its chronology, which is based on the NWS assessment.', 1),
+            ('while its structured-data inception field says March 21, 2025.',
+             'while the inception field of its structured data says March 21, 2025.', 1),
+            ("The public-domain basis is attributed to the file's Commons PD-US-NOAA-NWS notice, not inferred from "
+             'any government-hosted image.',
+             "The public domain basis is attributed to the file's Commons PD-US-NOAA-NWS notice, not inferred "
+             'from any image hosted by the government.', 1),
+            ('Motion and first-arrival status are caption claims,',
+             'Motion and first arrival status are caption claims,', 1),
+            ('Provider display preview, not the source-reported 3376 by 2418 original.',
+             'Provider display preview, not the original of 3376 by 2418 that the source reports.', 1),
+            ('but the article establishes only an acquisition date; midnight is not adopted as a capture time.',
+             'but the article establishes only an acquisition date. Midnight is not adopted as a capture time.', 1),
+            ('No whole-video or audio review.',
+             'No review of the whole video or of its audio.', 1),
+            ('Camera calibration, physical size, continuity, structure-failure order and historical appearance '
+             'registration remain unestablished.',
+             'Camera calibration, physical size, continuity, historical appearance registration and the order '
+             'of structure failures remain unestablished.', 1),
+            ('The published resource is not authenticated as a camera-original file.',
+             'The published resource is not authenticated as an original camera file.', 2),
+            ('The warning-response section uses 54 residents',
+             'The warning response section uses 54 residents', 1),
+            ('This is an attributed arrival and intended two-site capacity,',
+             'This is an attributed arrival and an attributed intended capacity for two sites,', 1),
+            ('No cleanup total, property-level condition, completion date or recovery outcome is inferred. '
+             'Incidental wind and personnel-total claims in the longer caption are not adopted.',
+             'No cleanup total, property level condition, completion date or recovery outcome is inferred. '
+             'Incidental claims about wind and personnel totals in the longer caption are not adopted.', 1),
+            ('This is an investigation-reported account. Different exposure and damage prevent a controlled '
+             'comparison of hospital design or backup-system quality.',
+             'This is an account the investigation reports. Different exposure and damage prevent a controlled '
+             'comparison of hospital design or backup system quality.', 1),
+            ("This extends the existing standing-frame account with the investigation's service-system comparison.",
+             "This extends the existing account of the standing frame with the investigation's comparison of "
+             'service systems.', 1),
+            ('not an exact first-opening clock or proof of full pre-tornado capacity.',
+             'not an exact clock for the first opening or proof of capacity fully restored to its level before '
+             'the tornado.', 1),
+            ('Barbe and Mercy date and component-facility descriptions are presented in separate source-reported '
+             'observations with unresolved correspondence.',
+             'Barbe and Mercy date and component facility descriptions are presented in separate observations, '
+             'each as its source reports it, with unresolved correspondence.', 1),
+            ('Provider-related accounts retain distinct facility labels',
+             'Accounts related to the provider retain distinct facility labels', 2),
+            ('These are NIST-attributed model-code changes. They do not establish local adoption, existing-building '
+             'retrofit, compliance or safety of a particular school.',
+             'These are model code changes as NIST reports them. They do not establish local adoption, '
+             'retrofit of existing buildings, compliance or safety of a particular school.', 1),
+            ('This is an agency-reported historical standard change, not certification',
+             'This is a historical standard change reported by the agency, not certification', 1),
+            ('The county-segment lengths and the roughly six-mile stretch of EF4 and EF5 damage describe other '
+             'quantities. They are not summed, averaged or substituted for a whole-track statement.',
+             'The county segment lengths and the stretch of roughly six miles of EF4 and EF5 damage describe '
+             'other quantities. They are not summed, averaged or substituted for a statement about the whole '
+             'track.', 1),
+            ('These are reported source-record boundary minutes.',
+             'These are boundary minutes as the source records report them.', 1),
+            ('a building-impact time or an optical synchronization.',
+             'a building impact time or an optical synchronization.', 1),
+            ('Retained selected report sections; not a new complete report review.',
+             'Retained selected report sections, not a new complete report review.', 1),
+            ('This selected-page reading is not a full-report visual review.',
+             'This reading of selected pages is not a visual review of the full report.', 1),
+            ('Original final-report title page and PDF pages 274 to 277 visually inspected',
+             'Original final report title page and PDF pages 274 to 277 visually inspected', 1),
+            ('Not a full report or complete hospital-case review.',
+             'Not a full report or complete hospital case review.', 1),
+            ('Previously inspected PDF page 4 supplies the report-specific rights basis.',
+             'Previously inspected PDF page 4 supplies the rights basis specific to the report.', 1),
+            ('Not a full report review, original radar-volume analysis or visual footage review.',
+             'Not a full report review, original radar volume analysis or visual footage review.', 1),
+            ('Selected file-page text inspected October 6, 2026.',
+             'Selected text of the file page inspected October 6, 2026.', 2),
+            ('No new visual footage, complete technical-report review or source-camera registration.',
+             'No new visual footage, complete technical report review or source camera registration.', 1),
+            ('are displayed for Download Photo; the gated full-resolution original was not requested.',
+             'are displayed for Download Photo. The gated full resolution original was not requested.', 1),
+            ('This was selected-page inspection, not the whole report,',
+             'This was inspection of selected pages, not the whole report,', 1),
+            ('Selected primary web-tool text read October 9, 2026 UTC.',
+             'Selected primary text read through a web tool October 9, 2026 UTC.', 1),
+            ('Selected primary provider web-tool text read October 9, 2026 UTC.',
+             'Selected primary provider text read through a web tool October 9, 2026 UTC.', 1),
+            ('Ordinary watch-page access and exact playable metadata inspected October 12, 2026.',
+             'Ordinary watch page access and exact playable metadata inspected October 12, 2026.', 1),
+            ('Further seeks timed out; no challenge or access control was bypassed.',
+             'Further seeks timed out. No challenge or access control was bypassed.', 1),
+            ('No full StoryMap photographic review or camera-original authentication is claimed.',
+             'No full StoryMap photographic review or camera original authentication is claimed.', 1),
+            ('Legacy event-detail URLs redirected',
+             'Legacy event detail URLs redirected', 1),
+            ('have no other source or copyright-holder credit.',
+             'have no other source or copyright holder credit.', 1),
+            ('displays no separately credited third-party copyright holder. Hosting this selected complete '
+             "report-figure derivative uses NOAA's content guidance",
+             'displays no separately credited third party copyright holder. Hosting this selected complete '
+             "derivative of a report figure uses NOAA's content guidance", 1),
+            ('and the report-specific US Government publication statement on PDF page 4.',
+             'and, on PDF page 4, the US Government publication statement specific to the report.', 1),
+            ('source and license links, and unchanged-image statement. Any adaptation would require applicable '
+             'share-alike terms.',
+             'source and license links, and the statement that the image is unchanged. Any adaptation would '
+             'require applicable share alike terms.', 1),
+            ('That is the item-specific attributed reuse basis, not a blanket government-domain rule.',
+             'That is the attributed reuse basis specific to the item, not a blanket government domain rule.', 1),
+            ('Commons cautions that third-party NOAA/NWS material',
+             'Commons cautions that third party NOAA/NWS material', 1),
+            ('Commons separately asserts official-duty USACE public-domain work,',
+             'Commons separately asserts public domain USACE work done as an official duty,', 1),
+            ('Item-specific PUBLIC DOMAIN assertion with DVIDS policy',
+             'PUBLIC DOMAIN assertion specific to the item, with DVIDS policy', 1),
+            ('The policy retains privacy/publicity, third-party IP and mark restrictions. No '
+             'employment/official-duty proof or separate portrayed-person permissions were independently obtained.',
+             'The policy retains privacy/publicity, third party IP and mark restrictions. No proof of '
+             'employment/official duty and no separate permissions from the people portrayed were '
+             'independently obtained.', 1),
+            ('separately reserves identified third-party copyright.',
+             'separately reserves identified third party copyright.', 1),
+            ('This decision covers this attributed educational display only; it is not a blanket public-domain '
+             'declaration for ASTER data.',
+             'This decision covers this attributed educational display only. It is not a blanket public domain '
+             'declaration for ASTER data.', 1),
+            ('Source-linked paraphrases only.',
+             'Only paraphrases with source links.', 1),
+            ('Credited GeoEye/Pictometry imagery and third-party photographs remain unhosted.',
+             'Credited GeoEye/Pictometry imagery and third party photographs remain unhosted.', 1),
+            ('Source-linked paraphrase only,',
+             'Only a paraphrase with source links,', 1),
+            ('Source-linked attributed paraphrase only,',
+             'Only an attributed paraphrase with source links,', 1),
+            ('Copyright remains with its owners; this is not a republishing license.',
+             'Copyright remains with its owners. This is not a republishing license.', 1),
+            ('Agency metadata declares NOAA-produced data public domain in the United States',
+             'Agency metadata declares data produced by NOAA to be public domain in the United States', 1),
+            ('This is the agency-declared reuse basis for these two resources,',
+             'The reuse basis for these two resources is the one the agency declares,', 1),
+            ('Attributed metadata, paraphrase and original publisher links only; no new media is hosted.',
+             'Attributed metadata, paraphrase and original publisher links only. No new media is hosted.', 1),
+            ('Section 2, printed pages 2658 to 2659; Figure 4 panels a to c, page 2664; Figure 9 panels a to c, '
+             'page 2672; Figure 11 panels a to c, page 2677.',
+             'Section 2, printed pages 2658 to 2659. Figure 4 panels a to c, page 2664. Figure 9 panels a to '
+             'c, page 2672. Figure 11 panels a to c, page 2677.', 0),
+            ('This navigation comparison uses the existing NWS-based chronology.',
+             'This navigation comparison uses the existing chronology, which is based on the NWS assessment.', 0),
+            ('from the Section 2 limited case study; they do not share a population denominator.',
+             'from the Section 2 limited case study, and they do not share a population denominator.', 0),
+        ),
+    },),
 }
 # Only strings under these reader prose keys may be recast. The access note of a source is the
 # inspection scope a visitor reads beside it.

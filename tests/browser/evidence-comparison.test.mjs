@@ -75,7 +75,7 @@ for(const [width,appearance] of [[320,'dark'],[390,'light'],[1280,'light']])test
   assert.equal(query.get('revision'),history.current_dossier_sha256);
   assert.deepEqual(query.getAll('compare').filter(Boolean),keys);
   const storm=page.locator('[data-compare="'+keys[0]+'"]'),aftermath=page.locator('[data-compare="'+keys[1]+'"]');
-  assert.match(await storm.textContent(),/inception field says March 21, 2025/);
+  assert.match(await storm.textContent(),/inception field of its structured data says March 21, 2025/);
   assert.match(await aftermath.textContent(),/outcome|depicted location/i);
   await aftermath.getByText('Time and date roles',{exact:true}).focus();
   await page.keyboard.press('Enter');

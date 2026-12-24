@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {fixture, base} from './harness.mjs';
 import {readDossierDownload} from './dossier-download-helper.mjs';
+import {rewordedOnly} from './recast-support.mjs';
 import {spacedOnly} from './spacing-support.mjs';
 
 const id = 'intake-nws-local-siren-warning-distinction-2011';
@@ -14,11 +15,15 @@ const reviewedBytes = await readFile(new URL('../../web/archive/joplin-2011-47a5
 assert.equal(createHash('sha256').update(reviewedBytes).digest('hex'), '4515786871b2e983092685ffcf9bc327fa15874fd8dc455af0f3f62f2b3188f9');
 const reviewed = JSON.parse(reviewedBytes.toString('utf8'));
 // A later spacing edge put back extraction spaces in a few established rows.
-// The current download is that exact version, which differs from the
-// reviewed one by inserted spaces only.
+// It differs from the reviewed one by inserted spaces only.
 const spacedBytes = await readFile(new URL('../../web/archive/joplin-2011-bbea762ba1a842484b4f.json', import.meta.url));
 assert.equal(createHash('sha256').update(spacedBytes).digest('hex'), 'b9eabfcd3d794e438f7c43d5bc8618ce04685aa24bf0bf4c0dff2b2ec604f5a0');
 const spaced = JSON.parse(spacedBytes.toString('utf8'));
+// The current download is the version after it, a wording recast. Beside the museum's own prose
+// the two versions hold the same values, and each reworded sentence keeps its numbers.
+const recastBytes = await readFile(new URL('../../web/archive/joplin-2011-c580b983243cd30eee54.json', import.meta.url));
+assert.equal(createHash('sha256').update(recastBytes).digest('hex'), 'a8cabeec87bd10cb2e5bfb1106827c040b0faf5b7c3a3e505aa0bd1ef1055a88');
+const recast = JSON.parse(recastBytes.toString('utf8'));
 // Exact reviewed three-segment continuation; earlier two-record publications stay pinned above.
 const currentPublicationBytes = await readFile(new URL('../../web/archive/joplin-2011-287b0f5e3036c9f76549.json', import.meta.url));
 assert.equal(createHash('sha256').update(currentPublicationBytes).digest('hex'), '9133b8b962c879c395a9125e78567d47dae2cd8c5f4b221b8da06ebbf0c52dc0');
@@ -57,7 +62,7 @@ for (const width of [308, 390, 768, 1280]) {
     assert.equal(new URL(page.url()).searchParams.get('observation'), id);
     const card = page.locator('#observation-' + id);
     assert.equal(await page.locator('[id^="observation-"]').count(), 1);
-    assert.match(await card.textContent(), /funnel-cloud reports west of Joplin/);
+    assert.match(await card.textContent(), /funnel cloud reports west of Joplin/);
     assert.match(await card.textContent(), /warning 30/);
     assert.match(await card.textContent(), /not an independently reconstructed alert chain/);
     assert.match(await card.textContent(), /no individual reception time or video alignment/);
@@ -96,7 +101,7 @@ for (const width of [308, 390, 768, 1280]) {
     const old = JSON.parse(oldBytes.toString('utf8'));
     assert.deepEqual(reviewed.observations.slice(0, 10), old.observations);
     assert.equal(reviewed.observations[10].id, id);
-    assert.deepEqual(current.observations.slice(0, 10), old.observations);
+    assert.ok(rewordedOnly(old.observations, current.observations.slice(0, 10)), 'Only reworded prose separates the first ten');
     assert.deepEqual(current.records, currentRecords, 'The download includes the exact reviewed initial Newton segment');
     assert.deepEqual(current.records.slice(1), old.records, 'Both complete earlier associations remain unchanged');
     assert.deepEqual(current.reconstruction, old.reconstruction);
@@ -114,7 +119,9 @@ for (const width of [308, 390, 768, 1280]) {
       const retainedIds = new Set(reviewed[field].map(row => row.id));
       const established = spaced[field].filter(row => retainedIds.has(row.id));
       assert.ok(spacedOnly(reviewed[field], established), `Only inserted spaces separate the established ${field} records`);
-      assert.deepEqual(current[field].filter(row => retainedIds.has(row.id)), established,
+      const reworded = recast[field].filter(row => retainedIds.has(row.id));
+      assert.ok(rewordedOnly(established, reworded), `Only reworded prose separates the current ${field} records`);
+      assert.deepEqual(current[field].filter(row => retainedIds.has(row.id)), reworded,
         `The current download preserves every complete established ${field} record`);
     }
     assert.deepEqual(current.routes.slice(0, reviewed.routes.length), reviewed.routes);
@@ -165,7 +172,7 @@ for (const width of [308, 390, 768, 1280]) {
     await ready(page);
     const source = page.locator('#source-nws-assessment');
     assert.match(await source.textContent(), /PDF pages 17, 18 and 19/);
-    assert.match(await source.textContent(), /not a full-report visual review/);
+    assert.match(await source.textContent(), /not a visual review of the full report/);
     assert.match(await source.textContent(), /Metadata and credited links only/);
     assert.equal(await source.getByRole('link', {name: 'Read original source', exact: true}).getAttribute('href'), report);
     assert.equal(await page.locator('#observation-' + id).count(), 1);

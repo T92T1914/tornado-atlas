@@ -57,7 +57,7 @@ class JoplinInstitutionPhotos(unittest.TestCase):
             self.assertIsNone(m['place']['coordinates'])
             self.assertIn('not a verified exposure',m['limits'])
         source=next(s for s in self.doc['sources'] if s['id']=='nws-joplin-storymap-damage-photos')
-        self.assertIn('agency-declared',source['rights'])
+        self.assertIn('the one the agency declares',source['rights'])
         self.assertIn('Tim Marshall',source['rights'])
         self.assertIn('City of Joplin',source['rights'])
         self.assertIn('No identifiable bus',self.media[EXPECTED[1][0]]['account'])

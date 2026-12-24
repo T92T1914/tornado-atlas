@@ -17,7 +17,18 @@ assert.equal(createHash('sha256').update(beforeRoofBytes).digest('hex'),'2084de3
 const beforeRoof=JSON.parse(beforeRoofBytes.toString('utf8'));
 const assessment=directory.entries.find(row=>row.event_id==='joplin-2011'&&row.source.id==='nws-assessment');
 const priorAssessment=beforeRoof.entries.find(row=>row.event_id==='joplin-2011'&&row.source.id==='nws-assessment');
-assert.deepEqual(assessment.source,priorAssessment.source);
+// A later wording recast rewrote four phrases of this row and nothing else in it.
+let recastAssessment=JSON.stringify(priorAssessment.source);
+for(const [before,after] of [
+  ['Retained selected report sections; not a new complete report review.','Retained selected report sections, not a new complete report review.'],
+  ['This selected-page reading is not a full-report visual review.','This reading of selected pages is not a visual review of the full report.'],
+  ['Siren-response finding and methods','Siren response finding and methods'],
+  ['First-siren distinction','First siren distinction']
+]){
+  assert.equal(recastAssessment.split(before).length,2,before);
+  recastAssessment=recastAssessment.replace(before,after);
+}
+assert.deepEqual(assessment.source,JSON.parse(recastAssessment));
 assert.deepEqual([assessment.event_title,assessment.observations,assessment.media],
   [priorAssessment.event_title,priorAssessment.observations,priorAssessment.media]);
 async function sourceMatches(page){
@@ -55,7 +66,7 @@ for(const width of [308,1280])for(const appearance of ['dark','light'])test(`sou
   const sourceCard=page.locator('#source-results .archive-card').filter({has:page.locator('a[href*="source=nws-assessment"]')});
   assert.equal(await sourceCard.count(),1);
   assert.match(await sourceCard.textContent(),/Joplin/);
-  assert.match(await sourceCard.textContent(),/not a full-report visual review/);
+  assert.match(await sourceCard.textContent(),/not a visual review of the full report/);
   assert.match(await sourceCard.textContent(),/Rights: Metadata and credited links only/);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,
     JSON.stringify(await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(node=>node.getBoundingClientRect().right>innerWidth+1).map(node=>({tag:node.tagName,cls:node.className,width:node.getBoundingClientRect().width,text:node.textContent?.slice(0,60)})))));
@@ -83,7 +94,7 @@ for(const width of [308,1280])for(const appearance of ['dark','light'])test(`sou
   await follow(page,destination);
   assert.equal(new URL(page.url()).searchParams.get('revision'),expected.dossier_sha256);
   assert.equal(new URL(page.url()).searchParams.get('source'),expected.source.id);
-  assert.match(await page.locator('#source-nws-assessment').textContent(),/First-siren distinction/);
+  assert.match(await page.locator('#source-nws-assessment').textContent(),/First siren distinction/);
   const {dossier:doc}=await readDossierDownload(page);assert.deepEqual(doc.sources.find(source=>source.id===expected.source.id),expected.source);
   await page.goBack();await page.waitForFunction(()=>document.body?.dataset.ready==='true');
   assert.equal(await page.getByRole('searchbox',{name:'Search source cards'}).inputValue(),'  Printed page 13  ');

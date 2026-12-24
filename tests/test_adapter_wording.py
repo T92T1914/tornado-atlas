@@ -15,9 +15,11 @@ took a version of its own that names the new digest. The second class holds
 that version to a seventh exact recast edge, the first that changes no
 sentence of a dossier. The three sentences of the configuration file enter it
 with a count of 0, because the dossier had held the new words since the fifth
-edge. The Joplin and Blackwell dossiers took no version. While one of them
-names the digest the configuration file had when it was reviewed, it holds
-the two notes in the older words at every place the adapter writes them.
+edge. The Joplin and Blackwell dossiers took no version in this step. While
+one of them named the digest the configuration file had when it was reviewed,
+it held the two notes in the older words at every place the adapter writes
+them. Each has since taken the new words and the new digest in a version of
+its own.
 """
 import copy
 import hashlib
@@ -128,10 +130,11 @@ class AdapterWordingTests(unittest.TestCase):
                     projection_before(self, EVENT, wording=wording)
         # The digests of one event do not stand for another.
         events = ADAPTER_WORDING['events']
-        if 'joplin-2011' in at_step:
-            swapped = {**ADAPTER_WORDING, 'events': {**events, 'joplin-2011': events['blackwell-1955']}}
-            with self.assertRaisesRegex(AssertionError, 'is the one the adapter step left'):
-                projection_before(self, 'joplin-2011', wording=swapped)
+        for event in at_step:
+            other = next(name for name in SEEDED if name != event)
+            swapped = {**ADAPTER_WORDING, 'events': {**events, event: events[other]}}
+            with self.subTest(event=event), self.assertRaisesRegex(AssertionError, 'is the one the adapter step left'):
+                projection_before(self, event, wording=swapped)
         # The digest of the configuration file is part of the step.
         _, old_config, new_config = ADAPTER_WORDING['config']
         if 'blackwell-1955' in at_step:
@@ -193,7 +196,7 @@ class AdapterWordingTests(unittest.TestCase):
         if EVENT in self.at_step():
             self.assertEqual(tuple(counts), PROJECTED[EVENT])
 
-    def test_a_dossier_reviewed_before_the_step_keeps_the_older_words(self):
+    def test_a_dossier_says_the_two_notes_in_the_words_of_the_file_it_names(self):
         _, old_config, _ = ADAPTER_WORDING['config']
         notes = RECASTS[1:3]
         step = review_time(ADAPTER_WORDING['reviewed_at'])

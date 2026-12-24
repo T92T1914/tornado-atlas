@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 
 from reviewed_continuation_support import PROMOTIONS, _bound as reviewed_bound, canonical, reviewed_predecessor
 from response_continuation_support import response_predecessor
+from recast_continuation_support import RECAST_PROMOTIONS
 from spacing_continuation_support import SPACING_PROMOTIONS
 from atlas.archive import digest, dossiers
 
@@ -267,6 +268,9 @@ class ExactReviewedContinuationControls(unittest.TestCase):
         files = [spec[field] for field in ('previous_file', 'current_file', 'history_file')]
         # A later spacing edge reads its own immutable files before this edge.
         for later in SPACING_PROMOTIONS.get(event, ()):
+            files += [later['current_file'], later['history_file']]
+        # A wording recast edge is newer than the spacing edges.
+        for later in RECAST_PROMOTIONS.get(event, ()):
             files += [later['current_file'], later['history_file']]
         for file in files:
             path = destination / 'web' / file

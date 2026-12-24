@@ -26,7 +26,8 @@ COMPOUND = re.compile(r'\b[A-Za-z]+-[A-Za-z]+\b')
 # Terms of the field a new phrase may hold. Wakimoto and others (2016) write both with a hyphen.
 KEPT = {'dual-Doppler', 'tornado-relative'}
 SHARED_PAGES = {'web/coverage.html', 'web/archive/index.json'}
-# Two of the old sentences also belong to the Joplin dossier, so a page that holds every event may keep them.
+# Two of the old sentences also belonged to the Joplin dossier until its first recast, so a page that holds
+# every event was allowed to keep them.
 SHARED_PHRASES = {'Original hosted-image identity is retained in each media transformation record.',
                   'No human review, camera-clock verification or spatial registration is claimed.'}
 # The archive adapter reads these exhibit seeds, and the curated record pins the adapter's digest. This version

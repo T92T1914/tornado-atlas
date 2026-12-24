@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import unittest
 
+from recast_continuation_support import recast_predecessor
 from atlas.archive import digest, dossiers, publication, validate_dossier
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -218,7 +219,10 @@ class JoplinRecoveryHousingTests(unittest.TestCase):
         rows = artifacts[index['source_directory']['file']]['entries']
         row = next(r for r in rows if r['event_id'] == EVENT and r['source']['id'] == SOURCE)
         self.assertEqual((row['media'], row['observations']), (1, 1))
-        self.assertEqual(row['source'], self.source)
+        self.assertEqual(row['source'], next(s for s in self.current['sources'] if s['id'] == SOURCE))
+        # A later wording recast rewords this row. Before that exactly validated edge it is the reviewed row.
+        before = next(s for s in recast_predecessor(self, self.current)['sources'] if s['id'] == SOURCE)
+        self.assertEqual(before, self.source)
 
     def test_synthetic_alignment_map_point_and_private_fields_are_rejected(self):
         for kind, identifier in (('media', MEDIA), ('observations', OBSERVATION)):

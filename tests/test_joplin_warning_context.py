@@ -103,7 +103,7 @@ class JoplinWarningContextTests(unittest.TestCase):
         source = next(s for s in self.doc['sources'] if s['id'] == 'nws-assessment')
         self.assertEqual(source['url'], SOURCE_URL)
         self.assertIn('PDF pages 17, 18 and 19', source['access'])
-        self.assertIn('not a full-report visual review', source['access'])
+        self.assertIn('not a visual review of the full report', source['access'])
 
     def test_actual_intake_save_reopen_and_export_do_not_publish_or_infer_review(self):
         item = next(o for o in self.doc['observations'] if o['id'] == NEW_ID)
