@@ -49,8 +49,10 @@ const closed=words=>/\."*$/.test(words)?words:words+'.';
 async function quoted(page,scope){
   return page.locator(scope+' .anchor-note').evaluateAll(nodes=>nodes.map(node=>[node.dataset.note,[...node.querySelectorAll('q')].map(mark=>mark.textContent)]));
 }
-// A quotation mark is drawn before each such sentence: the element opens with one and no rule turns the marks off.
-const marksDrawn=(page,scope)=>page.locator(scope+' q').evaluateAll(nodes=>nodes.map(node=>getComputedStyle(node,'::before').content!=='none'&&getComputedStyle(node).quotes!=='none'));
+// A quotation mark is drawn before each such sentence: the element opens with one, and no rule turns the marks off
+// or leaves them empty.
+const marksDrawn=(page,scope)=>page.locator(scope+' q').evaluateAll(nodes=>nodes.map(node=>
+  !['none','normal','""'].includes(getComputedStyle(node,'::before').content)&&!/^(none|(""\s*)+)$/.test(getComputedStyle(node).quotes)));
 const statementsOf=notes=>notes.map(note=>[note.id,note.kind==='source_statement'?note.values.map(value=>value.value):[]]);
 const visibleNotes=page=>page.locator('#anchor-notes .anchor-note:visible').evaluateAll(nodes=>nodes.map(node=>node.dataset.note));
 async function noteText(page,id){return (await page.locator(`#anchor-notes .anchor-note[data-note="${id}"]`).innerText()).replace(/\s+/g,' ');}
@@ -193,7 +195,7 @@ for(const width of [390,1280]){
     assert.deepEqual(await page.evaluate(()=>['.replay-boundary','.replay-layout','.anchor-boundary','.anchor-layout'].map(selector=>document.querySelectorAll(selector).length)),[1,1,1,1]);
     assert.deepEqual(await page.locator('.anchor-boundary').evaluate(node=>{const style=getComputedStyle(node);return [style.borderLeftStyle,style.paddingLeft];}),['solid','20px']);
     assert.equal(await page.locator('.anchor-layout').evaluate(node=>getComputedStyle(node).display),'grid');
-    // The clock and the scene stand beside the reading on a wide page and above it on a narrow one.
+    // The scene and the clock stand beside the scene controls on a wide page and above them on a narrow one.
     assert.equal(await page.locator('.anchor-layout').evaluate(node=>getComputedStyle(node).gridTemplateColumns.split(' ').length),width===390?1:2);
     // The footer of the shared page speaks of this replay and not of a reconstruction.
     assert.equal(await page.locator('#replay-footer-note').textContent(),'A published damage outline with estimated time anchors. No funnel, no width and no wind.');
@@ -350,26 +352,37 @@ async function pinSwatches(page){
   return page.evaluate(()=>{
     const fill=selector=>getComputedStyle(document.querySelector(selector)).backgroundColor;
     const probe=document.createElement('span');probe.style.cssText='forced-color-adjust:none;color:CanvasText';document.body.append(probe);
+    const ink=document.createElement('span');ink.style.color='var(--text)';document.body.append(ink);
     return {open:fill('#anchor-legend .anchor-key-pin:not(.anchor-key-beside)'),filled:fill('#anchor-legend .anchor-key-beside'),
-      text:getComputedStyle(document.documentElement).color,systemText:getComputedStyle(probe).color};
+      text:getComputedStyle(ink).color,systemText:getComputedStyle(probe).color};
   });
 }
 test('The legend fills the swatch of the filled pin and leaves the swatch of the open pin empty',async t=>{
   const page=await fixture(t);
   await opened(page,'event='+A9);
-  const {open,filled}=await pinSwatches(page);
+  const {open,filled,text}=await pinSwatches(page);
   assert.match(open,/^rgba\(\d+, \d+, \d+, 0\)$/);
+  // The fill is the color of the text of the page, the color the scene draws a pin in, and it is opaque.
   assert.match(filled,/^rgb\(/);
+  assert.equal(filled,text);
 });
 test('The legend keeps its filled pin apart from its open pin in forced colors',
-  {skip:process.env.ATLAS_BROWSER_ENGINE==='webkit'?'Forced-colors emulation is unavailable in this WebKit fixture':false},async t=>{
+  {skip:process.env.ATLAS_BROWSER_ENGINE==='webkit'?'This WebKit fixture cannot emulate forced colors':false},async t=>{
   const page=await fixture(t,{forcedColors:'active'});
   await opened(page,'event='+A9);
   const {open,filled,systemText}=await pinSwatches(page);
   assert.equal(filled,systemText);
   assert.notEqual(filled,open);
-  // The notice above the scene keeps a border on every side, as the notice of the El Reno replay does.
-  assert.deepEqual(await page.locator('.anchor-boundary').evaluate(node=>{const style=getComputedStyle(node);return [style.borderTopStyle,style.borderTopWidth];}),['solid','1px']);
+});
+test('The notice above the survey scene has a border on every side in forced colors',
+  {skip:process.env.ATLAS_BROWSER_ENGINE==='webkit'?'This WebKit fixture cannot emulate forced colors':false},async t=>{
+  const page=await fixture(t,{forcedColors:'active'});
+  await opened(page,'event='+A9);
+  // The notice of the El Reno replay has the same border there, from the same rule.
+  assert.deepEqual(await page.locator('.anchor-boundary').evaluate(node=>{
+    const style=getComputedStyle(node);
+    return ['Top','Right','Bottom','Left'].map(side=>[style[`border${side}Style`],style[`border${side}Width`]]);
+  }),Array(4).fill(['solid','1px']));
 });
 
 test('A reference that ends on a period of its own gets no second one in the row list or beside the clock',async t=>{
