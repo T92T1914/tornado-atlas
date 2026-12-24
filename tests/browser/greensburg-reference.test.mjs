@@ -9,7 +9,7 @@ import {fixture,base} from './harness.mjs';
 // This proposed revision must be reconciled with the final reviewed publisher
 // output before admission. A later metadata change is not an automatic repin.
 const GREEN={event:'greensburg-2007',observation:'kiowa-town-impact',source:'ncei-2007-retained',
- revision:'357484bef07c3db692eb03e569fb2b36bcd49f6ad1ab3c45948d9e5ba20fba12',
+ revision:'31ac6b0ea72a83c44669a59b642d9e454a69f96c983d09a634f752b7412d0224',
  title:'From homes south of town into Greensburg',
  sourceTitle:'NOAA NCEI Storm Events: two Greensburg county records',
  sourceURL:'https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2007_c20260323.csv.gz',
@@ -18,7 +18,7 @@ const GREEN={event:'greensburg-2007',observation:'kiowa-town-impact',source:'nce
  rights:'Attributed paraphrase and original source links. No source photograph, figure, audio or film is copied or licensed by this record.'};
 const MOORE={asset:'assets/moore-2013/IMG_9287-800.jpg',bytes:339582,
  sha256:'f10b6b33fbcecd2c228632d2d681bbef47e58876246b753a04721dda3a58c6bb',
- revision:'b598d0208963b633a6b43af8f42209c67b96dda02760203b949d4abbc0423d85'};
+ revision:'a212b870115b7dda201e55d3d6de37a20aa39cab3c179c065e69c72b76d70fa0'};
 const host='#lab-reference-evidence';
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const read=path=>readFile(new URL('../../web/'+path,import.meta.url));

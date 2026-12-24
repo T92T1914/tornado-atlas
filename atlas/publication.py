@@ -131,7 +131,7 @@ def reviewed_catalogue_aliases(aliases: dict, links: dict, event_index: dict,
                 raise ValueError('Conflicting retained article route: ' + identifier)
             result[identifier] = {
                 **annotation, 'names': list(dict.fromkeys(previous_names + names)),
-                'exhibit': route, 'basis': annotation.get('basis', basis),
+                'exhibit': route, 'basis': basis,
             }
     if assigned != set(accepted):
         raise ValueError('Catalogue annotations do not cover every reviewed source association')
@@ -145,6 +145,8 @@ def reviewed_catalogue_aliases(aliases: dict, links: dict, event_index: dict,
 def load_catalogue_aliases(root: Path = ROOT) -> dict:
     # The legacy alias file is a hashed historical adapter input. Keep its bytes
     # intact and apply the catalogue annotations after checking accepted joins.
+    # A reviewed dossier says why its records belong to the event, so its basis
+    # stands in place of the one the alias file holds for the same record.
     # Import locally because archive also imports publication's write helpers.
     from .archive import dossiers
     aliases = json.loads((root / 'research/record-aliases.json').read_text(encoding='utf-8'))

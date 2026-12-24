@@ -96,6 +96,8 @@ const SPACED_PUBLICATIONS={
 // photograph, and the source of that item.
 // A first recast edge gave Moore one more version after the citation. It rewords its reference
 // item, the photograph of the medical center, and the source of that item.
+// One more edge for each of Joplin, Blackwell, Moore and Udall rewords the notes that say why a source
+// record belongs to the event, and keeps the reference item and its source exactly.
 const LATER_PUBLICATIONS={
   "joplin-2011": [
     {
@@ -110,6 +112,12 @@ const LATER_PUBLICATIONS={
       "previous_wire": "a8cabeec87bd10cb2e5bfb1106827c040b0faf5b7c3a3e505aa0bd1ef1055a88",
       "file": "joplin-2011-a491da0b1786231ed42c.json",
       "wire": "f3c3f21c53944cc194779dd15f9221c63828223a5c00a3a0d1097b298570f954"
+    },
+    {
+      "previous_file": "joplin-2011-a491da0b1786231ed42c.json",
+      "previous_wire": "f3c3f21c53944cc194779dd15f9221c63828223a5c00a3a0d1097b298570f954",
+      "file": "joplin-2011-14ed0ee9ce58cc2cd7be.json",
+      "wire": "226e6ce86cf67f0c3eeb6b4d656cb660fbf062ced9323fb7329259dd49031b47"
     }
   ],
   "moore-2013": [
@@ -125,6 +133,12 @@ const LATER_PUBLICATIONS={
       "file": "moore-2013-b598d0208963b633a6b4.json",
       "wire": "16df878f27f67ff65065c30c1608387060b6048fcf0c9c52763d622bf498c858",
       "recast": "medical"
+    },
+    {
+      "previous_file": "moore-2013-b598d0208963b633a6b4.json",
+      "previous_wire": "16df878f27f67ff65065c30c1608387060b6048fcf0c9c52763d622bf498c858",
+      "file": "moore-2013-a212b870115b7dda201e.json",
+      "wire": "b921c54d07c44d072b9f5a2fa7cd99c2ddd99fe2867ba8e05e4d4259264be244"
     }
   ],
   "el-reno-2013": [
@@ -219,6 +233,12 @@ const LATER_PUBLICATIONS={
       "previous_wire": "17133007f31e0b15dc55bb3f8cc448b121bc2d3d9ab10cb21a73477ff43665b0",
       "file": "blackwell-1955-27618bc8d5a5bfd1ff7e.json",
       "wire": "3a0bdba412806a86fa371ecbbb68a51cfcf5a8397dd66a08c33b2a564418c1b5"
+    },
+    {
+      "previous_file": "blackwell-1955-27618bc8d5a5bfd1ff7e.json",
+      "previous_wire": "3a0bdba412806a86fa371ecbbb68a51cfcf5a8397dd66a08c33b2a564418c1b5",
+      "file": "blackwell-1955-61bddac200024e4f99a2.json",
+      "wire": "5df8e968082d3811b07160730c5fc13d3643799d1fc417e1c0e0c5ac89c43d6a"
     }
   ],
   "udall-1955": [
@@ -235,6 +255,12 @@ const LATER_PUBLICATIONS={
       "file": "udall-1955-3fb81acfc9200aa2fd9b.json",
       "wire": "eb839ed5d50552d555e2e756fba1bce18521ea549fc8756df189a1d06e86d399",
       "recast": "document"
+    },
+    {
+      "previous_file": "udall-1955-3fb81acfc9200aa2fd9b.json",
+      "previous_wire": "eb839ed5d50552d555e2e756fba1bce18521ea549fc8756df189a1d06e86d399",
+      "file": "udall-1955-d489fead05c0abfebdac.json",
+      "wire": "1dbae20f7efed470c170665817b862a8a0a9fd72606d8ebdc3039cce85106e58"
     }
   ]
 };
@@ -248,8 +274,8 @@ const LATER_PUBLICATIONS={
 // locator of its source, and the notes list holds the phrases that touch them. A sixth
 // recast reworded other rows and kept both exactly. A seventh changed no row at all. It
 // names the new digest of the configuration file among the inputs of the dossier. An eighth
-// changed no row either. The dossier lists its own entry of that file from then on, and the
-// newest step of Joplin and of Blackwell is the same one. A ninth reworded one sentence in the
+// changed no row either. The dossier lists its own entry of that file from then on, and
+// Joplin and Blackwell have the same step. A ninth reworded one sentence in the
 // limits of the reference item.
 // The forecast list holds the nine phrases the first Udall and Blackwell edges share. The aerial
 // and document lists hold the phrases of the second edges that touch each reference item.

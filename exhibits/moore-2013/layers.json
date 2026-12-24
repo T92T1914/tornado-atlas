@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "event_id": "moore-2013",
-  "dossier_sha256": "b598d0208963b633a6b43af8f42209c67b96dda02760203b949d4abbc0423d85",
+  "dossier_sha256": "a212b870115b7dda201e55d3d6de37a20aa39cab3c179c065e69c72b76d70fa0",
   "survey": null,
   "layers": {
     "geography": {

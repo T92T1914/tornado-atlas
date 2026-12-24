@@ -270,7 +270,7 @@ class EvidenceCoverageTests(unittest.TestCase):
 
     def test_moore_coverage_links_existing_outcomes_and_unresolved_source_roles(self):
         doc = self.docs['moore-2013']
-        identity = 'b598d0208963b633a6b43af8f42209c67b96dda02760203b949d4abbc0423d85'
+        identity = 'a212b870115b7dda201e55d3d6de37a20aa39cab3c179c065e69c72b76d70fa0'
         self.assertEqual(digest(doc), identity)
         self.assertEqual({item['id'] for item in doc['observations']}, {
             'one-track-two-records', 'reported-path-and-dimensions', 'funnel-against-damage-width', 'county-impacts',

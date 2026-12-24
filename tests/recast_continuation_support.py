@@ -1,7 +1,7 @@
 """Exact wording recast edges over dossier publications.
 
-El Reno has nine of them, over its spaced publication. Blackwell has three,
-Udall and Joplin have two each, and Greensburg and Moore have one each. They
+El Reno has nine of them, over its spaced publication. Blackwell has four,
+Udall and Joplin have three each, and Greensburg and Moore have two each. They
 are described after the El Reno ones. The El Reno
 dossier keeps copies of the labels written around the values Nick Nolte
 reported for his three photographs, and the timeline of the exhibit holds the
@@ -126,6 +126,10 @@ The Moore edge rewrites the same kind of wording across that dossier, with six
 notes under a place, a time or a transformation record named place by place. It
 follows the edge that added a citation to the dossier. No file the dossier lists
 changed with it, so it names no seed file.
+
+The newest edge of Joplin, Blackwell, Greensburg, Moore and Udall rewrites the
+notes that say why a source record belongs to the event, and nothing else. The
+catalogue repeats those notes, so it was exported in the same step.
 
 Historical preservation tests read the predecessor this module returns. Current
 source, media, rights and reading tests keep reading the current dossier.
@@ -993,7 +997,30 @@ RECAST_PROMOTIONS = {
             ('These are agency-reported response and collection stages.',
              'These are response and collection stages reported by the agency.', 1),
         ),
-    },),
+    }, {
+        'previous_file': 'archive/greensburg-2007-357484bef07c3db692eb.json',
+        'previous_wire': 'a4b7fecef099b9adeea16f0ecd58a9efdfb9b9e516c834db06497d503c28f1a5',
+        'previous': '357484bef07c3db692eb03e569fb2b36bcd49f6ad1ab3c45948d9e5ba20fba12',
+        'current_file': 'archive/greensburg-2007-31ac6b0ea72a83c44669.json',
+        'current_wire': '028fd9a4928f2a9a9b42b29cc14326faacf33955b8712f7ca8a5c5c6aede1051',
+        'current': '31ac6b0ea72a83c44669a59b642d9e454a69f96c983d09a634f752b7412d0224',
+        'previous_history_file': 'archive/greensburg-2007-history-ae28d53bfb24bc15d988.json',
+        'previous_history_wire': '0d32133df759a9cfdf85a00eced4053638c27e9a2ed86fa59ba366a5e9f1a778',
+        'history_file': 'archive/greensburg-2007-history-7931f826c8747a2cc662.json',
+        'history_wire': '8321b9c366a9d2a0e672c17eb342a6e60771fe0c1bcdd5235edef466cc2d8adb',
+        'previous_index_sha256': '587d190bb3df757613f546eb96d00b3c27eb064dfdfd8bb4da29aea42be0346b',
+        'current_index_sha256': '686ed915d0d7ae7235279855376e733b001a4c5c0c987becb3df3a207ae9c635',
+        'candidate_sha256': '236ba5ee3f49486b10d1d4678b08c1b7dfab82edf7dd53e727ebbc47ea2c10c5',
+        'strings': 2,
+        'names': ('Greensburg', 'Kiowa'),
+        # The notes that say why a source record belongs to the event. The catalogue repeats them.
+        'recasts': (
+            ('Kiowa continuation fields; local rating retained.',
+             'Kiowa continuation fields, with the local rating retained.', 1),
+            ('support the association; no coordinate repair or event-field merge.',
+             'support the association, with no coordinate repair and no merge of event fields.', 1),
+        ),
+    }),
     'udall-1955': ({
         'previous_file': 'archive/udall-1955-38073d38c17d165d603c.json',
         'previous_wire': 'f2f4f092e6317cae482906f03f3afbf9ae353df03dd3a0d08b0f9f1f25ccfd76',
@@ -1236,6 +1263,33 @@ RECAST_PROMOTIONS = {
              'Qualitative viewpoint only, as reported by the source.', 1),
             ('Attributed source wording; no surveyed point or camera registration.',
              'Attributed source wording, with no surveyed point or camera registration.', 1),
+        ),
+    }, {
+        'previous_file': 'archive/udall-1955-3fb81acfc9200aa2fd9b.json',
+        'previous_wire': 'eb839ed5d50552d555e2e756fba1bce18521ea549fc8756df189a1d06e86d399',
+        'previous': '3fb81acfc9200aa2fd9b87a829c50c0b528d9a942955e8a2a3ca9ca0c035f203',
+        'current_file': 'archive/udall-1955-d489fead05c0abfebdac.json',
+        'current_wire': '1dbae20f7efed470c170665817b862a8a0a9fd72606d8ebdc3039cce85106e58',
+        'current': 'd489fead05c0abfebdac0dc5016241c29a4d0009cd3fc1a3bdd85da4e2fb9bcf',
+        'previous_history_file': 'archive/udall-1955-history-a4f9c6d42b2cd669ca9f.json',
+        'previous_history_wire': '3cd1442ffca72ddd6e3d9b38d27c79fe2cbb8a443574e78ffb03645273538dce',
+        'history_file': 'archive/udall-1955-history-91356ef6c4d0c3037738.json',
+        'history_wire': 'c7ceb98b63c2853a0c5852f1acc4a37ce363743cae196784b673d1e7d0717b73',
+        'previous_index_sha256': 'b730ea029988c905d3e0a3b2ad8090acf213d09bfe223f3bb9a114948f9e26e0',
+        'current_index_sha256': '0d7c50c850cd4e8fbed8c00f6f9f6e56eb54117000a908c9179f8a29b8e02cd0',
+        'candidate_sha256': 'b5b4efc9ea148196734bad46d29172ad4c76a514f9f6bbef17d90723c3ac810c',
+        'strings': 5,
+        'names': ('Udall', 'Sumner', 'Cowley', 'Kay', 'NWS', 'UTC', 'ID'),
+        # The notes that say why a source record belongs to the event. The catalogue repeats them.
+        'recasts': (
+            ('Each raw ID stays separate; no UTC, automatic join or surveyed track is inferred.',
+             'Each raw ID stays separate, and no UTC, automatic join or surveyed track is inferred.', 5),
+            ('does not match the next Sumner beginning [-97.25,37]; retain the discrepancy.',
+             'does not match the next Sumner beginning [-97.25,37], and the discrepancy is retained.', 1),
+            ('This is a county allocation, not a new town-only count.',
+             'This is a county allocation, not a new count for the town alone.', 1),
+            ('support consistency only; continuation and narrative fields are blank.',
+             'support consistency only. Continuation and narrative fields are blank.', 1),
         ),
     }),
     'blackwell-1955': ({
@@ -1573,6 +1627,27 @@ RECAST_PROMOTIONS = {
              '72dd3cbb7a0ec97e81fe1ba74bab92259d4e33d7eb41ed3bf9bcab0de2d441f0',
              'research/archive-dossiers.json#blackwell-1955',
              '8e97ae1e91828ccc5f22bb552aad949f3124026607b9c13a17d145654c765a6b'),
+        ),
+    }, {
+        'previous_file': 'archive/blackwell-1955-27618bc8d5a5bfd1ff7e.json',
+        'previous_wire': '3a0bdba412806a86fa371ecbbb68a51cfcf5a8397dd66a08c33b2a564418c1b5',
+        'previous': '27618bc8d5a5bfd1ff7e3a11e61569cd339f60c66b91ca2b30c43249df7d3d53',
+        'current_file': 'archive/blackwell-1955-61bddac200024e4f99a2.json',
+        'current_wire': '5df8e968082d3811b07160730c5fc13d3643799d1fc417e1c0e0c5ac89c43d6a',
+        'current': '61bddac200024e4f99a2de3ef7b620e3faebe574537704a2e020f9027d6f9338',
+        'previous_history_file': 'archive/blackwell-1955-history-c08df3a342fc60291d4a.json',
+        'previous_history_wire': 'de8b0197ae230b5fe0bdc3a1adce7c8e7a6084b76971d575689a14dad423c16f',
+        'history_file': 'archive/blackwell-1955-history-bb993cb9350805e31c79.json',
+        'history_wire': 'f8a7768785df6cac76f88797456bbfcb9c0565c3d21ac22d7f00876ac0a8d986',
+        'previous_index_sha256': '439510f487ffc511c616013640e16fd9821dd025afb0f42d086f8369f32655cc',
+        'current_index_sha256': '30624e9039ee685e5c6a294471c13f7865bc346a1cc1afe504cb06a5b91f1b9f',
+        'candidate_sha256': 'd2aa81a054552e2eee83d7f0de9fecc151173a6cb673da18762e3c839d6b7c00',
+        'strings': 1,
+        'names': ('Blackwell', 'Kay County', 'NWS', 'NCEI'),
+        # The notes that say why a source record belongs to the event. The catalogue repeats them.
+        'recasts': (
+            ('County segment length remains 19.6 miles; it is not replaced by the whole-track length.',
+             'County segment length remains 19.6 miles and is not replaced by the length of the whole track.', 1),
         ),
     }),
     'joplin-2011': ({
@@ -2088,6 +2163,27 @@ RECAST_PROMOTIONS = {
              'research/archive-dossiers.json#joplin-2011',
              '6973c55dc8e61cf48cab48911c241c6333309061319609a3c6f26b83f8213be0'),
         ),
+    }, {
+        'previous_file': 'archive/joplin-2011-a491da0b1786231ed42c.json',
+        'previous_wire': 'f3c3f21c53944cc194779dd15f9221c63828223a5c00a3a0d1097b298570f954',
+        'previous': 'a491da0b1786231ed42c0e5dae1d31da7e8c251500c46567e64dbd2681d84592',
+        'current_file': 'archive/joplin-2011-14ed0ee9ce58cc2cd7be.json',
+        'current_wire': '226e6ce86cf67f0c3eeb6b4d656cb660fbf062ced9323fb7329259dd49031b47',
+        'current': '14ed0ee9ce58cc2cd7bee47c42655407159ea67e463e43097d2da3ca41dbdfff',
+        'previous_history_file': 'archive/joplin-2011-history-0abd55010f3000ce59c6.json',
+        'previous_history_wire': '2c0c97b8f8598f0c980de48e9d2bb47bb93139147635d51682b38a94974504bf',
+        'history_file': 'archive/joplin-2011-history-88c5ec6d96f8011d8ffe.json',
+        'history_wire': '0b1ff014e455d0a87a556f826d0637805e37228f70583b886751373e48e4ce87',
+        'previous_index_sha256': 'a41e5b9a103ecaba1746dc735ab41b686a605b6d43793f9af0477318309d3abd',
+        'current_index_sha256': '0ce06a05b33dafc7f3a5236928ce3eff691ba137d5add38ce5c1710c1bcd876e',
+        'candidate_sha256': 'b8934766bcf374d623a97ffdd2d3a09571e72a8d6c0cd3b5dc3953ffaf42050d',
+        'strings': 1,
+        'names': ('Joplin', 'Jasper County', 'Central City', 'NCEI'),
+        # The notes that say why a source record belongs to the event. The catalogue repeats them.
+        'recasts': (
+            ('through Jasper County; source title uses the starting locality Central City.',
+             'through Jasper County. The source title uses the starting locality Central City.', 1),
+        ),
     }),
     'moore-2013': ({
         'previous_file': 'archive/moore-2013-2c71bdb17f121b0c00af.json',
@@ -2286,7 +2382,28 @@ RECAST_PROMOTIONS = {
             ('The caption supplies the reported day; exact exposure clock,',
              'The caption supplies the reported day. The exact exposure clock,', 1),
         ),
-    },),
+    }, {
+        'previous_file': 'archive/moore-2013-b598d0208963b633a6b4.json',
+        'previous_wire': '16df878f27f67ff65065c30c1608387060b6048fcf0c9c52763d622bf498c858',
+        'previous': 'b598d0208963b633a6b43af8f42209c67b96dda02760203b949d4abbc0423d85',
+        'current_file': 'archive/moore-2013-a212b870115b7dda201e.json',
+        'current_wire': 'b921c54d07c44d072b9f5a2fa7cd99c2ddd99fe2867ba8e05e4d4259264be244',
+        'current': 'a212b870115b7dda201e55d3d6de37a20aa39cab3c179c065e69c72b76d70fa0',
+        'previous_history_file': 'archive/moore-2013-history-f0e287d3dda352c1c14b.json',
+        'previous_history_wire': '1960d2bafd0f255e315e33a801fdb9bb332f412d0362a95e9920022660d928c6',
+        'history_file': 'archive/moore-2013-history-bb9d59a3ee2bde91aba5.json',
+        'history_wire': 'd9bec33bf3e75130ef1cb46ee56959a492069f608c3edc6078e2013f601a4d75',
+        'previous_index_sha256': '840a1cf5e93b83edba638fee9bf6120cf847c451c16731e3e79925cfa70b6982',
+        'current_index_sha256': '932be73a677e17ad429eb78a53e477c518992a2a24dde87f6e27e1562b5a547b',
+        'candidate_sha256': 'afa8d954da70fd5073344d348bbe60e8e272c48791ff646e58817af965c162f0',
+        'strings': 2,
+        'names': ('Newcastle-Moore', 'McClain', 'Cleveland', 'NWS'),
+        # The notes that say why a source record belongs to the event. The catalogue repeats them.
+        'recasts': (
+            ('NWS whole-track account',
+             'NWS account of the whole track', 2),
+        ),
+    }),
 }
 # Only strings under these reader prose keys may be recast. The access note of a source is the
 # inspection scope a visitor reads beside it.

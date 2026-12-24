@@ -22,9 +22,11 @@ class BlackwellLineageTests(unittest.TestCase):
         increment = json.loads((ROOT / 'web/archive/blackwell-1955-254585ae31741f76ffdf.json').read_bytes())
         self.assertEqual([o for o in increment['observations'] if o['id'] != NEW_ID], old['observations'])
         current = next(d for d in dossiers() if d['id'] == old['id'])
-        self.assertEqual(current['records'], old['records'])
         # A later wording recast reworded these rows, so their wording is read before the first recast.
         before_recast = recast_predecessor(self, current)
+        self.assertEqual(before_recast['records'], old['records'])
+        self.assertEqual([{**row, 'basis': None} for row in current['records']],
+                         [{**row, 'basis': None} for row in old['records']])
         for observation in increment['observations']:
             self.assertIn(observation, before_recast['observations'])
         prior_media_ids = {row['id'] for row in old['media']}
