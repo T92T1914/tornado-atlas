@@ -30,6 +30,15 @@ pages are typeset text, not scans, so the digits below are the publisher's own
 characters and not a scan reading. Pages 364 and 372 were also drawn
 as images at 200 and 220 dots per inch, and every digit taken from Tables 1 and 2 matches the image.
 
+Added on December 23, 2026. Figure 10 of Speheger and colleagues and Figure 1
+of Burgess and colleagues were read from the images stored in the two PDFs,
+with two panels of Figure 8 of Speheger and colleagues. The
+[figure record](bridge-creek-moore-figures-2026-12-23.md) holds the reading.
+Nothing read there moves a pin. Figure 10 gives no time and no scale. Figure
+1 marks fifteen times along the track and ties none of them to a place of
+Table 2. Two panels of Figure 8 point a label with the words "Bridge Creek
+Community" at the path, which Table 2 does not do.
+
 ## How the authors describe the times
 
 Speheger and colleagues write on page 366 that "Estimates of times were also

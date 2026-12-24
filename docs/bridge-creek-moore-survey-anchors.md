@@ -21,13 +21,16 @@ published center path, as [the package guide](event-replay-packages.md)
 describes, so they cannot hold this storm without positions that nobody
 published.
 
-Two figures draw more than the tables say, and neither was read as an image
-for this note. Figure 10 of Speheger and colleagues, on page 378, is an
-aerial photograph near Bridge Creek whose caption says "Dashed line indicates
-convergent centerline of tornado path." Figure 1 of Burgess, Magsig, Wurman,
-Dowell and Richardson (2002), on page 458, is a map of the damage track with
-the times of the KTLX radar signature marked along it. Both are known here
-from their captions alone. Reading them is part of the build.
+Two figures draw more than the tables say. Figure 10 of Speheger and
+colleagues, on page 378, is an aerial photograph near Bridge Creek whose
+caption says "Dashed line indicates convergent centerline of tornado path."
+Figure 1 of Burgess, Magsig, Wurman, Dowell and Richardson (2002), on page
+458, is a map of the damage track with the times of the KTLX radar signature
+marked along it. The first version of this note knew both from their captions
+alone. Both have since been read from the images in the two PDFs, with two
+panels of Figure 8 of Speheger and colleagues, in
+[the figure record](../research/bridge-creek-moore-figures-2026-12-23.md).
+Nothing read there moves a pin.
 
 The replay shows three kinds of thing and labels each one. The damage polygon
 is published. The position at a pinned time is an estimate placed by the
@@ -38,7 +41,8 @@ package takes a funnel, a width or a wind from a rating.
 Every length, width and position in this note comes from a run of the method
 on December 23, 2026, made outside the repository from the files listed
 below. The build repeats the run under test, and this note is brought up to
-date if a number moves.
+date if a number moves. The figure readings in the account of row 2 and in
+cost 9 are the exception. They come from the figure record.
 
 ## Sources
 
@@ -47,6 +51,7 @@ date if a number moves.
 | NWS Norman, [damage path KML](https://www.weather.gov/source/oun/wxevents/19990503/gis/19990503_overview_filled.kml) | The A9 polygon and its start and end labels | 153,447 bytes, SHA-256 `0382939d07a8cb1a34c2a484c8a5c86bb29cfd4f461ed0bbbb6297c3ee3053eb`, the same bytes on December 4 and December 23, 2026 |
 | Speheger, Doswell and Stumpf (2002), Tables 1 and 2 and section 5 | The printed times and how they were made | As the [anchor record](../research/bridge-creek-moore-anchors-2026-12-15.md) gives it |
 | Burgess and colleagues (2002), section 2 | The times that differ | As the anchor record gives it |
+| Speheger and colleagues (2002), Figures 8 and 10, and Burgess and colleagues (2002), Figure 1 | Read after the method was set. They move no pin | As the [figure record](../research/bridge-creek-moore-figures-2026-12-23.md) gives it |
 | Wurman, Alexander, Robinson and Richardson (2007) | One more time at Bridge Creek and a speed | As the [radar paper record](../research/bridge-creek-moore-radar-papers-2026-12-04.md) gives it |
 | U.S. Census Bureau, TIGER/Line shapefiles, 2010 edition, under `https://www2.census.gov/geo/tiger/TIGER2010/` | The lines and points that Table 2 names | The seven files below, fetched on December 23, 2026 |
 
@@ -298,7 +303,11 @@ marker, moving from row 1 to row 3, enters the stretch at about 23:45 and is
 the middle of the
 stretch, 19.85 km, would put the marker 3.82 km farther along at 23:47 and
 change its speed from 11.2 m per second to 14.5 before the pin and 6.3 after
-it.
+it. Two panels of Figure 8 of Speheger and colleagues point a Bridge Creek
+label at the path. The figure record puts the two points 17.65 and 17.98 km
+along the midline, 1.62 and 1.95 km ahead of the marker at 23:47. A pin
+there would be a placement from a figure read by eye. It is a third reading,
+and it is not taken here.
 
 Rows 4 and 5 use the word near, and both are placed at the point of the path
 nearest the junction they name. Both junctions lie outside the polygon, 361 m
@@ -336,8 +345,9 @@ row 1 to row 3 it runs outside the damage polygon for 5.19 km and up to 823 m
 from the midline. From row 4 to row 5 it is outside for 1.97 km, and from row
 6 to row 7 for 4.76 km.
 
-No source gives a position between two printed times. One speed along a
-computed line is an assumption of this package. So at every second but the
+Table 2 gives no position between two printed times, and the package takes
+none from another source. One speed along a computed line is an assumption of
+this package. So at every second but the
 first second of a pin's printed minute, the status beside the clock says
 that the position is interpolated between the two pinned rows on either side
 and names them. At the first second of a pin's printed minute it names the
@@ -368,9 +378,9 @@ The distances are rounded, so they add to 59.64 km.
 
 ## What the placement costs
 
-1. Across the path. A pin sits in the middle of the damage polygon. No source
-   read here says where inside the damage the center of the tornado was, so
-   the pin can be wrong by up to half the width in its row. That is about 715
+1. Across the path. A pin sits in the middle of the damage polygon. The
+   package uses no source for where inside the damage the center of the
+   tornado was, so the pin can be wrong by up to half the width in its row. That is about 715
    m at row 3, 650 m at row 4, 550 m at row 1, 200 to 260 m from row 5 to row
    11 and 130 m at row 13. The polygon is the extent of damage. It is not the
    width of the funnel.
@@ -409,10 +419,14 @@ The distances are rounded, so they add to 59.64 km.
    frame. Lengths on the local plane differ from lengths on the ellipsoid by
    up to about 0.2 percent, which is why the package carries its own
    distances.
-9. In what was not read. Figure 10 of Speheger and colleagues draws a center
-   line on a photograph near Bridge Creek, and Figure 1 of Burgess and
-   colleagues marks times along the track. Either could move a pin or check
-   one. Neither has been read from its page image.
+9. In the figures. Figure 10 of Speheger and colleagues draws a center line
+   on a photograph near Bridge Creek. It prints no scale and no time, and it
+   was not fitted to the ground. The legend of Figure 8 of the same paper
+   lists that center line. It was not traced in any panel, so the midline has
+   not been compared with it. Figure 1 of Burgess and colleagues marks
+   fifteen times along the track. Laid on the midline, its marks lie as much
+   as about 2 km from the marker, which is close to three minutes of travel
+   at the speed of the whole path. The package uses none of the three.
 
 ## Notes beside the clock
 
@@ -521,5 +535,8 @@ SHA-256 of the extract.
 Items 2, 3 and 5 hold for the bundle the build computes, in
 `tests/test_bridge_creek_moore.py`. That test reads the retained KML by its
 SHA-256 and the extract of the Census files. Where the seven files are
-present it also checks the extract against them and their digests. Items 1,
-4, 6, 7 and 8 wait for the event's row in the index and its page.
+present it also checks the extract against them and their digests. Item 6
+holds in [the figure record](../research/bridge-creek-moore-figures-2026-12-23.md),
+which reads both figures from the images stored in the two PDFs, and
+`tests/test_bridge_creek_moore_figures.py` computes its tables again.
+Items 1, 4, 7 and 8 wait for the event's row in the index and its page.
