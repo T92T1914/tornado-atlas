@@ -19,7 +19,7 @@ from pathlib import Path
 
 from atlas.archive import digest, dossiers
 from citation_continuation_support import citation_boundary, citation_index_entry
-from recast_continuation_support import recast_boundary, recast_index_entry
+from recast_continuation_support import RECAST_PROMOTIONS, recast_boundary, recast_index_entry
 
 ROOT = Path(__file__).resolve().parents[1]
 BASIS = 'Footage register amendment. '
@@ -47,8 +47,9 @@ FOOTAGE_PROMOTIONS = {
         'previous_footage_sha256': '4cc3ab95635d9b63a763dc5b635c8f53435eccad0d564cecc0f9d711b3f83860',
         'footage_sha256': 'a4ce45f396de55b4ae8ea8fad8cb5ca2ef8a942da980d0aef53e043492ec49fa',
         # The projection as it stands today. It moved when the fifth recast edge rewrote sentences in two
-        # seed files, which changed no row this edge names.
-        'adapter_sha256': '6105cddb50a2776826a114acc24ad1c882a6747d65d71975c62aa0eb354f2d3c',
+        # seed files, which changed no row this edge names, and again when the sixth reworded four
+        # sentences of the footage register itself, two of which the projection carries.
+        'adapter_sha256': 'e489a6f3f20b7121d91f44fbeadbf1b489749dee1abfbd6abfd7d687fde4ab2b',
         # The leaves this edge changes, by row. Every one except the locator is
         # copied from the adapter's projection of the reviewed footage register.
         'changes': [
@@ -81,15 +82,46 @@ def _bound(case, root, file, wire, logical=None):
     return doc
 
 
+def later_recasts(event='el-reno-2013'):
+    """The recast edges that reworded the footage register after it was reviewed, oldest first."""
+    return [edge for edge in RECAST_PROMOTIONS.get(event, ())
+            if any(file == FOOTAGE for file, _, _ in edge.get('seed_files', ()))]
+
+
+def as_reviewed(value, edges):
+    """value with the phrases of the later recast edges put back, newest edge first."""
+    if isinstance(value, dict):
+        return {key: as_reviewed(item, edges) for key, item in value.items()}
+    if isinstance(value, list):
+        return [as_reviewed(item, edges) for item in value]
+    if isinstance(value, str):
+        for edge in reversed(edges):
+            for old, new, _ in edge['recasts']:
+                value = value.replace(new, old)
+    return value
+
+
 def projected_dossier(case, spec, root=ROOT):
-    """The adapter's projection of the reviewed footage register, after checking both are the reviewed ones."""
-    case.assertEqual(hashlib.sha256((root / FOOTAGE).read_bytes()).hexdigest(), spec['footage_sha256'],
+    """The adapter's projection of the reviewed footage register, after checking both are the reviewed ones.
+
+    A later recast edge may reword sentences of the register. The register then has the bytes that edge
+    pins. With the phrases of every such edge put back it has the digest this edge reviewed, and the
+    projection comes back with the same phrases put back, which is what the reviewed register projected.
+    """
+    edges = later_recasts()
+    raw = (root / FOOTAGE).read_bytes()
+    if edges:
+        pinned = next(new for file, _, new in edges[-1]['seed_files'] if file == FOOTAGE)
+        case.assertEqual(hashlib.sha256(raw).hexdigest(), pinned,
+                         'The footage register has the bytes its newest recast edge pins')
+    reviewed = as_reviewed(raw.decode('utf-8'), edges)
+    case.assertEqual(hashlib.sha256(reviewed.encode('utf-8')).hexdigest(), spec['footage_sha256'],
                      'The footage register differs from the reviewed one. A later change needs its own edge')
     adapter = next(doc for doc in dossiers(root, include_curated=False) if doc['id'] == 'el-reno-2013')
     case.assertEqual(digest(adapter), spec['adapter_sha256'], 'The adapter projection changed')
     curated = json.loads((root / 'research/archive-curated/el-reno-2013.json').read_bytes())
     case.assertEqual(curated['adapter_sha256'], spec['adapter_sha256'], 'The curated dossier is pinned to this projection')
-    return adapter
+    return as_reviewed(adapter, edges)
 
 
 def _row(doc, kind, identity):

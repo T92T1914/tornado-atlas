@@ -135,7 +135,7 @@
               "Exact photographic exposure and original camera assignment are unknown.",
               "Printed clocks and creator photo labels do not establish absolute clock accuracy or a fractional photo capture time.",
               "Requested locator, callback composition time and paused currentTime describe separate browser observations.",
-              "Camera pose, lens, physical width, depth and complete tornado boundary are unregistered.",
+              "Camera pose, lens, physical width, depth and the complete tornado boundary have not been established.",
               "Appearance between the separately reported photo instants remains unknown.",
               "The comparison supplies original external links. Private inspection screenshots and movie frames are not hosted."
             ],
@@ -241,7 +241,7 @@
               "Exact photographic exposure and original camera assignment are unknown.",
               "Printed clocks and creator photo labels do not establish absolute clock accuracy or a fractional photo capture time.",
               "Requested locator, callback composition time and paused currentTime describe separate browser observations.",
-              "Camera pose, lens, physical width, depth and complete tornado boundary are unregistered.",
+              "Camera pose, lens, physical width, depth and the complete tornado boundary have not been established.",
               "Appearance between the separately reported photo instants remains unknown.",
               "The comparison supplies original external links. Private inspection screenshots and movie frames are not hosted."
             ],
@@ -651,7 +651,7 @@
             "original_url": "https://escholarship.org/content/qt1md9s51b/qt1md9s51b_noSplash_116f4892f819852acb1afb94a8cb3b15.pdf#page=10",
             "panel_locator": "Figure 5(a), PDF page 10. Figure 13(a), PDF page 23, supplies complementary southern context at the same reported whole-second label.",
             "sha256": "b0d7b4b2e8aabf3e214ddbc23ca4b4bb7822b99fd389bcfb30e9422e0a8c14e9",
-            "identity_basis": "Digest of the complete retained PDF edition, not isolated bytes of the photograph or the camera original. The complete named page 10 and complementary page 23 were inspected. Figure 13(a) is context rather than an additional registered exposure or independently established correspondence with the camera original."
+            "identity_basis": "Digest of the complete retained PDF edition, not isolated bytes of the photograph or the camera original. The complete named page 10 and complementary page 23 were inspected. Figure 13(a) is context. It is not an additional admitted exposure, and it is not an independently established correspondence with the camera original."
           },
           "reported_utc": "2013-05-31T23:24:41Z",
           "timing": {

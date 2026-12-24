@@ -1,6 +1,6 @@
 """Exact wording recast edges over dossier publications.
 
-El Reno has five of them, over its spaced publication. Greensburg, Udall and
+El Reno has six of them, over its spaced publication. Greensburg, Udall and
 Blackwell have one each, described after them. The El Reno dossier keeps
 copies of the labels written around the values Nick Nolte reported for his
 three photographs, and the timeline of the exhibit holds the same labels. Six
@@ -15,7 +15,9 @@ kind of wording in the rest of the dossier, with two reading route labels.
 The fifth edge admits the version that rewrote the notes under a time, a
 place and a transformation record, with the semicolons and compounds left in
 locators, source revisions and review notes. It is the first to name held
-notes and seed files, both described below.
+notes and seed files, both described below. The sixth edge admits the version
+that says in plain words what three sentences meant by registered, and it is
+the first to name phrases that stand in the seed files alone.
 Each edge admits its version only when every
 changed string is its predecessor with the phrases that edge names replaced,
 each as often as that edge counts, and nothing else changed. The edges of an
@@ -52,6 +54,15 @@ that lists a seed file as an input then names the new digest, which is the one
 change to its provenance such an edge may make. While that edge is the newest
 to touch a seed file, its tests hold the file to the new digest and show that
 putting the old phrases back gives the old one.
+
+A sentence of a seed file that the dossier does not repeat may change in the
+same step. The edge names it with a count of 0, so no string of the dossier
+may hold it, and it has to stand in a seed file the edge names. The seed files
+of an event are held through all of its edges at once, newest first. A file
+has the digest its newest edge pins. With the phrases of that edge put back it
+has the digest the edge before pins, and so on down to the oldest edge that
+names the file, so an edge stays held to its phrases after a later edge
+changed the file again.
 
 The Greensburg dossier is authored in its exhibit folder and was published
 without a review of its own. Its edge rewrites the same kind of wording in its
@@ -656,6 +667,74 @@ RECAST_PROMOTIONS = {
             ('Nonfatal source demux warning preserved; decoder and encoder returned successfully.',
              'Nonfatal source demux warning preserved. Decoder and encoder returned successfully.', 1),
         ),
+    }, {
+        'previous_file': 'archive/el-reno-2013-8bdcf08071e5956acdb9.json',
+        'previous_wire': '5cb35c2d1f1284144e76c9af8e20c9abf4a7c5f16a3a5b486d5cbd88de9ff1b2',
+        'previous': '8bdcf08071e5956acdb9bbbfde2abf9794406f391bede7bdce386d87290d48a4',
+        'current_file': 'archive/el-reno-2013-66eb662b280018119c29.json',
+        'current_wire': '118f7cb30003766bd83397fe7268ba67a10bf29fb4f0bcadcdfe55d86bd02767',
+        'current': '66eb662b280018119c2999790fc750e4975272b1a1e34df119b45479dc2373b2',
+        'previous_history_file': 'archive/el-reno-2013-history-8f547b6ea8bddb1fe07d.json',
+        'previous_history_wire': 'ff0972e158d63d2b8205601dc0913dc8330082abaa902a0e84dd78b2b11c9052',
+        'history_file': 'archive/el-reno-2013-history-30990d28db42484c1c8f.json',
+        'history_wire': 'c7ac90c17f7361a1ca2f784c592fe0bb1f218d64801e08abb04463732cebba3a',
+        'previous_index_sha256': '7f091daf1d36020d09a589fd389570a6598ff8b518b702fc3fc87f40bf068911',
+        'current_index_sha256': '88881d2bcc4bd800c15c9b856f653bce22544469793140993bff6c2d79950430',
+        'candidate_sha256': 'cb9dd7ad59271dd058a98c6399a9607e526d3b62c765442a59ffa7140d0dd84e',
+        'strings': 14,
+        # Names of this event that a replacement has to carry over, besides the shared ones.
+        'names': (
+            'El Reno', 'Atlas', 'NWS', 'NOAA', 'EF3', 'EF5', 'UTC', 'PDF', 'OGV', 'MP4', 'GIF', 'IPTC', 'EXIF',
+            'OU REU', 'Figure', 'PTS', 'CDT', 'PM',
+        ),
+        # Three sentences the El Reno page shows used the word registered for placing a view in time or
+        # space, or for recording how a video was cut. Their extra places are the review notes of the
+        # media rows and the limits of a source comparison.
+        'prose_paths': (
+            ('media', '*', 'review'),
+            ('media', '*', 'review', 'source_comparison', 'limits', '*'),
+        ),
+        # The three sentences stand in these exhibit seed files, which changed with the dossier. Seven
+        # more sentences with the word stand in the seed files alone, so each has a count of 0 below.
+        # Each row gives the file, its digest before and its digest after.
+        'seed_files': (
+            ('exhibits/el-reno-2013/appearance-timeline.json',
+             '5d8d7bbbd4be6f3ca16799a0229bb67c4dfef60cc2e8ebd906ab36cbc930ad8a',
+             'f99f2c93443666905f15ee70687a9ee981a0221d40b9f2e8efb5013e5fd2cd95'),
+            ('exhibits/el-reno-2013/footage.json',
+             'a4ce45f396de55b4ae8ea8fad8cb5ca2ef8a942da980d0aef53e043492ec49fa',
+             'b342d28a86e1cb5bd7385877c5b3e668cb1944c4a56562d029db1937e8e6fd02'),
+            ('exhibits/el-reno-2013/observations.json',
+             '9a412737ec9aedc6073346aaedb700cb0e6984c931359a786d3f95fb8e6adfc8',
+             'f8b94f6b53e678d71331712f4b1bbf143bd5fe09d713ee4765f575ded588a118'),
+        ),
+        'recasts': (
+            ("The passages register the upload's edit and its caption clock.",
+             "The passages record the upload's edit and its caption clock.", 8),
+            ('This sample is registered independently of earlier views.',
+             'This sample is placed in time independently of earlier views.', 2),
+            ('Camera pose, lens, physical width, depth and complete tornado boundary are unregistered.',
+             'Camera pose, lens, physical width, depth and the complete tornado boundary have not been '
+             'established.', 4),
+            ('El Reno Survey Project: time and location registration',
+             'El Reno Survey Project: locating and synchronizing storm imagery', 0),
+            ('That is the methodological precedent for the next registration stage.',
+             "That method is the precedent for this exhibit's next stage, placing views in time and space.", 0),
+            ('Compare registered viewpoints with the documented circulation.',
+             'Compare views of known time and camera position with the documented circulation.', 0),
+            ('Review the surrounding shots continuously and register any edits.',
+             'Review the surrounding shots continuously and record any edits.', 0),
+            ('The survey project preserves a timing registration, but this hosted player reports that its video is '
+             'unavailable.',
+             'The survey project preserves a timing record for this video, but this hosted player reports that '
+             'the video is unavailable.', 0),
+            ('because all three help register a view.',
+             'because all three help place a view in time and space.', 0),
+            ('Figure 13(a) is context rather than an additional registered exposure or independently established '
+             'correspondence with the camera original.',
+             'Figure 13(a) is context. It is not an additional admitted exposure, and it is not an '
+             'independently established correspondence with the camera original.', 0),
+        ),
     }),
     'greensburg-2007': ({
         'previous_file': 'archive/greensburg-2007-c4d47704a89025e2fc66.json',
@@ -1222,6 +1301,44 @@ def seed_files_follow(case, spec, root=ROOT):
         case.assertEqual(hashlib.sha256(text.encode('utf-8')).hexdigest(), old_digest,
                          'A seed file is its predecessor with the named phrases replaced: ' + file)
         counts[file] = hits
+    return counts
+
+
+def seed_files_chain(case, specs, root=ROOT):
+    """Hold the seed files of one event to every edge that names them, newest first.
+
+    specs are the edges of the event, oldest first. A file has the digest its
+    newest edge pins. With the phrases of that edge put back it has the digest
+    that edge gives for the file before, and the next older edge that names
+    the file has to pin that same digest. A phrase with a count of 0 stands in
+    no string of the dossier, so it has to stand in a seed file its edge names,
+    as the file was when that edge was reviewed. Returns, for each edge that
+    names seed files, how often each of its files held a new phrase.
+    """
+    texts, counts = {}, {}
+    for position in range(len(specs) - 1, -1, -1):
+        spec = specs[position]
+        if not spec.get('seed_files'):
+            continue
+        held, counts[position] = {new: 0 for _, new, _ in spec['recasts']}, {}
+        for file, old_digest, new_digest in spec['seed_files']:
+            if file not in texts:
+                texts[file] = (root / file).read_bytes().decode('utf-8')
+            text, hits = texts[file], 0
+            case.assertEqual(hashlib.sha256(text.encode('utf-8')).hexdigest(), new_digest,
+                             'A seed file has the bytes its edge pins: ' + file)
+            for old, new, _ in spec['recasts']:
+                found = text.count(new)
+                hits, held[new] = hits + found, held[new] + found
+                text = text.replace(new, old)
+            case.assertGreater(hits, 0, 'A named seed file holds a phrase of its edge: ' + file)
+            case.assertEqual(hashlib.sha256(text.encode('utf-8')).hexdigest(), old_digest,
+                             'A seed file is its predecessor with the named phrases replaced: ' + file)
+            texts[file], counts[position][file] = text, hits
+        for _, new, count in spec['recasts']:
+            if not count:
+                case.assertGreater(held[new], 0,
+                                   'A phrase the dossier does not hold stands in a seed file of its edge: ' + new)
     return counts
 
 

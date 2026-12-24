@@ -7,13 +7,16 @@ refuses anything else. A later spacing edge sits above this one, so the edge
 itself is tested on the version that spacing edge retained.
 """
 import copy
+import hashlib
+import tempfile
 import unittest
+from pathlib import Path
 
 from atlas.archive import dossiers
 from citation_continuation_support import CITATION_PROMOTIONS, citation_boundary
 from recast_continuation_support import RECAST_PROMOTIONS, recast_boundary, recast_chain, reworded
-from footage_continuation_support import (FOOTAGE_PROMOTIONS, ROOT, _footage_edge, canonical, footage_boundary,
-                                          footage_index_entry)
+from footage_continuation_support import (FOOTAGE, FOOTAGE_PROMOTIONS, ROOT, _footage_edge, as_reviewed, canonical,
+                                          footage_boundary, footage_index_entry, later_recasts, projected_dossier)
 from spacing_continuation_support import LATE_SPACING_PROMOTIONS, SPACING_PROMOTIONS, late_spacing_boundary
 
 
@@ -120,6 +123,31 @@ class FootageRegisterEdgeTests(unittest.TestCase):
         other['footage_sha256'] = other['previous_footage_sha256']
         with self.assertRaisesRegex(AssertionError, 'differs from the reviewed one'):
             _footage_edge(self, current, other, ROOT, None)
+
+    def test_a_later_recast_of_the_register_is_followed_exactly(self):
+        # A recast edge that rewords the register starts from the bytes the edge before it ended on.
+        edges = later_recasts()
+        self.assertTrue(edges)
+        digests = [self.spec['footage_sha256']]
+        for edge in edges:
+            before, after = next((old, new) for file, old, new in edge['seed_files'] if file == FOOTAGE)
+            self.assertEqual(before, digests[-1])
+            digests.append(after)
+        # The register has the bytes the newest of them pins. With the phrases put back it is the reviewed one.
+        text = (ROOT / FOOTAGE).read_bytes().decode('utf-8')
+        self.assertEqual(hashlib.sha256(text.encode('utf-8')).hexdigest(), digests[-1])
+        reviewed = as_reviewed(text, edges)
+        self.assertNotEqual(reviewed, text)
+        self.assertEqual(hashlib.sha256(reviewed.encode('utf-8')).hexdigest(), self.spec['footage_sha256'])
+        self.assertEqual(as_reviewed({'rows': [text, 7, None]}, edges), {'rows': [reviewed, 7, None]})
+        # A register with one phrase put back is neither of the two, and its newest edge refuses it.
+        old, new = next((old, new) for old, new, _ in edges[-1]['recasts'] if new in text)
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / FOOTAGE
+            target.parent.mkdir(parents=True)
+            target.write_bytes(text.replace(new, old, 1).encode('utf-8'))
+            with self.assertRaisesRegex(AssertionError, 'has the bytes its newest recast edge pins'):
+                projected_dossier(self, self.spec, Path(folder))
 
 
 if __name__ == '__main__':

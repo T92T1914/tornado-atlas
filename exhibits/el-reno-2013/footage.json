@@ -5,7 +5,7 @@
   "mode": "discrete_clock_anchors",
   "introduction": "Choose a checked clock reading from Dan Robinson's original dashcam upload. Each button sets the path, warning and radar viewers to that historical time and selects the corresponding video position.",
   "method": "These are discrete clock observations, read from paused frames in the original upload. They are not a continuous synchronization of every frame. A video offset is recorded separately from the CDT clock printed on the footage, and CDT is converted to UTC by adding five hours. Browser seeking can land on a nearby frame. Compare the visible clock before making a precise comparison. No camera coordinates, viewing bearings, wind measurements or fatal impact locations are inferred from these samples.",
-  "coverage": "On 2026-11-16 the whole upload was read for its edit. It runs as four passages, forward camera, rear camera, forward and forward again, with a fade in, a dissolve to the rear camera, a hard cut back to the forward camera, a jump in the caption clock and a fade out. No cut was found inside a passage. Between those boundaries every 15th frame was read, so a splice that removed less than about a second inside a passage would not show. No reuse credit was found, though a credit shorter than four seconds outside the caption box could fall between the sampled frames. Each passage has a clock reading at both ends, and every published sample sits on its passage's clock line within one second. Between the second and third forward passages the picture runs on without a cut while the caption jumps 11 s and the forward camera's own stamp keeps the same second, so the caption's basis changes there by 10 or 11 s. Against that stamp the caption runs 273 s behind in the first forward passage, 229 to 230 s behind after the cut and 219 s behind after the jump. If one forward camera keeping one clock recorded all three forward passages, the basis also moved 44 s at the cut, and this review did not test that. Which basis matches the true time is open, and the published samples read that caption, so their times carry the same question. The passages register the upload's edit and its caption clock. They place no camera and measure no bearing. The audio was not reviewed. Playing the original video still leaves the historical map paused, so frames between the samples do not acquire an invented event time.",
+  "coverage": "On 2026-11-16 the whole upload was read for its edit. It runs as four passages, forward camera, rear camera, forward and forward again, with a fade in, a dissolve to the rear camera, a hard cut back to the forward camera, a jump in the caption clock and a fade out. No cut was found inside a passage. Between those boundaries every 15th frame was read, so a splice that removed less than about a second inside a passage would not show. No reuse credit was found, though a credit shorter than four seconds outside the caption box could fall between the sampled frames. Each passage has a clock reading at both ends, and every published sample sits on its passage's clock line within one second. Between the second and third forward passages the picture runs on without a cut while the caption jumps 11 s and the forward camera's own stamp keeps the same second, so the caption's basis changes there by 10 or 11 s. Against that stamp the caption runs 273 s behind in the first forward passage, 229 to 230 s behind after the cut and 219 s behind after the jump. If one forward camera keeping one clock recorded all three forward passages, the basis also moved 44 s at the cut, and this review did not test that. Which basis matches the true time is open, and the published samples read that caption, so their times carry the same question. The passages record the upload's edit and its caption clock. They place no camera and measure no bearing. The audio was not reviewed. Playing the original video still leaves the historical map paused, so frames between the samples do not acquire an invented event time.",
   "sources": [
     {
       "id": "robinson-dashcam",
@@ -78,7 +78,7 @@
       "evidence": "onscreen_clock_sample",
       "coordinates": null,
       "bearing": null,
-      "note": "Checked original dashcam clock reading. This sample is registered independently of earlier views. Elapsed video time is not assumed to equal elapsed storm time. Against the forward camera's own stamp the caption here runs 219 s behind, against 273 s for the first three samples. If one forward camera keeping one clock recorded the first forward passage and this one, the caption changed its basis by 54 s between them, and which basis matches the true time is open."
+      "note": "Checked original dashcam clock reading. This sample is placed in time independently of earlier views. Elapsed video time is not assumed to equal elapsed storm time. Against the forward camera's own stamp the caption here runs 219 s behind, against 273 s for the first three samples. If one forward camera keeping one clock recorded the first forward passage and this one, the caption changed its basis by 54 s between them, and which basis matches the true time is open."
     },
     {
       "id": "robinson-07",
@@ -88,14 +88,14 @@
       "evidence": "onscreen_clock_sample",
       "coordinates": null,
       "bearing": null,
-      "note": "Checked original dashcam clock reading. This sample is registered independently of earlier views. Elapsed video time is not assumed to equal elapsed storm time. Against the forward camera's own stamp the caption here runs 219 s behind, against 273 s for the first three samples. If one forward camera keeping one clock recorded the first forward passage and this one, the caption changed its basis by 54 s between them, and which basis matches the true time is open."
+      "note": "Checked original dashcam clock reading. This sample is placed in time independently of earlier views. Elapsed video time is not assumed to equal elapsed storm time. Against the forward camera's own stamp the caption here runs 219 s behind, against 273 s for the first three samples. If one forward camera keeping one clock recorded the first forward passage and this one, the caption changed its basis by 54 s between them, and which basis matches the true time is open."
     }
   ],
   "access_checks": [
     {
       "label": "Tim Marshall survey video",
       "url": "https://player.vimeo.com/video/143033121",
-      "note": "The survey project preserves a timing registration, but this hosted player reports that its video is unavailable. It has not been substituted with another edit."
+      "note": "The survey project preserves a timing record for this video, but this hosted player reports that the video is unavailable. It has not been substituted with another edit."
     },
     {
       "label": "Skip Talbot survey video",
@@ -123,7 +123,7 @@
     {
       "id": "guide-camera-geography",
       "title": "The camera is not the tornado",
-      "text": "A camera position describes the observer. A bearing describes where the camera points, not the distance to the visible feature. The El Reno Survey Project recommends recognizable landmarks, accurate clocks and location records because all three help register a view. Its guidance also warns that distortion from a wide angle lens complicates interpretation. A source photograph without that information remains valuable, but cannot establish a precise funnel location by itself.",
+      "text": "A camera position describes the observer. A bearing describes where the camera points, not the distance to the visible feature. The El Reno Survey Project recommends recognizable landmarks, accurate clocks and location records because all three help place a view in time and space. Its guidance also warns that distortion from a wide angle lens complicates interpretation. A source photograph without that information remains valuable, but cannot establish a precise funnel location by itself.",
       "sources": [
         {
           "label": "El Reno Survey Project field methods",
