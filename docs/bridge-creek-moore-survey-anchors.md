@@ -4,8 +4,10 @@ This note defines how a geographic replay of the tornado the NWS labels A9,
 which crossed Bridge Creek, Moore and southeast Oklahoma City on May 3 and 4,
 1999 UTC, carries the times its damage survey printed. It was written before
 any of the code. The validators of the new coverage exist now, as
-[the package guide](event-replay-packages.md#survey-time-anchors) describes.
-The package, its build and its scene do not. The note defines a new coverage
+[the package guide](event-replay-packages.md#survey-time-anchors) describes,
+and so does the build that places the printed times. The event has no row in
+the index, so nothing of it is published, and its scene does not exist. The
+note defines a new coverage
 for the replay contract, the method that puts the printed times on the damage
 path, what that placement costs where the path was wide, and why movement
 between the placed times is labeled interpolation.
@@ -55,14 +57,16 @@ date if a number moves.
 | `PLACE/2010/tl_2010_40_place10.zip` | Oklahoma places as drawn for the 2010 Census | 2 | `ebb0f568f2537df4632b51196b1f883efb93fcb3d8d0fd7c5b8e9ef2c722c691` |
 | `ROADS/tl_2010_40087_roads.zip` | McClain County roads | 4, 5 | `1c67ee2860e001c3596d0c2fd18b6194764dde418f76f8b804b339d113224d9d` |
 | `ROADS/tl_2010_40027_roads.zip` | Cleveland County roads | 8, and the road of row 9 | `28a35614282d1102c6abab7f9323258b4cd1f8f88adb73dfcda30628df721fdd` |
-| `ROADS/tl_2010_40109_roads.zip` | Oklahoma County roads | 13, and the roads of rows 10 and 11 | `3a6ac54fe0751560ff5988561f9cdd69e5f1694109b094ebc8342708940f675e` |
+| `ROADS/tl_2010_40109_roads.zip` | Oklahoma County roads | 13, and the road of row 11 | `3a6ac54fe0751560ff5988561f9cdd69e5f1694109b094ebc8342708940f675e` |
 | `MIL/tl_2010_us_mil.zip` | Military installations | 12 | `f7d0c4da43145e667c00f7367dba7177c62307e51c6532894d86adc5ea86e5f6` |
 
 Each road is looked up in the road file of one county. The same three road
 files supplied the roads of the other readings discussed below. The Census
 files are used to compute positions. The package carries the computed
-positions and none of the Census geometry. The build records the terms of each
-file before it relies on it.
+positions and none of the Census geometry. The repository keeps an extract of
+the features the placement reads. The
+[reference line record](../research/bridge-creek-moore-reference-lines-2026-12-23.md)
+gives the terms of the seven files and what the extract holds.
 
 ## What the sources give
 
@@ -202,9 +206,9 @@ it lies outside the polygon. Speheger and colleagues print 37 miles in Table
 
 The width of the polygon at a place on the midline is the chord at right
 angles to the direction of the midline, taken over 150 m to either side.
-Measured every 10 m, the chord is 1,449 m at its longest, 25.02 km along the
+Taken every 10 m, the chord is 1,449 m at its longest, 25.02 km along the
 path beside the Grady and McClain county line, and its median is 641 m.
-Inside the Bridge Creek stretch it reaches 1,448 m. Speheger and colleagues
+Inside the stretch of row 2 it reaches 1,448 m. Speheger and colleagues
 describe the early path on page 373 as "nearly 1.5 km in diameter" at Bridge
 Creek, and print a width of 1760 yards in Table 1, which is 1,609 m. The
 polygon agrees with the first figure and is 160 m narrower than the second.
@@ -237,16 +241,16 @@ is carried as a stretch.
    the pin is the point of the midline nearest the reference.
 5. `stretch`. The row names a community, or a corner that the files put at the
    reference of another row. It is not pinned. The row carries a stretch of
-   the midline. For a community it is the part of the midline inside the
-   boundary. For the corner it is the span along the midline of the piece of
-   boundary inside the polygon. The build checks that the marker is inside the
-   stretch at the first second of the printed minute.
+   the midline. For a community it is the part of the midline that the outer
+   limit of its boundary encloses. For the corner it is the span along the
+   midline of the piece of boundary inside the polygon. The build checks that
+   the marker is inside the stretch at the first second of the printed minute.
 
 | Row | Place as printed | UTC | Placement | Reference | Along the midline, km | Range, km | Polygon width, m |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Start | Table 1, start of the path | 23:26 | `outline_tip` | Southwest tip of the ring | 0.00 | | |
+| Start | 2 mi SSW of Amber | 23:26 | `outline_tip` | Southwest tip of the ring | 0.00 | | |
 | 1 | Southeast edge of Amber | 23:28 | `edge_contact` | Amber town boundary, 2000 | 3.31 | 3.11 to 3.52 | 1,102 |
-| 2 | Bridge Creek | 23:47 | `stretch` | Bridge Creek town boundary, 2010 | not pinned | 14.98 to 24.72 | 1,124 to 1,448 |
+| 2 | Bridge Creek | 23:47 | `stretch` | Outer limit of the Bridge Creek town, 2010 | not pinned | 14.98 to 24.72 | 1,124 to 1,448 |
 | 3 | Tornado A9 moves into McClain County | 00:00 | `line_crossing` | Grady and McClain county line, 2000 | 24.73 | 24.39 to 25.03 | 1,431 |
 | 4 | Newcastle (near Interstate 44 and State Highway 76) | 00:02 | `junction_point` | Where the two roads meet, 1,015 m from the midline | 26.13 | | 1,301 |
 | 5 | Newcastle (near Interstate 44 and State Highway 37) | 00:09 | `junction_point` | Where the two roads meet, 1,511 m from the midline | 33.72 | | 412 |
@@ -258,24 +262,40 @@ is carried as a stretch.
 | 11 | Del City (city limits at SE 44th St.) | 00:38 | `line_crossing` | Del City limit, 2000, first piece, which runs along SE 44th St. | 54.41 | 54.31 to 54.49 | 450 |
 | 12 | Tinker AFB (northwest corner of base) | 00:40 | `stretch` | Tinker AFB boundary, 2010 | not pinned | 55.26 to 56.13 | 223 to 412 |
 | 13 | Midwest City (city limits at SE 29th St. and Sooner Rd.) | 00:41 | `junction_point` | Where the two roads meet, 106 m from the midline | 56.09 | | 255 |
-| End | Table 1, end of the path | 00:48 | `outline_tip` | Northeast tip of the ring | 59.65 | | |
+| End | Midwest City | 00:48 | `outline_tip` | Northeast tip of the ring | 59.65 | | |
 
 The range gives the least and the greatest distance along the midline that
 any point of the piece, or of the stretch, reaches. The width is the chord of
 the polygon at the pin, and for a stretch the least and the greatest chord
 inside it. In every `line_crossing` row the middle of the piece lies 1 to 9 m
-from the midline. In row 1 it lies 363 m from it.
+from the midline. In row 1 it lies 363 m from it. The Start and End rows take
+the first and the last place that Table 1 lists for A9.
+
+The references of rows 6, 9 and 10 each name a second line that runs along
+the first. It is the Oklahoma City limit in rows 6 and 9 and SE 89th Street
+in row 10. The extract does not hold those two lines. On December 23, 2026
+the piece of each of the three rows was compared with the full Census files,
+and every vertex of it lay on the line its reference names.
 
 Six rows rest on a reading that could be made differently. Each is given
 here with the other reading and what that reading would change. No reading
 was chosen for the speeds it gives.
 
-Row 2 is not pinned. The place file of the 2000 Census holds no Bridge Creek,
-and the town boundary of 2010 holds 9.74 km of the midline, more than thirteen
-minutes of travel at the speed of the whole path. A pin anywhere inside it
-would state a position that Table 2 does not give. The marker, moving from row
-1 to row 3, enters the stretch at about 23:45 and is 16.03 km along the
-midline at 23:47, so the row holds without a pin. A pin at the middle of the
+Row 2 is not pinned. The place file of the 2000 Census holds no Bridge Creek.
+The place file of the 2010 Census draws the town as a strip of 4.2 square km
+along an outer limit and leaves out four areas inside that limit, 53.7 square
+km together. The midline crosses the strip itself four times, for 0.11 km in
+all. The stretch of row 2 is the part of the midline that the outer limit
+encloses. It is 9.74 km long, more than thirteen minutes of travel at the
+speed of the whole path, and nearly all of it lies in the areas the town
+leaves out. The first version of this note called that span the part inside
+the town boundary, which the file does not support. The other reading keeps
+to the town as drawn. It leaves four spans of 15 to 46 m, and none of them
+holds the marker at 23:47, so the row would carry no stretch. A pin anywhere
+inside the stretch would state a position that Table 2 does not give. The
+marker, moving from row 1 to row 3, enters the stretch at about 23:45 and is
+16.03 km along the midline at 23:47, so the row holds without a pin. A pin at
+the middle of the
 stretch, 19.85 km, would put the marker 3.82 km farther along at 23:47 and
 change its speed from 11.2 m per second to 14.5 before the pin and 6.3 after
 it.
@@ -311,8 +331,8 @@ Midwest City limit inside the polygon, at 56.31 km, which is where a
 ## Movement between pins
 
 Between two neighboring pins the marker moves along the midline at one
-speed. A straight line between the pins was measured first and rejected. From
-row 1 to row 3 it runs outside the damage polygon for 5.19 km and up to 822 m
+speed. A straight line between the pins was tried first and rejected. From
+row 1 to row 3 it runs outside the damage polygon for 5.19 km and up to 823 m
 from the midline. From row 4 to row 5 it is outside for 1.97 km, and from row
 6 to row 7 for 4.76 km.
 
@@ -371,7 +391,8 @@ The distances are rounded, so they add to 59.64 km.
    second against 12.1 for the whole path. Over one or two printed minutes
    the rounding alone can double or halve a speed. Wurman and colleagues
    (2007) give 9.0 m per second for the tornado as it crossed Bridge Creek at
-   2354 UTC, where the marker moves at 11.2. The replay shows no speed, and
+   2354 UTC. At that minute the marker moves at 11.2 m per second. The replay
+   shows no speed, and
    its caption says why the marker changes pace.
 6. In shape. The midline always moves forward. Speheger and colleagues
    report kinks in the path and, on page 377, a stretch north of the Canadian
@@ -382,7 +403,8 @@ The distances are rounded, so they add to 59.64 km.
    places of the Table 1 times.
 8. In the reference lines. The county and city lines are those drawn for the
    2000 Census, the roads and the base those of the 2010 files, and Bridge
-   Creek that of the 2010 Census. None is a record of May 1999. The KML is in
+   Creek the outer limit of the town of the 2010 Census. None is a record of
+   May 1999. The KML is in
    WGS84 and the Census files in NAD83, and this run treats the two as one
    frame. Lengths on the local plane differ from lengths on the ellipsoid by
    up to about 0.2 percent, which is why the package carries its own
@@ -406,8 +428,12 @@ one.
 | Length | 37 miles, Speheger and colleagues, Table 1. 38 miles, the NWS Norman event page. 61 km, Burgess and colleagues, page 457 | Always |
 | Injured | 583, the Tornado Data tab of the NWS Norman event page. 295, the Storm Data tab of the same page | Always |
 
+The table writes each time with a colon. The notes carry the times as their
+sources print them, such as 2326, 2326:30 and about 2350.
+
 The marker is inside the stretch of row 2 at all three Bridge Creek times.
-It is 18.04 km along the midline at 23:50 and 20.71 km at 23:54.
+It is 18.04 km along the midline at 23:50 and 20.71 km at 23:54. At each of
+the three it is in an area the town of 2010 leaves out.
 
 Two more notes always show. The first says how the times were made. It
 quotes Speheger and colleagues, page 373, for the survey times, and Burgess
@@ -439,6 +465,36 @@ Mulhall tornado of the same outbreak, as the
 [intake record](../research/bridge-creek-moore-intake-2026-12-04.md)
 explains, and is not a source for it.
 
+## The build
+
+`atlas/bridge_creek_moore.py` computes the bundle from five files in
+`exhibits/bridge-creek-moore-1999/` and fetches nothing.
+
+| File | Holds |
+| --- | --- |
+| `19990503_overview_filled.kml` | The NWS file as published |
+| `reference-lines.json` | The extract of the seven Census files, with the address, size and SHA-256 of each |
+| `anchors.json` | The parameters of the method, and each row as printed with its locator and its rule |
+| `clock-notes.json` | The notes beside the clock |
+| `replay.json` | The manifest seed, with the clock, the coverage and the digests of the eight source files |
+
+`atlas/outline_midline.py` holds the plane geometry, and
+`tests/test_outline_midline.py` checks it on shapes whose answers are known.
+`atlas/shapefile.py` reads a Census file with the standard library, and
+`tests/test_shapefile.py` checks it on archives written for the test. A rule
+names how many pieces of its line the outline must hold, and the build stops
+when it finds another number. The rule of row 2 names the five rings of the
+town and the one run, and the rules of rows 9 and 11 must each find one piece
+that the named road touches. Distances in the bundle are rounded to 0.001 m
+and coordinates to 7 decimal places. Each pin is computed from the rounded
+midline, so that it lies on the line the package carries.
+
+`python -m atlas.bridge_creek_moore --census <directory>` cuts the extract
+again from the seven files and prints the placed rows. It compares the KML
+and each Census file with the SHA-256 the seed declares before it reads any
+of them as a layer, and writes nothing when one differs. A test holds the
+SHA-256 of the extract.
+
 ## What the build has to show
 
 1. `python -m atlas.event_package --event bridge-creek-moore-1999 --output preview`
@@ -461,3 +517,9 @@ explains, and is not a source for it.
 7. Every radar frame the page hosts has a rights record that allows it.
 8. The counts of the museum keep three things apart. This package adds one
    geographic replay. It adds no funnel estimate and no reconstruction.
+
+Items 2, 3 and 5 hold for the bundle the build computes, in
+`tests/test_bridge_creek_moore.py`. That test reads the retained KML by its
+SHA-256 and the extract of the Census files. Where the seven files are
+present it also checks the extract against them and their digests. Items 1,
+4, 6, 7 and 8 wait for the event's row in the index and its page.

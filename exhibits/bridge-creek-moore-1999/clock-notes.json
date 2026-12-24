@@ -1,0 +1,147 @@
+{
+  "event": "bridge-creek-moore-1999",
+  "notes": [
+    {
+      "id": "start-time",
+      "kind": "source_conflict",
+      "quantity": "Start",
+      "shown": {
+        "when": "between_rows",
+        "from": "start",
+        "to": "row-1"
+      },
+      "statement": null,
+      "values": [
+        {
+          "value": "2326",
+          "locator": "Speheger, Doswell and Stumpf (2002), Table 1, page 364, row A9, and DATETIME: 3/2326 in the NWS Norman damage path KML, placemark A9"
+        },
+        {
+          "value": "2326:30",
+          "locator": "Burgess, Magsig, Wurman, Dowell and Richardson (2002), section 2, page 457, which adds that \"a start time of 2327 has been arbitrarily chosen\""
+        }
+      ]
+    },
+    {
+      "id": "bridge-creek-time",
+      "kind": "source_conflict",
+      "quantity": "Bridge Creek",
+      "shown": {
+        "when": "inside_stretch",
+        "row": "row-2"
+      },
+      "statement": null,
+      "values": [
+        {
+          "value": "2347",
+          "locator": "Speheger, Doswell and Stumpf (2002), Table 2, page 372, row 2 of the rows for A9"
+        },
+        {
+          "value": "about 2350",
+          "locator": "Burgess, Magsig, Wurman, Dowell and Richardson (2002), section 2, page 457"
+        },
+        {
+          "value": "2354 UTC",
+          "locator": "Wurman, Alexander, Robinson and Richardson (2007), section \"Radar observations of intense tornadoes\", for the peak radar wind \"in a tornado crossing Bridgecreek, Oklahoma\""
+        }
+      ]
+    },
+    {
+      "id": "end-time",
+      "kind": "source_conflict",
+      "quantity": "End",
+      "shown": {
+        "when": "between_rows",
+        "from": "row-13",
+        "to": "end"
+      },
+      "statement": null,
+      "values": [
+        {
+          "value": "0048",
+          "locator": "Speheger, Doswell and Stumpf (2002), Table 1, page 364, row A9, and END_TIME: 4/0048 in the NWS Norman damage path KML, placemark A9"
+        },
+        {
+          "value": "0047",
+          "locator": "Burgess, Magsig, Wurman, Dowell and Richardson (2002), section 2, page 457: \"The tornado dissipated at 0047 after traveling 61 km in 80 min.\""
+        }
+      ]
+    },
+    {
+      "id": "length",
+      "kind": "source_conflict",
+      "quantity": "Length",
+      "shown": {
+        "when": "always"
+      },
+      "statement": null,
+      "values": [
+        {
+          "value": "37 miles",
+          "locator": "Speheger, Doswell and Stumpf (2002), Table 1, page 364, row A9, Length column"
+        },
+        {
+          "value": "38 miles",
+          "locator": "NWS Norman event page for May 3, 1999, both tables"
+        },
+        {
+          "value": "61 km",
+          "locator": "Burgess, Magsig, Wurman, Dowell and Richardson (2002), section 2, page 457"
+        }
+      ]
+    },
+    {
+      "id": "injured",
+      "kind": "source_conflict",
+      "quantity": "Injured",
+      "shown": {
+        "when": "always"
+      },
+      "statement": null,
+      "values": [
+        {
+          "value": "583",
+          "locator": "NWS Norman event page for May 3, 1999, Tornado Data tab"
+        },
+        {
+          "value": "295",
+          "locator": "NWS Norman event page for May 3, 1999, Storm Data tab"
+        }
+      ]
+    },
+    {
+      "id": "how-timed",
+      "kind": "source_statement",
+      "quantity": "How the times were made",
+      "shown": {
+        "when": "always"
+      },
+      "statement": "Neither paper offers its times as independent of radar.",
+      "values": [
+        {
+          "value": "The video and radar data enabled the surveyors to determine the times at which the tornado crossed certain points along its path.",
+          "locator": "Speheger, Doswell and Stumpf (2002), section 5, page 373"
+        },
+        {
+          "value": "Times along the path were calculated from known damage times and radar positions of tornado signatures.",
+          "locator": "Burgess, Magsig, Wurman, Dowell and Richardson (2002), section 2, page 457"
+        }
+      ]
+    },
+    {
+      "id": "margin",
+      "kind": "source_statement",
+      "quantity": "Margin of the times",
+      "shown": {
+        "when": "always"
+      },
+      "statement": "Speheger and colleagues state this margin for the times of Table 1 and none for the times of Table 2.",
+      "values": [
+        {
+          "value": "We estimate that the times listed in Table 1 have a margin of error of 1 min in most cases, and 3 min in the worst cases.",
+          "locator": "Speheger, Doswell and Stumpf (2002), page 365"
+        }
+      ]
+    }
+  ]
+}
