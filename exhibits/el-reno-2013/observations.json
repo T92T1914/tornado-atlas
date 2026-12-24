@@ -5,10 +5,10 @@
   "introduction": "These notes link to original video moments and photographs. Inspected stills and the creator's annotations have different evidence labels. None of these notebook entries is synchronized with the map.",
   "timing_note": "Video sample times are approximate browser playback readings, not decoded frame identifiers. Edited elapsed time does not establish historical time or continuous storm evolution. Photograph caption times remain uncalibrated source labels.",
   "method_source": {
-    "title": "El Reno Survey Project: time and location registration",
+    "title": "El Reno Survey Project: locating and synchronizing storm imagery",
     "url": "https://ams.confex.com/ams/27SLS/webprogram/Paper254094.html",
     "access": "Full 2014 conference abstract read; presentation not reviewed.",
-    "note": "The researchers describe locating and synchronizing chaser imagery before combining multiple viewpoints. That is the methodological precedent for the next registration stage."
+    "note": "The researchers describe locating and synchronizing chaser imagery before combining multiple viewpoints. That method is the precedent for this exhibit's next stage, placing views in time and space."
   },
   "coverage": {
     "Q7X3fyId2U0": {
@@ -35,14 +35,14 @@
       "kind": "creator_annotation", "title": "The wide view",
       "note": "The creator identifies the broad feature at this timestamp as the wedge. This is an attributed interpretation, not a measured outline.",
       "historical_utc": null, "camera_position": null,
-      "next": "Compare registered viewpoints with the documented circulation."
+      "next": "Compare views of known time and camera position with the documented circulation."
     },
     {
       "id": "ER13-PH-003", "video": "Q7X3fyId2U0", "start_seconds": 185, "end_seconds": 185,
       "kind": "creator_annotation", "title": "A changing appearance",
       "note": "The description flags a lifted, flattened base. That appearance alone cannot establish that the tornado ended.",
       "historical_utc": null, "camera_position": null,
-      "next": "Review the surrounding shots continuously and register any edits."
+      "next": "Review the surrounding shots continuously and record any edits."
     },
     {
       "id": "ER13-PH-004", "video": "Q7X3fyId2U0", "start_seconds": 222.98, "end_seconds": 222.98,
