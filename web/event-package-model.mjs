@@ -3,6 +3,7 @@ import {validateCamera} from './camera-model.mjs';
 import {validateAppearanceTimeline} from './appearance-timeline-model.mjs';
 import {validateReportedWidths} from './reported-widths-model.mjs';
 import {validateFunnelEstimate} from './funnel-estimate-model.mjs';
+import {SURVEY_COVERAGE,validateSurveyAnchors} from './survey-anchors-model.mjs';
 import {loadVerifiedDossier} from './dossier-file-model.mjs';
 import {resolveRadarContext} from './chronology-radar-model.mjs';
 import {resolveReadingContext} from './chronology-reading-model.mjs';
@@ -39,8 +40,10 @@ export function displayClock(timeZone){
   return utc=>formatter.format(new Date(utc));
 }
 export function validatePackage(config,event){
-  keys(config,['schema_version','event_id','bundle','bundle_sha256','clock','geography_source','coverage'],'replay');
-  requireValue([1,2].includes(config.schema_version)&&config.event_id===event.id,'Replay identity or schema differs from the selected event.');
+  // Version 3 places times a survey printed. Versions 1 and 2 keep their fields and their rules.
+  const survey=config?.schema_version===3;
+  keys(config,['schema_version','event_id','bundle','bundle_sha256','clock','geography_source','coverage',...(survey?['placement_sources']:[])],'replay');
+  requireValue([1,2,3].includes(config.schema_version)&&config.event_id===event.id,'Replay identity or schema differs from the selected event.');
   requireValue(typeof config.bundle==='string'&&assetPattern.test(config.bundle)&&config.bundle.endsWith('.json'),'Invalid bundle path.');
   requireValue(typeof config.bundle_sha256==='string'&&/^[a-f0-9]{64}$/.test(config.bundle_sha256),'Missing bundle integrity record.');
   keys(config.clock,['start_utc','end_utc','time_zone','precision','basis'],'clock');
@@ -51,7 +54,8 @@ export function validatePackage(config,event){
   displayClock(zone); // Unknown IANA names fail here, including in CI's Node tests.
   keys(config.coverage,['positions','between_positions','camera','appearance'],'coverage');
   const coverage=config.coverage;
-  requireValue(coverage.positions==='published_minute_samples'&&coverage.between_positions==='linear_longitude_latitude'&&coverage.camera==='free_orbit'&&
+  requireValue(survey?Object.entries(SURVEY_COVERAGE).every(([key,value])=>coverage[key]===value):
+    coverage.positions==='published_minute_samples'&&coverage.between_positions==='linear_longitude_latitude'&&coverage.camera==='free_orbit'&&
     coverage.appearance===(config.schema_version===1?'illustrative_symbol':'bounded_timeline'),'Unsupported reconstruction coverage.');
   keys(config.geography_source,['url','sha256'],'geography source');
   requireValue(/^https:\/\//.test(config.geography_source.url)&&/^[a-f0-9]{64}$/.test(config.geography_source.sha256),'Missing geography provenance.');
@@ -89,7 +93,8 @@ export async function loadEventPackage(requested=null,{fetcher=globalThis.fetch,
   requireValue(hash===config.bundle_sha256,'The replay and its evidence bundle are from different revisions. Reload after publication finishes.');
   const data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
   requireValue(data.exhibit?.id===event.id&&data.timeline_media?.event===event.id&&data.footage?.event===event.id,'Evidence identity differs from the selected event.');
-  if(config.schema_version===1)requireValue(!Object.hasOwn(data,'appearance_timeline'),'Version 1 replay cannot publish an appearance timeline.');
+  if(config.schema_version===3)validateSurveyAnchors(data,config);
+  else if(config.schema_version===1)requireValue(!Object.hasOwn(data,'appearance_timeline'),'Version 1 replay cannot publish an appearance timeline.');
   else validateAppearanceTimeline(data.appearance_timeline,event.id,config.clock,data.footage);
   if(data.cameras!=null)validateCamera(data.cameras,event.id);
   if(data.reported_widths!=null)validateReportedWidths(data.reported_widths,event.id,config.clock);

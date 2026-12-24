@@ -1,0 +1,1579 @@
+{
+  "note": "Authored software fixture for replay manifest version 3. Nothing in it is a historical record. Each refusal is a change that both validators must reject, with a phrase of each message. Each admitted change is one that both must still accept.",
+  "entry": {
+    "id": "synthetic-survey",
+    "title": "Synthetic survey fixture",
+    "documentary": "fixture.html",
+    "replay": "events/synthetic-survey.json",
+    "chronology": null
+  },
+  "config": {
+    "schema_version": 3,
+    "event_id": "synthetic-survey",
+    "bundle": "fixture/survey.json",
+    "clock": {
+      "start_utc": "2000-01-01T00:00:00Z",
+      "end_utc": "2000-01-01T00:10:00Z",
+      "time_zone": "UTC",
+      "precision": "minute",
+      "basis": "Authored software fixture, not a historical record."
+    },
+    "geography_source": {
+      "url": "https://example.org/synthetic/outline.kml",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "placement_sources": [
+      {
+        "url": "https://example.org/synthetic/lines.zip",
+        "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    ],
+    "coverage": {
+      "positions": "survey_time_anchors",
+      "between_positions": "outline_midline_constant_speed",
+      "camera": "free_orbit",
+      "appearance": "none"
+    }
+  },
+  "bundle": {
+    "exhibit": {
+      "id": "synthetic-survey"
+    },
+    "geometry": {
+      "type": "FeatureCollection",
+      "source": {
+        "url": "https://example.org/synthetic/outline.kml",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "features": [
+        {
+          "type": "Feature",
+          "properties": {
+            "role": "published_damage_outline",
+            "source_name": "Synthetic outline",
+            "source_url": "https://example.org/synthetic/outline.kml",
+            "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0.04,
+                  0
+                ],
+                [
+                  0.04,
+                  0.01
+                ],
+                [
+                  0,
+                  0.01
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "role": "derived_outline_midline",
+            "source_url": "https://example.org/synthetic/outline.kml",
+            "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "derivation": "Authored software fixture, not a historical record.",
+            "cumulative_m": [
+              0,
+              1000,
+              2000,
+              3000,
+              4000
+            ]
+          },
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                0,
+                0.005
+              ],
+              [
+                0.01,
+                0.005
+              ],
+              [
+                0.02,
+                0.005
+              ],
+              [
+                0.03,
+                0.005
+              ],
+              [
+                0.04,
+                0.005
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "role": "estimated_anchor_position",
+            "row": "start",
+            "utc": "2000-01-01T00:00:00Z",
+            "display_time": "12:00 AM UTC",
+            "along_m": 0,
+            "basis": "estimate",
+            "source_url": "https://example.org/synthetic/outline.kml",
+            "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              0,
+              0.005
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "role": "estimated_anchor_position",
+            "row": "row-1",
+            "utc": "2000-01-01T00:02:00Z",
+            "display_time": "12:02 AM UTC",
+            "along_m": 1500,
+            "basis": "estimate",
+            "source_url": "https://example.org/synthetic/outline.kml",
+            "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              0.015,
+              0.005
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "role": "estimated_anchor_position",
+            "row": "row-3",
+            "utc": "2000-01-01T00:07:00Z",
+            "display_time": "12:07 AM UTC",
+            "along_m": 3200,
+            "basis": "estimate",
+            "source_url": "https://example.org/synthetic/outline.kml",
+            "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              0.032,
+              0.005
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "role": "estimated_anchor_position",
+            "row": "end",
+            "utc": "2000-01-01T00:10:00Z",
+            "display_time": "12:10 AM UTC",
+            "along_m": 4000,
+            "basis": "estimate",
+            "source_url": "https://example.org/synthetic/outline.kml",
+            "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              0.04,
+              0.005
+            ]
+          }
+        }
+      ]
+    },
+    "timeline_media": {
+      "event": "synthetic-survey"
+    },
+    "footage": {
+      "event": "synthetic-survey",
+      "sources": [],
+      "anchors": []
+    },
+    "anchor_rows": {
+      "event": "synthetic-survey",
+      "rows": [
+        {
+          "id": "start",
+          "label": "Start",
+          "place_as_printed": "Synthetic place Start",
+          "time_as_printed": "0000",
+          "utc": "2000-01-01T00:00:00Z",
+          "locator": "Synthetic table, page 1",
+          "placement": "outline_tip",
+          "reference": "Synthetic reference for Start",
+          "placed_from": [
+            {
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "feature": "Main ring of the synthetic outline"
+            }
+          ],
+          "along_m": 0,
+          "range_m": null,
+          "outline_width_m": null,
+          "basis": "estimate"
+        },
+        {
+          "id": "row-1",
+          "label": "Row 1",
+          "place_as_printed": "Synthetic place Row 1",
+          "time_as_printed": "0002",
+          "utc": "2000-01-01T00:02:00Z",
+          "locator": "Synthetic table, page 1",
+          "placement": "line_crossing",
+          "reference": "Synthetic reference for Row 1",
+          "placed_from": [
+            {
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "feature": "Synthetic reference line"
+            }
+          ],
+          "along_m": 1500,
+          "range_m": [
+            1400,
+            1600
+          ],
+          "outline_width_m": 900,
+          "basis": "estimate"
+        },
+        {
+          "id": "row-2",
+          "label": "Row 2",
+          "place_as_printed": "Synthetic place Row 2",
+          "time_as_printed": "0004",
+          "utc": "2000-01-01T00:04:00Z",
+          "locator": "Synthetic table, page 1",
+          "placement": "stretch",
+          "reference": "Synthetic reference for Row 2",
+          "placed_from": [
+            {
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "feature": "Synthetic reference line"
+            }
+          ],
+          "along_m": null,
+          "range_m": [
+            2000,
+            2600
+          ],
+          "outline_width_m": [
+            700,
+            950
+          ],
+          "basis": "estimate"
+        },
+        {
+          "id": "row-3",
+          "label": "Row 3",
+          "place_as_printed": "Synthetic place Row 3",
+          "time_as_printed": "0007",
+          "utc": "2000-01-01T00:07:00Z",
+          "locator": "Synthetic table, page 1",
+          "placement": "junction_point",
+          "reference": "Synthetic reference for Row 3",
+          "placed_from": [
+            {
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "feature": "Main ring of the synthetic outline"
+            },
+            {
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "feature": "Synthetic reference line"
+            }
+          ],
+          "along_m": 3200,
+          "range_m": null,
+          "outline_width_m": 400,
+          "basis": "estimate"
+        },
+        {
+          "id": "end",
+          "label": "End",
+          "place_as_printed": "Synthetic place End",
+          "time_as_printed": "0010",
+          "utc": "2000-01-01T00:10:00Z",
+          "locator": "Synthetic table, page 1",
+          "placement": "outline_tip",
+          "reference": "Synthetic reference for End",
+          "placed_from": [
+            {
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "feature": "Main ring of the synthetic outline"
+            }
+          ],
+          "along_m": 4000,
+          "range_m": null,
+          "outline_width_m": null,
+          "basis": "estimate"
+        }
+      ],
+      "legs": [
+        {
+          "from": "start",
+          "to": "row-1",
+          "basis": "interpolation",
+          "length_m": 1500
+        },
+        {
+          "from": "row-1",
+          "to": "row-3",
+          "basis": "interpolation",
+          "length_m": 1700
+        },
+        {
+          "from": "row-3",
+          "to": "end",
+          "basis": "interpolation",
+          "length_m": 800
+        }
+      ]
+    },
+    "clock_notes": {
+      "event": "synthetic-survey",
+      "notes": [
+        {
+          "id": "start-time",
+          "kind": "source_conflict",
+          "quantity": "Start",
+          "statement": null,
+          "shown": {
+            "when": "between_rows",
+            "from": "start",
+            "to": "row-1"
+          },
+          "values": [
+            {
+              "value": "0000",
+              "locator": "Synthetic table, page 1"
+            },
+            {
+              "value": "0001",
+              "locator": "Synthetic paper, page 2"
+            }
+          ]
+        },
+        {
+          "id": "row-2-time",
+          "kind": "source_conflict",
+          "quantity": "Synthetic place Row 2",
+          "statement": null,
+          "shown": {
+            "when": "inside_stretch",
+            "row": "row-2"
+          },
+          "values": [
+            {
+              "value": "0004",
+              "locator": "Synthetic table, page 1"
+            },
+            {
+              "value": "About 0005",
+              "locator": "Synthetic paper, page 2"
+            }
+          ]
+        },
+        {
+          "id": "how-timed",
+          "kind": "source_statement",
+          "quantity": "How the times were made",
+          "statement": "The synthetic table states no margin.",
+          "shown": {
+            "when": "always"
+          },
+          "values": [
+            {
+              "value": "Synthetic quotation.",
+              "locator": "Synthetic paper, page 3"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "refusals": [
+    {
+      "name": "an anchor position labeled as observed",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "geometry",
+            "features",
+            3,
+            "properties",
+            "basis"
+          ],
+          "value": "observed"
+        }
+      ],
+      "python": "An anchor position is an estimate and must say so",
+      "browser": "An anchor position is an estimate and must say so"
+    },
+    {
+      "name": "an anchor row labeled as observed",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "anchor_rows",
+            "rows",
+            1,
+            "basis"
+          ],
+          "value": "observed"
+        }
+      ],
+      "python": "An anchor row is an estimate and must say so",
+      "browser": "An anchor row is an estimate and must say so"
+    },
+    {
+      "name": "a leg labeled as a published path",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "anchor_rows",
+            "legs",
+            1,
+            "basis"
+          ],
+          "value": "published"
+        }
+      ],
+      "python": "Movement between anchor positions is interpolation and must say so",
+      "browser": "Movement between anchor positions is interpolation and must say so"
+    },
+    {
+      "name": "a reference that calls the position surveyed",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "anchor_rows",
+            "rows",
+            1,
+            "reference"
+          ],
+          "value": "Surveyed crossing of the line"
+        }
+      ],
+      "python": "may not call its position observed, surveyed or measured",
+      "browser": "may not call its position observed, surveyed or measured"
+    },
+    {
+      "name": "a label that calls the position measured",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "anchor_rows",
+            "rows",
+            3,
+            "label"
+          ],
+          "value": "Measured 3"
+        }
+      ],
+      "python": "may not call its position observed, surveyed or measured",
+      "browser": "may not call its position observed, surveyed or measured"
+    },
+    {
+      "name": "a pin moved by one minute without its row",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "geometry",
+            "features",
+            3,
+            "properties",
+            "utc"
+          ],
+          "value": "2000-01-01T00:03:00Z"
+        }
+      ],
+      "python": "A pinned row and its anchor position differ",
+      "browser": "A pinned row and its anchor position differ"
+    },
+    {
+      "name": "a row moved by one minute without its pin",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "anchor_rows",
+            "rows",
+            3,
+            "utc"
+          ],
+          "value": "2000-01-01T00:08:00Z"
+        }
+      ],
+      "python": "A pinned row and its anchor position differ",
+      "browser": "A pinned row and its anchor position differ"
+    },
+    {
+      "name": "a pin moved off the midline",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "geometry",
+            "features",
+            3,
+            "geometry",
+            "coordinates"
+          ],
+          "value": [
+            0.015,
+            0.0051
+          ]
+        }
+      ],
+      "python": "does not lie on the midline at its own distance",
+      "browser": "does not lie on the midline at its own distance"
+    },
+    {
+      "name": "a pin whose distance does not rise",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "geometry",
+            "features",
+            4,
+            "properties",
+            "along_m"
+          ],
+          "value": 1500
+        }
+      ],
+      "python": "Anchor distances must rise along the midline",
+      "browser": "Anchor distances must rise along the midline"
+    },
+    {
+      "name": "a pin whose time does not rise",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "geometry",
+            "features",
+            4,
+            "properties",
+            "utc"
+          ],
+          "value": "2000-01-01T00:02:00Z"
+        }
+      ],
+      "python": "The clock does not match the ordered anchor positions",
+      "browser": "The clock does not match the ordered anchor positions"
+    },
+    {
+      "name": "a pin between whole minutes",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "geometry",
+            "features",
+            3,
+            "properties",
+            "utc"
+          ],
+          "value": "2000-01-01T00:02:30Z"
+        }
+      ],
+      "python": "Survey anchor times need whole minute UTC",
+      "browser": "The clock does not match the ordered anchor positions"
+    },
+    {
+      "name": "a first pin away from the start of the midline",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "geometry",
+            "features",
+            2,
+            "properties",
+            "along_m"
+          ],
+          "value": 500
+        },
+        {
+          "set": [
+            "bundle",
+            "geometry",
+            "features",
+            2,
+            "geometry",
+            "coordinates"
+          ],
+          "value": [
+            0.005,
+            0.005
+          ]
+        },
+        {
+          "set": [
+            "bundle",
+            "anchor_rows",
+            "rows",
+            0,
+            "along_m"
+          ],
+          "value": 500
+        }
+      ],
+      "python": "The midline must run from the first anchor position to the last",
+      "browser": "The midline must run from the first anchor position to the last"
+    },
+    {
+      "name": "a stretch that does not hold the marker at its printed time",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "anchor_rows",
+            "rows",
+            2,
+            "range_m"
+          ],
+          "value": [
+            2300,
+            2600
+          ]
+        }
+      ],
+      "python": "A stretch does not hold the marker at its printed time",
+      "browser": "A stretch does not hold the marker at its printed time"
+    },
+    {
+      "name": "a stretch with a pinned position",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "anchor_rows",
+            "rows",
+            2,
+            "along_m"
+          ],
+          "value": 2180
+        }
+      ],
+      "python": "A stretch carries a range and no pinned position",
+      "browser": "A stretch carries a range and no pinned position"
+    },
+    {
+      "name": "a point without a row",
+      "steps": [
+        {
+          "delete": [
+            "bundle",
+            "anchor_rows",
+            "rows",
+            3
+          ]
+        }
+      ],
+      "python": "Every anchor position needs its row, in the same order",
+      "browser": "Every anchor position needs its row, in the same order"
+    },
+    {
+      "name": "a pinned row without a point",
+      "steps": [
+        {
+          "delete": [
+            "bundle",
+            "geometry",
+            "features",
+            4
+          ]
+        },
+        {
+          "delete": [
+            "bundle",
+            "anchor_rows",
+            "legs",
+            2
+          ]
+        }
+      ],
+      "python": "A pinned row and its anchor position differ",
+      "browser": "A pinned row and its anchor position differ"
+    },
+    {
+      "name": "a pinned row outside its own range",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "anchor_rows",
+            "rows",
+            1,
+            "range_m"
+          ],
+          "value": [
+            1600,
+            1700
+          ]
+        }
+      ],
+      "python": "A pinned row lies outside its own range",
+      "browser": "A pinned row lies outside its own range"
+    },
+    {
+      "name": "rows out of order",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "anchor_rows",
+            "rows",
+            2,
+            "utc"
+          ],
+          "value": "2000-01-01T00:01:00Z"
+        }
+      ],
+      "python": "Anchor rows must be ordered within the replay clock",
+      "browser": "Anchor rows must be ordered within the replay clock"
+    },
+    {
+      "name": "an unknown placement",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "anchor_rows",
+            "rows",
+            1,
+            "placement"
+          ],
+          "value": "nearest_town"
+        }
+      ],
+      "python": "Unsupported anchor placement",
+      "browser": "Unsupported anchor placement"
+    },
+    {
+      "name": "an outline tip that names a reference file",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "anchor_rows",
+            "rows",
+            0,
+            "placed_from"
+          ],
+          "value": [
+            {
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "feature": "Main ring of the synthetic outline"
+            },
+            {
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "feature": "Synthetic reference line"
+            }
+          ]
+        }
+      ],
+      "python": "An outline tip comes from the published outline alone",
+      "browser": "An outline tip comes from the published outline alone"
+    },
+    {
+      "name": "a crossing that names no reference file",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "anchor_rows",
+            "rows",
+            1,
+            "placed_from"
+          ],
+          "value": [
+            {
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "feature": "Main ring of the synthetic outline"
+            }
+          ]
+        }
+      ],
+      "python": "A row placed from a reference line names the file that holds it",
+      "browser": "A row placed from a reference line names the file that holds it"
+    },
+    {
+      "name": "a reference file the package does not declare",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "anchor_rows",
+            "rows",
+            1,
+            "placed_from"
+          ],
+          "value": [
+            {
+              "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+              "feature": "Synthetic reference line"
+            }
+          ]
+        }
+      ],
+      "python": "names a file the package does not declare",
+      "browser": "names a file the package does not declare"
+    },
+    {
+      "name": "a missing leg",
+      "steps": [
+        {
+          "delete": [
+            "bundle",
+            "anchor_rows",
+            "legs",
+            2
+          ]
+        }
+      ],
+      "python": "Each pair of neighboring anchor positions needs one leg",
+      "browser": "Each pair of neighboring anchor positions needs one leg"
+    },
+    {
+      "name": "a leg that skips a pin",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "anchor_rows",
+            "legs",
+            0,
+            "to"
+          ],
+          "value": "row-3"
+        }
+      ],
+      "python": "Legs must join neighboring anchor positions in order",
+      "browser": "Legs must join neighboring anchor positions in order"
+    },
+    {
+      "name": "a leg length that differs from its pins",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "anchor_rows",
+            "legs",
+            1,
+            "length_m"
+          ],
+          "value": 1750
+        }
+      ],
+      "python": "A leg length differs from its anchor distances",
+      "browser": "A leg length differs from its anchor distances"
+    },
+    {
+      "name": "midline distances that do not rise",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "geometry",
+            "features",
+            1,
+            "properties",
+            "cumulative_m"
+          ],
+          "value": [
+            0,
+            1000,
+            1000,
+            3000,
+            4000
+          ]
+        }
+      ],
+      "python": "Midline distances must start at zero and rise at every vertex",
+      "browser": "Midline distances must start at zero and rise at every vertex"
+    },
+    {
+      "name": "a midline without its derivation",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "geometry",
+            "features",
+            1,
+            "properties",
+            "derivation"
+          ],
+          "value": ""
+        }
+      ],
+      "python": "The midline needs a statement of how it was computed",
+      "browser": "The midline needs a statement of how it was computed"
+    },
+    {
+      "name": "a midline with the role of a published path",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "geometry",
+            "features",
+            1,
+            "properties",
+            "role"
+          ],
+          "value": "published_center_path"
+        }
+      ],
+      "python": "Unsupported geographic feature role",
+      "browser": "Unsupported geographic feature role"
+    },
+    {
+      "name": "a pin with the role of a published position",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "geometry",
+            "features",
+            3,
+            "properties",
+            "role"
+          ],
+          "value": "published_center_position"
+        }
+      ],
+      "python": "Unsupported geographic feature role",
+      "browser": "Unsupported geographic feature role"
+    },
+    {
+      "name": "an appearance timeline",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "appearance_timeline"
+          ],
+          "value": null
+        }
+      ],
+      "python": "registers no appearance, width or funnel estimate",
+      "browser": "registers no appearance, width or funnel estimate"
+    },
+    {
+      "name": "a reported width",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "reported_widths"
+          ],
+          "value": null
+        }
+      ],
+      "python": "registers no appearance, width or funnel estimate",
+      "browser": "registers no appearance, width or funnel estimate"
+    },
+    {
+      "name": "a funnel estimate",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "funnel_estimate"
+          ],
+          "value": {
+            "kind": "estimate"
+          }
+        }
+      ],
+      "python": "registers no appearance, width or funnel estimate",
+      "browser": "registers no appearance, width or funnel estimate"
+    },
+    {
+      "name": "a width on a pin",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "geometry",
+            "features",
+            3,
+            "properties",
+            "width_m"
+          ],
+          "value": 800
+        }
+      ],
+      "python": "Unexpected anchor position fields",
+      "browser": "Unsupported anchor position fields"
+    },
+    {
+      "name": "a rating on a row",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "anchor_rows",
+            "rows",
+            1,
+            "rating"
+          ],
+          "value": "F5"
+        }
+      ],
+      "python": "Unexpected anchor row fields",
+      "browser": "Unsupported anchor row fields"
+    },
+    {
+      "name": "a conflict with one value",
+      "steps": [
+        {
+          "delete": [
+            "bundle",
+            "clock_notes",
+            "notes",
+            0,
+            "values",
+            1
+          ]
+        }
+      ],
+      "python": "A clock note gives every value, and a conflict has at least two",
+      "browser": "A clock note gives every value, and a conflict has at least two"
+    },
+    {
+      "name": "a conflict whose values do not differ",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "clock_notes",
+            "notes",
+            0,
+            "values",
+            1,
+            "value"
+          ],
+          "value": "0000"
+        }
+      ],
+      "python": "A conflict lists values that differ",
+      "browser": "A conflict lists values that differ"
+    },
+    {
+      "name": "a conflict settled in favor of one value",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "clock_notes",
+            "notes",
+            0,
+            "preferred"
+          ],
+          "value": "0000"
+        }
+      ],
+      "python": "Unexpected clock note fields",
+      "browser": "Unsupported clock note fields"
+    },
+    {
+      "name": "a value without its locator",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "clock_notes",
+            "notes",
+            0,
+            "values",
+            0,
+            "locator"
+          ],
+          "value": ""
+        }
+      ],
+      "python": "Each clock note value needs its locator",
+      "browser": "Each clock note value needs its locator"
+    },
+    {
+      "name": "a note shown between a stretch and a pin",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "clock_notes",
+            "notes",
+            0,
+            "shown",
+            "from"
+          ],
+          "value": "row-2"
+        }
+      ],
+      "python": "A clock note shown between rows names two pinned rows in order",
+      "browser": "A clock note shown between rows names two pinned rows in order"
+    },
+    {
+      "name": "a note shown inside a pinned row",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "clock_notes",
+            "notes",
+            1,
+            "shown",
+            "row"
+          ],
+          "value": "row-1"
+        }
+      ],
+      "python": "A clock note shown inside a stretch names that stretch",
+      "browser": "A clock note shown inside a stretch names that stretch"
+    },
+    {
+      "name": "an unknown display rule",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "clock_notes",
+            "notes",
+            2,
+            "shown"
+          ],
+          "value": {
+            "when": "sometimes"
+          }
+        }
+      ],
+      "python": "Unsupported clock note display",
+      "browser": "Unsupported clock note display"
+    },
+    {
+      "name": "a placement source without a plain address",
+      "steps": [
+        {
+          "set": [
+            "config",
+            "placement_sources",
+            0,
+            "url"
+          ],
+          "value": "http://example.org/lines.zip"
+        }
+      ],
+      "python": "A placement source needs a plain HTTPS address",
+      "browser": "A placement source needs a plain HTTPS address"
+    },
+    {
+      "name": "a placement source that repeats the outline digest",
+      "steps": [
+        {
+          "set": [
+            "config",
+            "placement_sources",
+            0,
+            "sha256"
+          ],
+          "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "python": "Placement sources need distinct digests of their own",
+      "browser": "Placement sources need distinct digests of their own"
+    },
+    {
+      "name": "rows of another event",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "anchor_rows",
+            "event"
+          ],
+          "value": "el-reno-2013"
+        }
+      ],
+      "python": "Anchor rows belong to a different event",
+      "browser": "Anchor rows belong to a different event"
+    },
+    {
+      "name": "notes of another event",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "clock_notes",
+            "event"
+          ],
+          "value": "el-reno-2013"
+        }
+      ],
+      "python": "Clock notes belong to a different event",
+      "browser": "Clock notes belong to a different event"
+    },
+    {
+      "name": "a pinned row whose distance is a truth value",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "anchor_rows",
+            "rows",
+            0,
+            "along_m"
+          ],
+          "value": false
+        }
+      ],
+      "python": "A pinned row and its anchor position differ",
+      "browser": "A pinned row and its anchor position differ"
+    },
+    {
+      "name": "a display label that calls the position observed",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "geometry",
+            "features",
+            3,
+            "properties",
+            "display_time"
+          ],
+          "value": "Observed at 12:02 AM UTC"
+        }
+      ],
+      "python": "An anchor position needs a plain display label",
+      "browser": "An anchor position needs a plain display label"
+    },
+    {
+      "name": "a display label longer than a clock label",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "geometry",
+            "features",
+            3,
+            "properties",
+            "display_time"
+          ],
+          "value": "12:02 AM UTC 12:02 AM UTC 12:02 AM UTC 12:02 AM UTC "
+        }
+      ],
+      "python": "An anchor position needs a plain display label",
+      "browser": "An anchor position needs a plain display label"
+    },
+    {
+      "name": "a placement reference that calls the position surveyed",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "anchor_rows",
+            "rows",
+            1,
+            "placed_from"
+          ],
+          "value": [
+            {
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "feature": "Main ring of the synthetic outline"
+            },
+            {
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "feature": "Surveyed position of the center"
+            }
+          ]
+        }
+      ],
+      "python": "may not call its position observed, surveyed or measured",
+      "browser": "may not call its position observed, surveyed or measured"
+    },
+    {
+      "name": "a pin just past the tolerance from the midline",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "geometry",
+            "features",
+            3,
+            "geometry",
+            "coordinates"
+          ],
+          "value": [
+            0.015,
+            0.005006
+          ]
+        }
+      ],
+      "python": "does not lie on the midline at its own distance",
+      "browser": "does not lie on the midline at its own distance"
+    },
+    {
+      "name": "a leg length just past the tolerance from its pins",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "anchor_rows",
+            "legs",
+            1,
+            "length_m"
+          ],
+          "value": 1700.02
+        }
+      ],
+      "python": "A leg length differs from its anchor distances",
+      "browser": "A leg length differs from its anchor distances"
+    },
+    {
+      "name": "a clock note of a kind the contract does not name",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "clock_notes",
+            "notes",
+            2,
+            "kind"
+          ],
+          "value": "constructor"
+        }
+      ],
+      "python": "A clock note gives every value, and a conflict has at least two",
+      "browser": "A clock note gives every value, and a conflict has at least two"
+    },
+    {
+      "name": "a last pin short of the end of the midline",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "geometry",
+            "features",
+            5,
+            "properties",
+            "along_m"
+          ],
+          "value": 3900
+        },
+        {
+          "set": [
+            "bundle",
+            "geometry",
+            "features",
+            5,
+            "geometry",
+            "coordinates"
+          ],
+          "value": [
+            0.039,
+            0.005
+          ]
+        },
+        {
+          "set": [
+            "bundle",
+            "anchor_rows",
+            "rows",
+            4,
+            "along_m"
+          ],
+          "value": 3900
+        },
+        {
+          "set": [
+            "bundle",
+            "anchor_rows",
+            "legs",
+            2,
+            "length_m"
+          ],
+          "value": 700
+        }
+      ],
+      "python": "The midline must run from the first anchor position to the last",
+      "browser": "The midline must run from the first anchor position to the last"
+    },
+    {
+      "name": "a stretch without its range",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "anchor_rows",
+            "rows",
+            2,
+            "range_m"
+          ],
+          "value": null
+        }
+      ],
+      "python": "A stretch carries a range and no pinned position",
+      "browser": "A stretch carries a range and no pinned position"
+    },
+    {
+      "name": "coverage with positions set to published_minute_samples",
+      "steps": [
+        {
+          "set": [
+            "config",
+            "coverage",
+            "positions"
+          ],
+          "value": "published_minute_samples"
+        }
+      ],
+      "python": "Unsupported coverage",
+      "browser": "Unsupported reconstruction coverage"
+    },
+    {
+      "name": "coverage with between_positions set to linear_longitude_latitude",
+      "steps": [
+        {
+          "set": [
+            "config",
+            "coverage",
+            "between_positions"
+          ],
+          "value": "linear_longitude_latitude"
+        }
+      ],
+      "python": "Unsupported coverage",
+      "browser": "Unsupported reconstruction coverage"
+    },
+    {
+      "name": "coverage with camera set to fixed_view",
+      "steps": [
+        {
+          "set": [
+            "config",
+            "coverage",
+            "camera"
+          ],
+          "value": "fixed_view"
+        }
+      ],
+      "python": "Unsupported coverage",
+      "browser": "Unsupported reconstruction coverage"
+    },
+    {
+      "name": "coverage with appearance set to illustrative_symbol",
+      "steps": [
+        {
+          "set": [
+            "config",
+            "coverage",
+            "appearance"
+          ],
+          "value": "illustrative_symbol"
+        }
+      ],
+      "python": "Unsupported coverage",
+      "browser": "Unsupported reconstruction coverage"
+    },
+    {
+      "name": "coverage with appearance set to bounded_timeline",
+      "steps": [
+        {
+          "set": [
+            "config",
+            "coverage",
+            "appearance"
+          ],
+          "value": "bounded_timeline"
+        }
+      ],
+      "python": "Unsupported coverage",
+      "browser": "Unsupported reconstruction coverage"
+    }
+  ],
+  "admitted": [
+    {
+      "name": "a pin just inside the tolerance from the midline",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "geometry",
+            "features",
+            3,
+            "geometry",
+            "coordinates"
+          ],
+          "value": [
+            0.015,
+            0.005004
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a leg length just inside the tolerance from its pins",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "anchor_rows",
+            "legs",
+            1,
+            "length_m"
+          ],
+          "value": 1700.005
+        }
+      ]
+    },
+    {
+      "name": "a reference that only holds a refused word inside a longer word",
+      "steps": [
+        {
+          "set": [
+            "bundle",
+            "anchor_rows",
+            "rows",
+            1,
+            "reference"
+          ],
+          "value": "Unobserved synthetic line"
+        }
+      ]
+    }
+  ]
+}
