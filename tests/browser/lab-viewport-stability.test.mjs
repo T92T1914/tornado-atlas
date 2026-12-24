@@ -89,6 +89,9 @@ const SPACED_PUBLICATIONS={
 // A wording recast edge gave Blackwell and Udall one more version each. Both
 // reword the rows of the 1955 forecast document. That document is the reference
 // item of Udall, so its step names the recast. Blackwell keeps its reference item.
+// A second recast edge gave each of the two one more version. Blackwell's rewords its
+// reference item, the NARA aerial photograph, and the source of that item. Udall's
+// rewords the place note and the alt text of the forecast document.
 const LATER_PUBLICATIONS={
   "moore-2013": [
     {
@@ -164,6 +167,13 @@ const LATER_PUBLICATIONS={
       "previous_wire": "7c44f21d1f8279ec4e3988f167361a34db6612e5caab96300f72f2e5cd5f1030",
       "file": "blackwell-1955-730bdb2c3d4a4b825b70.json",
       "wire": "b556ca45f4eada0027fbf8cd6f3386619f85b3dbbd872337e0b434c248dea062"
+    },
+    {
+      "previous_file": "blackwell-1955-730bdb2c3d4a4b825b70.json",
+      "previous_wire": "b556ca45f4eada0027fbf8cd6f3386619f85b3dbbd872337e0b434c248dea062",
+      "file": "blackwell-1955-d80ed51936e78a547773.json",
+      "wire": "17133007f31e0b15dc55bb3f8cc448b121bc2d3d9ab10cb21a73477ff43665b0",
+      "recast": "aerial"
     }
   ],
   "udall-1955": [
@@ -173,6 +183,13 @@ const LATER_PUBLICATIONS={
       "file": "udall-1955-0a9e6770c39b8597521b.json",
       "wire": "565c301037d468f25cb67a81d420955b2155b3db28638102b6c23ecc5e417276",
       "recast": "forecast"
+    },
+    {
+      "previous_file": "udall-1955-0a9e6770c39b8597521b.json",
+      "previous_wire": "565c301037d468f25cb67a81d420955b2155b3db28638102b6c23ecc5e417276",
+      "file": "udall-1955-3fb81acfc9200aa2fd9b.json",
+      "wire": "eb839ed5d50552d555e2e756fba1bce18521ea549fc8756df189a1d06e86d399",
+      "recast": "document"
     }
   ]
 };
@@ -186,7 +203,8 @@ const LATER_PUBLICATIONS={
 // locator of its source, and the notes list holds the phrases that touch them. A sixth
 // recast reworded other rows and kept both exactly. A seventh changed no row at all. It
 // names the new digest of the configuration file among the inputs of the dossier.
-// The forecast list holds the nine phrases the Udall and Blackwell edges share.
+// The forecast list holds the nine phrases the first Udall and Blackwell edges share. The aerial
+// and document lists hold the phrases of the second edges that touch each reference item.
 const RECASTS={forecast:[
  ['A broad severe-weather forecast and its later caption',
   'A broad severe weather forecast and its later caption'],
@@ -267,6 +285,30 @@ const RECASTS={forecast:[
   'Attributed recalled camera context only, with no surveyed camera or tornado point.'],
  ['EXIF times have no authenticated UTC offset; the first retains raw IPTC',
   'EXIF times have no authenticated UTC offset, and the first retains raw IPTC']
+],aerial:[
+ ['Exact original publication identified by source card; inspection scope is recorded separately.',
+  'Exact original publication identified by source card. Inspection scope is recorded separately.'],
+ ['No full-resolution pixel-by-pixel or human review is claimed.',
+  'No pixel by pixel review at full resolution and no human review is claimed.'],
+ ['The file page associates the record with 25 May 1955; that date is not adopted as an exposure time.',
+  'The file page associates the record with 25 May 1955. That date is not adopted as an exposure time.'],
+ ['Source event association only; camera and feature coordinates remain unregistered.',
+  'Source event association only. Camera and feature coordinates remain unregistered.'],
+ ['Aerial black-and-white view of destroyed houses, debris-covered streets and damaged trees in Blackwell.',
+  'Aerial black and white view of destroyed houses, damaged trees and streets covered in debris in Blackwell.'],
+ ['Its upper annotation identifies the storm date and a night-time label, while the photographic scene is daylight.',
+  'Its upper annotation identifies the storm date and a nighttime label, while the photographic scene is daylight.'],
+ ['The camera, street-level coordinates, individual failure times and photographer remain unregistered.',
+  'The camera, street level coordinates, individual failure times and photographer remain unregistered.'],
+ ['The item supplied through the NARA/Commons cooperation lists PD-USGov, attributing federal official-duty work.',
+  'The item supplied through the NARA/Commons cooperation lists PD-USGov, attributing federal work done as an official duty.'],
+ ['Individual photographer and exact capture time are unestablished; no blanket government-hosted-image permission is inferred.',
+  'Individual photographer and exact capture time are unestablished. No blanket permission for images hosted by the government is inferred.']
+],document:[
+ ['Attributed document wording only; no registered location, warning polygon or camera point.',
+  'Attributed document wording only, with no registered location, warning polygon or camera point.'],
+ ['Typewritten severe-weather forecast with an overtyped issue time and immediate-broadcast request, above a later caption dated May 25, 1955.',
+  'Typewritten severe weather forecast with an overtyped issue time and a request for immediate broadcast, above a later caption dated May 25, 1955.']
 ]};
 const recastWith=pairs=>{
  const recast=value=>typeof value==='string'?pairs.reduce((text,[old,next])=>text.split(old).join(next),value):

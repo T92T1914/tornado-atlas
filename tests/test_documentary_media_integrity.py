@@ -281,7 +281,7 @@ class DocumentaryMediaIntegrityTests(unittest.TestCase):
                         self.assertEqual(item['roles'], {'creator':creator, 'uploader':uploader, 'rights_holder':holder})
         blackwell = next(m for m in self.docs['blackwell-1955']['media'] if m['id'] == 'tulsa-blackwell-enhanced-edition')
         source = next(s for s in self.docs['blackwell-1955']['sources'] if s['id'] == blackwell['source_id'])
-        for technique in ('upscaling', 'noise reduction', 'AI-interpolated frames'):
+        for technique in ('upscaling', 'noise reduction', 'frames interpolated by AI'):
             self.assertIn(technique, ' '.join(source.values()))
         still = next(m for m in self.docs['el-reno-2013']['media'] if m['id'] == 'bohac-opening-film-still')
         parent = next(m for m in self.docs['el-reno-2013']['media'] if m['id'] == still['parent'])

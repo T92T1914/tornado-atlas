@@ -11,9 +11,10 @@ version to one exact recast edge and check that the shared rows stay equal.
 
 The record association bases stay as they are because the catalogue export
 copies them into its detail files. Notes under a time, a place or a
-transformation record stay because a recast edge never reaches them, and the
-alt text of the forecast document is one of those. The sentences that say who
-inspected an image keep their exact words.
+transformation record stay in these two versions, and the alt text of the
+forecast document is one of those. A later edge of each dossier names some of
+them, and tests/test_blackwell_second_recast_edge.py holds those edges. The
+sentences that say who inspected an image keep their exact words.
 """
 import copy
 import hashlib
@@ -137,9 +138,12 @@ class UdallRecastEdgeTests(unittest.TestCase):
         for kind in ('sources', 'media'):
             with self.subTest(kind=kind):
                 self.assertEqual(row(udall, kind, SHARED), row(blackwell, kind, SHARED))
-        # The alt text sits in the transformation record, which no recast edge reaches, so the pages keep it.
+        # The alt text sits in the transformation record, which this edge does not reach, so its version
+        # keeps the alt text of the version before. A later edge names that note, and the pages repeat
+        # the alt text of the newest dossier.
+        self.assertEqual(row(self.edges[UDALL][3], 'media', SHARED)['transformation']['alt'],
+                         row(self.edges[UDALL][1], 'media', SHARED)['transformation']['alt'])
         alt = row(udall, 'media', SHARED)['transformation']['alt']
-        self.assertEqual(alt, row(self.edges[UDALL][1], 'media', SHARED)['transformation']['alt'])
         for page in ('web/udall.html', 'web/blackwell.html'):
             with self.subTest(page=page):
                 self.assertIn('alt="' + alt + '"', (ROOT / page).read_text(encoding='utf-8'))

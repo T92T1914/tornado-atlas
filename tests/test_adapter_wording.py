@@ -208,6 +208,14 @@ class AdapterWordingTests(unittest.TestCase):
                     if any(new in text for _, new in notes):
                         with self.subTest(event=event, place=path):
                             self.assertEqual(same_place(today, reviewed, path), put_back(text, notes))
+            else:
+                # A dossier that names another digest was reviewed after the step. It holds each note in the
+                # words the adapter writes, wherever the adapter writes it.
+                places = [(path, text) for path, text in strings(today) if any(new in text for _, new in notes)]
+                self.assertTrue(places)
+                for path, text in places:
+                    with self.subTest(event=event, place=path):
+                        self.assertEqual(same_place(today, reviewed, path), text)
             if review_time(record(event)['review']['reviewed_at']) < step:
                 # The record took the step with no promotion, so its dossier is the one reviewed before the step.
                 texts = [text for _, text in strings(reviewed)]

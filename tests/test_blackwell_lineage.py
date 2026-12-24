@@ -5,6 +5,7 @@ from pathlib import Path
 import unittest
 
 from atlas.archive import dossiers, publication
+from recast_continuation_support import held_fields, held_notes_put_back, recast_predecessor
 from response_continuation_support import response_predecessor
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,10 +23,19 @@ class BlackwellLineageTests(unittest.TestCase):
         self.assertEqual([o for o in increment['observations'] if o['id'] != NEW_ID], old['observations'])
         current = next(d for d in dossiers() if d['id'] == old['id'])
         self.assertEqual(current['records'], old['records'])
+        # A later wording recast reworded these rows, so their wording is read before the first recast.
+        before_recast = recast_predecessor(self, current)
         for observation in increment['observations']:
-            self.assertIn(observation, current['observations'])
+            self.assertIn(observation, before_recast['observations'])
         prior_media_ids = {row['id'] for row in old['media']}
-        self.assertEqual([row for row in current['media'] if row['id'] in prior_media_ids], old['media'])
+        self.assertEqual([row for row in before_recast['media'] if row['id'] in prior_media_ids], old['media'])
+        # The current rows still hold every field no recast reaches. A note an edge names under a time,
+        # a place or a transformation record is first put back to the words it had before that edge.
+        restored = held_notes_put_back(current)
+        for field, rows in (('observations', increment['observations']), ('media', old['media'])):
+            live = {row['id']: row for row in restored[field]}
+            for row in rows:
+                self.assertEqual(held_fields(live[row['id']]), held_fields(row))
         self.assertEqual(current['reconstruction'], old['reconstruction'])
         # Current source growth has its own exact promotion contract.
         prior_response = response_predecessor(self, current)
