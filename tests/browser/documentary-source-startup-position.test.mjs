@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {fixture,base} from './harness.mjs';
 
-const label='Inspect this still, its parent film and reuse record';
+const label='Read the record of this still, its source film and its reuse';
 for(const width of [320,1280])for(const anchoring of ['native','disabled'])for(const action of ['activate','drag-away',...(width===320&&anchoring==='disabled'?['cancelled-click','keyboard-focus']:[])])test('documentary source return preserves native held gesture '+width+' '+anchoring+' '+action,{timeout:22000},async t=>{
  const page=await fixture(t,{viewport:{width,height:900},reducedMotion:'reduce'});
  const expected=base+'/dossier.html?event=el-reno-2013&media=bohac-opening-film-still#media-bohac-opening-film-still';
@@ -30,7 +30,7 @@ for(const width of [320,1280])for(const anchoring of ['native','disabled'])for(c
  try{
   await page.goto(base+'/index.html?t=0#photos');
   await page.waitForFunction(()=>document.body.dataset.exhibitReady==='true');
-  await region.getByRole('link',{name:'Open Ray Bohac’s decoded film still at full resolution'}).click();
+  await region.getByRole('link',{name:'Open Ray Bohac’s film still at full size'}).click();
   await page.waitForURL(url=>url.pathname.endsWith('/bohac-opening-film-still.png'));
   await page.route(base+'/reader-view.mjs',async route=>{requested();await gate;await route.continue();});
   await page.goBack();await region.waitFor();

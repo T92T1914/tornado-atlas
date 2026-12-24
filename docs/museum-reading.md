@@ -63,7 +63,8 @@ JPEG compressed at quality 82. The original retains its SHA-256 identity and
 dimensions. Each reading version has separate byte counts, dimensions and a
 SHA-256 record in the existing photograph data.
 The page uses responsive versions for reading and preserves links to the original
-files and enlargement. The photograph captions identify the resizing and compression.
+files and enlargement. Each caption says whether its copy is resized and links the
+[record of how the copies were made](../research/el-reno-page-media-2026-12-23.md).
 
 Regeneration requires Pillow:
 

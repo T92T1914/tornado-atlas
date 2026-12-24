@@ -152,7 +152,7 @@ test('catalogue previews use only accepted full-frame reading versions of exact 
 
 test('unrecognized media and every source/rights object retain their original identity',async()=>{
   const raw=await readFile(new URL('../web/catalogue/media.json',import.meta.url));
-  assert.equal(createHash('sha256').update(raw).digest('hex'),'51c7e9e491ed430cb6a23dd995b8f28636ecf0fdd64f34396ef27c0883335621');
+  assert.equal(createHash('sha256').update(raw).digest('hex'),'76f8974be354138d0d515dccb17071be43c754492f68eaa5e59acfba60f75088');
   const media=JSON.parse(raw),before=structuredClone(media);
   for(const collection of Object.values(media.records))for(const photo of collection.photos){
     const preview=cataloguePreviewAsset(photo);

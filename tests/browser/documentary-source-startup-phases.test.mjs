@@ -6,7 +6,7 @@ import {fixture,base} from './harness.mjs';
 
 const original = await readFile(new URL('../../web/app.js',import.meta.url),'utf8');
 const sourceHash = createHash('sha256').update(original).digest('hex');
-assert.equal(sourceHash,'ba3d17b156151ed08e99350386c8673d7c754b7cd5d0c46a72d4578d28843af7','The bounded diagnostic uses the reviewed application');
+assert.equal(sourceHash,'6a2953415d5ac2b89aca84314cafe496a3c3fbc4a1a719b4ac8013572c0cfe89','The bounded diagnostic uses the reviewed application');
 let instrumented = original;
 function once(needle,replacement) {
  assert.equal(instrumented.split(needle).length,2,'One exact diagnostic transformation: '+needle.slice(0,70));
@@ -40,7 +40,7 @@ new Function(instrumented);
 
 test('bounded startup position diagnostic collects phases without accepting the source journey',{timeout:22000},async t=>{
  const page = await fixture(t,{viewport:{width:320,height:900},reducedMotion:'reduce'});
- const label = 'Inspect this still, its parent film and reuse record';
+ const label = 'Read the record of this still, its source film and its reuse';
  const expected = base+'/dossier.html?event=el-reno-2013&media=bohac-opening-film-still#media-bohac-opening-film-still';
  let release,requested,pointerHeld = false,observations = null,pointHit = null;
  const gate = new Promise(resolve=>release=resolve),started = new Promise(resolve=>requested=resolve),snapshots = [];
@@ -75,7 +75,7 @@ test('bounded startup position diagnostic collects phases without accepting the 
  try {
   await page.goto(base+'/index.html?t=0#photos');
   await page.waitForFunction(()=>document.body.dataset.exhibitReady === 'true');
-  await region.getByRole('link',{name:'Open Ray Bohac’s decoded film still at full resolution'}).click();
+  await region.getByRole('link',{name:'Open Ray Bohac’s film still at full size'}).click();
   await page.waitForURL(url=>url.pathname.endsWith('/bohac-opening-film-still.png'));
   await page.route(base+'/reader-view.mjs',async route=>{requested();await gate;await route.continue();});
   await page.goBack();await region.waitFor();
