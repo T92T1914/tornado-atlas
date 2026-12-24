@@ -1,0 +1,53 @@
+{
+  "schema_version": 3,
+  "event_id": "bridge-creek-moore-1999",
+  "bundle": "events/bridge-creek-moore-1999-bundle.json",
+  "clock": {
+    "start_utc": "1999-05-03T23:26:00Z",
+    "end_utc": "1999-05-04T00:48:00Z",
+    "time_zone": "America/Chicago",
+    "precision": "minute",
+    "basis": "Times printed in Tables 1 and 2 of Speheger, Doswell and Stumpf (2002), each taken as the first second of its minute. That is a convention of this package and not a reading of the source. The paper estimates a margin of 1 minute in most cases and 3 minutes in the worst for the times of Table 1, and states none for the times of Table 2."
+  },
+  "geography_source": {
+    "url": "https://www.weather.gov/source/oun/wxevents/19990503/gis/19990503_overview_filled.kml",
+    "sha256": "0382939d07a8cb1a34c2a484c8a5c86bb29cfd4f461ed0bbbb6297c3ee3053eb"
+  },
+  "placement_sources": [
+    {
+      "url": "https://www2.census.gov/geo/tiger/TIGER2010/COUNTY/2000/tl_2010_40_county00.zip",
+      "sha256": "0f04f4e08f24cf555a8a9a435d3847e804533f6c7c3e2cf1e5a2f141b65a4c36"
+    },
+    {
+      "url": "https://www2.census.gov/geo/tiger/TIGER2010/PLACE/2000/tl_2010_40_place00.zip",
+      "sha256": "28d0f6e8c0347d61a509b3fbc8ff6d023ddcbf408479d4fe4cccb536f9829d31"
+    },
+    {
+      "url": "https://www2.census.gov/geo/tiger/TIGER2010/PLACE/2010/tl_2010_40_place10.zip",
+      "sha256": "ebb0f568f2537df4632b51196b1f883efb93fcb3d8d0fd7c5b8e9ef2c722c691"
+    },
+    {
+      "url": "https://www2.census.gov/geo/tiger/TIGER2010/ROADS/tl_2010_40087_roads.zip",
+      "sha256": "1c67ee2860e001c3596d0c2fd18b6194764dde418f76f8b804b339d113224d9d"
+    },
+    {
+      "url": "https://www2.census.gov/geo/tiger/TIGER2010/ROADS/tl_2010_40027_roads.zip",
+      "sha256": "28a35614282d1102c6abab7f9323258b4cd1f8f88adb73dfcda30628df721fdd"
+    },
+    {
+      "url": "https://www2.census.gov/geo/tiger/TIGER2010/ROADS/tl_2010_40109_roads.zip",
+      "sha256": "3a6ac54fe0751560ff5988561f9cdd69e5f1694109b094ebc8342708940f675e"
+    },
+    {
+      "url": "https://www2.census.gov/geo/tiger/TIGER2010/MIL/tl_2010_us_mil.zip",
+      "sha256": "f7d0c4da43145e667c00f7367dba7177c62307e51c6532894d86adc5ea86e5f6"
+    }
+  ],
+  "coverage": {
+    "positions": "survey_time_anchors",
+    "between_positions": "outline_midline_constant_speed",
+    "camera": "free_orbit",
+    "appearance": "none"
+  },
+  "bundle_sha256": "124eff67287fa7193a7f118fd35a09a838fa192843ed339f31f90d0e398049c0"
+}

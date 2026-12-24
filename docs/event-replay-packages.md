@@ -328,9 +328,12 @@ Photograph mode and the study modes draw no estimate.
 Replay manifest version 3 admits a storm whose sources print times at named
 places and publish no timed positions. Its design is in the
 [note on survey time anchors](bridge-creek-moore-survey-anchors.md), written
-for the tornado the NWS labels A9. No published package uses version 3 yet.
-`atlas/bridge_creek_moore.py` builds the bundle for A9, and that event has no
-row in the index. An authored fixture,
+for the tornado the NWS labels A9. That tornado, Bridge Creek and Moore of
+May 3, 1999, is the one published package of version 3.
+`atlas/bridge_creek_moore.py` builds its bundle, and
+`atlas/bridge_creek_moore_page.py` writes the bundle to
+`web/events/bridge-creek-moore-1999-bundle.json` together with the page that
+lists its rows. An authored fixture,
 `tests/fixtures/survey-anchors-synthetic.json`, exercises both validators,
 and nothing in it is a historical record. Versions 1 and 2 keep their fields
 and their rules, so the El Reno package does not change.
@@ -422,15 +425,41 @@ first second of a pin's printed minute the marker carries the basis of that
 pin. At every other second it carries the basis of its leg, the two rows on
 either side and any stretch that holds it.
 
-The player does not draw a version 3 package yet. Its scene would draw the
-pins as published minute positions, so `reconstruction.html` refuses the
-package. It says that the replay places the times a survey printed along a
-damage path and that the page does not draw that kind of replay yet. It
-replaces the introduction about published center positions and shows no
-scene. A browser test holds that at 390 and 1280 px. Two rules of the design
-note are not checked yet, because they belong to members that admit only El
-Reno today. They are the rule that a chapter names the UTC minute of a pin,
-and the two counts of injured in the history member.
+The player opens a version 3 package in a scene of its own, in
+`web/survey-anchors-view.mjs`. The scene of versions 1 and 2 draws published
+minute positions and stays closed for such a package. The new scene draws the
+published outline, the midline, each pin as a circle, each stretch as a
+dashed length of the midline and one marker with no size. A pin is an open
+circle, and the pins on either side of the marker are filled. It draws no funnel,
+no width and no wind. Its legend says that Atlas computed the midline and
+that it is not a surveyed center line.
+
+Beside the clock the page writes what the marker is. During the first second
+of a pin's printed minute it names that row with its place and its printed
+time and says Estimate. At every other second it says Interpolation and names
+the two rows on either side. While the marker is inside a stretch it also
+names that row, its printed time and the feature the stretch is placed from. The two words come from one table in
+`web/survey-anchors-scene-model.mjs`, and a basis the table does not hold
+stops the scene. A note shows while its own rule holds, with every value and
+its locator, and no value is marked as preferred. A sentence quoted from a
+source stands in quotation marks, and a printed figure does not. No speed is
+shown, and a caption says why the marker changes pace at a pin. The clock and
+its status stand under the scene, so a longer status moves the notes and the
+list and leaves the scene where it is.
+
+A wide scene writes the printed time and the label of a row beside its mark
+where there is room. Under the scene a list gives every printed row with its
+place, its time, its placement and its locator, so a visitor at 390 px reads
+there what a narrow scene has no room for. A view nobody has turned is fitted
+to the whole outline again when the scene changes size.
+
+`tests/browser/replay-survey-anchors.test.mjs` holds this at 390 and 1280 px
+for the fixture and for the published package. It takes its expectations from
+the package files and not from the page modules. Two parts of the design note
+are not built, because they belong to members that admit only El Reno today.
+They are the chapters by county segment, each on the UTC minute of a pin, and
+the two counts of injured in the history member. The published package shows
+the two counts as a note beside the clock. It holds no radar frame.
 
 ## Extending reviewed coverage
 
@@ -438,6 +467,16 @@ Adding an index row alone does not create a replay. A new event needs its own
 reviewed source transforms, documentary, bundle and package. Media validators
 specific to the event also need review. Clock bounds must agree with actual source
 positions. Do not populate absent observations to satisfy the loader.
+
+An event can hold a replay and no evidence dossier. Bridge Creek and Moore is
+the first. Its documentary route is `bridge-creek-moore.html`, a page that
+`atlas/bridge_creek_moore_page.py` writes from the bundle, so the page prints
+no row and no note the package does not hold. `tools/check_exhibit.py`
+compares the kept bundle and the kept page with what the build writes. The
+coverage page states each layer a dossier would supply as not linked. The
+count of exhibits in the README figure counts source dossiers and leaves the
+event out. The menu does not pass the event to the two laboratory pages,
+which hold no account for it.
 
 The synthetic fixture for a second event exercises identity selection and loading by
 relabelling test data. It does not establish a separately sourced event or prove

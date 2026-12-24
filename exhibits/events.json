@@ -50,6 +50,13 @@
       "documentary": "greensburg.html",
       "replay": null,
       "chronology": null
+    },
+    {
+      "id": "bridge-creek-moore-1999",
+      "title": "Bridge Creek and Moore · 1999",
+      "documentary": "bridge-creek-moore.html",
+      "replay": "events/bridge-creek-moore-1999.json",
+      "chronology": null
     }
   ]
 }

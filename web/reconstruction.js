@@ -2,6 +2,7 @@ import {mountChronology} from './chronology-view.mjs';
 import {PlaybackClock, preparePositions, positionAt} from './playback-model.mjs';
 import {frameAt} from './timeline-media-model.mjs';
 import {loadEventPackage,displayClock} from './event-package-model.mjs';
+import {mountSurveyReplay} from './survey-anchors-view.mjs';
 import {localPoint, sceneProject, replaySeconds, replayURL, replayFunnel, observerGlyph, centerLabelX, sceneMarks, markAt, markStack, markLabelPlace, FATALITY_MARK_HALF} from './reconstruction-model.mjs';
 import {fatalityLabel} from './impact-model.mjs';
 import {reportedWidthAt, groundCircle, reportedWidthTag, reportedWidthCaption} from './reported-widths-model.mjs';
@@ -126,14 +127,9 @@ async function start(){
     return;
   }
   // A version 3 package moves its marker along a computed midline between estimated pins.
-  // The scene below draws published minute positions only, so it must not open one.
-  if(config.schema_version===3){
-    document.title=`${event.title} survey time replay | Tornado Atlas`;
-    el('replay-title').textContent=`${event.title}: survey time replay`;
-    el('replay-eyebrow').textContent='DOCUMENTARY AVAILABLE / REPLAY NOT DRAWN ON THIS PAGE';
-    el('replay-introduction').textContent='The documentary is available. This page does not draw the replay registered for this event.';
-    throw new Error('This replay places the times a survey printed along a damage path. This page does not draw that kind of replay yet. The documentary remains available from the atlas.');
-  }
+  // The scene below draws published minute positions only, so such a package opens in a
+  // scene of its own and nothing below this line runs for it.
+  if(config.schema_version===3){mountSurveyReplay({event,config,data});return;}
   if(!context) throw new Error('The scene cannot start in this browser. The source map and historical account remain available.');
   const localStamp=displayClock(config.clock.time_zone),features=data.geometry.features;
   let sharedPhotoViewer=null;
