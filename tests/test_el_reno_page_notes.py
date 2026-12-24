@@ -9,6 +9,13 @@ test fails when a listed note returns to those captions or dialogs, when a
 caption loses its statement of change or a link it owes, when the dossier
 loses a value the captions dropped, and when the record stops matching the
 seed, the served files and the tool that makes the copies.
+
+Five seeds (the article, the visitor guide, the layer notes, the documentary
+record and the exhibit summary) and the sentences written on the page itself
+also no longer call a view registered. They say in plain words what is and
+is not established about its time, its camera and its place, and the last
+test here fails when the word returns to them. The source list and the seeds
+the research dossier repeats are outside that test.
 """
 
 import datetime
@@ -26,6 +33,9 @@ RECORD_URL = 'https://github.com/T92T1914/tornado-atlas/blob/main/research/el-re
 REGIONS = ('hero-photograph', 'storm-photographs', 'early-condensation', 'documentary-photographs', 'bohac-opening-motion')
 SCRIPTS = ('app.js', 'timeline-media.mjs', 'documentary-view.mjs')
 BY_3 = 'https://creativecommons.org/licenses/by/3.0/'
+PLAIN_SEEDS = {'history.json': 'history', 'visitor-guide.json': 'visitor_guide', 'documentary.json': 'documentary',
+               'dossier.json': 'exhibit', 'layers.json': None}
+REGISTERED = r'\b(?:un|co)?regist(?:er|ers|ered|ering|ration|rations)\b'
 
 # The listed notes. Each pattern names wording that says how a served file was
 # built, stored or inspected, or uses a term of the project's own that a
@@ -76,6 +86,18 @@ def _literals(script):
     """Every quoted string and template literal of a script that holds a space."""
     found = re.findall(r"'((?:[^'\\\n]|\\.)*)'|\"((?:[^\"\\\n]|\\.)*)\"|`((?:[^`\\]|\\.)*)`", script)
     return [part for groups in found for part in groups if ' ' in part]
+
+
+def _strings(node):
+    """Every string value of a seed, without its links."""
+    if isinstance(node, dict):
+        for value in node.values():
+            yield from _strings(value)
+    elif isinstance(node, list):
+        for value in node:
+            yield from _strings(value)
+    elif isinstance(node, str) and not node.startswith('http'):
+        yield node
 
 
 def _notes_in(text):
@@ -235,6 +257,23 @@ class ElRenoPageNotes(unittest.TestCase):
             with self.subTest(method=said):
                 self.assertIn(code, tool)
                 self.assertIn(said, record)
+
+    def test_the_plain_seeds_and_the_written_page_text_do_not_say_registered(self):
+        for name, key in PLAIN_SEEDS.items():
+            seed = json.loads((ROOT / 'exhibits/el-reno-2013' / name).read_text(encoding='utf-8'))
+            if key:
+                self.assertEqual(self.bundle[key], seed, name)
+            found = [value[:60] for value in _strings(seed) if re.search(REGISTERED, value, flags=re.I)]
+            with self.subTest(seed=name):
+                self.assertEqual(found, [])
+        written = re.sub(r'<!-- reading:([a-z0-9-]+) -->.*?<!-- /reading:\1 -->', ' ', self.page, flags=re.S)
+        self.assertNotEqual(written, self.page)
+        self.assertEqual(re.findall(REGISTERED, _visible(written), flags=re.I), [])
+        self.assertIsNone(re.search(REGISTERED, 'This regional product is not a georegistered overlay.', flags=re.I))
+        self.assertIsNotNone(re.search(REGISTERED, 'Its viewpoint is Unregistered.', flags=re.I))
+        self.assertIsNotNone(re.search(REGISTERED, 'Two coregistered views.', flags=re.I))
+        self.assertEqual(list(_strings({'label': 'Unregistered', 'url': 'https://example.org/registration'})), ['Unregistered'])
+        self.assertIsNotNone(re.search(REGISTERED, 'Those samples do not register an appearance.', flags=re.I))
 
 
 if __name__ == '__main__':
