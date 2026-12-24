@@ -41,6 +41,17 @@ the worst cases." The paper gives no separate margin for Table 2. A replay that
 uses the Table 1 margin for the Table 2 times makes an assumption of its own
 and has to say so.
 
+Added on December 23, 2026. Neither paper offers its times as independent of
+radar. Speheger and colleagues write of A9 in section 5, on page 373, that
+"The video and radar data enabled the surveyors to determine the times at
+which the tornado crossed certain points along its path." Burgess and
+colleagues write in section 2, on page 457, of the times on their own map of
+the path, that "Times along the path were calculated from known damage times
+and radar positions of tornado signatures." A replay that shows these times
+beside a radar image shows two records that share part of their source, and
+has to say so. Both PDFs were fetched again that day from the captures above
+and have the SHA-256 values above.
+
 Table 2 is headed "Times of tornado strikes at selected cities and locales."
 A second line gives local daylight time as UTC minus 5 hours. Its times are
 printed as four digits in UTC, and the rows under its 4 May subheading fall on
@@ -108,7 +119,9 @@ this record. Their 80 minutes is the span from their chosen start of 2327 to
 
 1. It gives no position for any time. Each row names a place, and the place
    where A9 crossed it has to be taken from the damage path, which is a later
-   step with its own stated method.
+   step with its own stated method. The
+   [design note](../docs/bridge-creek-moore-survey-anchors.md) of December
+   23, 2026 gives that method.
 2. It does not settle which source is right in each disagreement above. A
    replay can show both values beside the clock.
 3. The NWS Norman event page itself was not read again for this record. Its
