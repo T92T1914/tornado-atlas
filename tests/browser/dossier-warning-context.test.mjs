@@ -37,6 +37,13 @@ assert.deepEqual(currentRecords[0], {
   "status": "reviewed_association",
   "alternatives": []
 });
+// The newest version rewords the note that ties one of the three records to the storm. The record
+// rows are held to its exact bytes, and nothing else in them differs from the continuation above.
+const notesBytes = await readFile(new URL('../../web/archive/joplin-2011-14ed0ee9ce58cc2cd7be.json', import.meta.url));
+assert.equal(createHash('sha256').update(notesBytes).digest('hex'), '226e6ce86cf67f0c3eeb6b4d656cb660fbf062ced9323fb7329259dd49031b47');
+const notedRecords = JSON.parse(notesBytes.toString('utf8')).records;
+assert.ok(rewordedOnly(currentRecords, notedRecords), 'Only a reworded note separates the association records');
+assert.deepEqual(currentRecords.filter((row, index) => row.basis !== notedRecords[index].basis).map(row => row.id), ['ncei:296617']);
 
 async function ready(page) {
   await page.waitForFunction(() => document.body?.dataset.ready === 'true');
@@ -104,8 +111,8 @@ for (const width of [308, 390, 768, 1280]) {
     assert.deepEqual(reviewed.observations.slice(0, 10), old.observations);
     assert.equal(reviewed.observations[10].id, id);
     assert.ok(rewordedOnly(old.observations, current.observations.slice(0, 10)), 'Only reworded prose separates the first ten');
-    assert.deepEqual(current.records, currentRecords, 'The download includes the exact reviewed initial Newton segment');
-    assert.deepEqual(current.records.slice(1), old.records, 'Both complete earlier associations remain unchanged');
+    assert.deepEqual(current.records, notedRecords, 'The download includes the exact reviewed initial Newton segment');
+    assert.ok(rewordedOnly(old.records, current.records.slice(1)), 'Only a reworded note separates both earlier associations');
     assert.deepEqual(current.reconstruction, old.reconstruction);
     assert.deepEqual(reviewed.routes, [...old.routes, {
       href: 'joplin.html#hospital-envelope', label: 'Hospital frame, windows and loss of function'}, {
