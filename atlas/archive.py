@@ -206,7 +206,7 @@ def clocks(**values):
 
 def place(reported=None, role='not_applicable'):
     return {'role': role, 'reported': reported, 'coordinates': None,
-            'basis': 'Attributed source text only; no registered point.'}
+            'basis': 'Attributed source text only, with no registered point.'}
 
 
 def source(identifier, title, url, locator, access, revision, rights='Metadata and credited links only.'):
@@ -218,7 +218,7 @@ def source(identifier, title, url, locator, access, revision, rights='Metadata a
 def evidence(identifier, title, source_id, locator, account, limits, **extras):
     return dict(id=identifier, title=title, source_id=source_id, locator=locator,
                 account=account, limits=limits, status=status(), time=clocks(), place=place(),
-                review='Retained exhibit review; adapted without expanding inspection coverage.') | extras
+                review='Retained exhibit review, adapted without expanding inspection coverage.') | extras
 
 
 def _reviewed_dossier(doc, root, include_curated):
@@ -304,7 +304,7 @@ def dossiers(root=ROOT, *, include_curated=True):
                 creator_id = creator_ids[film['id']]
                 legacy = film['id'] == 'robinson-dashcam'
                 doc['media'].append(evidence(anchor['id'], 'Dashcam clock sample' if legacy else 'Video clock sample', film['id'],
-                    f"Video position {anchor['video_seconds']} seconds; paused sample, not an interval.",
+                    f"Video position {anchor['video_seconds']} seconds, a paused sample and not an interval.",
                     anchor['note'], footage['method'] + ' ' + film['limits'], kind='video', url=film['url'] + '&t=' + str(int(anchor['video_seconds'])),
                     roles=dict(creator=creator_id, uploader=creator_id if legacy else None,
                         rights_holder=creator_id if legacy else None), parent=None,
@@ -321,7 +321,7 @@ def dossiers(root=ROOT, *, include_curated=True):
                 radar['original_url'], radar['changes'], radar['original_sha256'], radar['license']))
             frame = radar['frames'][0]
             doc['media'].append(evidence('nwrt-151', 'Historical NWRT reflectivity at source label 23:01:37',
-                'nwrt-loop', f"GIF frame {frame['frame_index']}; {frame['source_label']}", radar['interpretation'],
+                'nwrt-loop', f"GIF frame {frame['frame_index']}, {frame['source_label']}", radar['interpretation'],
                 radar['clock_basis'], kind='radar', url=radar['original_url'],
                 roles=dict(creator='noaa-nws', uploader='noaa-nws', rights_holder=None), parent=None,
                 transformation={'recipe': radar['changes'], 'parent_sha256': radar['original_sha256'],

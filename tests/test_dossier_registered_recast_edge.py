@@ -232,8 +232,11 @@ class DossierRegisteredRecastEdgeTests(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, 'its predecessor with the named phrases replaced'):
             seed_files_chain(self, self.specs[:4] + (short,) + self.specs[5:])
         # A file only the fifth edge names is held to the bytes that edge pins.
+        # The chain reads every seed file an edge of the event names, so the copy holds those of later edges too.
+        named = {file for spec in self.specs for file, _, _ in spec.get('seed_files', ())}
+        self.assertLessEqual(set(FIFTH_SEED_HITS) | set(SEEDS), named)
         with tempfile.TemporaryDirectory() as folder:
-            for file in set(FIFTH_SEED_HITS) | set(SEEDS):
+            for file in named:
                 target = Path(folder) / file
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(ROOT / file, target)

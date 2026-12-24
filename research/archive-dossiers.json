@@ -54,7 +54,7 @@
         "identifier": "wakimoto-2015",
         "title": "Wakimoto and colleagues, 2015 photogrammetric analysis",
         "url": "https://doi.org/10.1175/MWR-D-15-0034.1",
-        "locator": "Section 2, printed pages 2658 to 2659; Figure 4 panels a to c, page 2664; Figure 9 panels a to c, page 2672; Figure 11 panels a to c, page 2677.",
+        "locator": "Section 2, printed pages 2658 to 2659. Figure 4 panels a to c, page 2664. Figure 9 panels a to c, page 2672. Figure 11 panels a to c, page 2677.",
         "access": "Text and listed figure pixels inspected on 2026-09-27 in the eScholarship copy. Other figure panels were not inspected in this pass.",
         "revision": "Inspected PDF SHA-256 b0d7b4b2e8aabf3e214ddbc23ca4b4bb7822b99fd389bcfb30e9422e0a8c14e9",
         "rights": "Metadata and original links only. AMS copyright is present. No figure republication permission established."
@@ -94,9 +94,9 @@
           "role": "not_applicable",
           "reported": null,
           "coordinates": null,
-          "basis": "Attributed source text only; no registered point."
+          "basis": "Attributed source text only, with no registered point."
         },
-        "review": "Retained exhibit review; adapted without expanding inspection coverage."
+        "review": "Retained exhibit review, adapted without expanding inspection coverage."
       },
       {
         "id": "photogrammetry-figure-samples",
@@ -233,9 +233,9 @@
           "role": "not_applicable",
           "reported": null,
           "coordinates": null,
-          "basis": "Attributed source text only; no registered point."
+          "basis": "Attributed source text only, with no registered point."
         },
-        "review": "Retained exhibit review; adapted without expanding inspection coverage."
+        "review": "Retained exhibit review, adapted without expanding inspection coverage."
       },
       {
         "id": "blackwell-injuries",
@@ -264,9 +264,9 @@
           "role": "not_applicable",
           "reported": null,
           "coordinates": null,
-          "basis": "Attributed source text only; no registered point."
+          "basis": "Attributed source text only, with no registered point."
         },
-        "review": "Retained exhibit review; adapted without expanding inspection coverage."
+        "review": "Retained exhibit review, adapted without expanding inspection coverage."
       }
     ]
   }

@@ -1,6 +1,6 @@
 """Exact wording recast edges over dossier publications.
 
-El Reno has six of them, over its spaced publication. Greensburg, Udall and
+El Reno has seven of them, over its spaced publication. Greensburg, Udall and
 Blackwell have one each, described after them. The El Reno dossier keeps
 copies of the labels written around the values Nick Nolte reported for his
 three photographs, and the timeline of the exhibit holds the same labels. Six
@@ -17,7 +17,9 @@ place and a transformation record, with the semicolons and compounds left in
 locators, source revisions and review notes. It is the first to name held
 notes and seed files, both described below. The sixth edge admits the version
 that says in plain words what three sentences meant by registered, and it is
-the first to name phrases that stand in the seed files alone.
+the first to name phrases that stand in the seed files alone. The seventh
+edge admits a version that changes no sentence and names the new digest of
+one input, described below.
 Each edge admits its version only when every
 changed string is its predecessor with the phrases that edge names replaced,
 each as often as that edge counts, and nothing else changed. The edges of an
@@ -63,6 +65,14 @@ has the digest its newest edge pins. With the phrases of that edge put back it
 has the digest the edge before pins, and so on down to the oldest edge that
 names the file, so an edge stays held to its phrases after a later edge
 changed the file again.
+
+The archive builds its own view of El Reno, Joplin and Blackwell from one
+configuration file, research/archive-dossiers.json, and each of those
+dossiers lists the file as an input. When the file took three sentences in
+the words the El Reno dossier had held since its fifth edge, the seventh edge
+named the file as a seed file with both digests and named each sentence with
+a count of 0. No sentence of the dossier changes in such a step. Apart from
+the publication review, the digest of the input is all that moves.
 
 The Greensburg dossier is authored in its exhibit folder and was published
 without a review of its own. Its edge rewrites the same kind of wording in its
@@ -734,6 +744,44 @@ RECAST_PROMOTIONS = {
              'correspondence with the camera original.',
              'Figure 13(a) is context. It is not an additional admitted exposure, and it is not an '
              'independently established correspondence with the camera original.', 0),
+        ),
+    }, {
+        'previous_file': 'archive/el-reno-2013-66eb662b280018119c29.json',
+        'previous_wire': '118f7cb30003766bd83397fe7268ba67a10bf29fb4f0bcadcdfe55d86bd02767',
+        'previous': '66eb662b280018119c2999790fc750e4975272b1a1e34df119b45479dc2373b2',
+        'current_file': 'archive/el-reno-2013-2364ebd07646b58ec0c6.json',
+        'current_wire': 'cc726406efc5d9bbbd85d0501eea7d6868b2e9341879c0ea2963637b1fca1bbd',
+        'current': '2364ebd07646b58ec0c6175944da1a60cbebb6ba1e96563c6c8858e3b7a4b46d',
+        'previous_history_file': 'archive/el-reno-2013-history-30990d28db42484c1c8f.json',
+        'previous_history_wire': 'c7ac90c17f7361a1ca2f784c592fe0bb1f218d64801e08abb04463732cebba3a',
+        'history_file': 'archive/el-reno-2013-history-fd9fa107216485d051b7.json',
+        'history_wire': '4e70ce10cc501604e276b518e04bd26f1d7e6e633bc2d65293ef9fc859e74c92',
+        'previous_index_sha256': '88881d2bcc4bd800c15c9b856f653bce22544469793140993bff6c2d79950430',
+        'current_index_sha256': '036c5814c0f1eb10271e6829a31a29ef381d89d62e8e6a4b1c753b087988e022',
+        'candidate_sha256': 'c9756a1401beb933cd89caa83183b95d8e6535246bc35fbbe20f2d3b03732d8d',
+        # No sentence of the dossier changes. Apart from the publication review, the one leaf that
+        # moves is the digest of an input.
+        'strings': 0,
+        # The archive builds its own view of the event from this configuration file. The file held
+        # three sentences in the words the fifth edge replaced in the dossier, and it now holds them
+        # in the words of that edge. The dossier lists the file as an input and names the new digest.
+        # The row gives the file, its digest before and its digest after.
+        'seed_files': (
+            ('research/archive-dossiers.json',
+             'fd176be458b5f7663cd11e20532b36bcc0cfc459ed46e94de15a20bf864512b4',
+             '72dd3cbb7a0ec97e81fe1ba74bab92259d4e33d7eb41ed3bf9bcab0de2d441f0'),
+        ),
+        # The three sentences, as the fifth edge names them. The dossier held none of the old ones
+        # any more, so each has a count of 0.
+        'recasts': (
+            ('Section 2, printed pages 2658 to 2659; Figure 4 panels a to c, page 2664; Figure 9 panels a to c, '
+             'page 2672; Figure 11 panels a to c, page 2677.',
+             'Section 2, printed pages 2658 to 2659. Figure 4 panels a to c, page 2664. Figure 9 panels a to '
+             'c, page 2672. Figure 11 panels a to c, page 2677.', 0),
+            ('Attributed source text only; no registered point.',
+             'Attributed source text only, with no registered point.', 0),
+            ('Retained exhibit review; adapted without expanding inspection coverage.',
+             'Retained exhibit review, adapted without expanding inspection coverage.', 0),
         ),
     }),
     'greensburg-2007': ({
