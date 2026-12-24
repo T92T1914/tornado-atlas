@@ -328,10 +328,12 @@ Photograph mode and the study modes draw no estimate.
 Replay manifest version 3 admits a storm whose sources print times at named
 places and publish no timed positions. Its design is in the
 [note on survey time anchors](bridge-creek-moore-survey-anchors.md), written
-for the tornado the NWS labels A9. No package uses version 3 yet. An authored
-fixture, `tests/fixtures/survey-anchors-synthetic.json`, exercises both
-validators, and nothing in it is a historical record. Versions 1 and 2 keep
-their fields and their rules, so the El Reno package does not change.
+for the tornado the NWS labels A9. No published package uses version 3 yet.
+`atlas/bridge_creek_moore.py` builds the bundle for A9, and that event has no
+row in the index. An authored fixture,
+`tests/fixtures/survey-anchors-synthetic.json`, exercises both validators,
+and nothing in it is a historical record. Versions 1 and 2 keep their fields
+and their rules, so the El Reno package does not change.
 
 A version 3 manifest carries the fields of version 2 and `placement_sources`,
 the address and SHA-256 of each file a position was placed from, apart from

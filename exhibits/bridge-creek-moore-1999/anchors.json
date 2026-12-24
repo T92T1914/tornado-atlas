@@ -1,0 +1,390 @@
+{
+  "event": "bridge-creek-moore-1999",
+  "title": "Bridge Creek and Moore",
+  "date": "May 3, 1999",
+  "outline_name": "Placemark A9, main ring",
+  "outline_feature": "Main ring of placemark A9, the ring with 393 coordinate tuples",
+  "rings_not_drawn": "Placemark A9 holds two more rings of 4 coordinate tuples each. Both touch the main ring from outside. They are kept here as published and are not drawn.",
+  "display_clock": {
+    "label": "CDT",
+    "utc_offset_hours": -5,
+    "basis": "Central Daylight Time, 5 hours behind UTC, the clock of the Storm Data tab of the NWS Norman event page"
+  },
+  "method": {
+    "placemark": "A9",
+    "plane_origin": {
+      "longitude": -97.654,
+      "latitude": 35.297
+    },
+    "midline": {
+      "points": 1201,
+      "window": 25,
+      "last_window": 9,
+      "passes": 3,
+      "reach_m": 6000
+    },
+    "shared_border_limit_m": 2,
+    "derivation": "Computed by Tornado Atlas from the main ring of the published outline. The ring is projected to a local plane with its origin at 35.297 N, 97.654 W. Its two vertices farthest apart are the tips. Each side between the tips is cut into 1,201 points at equal fractions of its length, and the first line joins the midpoints of the pairs. Three times the line is smoothed over 25 points and every point is moved to the middle of the chord of the outline at right angles to the line there. The ends are set on the tips, the line is smoothed once more over 9 points and the ends are set on the tips again. It is not a center line from any survey."
+  },
+  "rows": [
+    {
+      "id": "start",
+      "label": "Start",
+      "place_as_printed": "2 mi SSW of Amber",
+      "time_as_printed": "2326",
+      "utc": "1999-05-03T23:26:00Z",
+      "locator": "Speheger, Doswell and Stumpf (2002), Table 1, page 364, row A9, the first place of the Location column and the first time of the Time and date column",
+      "placement": "outline_tip",
+      "reference": "Southwest tip of the main ring",
+      "rule": {
+        "kind": "tip",
+        "tip": "first"
+      },
+      "placed_from": []
+    },
+    {
+      "id": "row-1",
+      "label": "Row 1",
+      "place_as_printed": "Southeast edge of Amber",
+      "time_as_printed": "2328",
+      "utc": "1999-05-03T23:28:00Z",
+      "locator": "Speheger, Doswell and Stumpf (2002), Table 2, page 372, row 1 of the rows for A9",
+      "placement": "edge_contact",
+      "reference": "Amber town boundary in the place file of the 2000 Census, the piece inside the outline",
+      "rule": {
+        "kind": "boundary",
+        "area": "place-amber",
+        "pieces": 1,
+        "piece": 0
+      },
+      "placed_from": [
+        {
+          "feature": "place-amber",
+          "names": "Amber town, place 01900"
+        }
+      ]
+    },
+    {
+      "id": "row-2",
+      "label": "Row 2",
+      "place_as_printed": "Bridge Creek",
+      "time_as_printed": "2347",
+      "utc": "1999-05-03T23:47:00Z",
+      "locator": "Speheger, Doswell and Stumpf (2002), Table 2, page 372, row 2 of the rows for A9",
+      "placement": "stretch",
+      "reference": "Outer limit of the Bridge Creek town in the place file of the 2010 Census, the part of the midline that limit encloses. The town as drawn is a strip that leaves out four areas inside the limit, and most of this stretch lies in them",
+      "rule": {
+        "kind": "inside_outer_limit",
+        "area": "place-bridge-creek",
+        "rings": 5,
+        "runs": 1
+      },
+      "placed_from": [
+        {
+          "feature": "place-bridge-creek",
+          "names": "Bridge Creek town, place 08725"
+        }
+      ]
+    },
+    {
+      "id": "row-3",
+      "label": "Row 3",
+      "place_as_printed": "Tornado A9 moves into McClain County",
+      "time_as_printed": "0000",
+      "utc": "1999-05-04T00:00:00Z",
+      "locator": "Speheger, Doswell and Stumpf (2002), Table 2, page 372, row 3 of the rows for A9",
+      "placement": "line_crossing",
+      "reference": "Line between Grady County and McClain County in the county file of the 2000 Census",
+      "rule": {
+        "kind": "county_line",
+        "of": "county-grady",
+        "with": "county-mcclain",
+        "pieces": 1,
+        "piece": 0
+      },
+      "placed_from": [
+        {
+          "feature": "county-grady",
+          "names": "Grady County, county 051"
+        },
+        {
+          "feature": "county-mcclain",
+          "names": "McClain County, county 087"
+        }
+      ]
+    },
+    {
+      "id": "row-4",
+      "label": "Row 4",
+      "place_as_printed": "Newcastle (near Interstate 44 and State Highway 76)",
+      "time_as_printed": "0002",
+      "utc": "1999-05-04T00:02:00Z",
+      "locator": "Speheger, Doswell and Stumpf (2002), Table 2, page 372, row 4 of the rows for A9",
+      "placement": "junction_point",
+      "reference": "Where Interstate 44 and State Highway 76 meet in the McClain County road file",
+      "rule": {
+        "kind": "junction",
+        "roads": [
+          "road-interstate-44",
+          "road-state-highway-76"
+        ]
+      },
+      "placed_from": [
+        {
+          "feature": "road-interstate-44",
+          "names": "I- 44"
+        },
+        {
+          "feature": "road-state-highway-76",
+          "names": "State Hwy 76"
+        }
+      ]
+    },
+    {
+      "id": "row-5",
+      "label": "Row 5",
+      "place_as_printed": "Newcastle (near Interstate 44 and State Highway 37)",
+      "time_as_printed": "0009",
+      "utc": "1999-05-04T00:09:00Z",
+      "locator": "Speheger, Doswell and Stumpf (2002), Table 2, page 372, row 5 of the rows for A9",
+      "placement": "junction_point",
+      "reference": "Where Interstate 44 and State Highway 37 meet in the McClain County road file",
+      "rule": {
+        "kind": "junction",
+        "roads": [
+          "road-interstate-44",
+          "road-state-highway-37"
+        ]
+      },
+      "placed_from": [
+        {
+          "feature": "road-interstate-44",
+          "names": "I- 44"
+        },
+        {
+          "feature": "road-state-highway-37",
+          "names": "State Hwy 37"
+        }
+      ]
+    },
+    {
+      "id": "row-6",
+      "label": "Row 6",
+      "place_as_printed": "Oklahoma City (southwest city limits at Canadian River and Cleveland County line)",
+      "time_as_printed": "0012",
+      "utc": "1999-05-04T00:12:00Z",
+      "locator": "Speheger, Doswell and Stumpf (2002), Table 2, page 372, row 6 of the rows for A9",
+      "placement": "line_crossing",
+      "reference": "Line between McClain County and Cleveland County in the county file of the 2000 Census, which is also the Oklahoma City limit",
+      "rule": {
+        "kind": "county_line",
+        "of": "county-mcclain",
+        "with": "county-cleveland",
+        "pieces": 1,
+        "piece": 0
+      },
+      "placed_from": [
+        {
+          "feature": "county-mcclain",
+          "names": "McClain County, county 087"
+        },
+        {
+          "feature": "county-cleveland",
+          "names": "Cleveland County, county 027"
+        }
+      ]
+    },
+    {
+      "id": "row-7",
+      "label": "Row 7",
+      "place_as_printed": "Moore (west city limits)",
+      "time_as_printed": "0022",
+      "utc": "1999-05-04T00:22:00Z",
+      "locator": "Speheger, Doswell and Stumpf (2002), Table 2, page 372, row 7 of the rows for A9",
+      "placement": "line_crossing",
+      "reference": "Moore city limit in the place file of the 2000 Census, the first piece the path meets",
+      "rule": {
+        "kind": "boundary",
+        "area": "place-moore",
+        "pieces": 2,
+        "piece": 0
+      },
+      "placed_from": [
+        {
+          "feature": "place-moore",
+          "names": "Moore city, place 49200"
+        }
+      ]
+    },
+    {
+      "id": "row-8",
+      "label": "Row 8",
+      "place_as_printed": "Moore (Interstate 35 and Shields Blvd.)",
+      "time_as_printed": "0027",
+      "utc": "1999-05-04T00:27:00Z",
+      "locator": "Speheger, Doswell and Stumpf (2002), Table 2, page 372, row 8 of the rows for A9",
+      "placement": "junction_point",
+      "reference": "Where Interstate 35 and Shields Boulevard meet in the Cleveland County road file",
+      "rule": {
+        "kind": "junction",
+        "roads": [
+          "road-interstate-35",
+          "road-shields-boulevard"
+        ]
+      },
+      "placed_from": [
+        {
+          "feature": "road-interstate-35",
+          "names": "I- 35"
+        },
+        {
+          "feature": "road-shields-boulevard",
+          "names": "N Shields Blvd, S Shields Blvd and Shields Blvd"
+        }
+      ]
+    },
+    {
+      "id": "row-9",
+      "label": "Row 9",
+      "place_as_printed": "Oklahoma City (city limits at Eastern Ave.)",
+      "time_as_printed": "0029",
+      "utc": "1999-05-04T00:29:00Z",
+      "locator": "Speheger, Doswell and Stumpf (2002), Table 2, page 372, row 9 of the rows for A9",
+      "placement": "line_crossing",
+      "reference": "The limit Moore and Oklahoma City share in the place file of the 2000 Census, the piece Eastern Avenue touches",
+      "rule": {
+        "kind": "boundary",
+        "area": "place-moore",
+        "pieces": 2,
+        "touched_by": "road-eastern-avenue"
+      },
+      "placed_from": [
+        {
+          "feature": "place-moore",
+          "names": "Moore city, place 49200"
+        },
+        {
+          "feature": "road-eastern-avenue",
+          "names": "N Eastern Ave and S Eastern Ave"
+        }
+      ]
+    },
+    {
+      "id": "row-10",
+      "label": "Row 10",
+      "place_as_printed": "Oklahoma City (SE 89th St. and Oklahoma County line)",
+      "time_as_printed": "0030",
+      "utc": "1999-05-04T00:30:00Z",
+      "locator": "Speheger, Doswell and Stumpf (2002), Table 2, page 372, row 10 of the rows for A9",
+      "placement": "line_crossing",
+      "reference": "Line between Cleveland County and Oklahoma County in the county file of the 2000 Census, which runs along SE 89th Street",
+      "rule": {
+        "kind": "county_line",
+        "of": "county-cleveland",
+        "with": "county-oklahoma",
+        "pieces": 1,
+        "piece": 0
+      },
+      "placed_from": [
+        {
+          "feature": "county-cleveland",
+          "names": "Cleveland County, county 027"
+        },
+        {
+          "feature": "county-oklahoma",
+          "names": "Oklahoma County, county 109"
+        }
+      ]
+    },
+    {
+      "id": "row-11",
+      "label": "Row 11",
+      "place_as_printed": "Del City (city limits at SE 44th St.)",
+      "time_as_printed": "0038",
+      "utc": "1999-05-04T00:38:00Z",
+      "locator": "Speheger, Doswell and Stumpf (2002), Table 2, page 372, row 11 of the rows for A9",
+      "placement": "line_crossing",
+      "reference": "Del City limit in the place file of the 2000 Census, the piece SE 44th Street touches",
+      "rule": {
+        "kind": "boundary",
+        "area": "place-del-city",
+        "pieces": 3,
+        "touched_by": "road-se-44th-street"
+      },
+      "placed_from": [
+        {
+          "feature": "place-del-city",
+          "names": "Del City city, place 19900"
+        },
+        {
+          "feature": "road-se-44th-street",
+          "names": "SE 44th St"
+        }
+      ]
+    },
+    {
+      "id": "row-12",
+      "label": "Row 12",
+      "place_as_printed": "Tinker AFB (northwest corner of base)",
+      "time_as_printed": "0040",
+      "utc": "1999-05-04T00:40:00Z",
+      "locator": "Speheger, Doswell and Stumpf (2002), Table 2, page 372, row 12 of the rows for A9",
+      "placement": "stretch",
+      "reference": "Tinker Air Force Base boundary in the military installation file of the 2010 edition, the span of the piece inside the outline",
+      "rule": {
+        "kind": "boundary",
+        "area": "base-tinker",
+        "pieces": 1,
+        "piece": 0
+      },
+      "placed_from": [
+        {
+          "feature": "base-tinker",
+          "names": "Tinker AFB, area 110788019662"
+        }
+      ]
+    },
+    {
+      "id": "row-13",
+      "label": "Row 13",
+      "place_as_printed": "Midwest City (city limits at SE 29th St. and Sooner Rd.)",
+      "time_as_printed": "0041",
+      "utc": "1999-05-04T00:41:00Z",
+      "locator": "Speheger, Doswell and Stumpf (2002), Table 2, page 372, row 13 of the rows for A9",
+      "placement": "junction_point",
+      "reference": "Where SE 29th Street and Sooner Road meet in the Oklahoma County road file",
+      "rule": {
+        "kind": "junction",
+        "roads": [
+          "road-se-29th-street",
+          "road-sooner-road"
+        ]
+      },
+      "placed_from": [
+        {
+          "feature": "road-se-29th-street",
+          "names": "SE 29th St"
+        },
+        {
+          "feature": "road-sooner-road",
+          "names": "N Sooner Rd and S Sooner Rd"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "label": "End",
+      "place_as_printed": "Midwest City",
+      "time_as_printed": "0048",
+      "utc": "1999-05-04T00:48:00Z",
+      "locator": "Speheger, Doswell and Stumpf (2002), Table 1, page 364, row A9, the last place of the Location column and the second time of the Time and date column",
+      "placement": "outline_tip",
+      "reference": "Northeast tip of the main ring",
+      "rule": {
+        "kind": "tip",
+        "tip": "last"
+      },
+      "placed_from": []
+    }
+  ]
+}

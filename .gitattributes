@@ -13,6 +13,7 @@
 exhibits/el-reno-2013/camera-marshall-literal.txt -text
 exhibits/tuscaloosa-birmingham-2011/nws-bmx-survey-2026-11-14.txt -text
 exhibits/el-reno-2013/survey-attachments-response.json -text
+exhibits/bridge-creek-moore-1999/19990503_overview_filled.kml -text
 # Archived source text retains its original line endings and trailing spaces.
 research/evidence/warning-*.txt -text whitespace=-blank-at-eol
 # Pinned third-party bytes are checked against their upstream digests.

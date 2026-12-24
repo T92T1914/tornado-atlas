@@ -115,6 +115,10 @@ limits at 00:12, before it. Their 61 km is 37.9 miles, a conversion made for
 this record. Their 80 minutes is the span from their chosen start of 2327 to
 0047.
 
+Added on December 23, 2026. Burgess and colleagues print the start as
+2326:30, in the sentence that gives their chosen 2327. The table above writes
+that time as 23:26:30.
+
 ## What this record leaves open
 
 1. It gives no position for any time. Each row names a place, and the place
