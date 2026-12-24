@@ -102,7 +102,12 @@ class NtrsLightningReferenceTests(unittest.TestCase):
         timeline = json.loads((ROOT / 'exhibits/el-reno-2013/appearance-timeline.json').read_bytes())
         self.assertEqual(timeline['windows'], [])
         self.assertNotIn('ntrs-2014', json.dumps(timeline))
-        self.assertEqual(self.doc['reconstruction'], self.previous['reconstruction'])
+        # The version that added the event left the reconstruction as it was. A later recast reworded its note,
+        # and the current dossier still admits no interval and claims no appearance.
+        retained = reviewed_predecessor(self, self.doc)
+        self.assertEqual(retained['reconstruction'], self.previous['reconstruction'])
+        self.assertEqual({**self.doc['reconstruction'], 'limits': self.previous['reconstruction']['limits']},
+                         self.previous['reconstruction'])
 
     def test_generated_reading_has_ordinary_source_routes_without_reproducing_the_figure(self):
         page = (ROOT / 'web/index.html').read_text(encoding='utf8')

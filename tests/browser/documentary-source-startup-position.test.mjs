@@ -98,7 +98,8 @@ for(const width of [320,1280])for(const anchoring of ['native','disabled'])for(c
   await page.waitForURL(expected);const card=page.locator('#media-bohac-opening-film-still');await card.waitFor();
   assert.equal(await card.locator(':scope > .eyebrow').textContent(),'Film still');
   assert.match(await card.textContent(),/bohac-archived-extended-film/);
-  assert.match(await card.textContent(),/unregistered/);
+  assert.equal(await card.locator(':scope > dl > dt:has-text("Temporal") + dd').textContent(),'not established');
+  assert.equal(await card.locator(':scope > dl > dt:has-text("Spatial") + dd').textContent(),'not established');
   for(const type of ['pointerdown','pointerup','click'])assert.ok(events.some(row=>row.type===type&&row.trusted&&row.href===expected),'The exact source anchor receives the trusted '+type);
  }finally{
   release();if(pointerHeld&&!page.isClosed())await page.mouse.up().catch(()=>{});

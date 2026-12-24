@@ -69,7 +69,8 @@ for (const width of [308, 390, 768, 1280]) {
     assert.match(await card.textContent(), /no individual reception time or video alignment/);
     assert.match(await card.textContent(), /Current siren policy was not investigated/);
     assert.match(await card.textContent(), /source reported/);
-    assert.match(await card.textContent(), /unregistered/);
+    assert.equal(await card.locator(':scope > dl > dt:has-text("Temporal") + dd').textContent(),'not established');
+    assert.equal(await card.locator(':scope > dl > dt:has-text("Spatial") + dd').textContent(),'not established');
     const actionRequests = requests.slice(beforeDossier);
     const dossierRequests = actionRequests.map(request => request.url).filter(url => url.endsWith('.json'));
     assert.equal(dossierRequests.length, 3);

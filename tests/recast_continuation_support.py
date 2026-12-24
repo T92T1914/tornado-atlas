@@ -1,6 +1,6 @@
 """Exact wording recast edges over dossier publications.
 
-El Reno has eight of them, over its spaced publication. Blackwell has three,
+El Reno has nine of them, over its spaced publication. Blackwell has three,
 Udall and Joplin have two each, and Greensburg and Moore have one each. They
 are described after the El Reno ones. The El Reno
 dossier keeps copies of the labels written around the values Nick Nolte
@@ -22,7 +22,9 @@ the first to name phrases that stand in the seed files alone. The seventh
 edge admits a version that changes no sentence and names the new digest of
 one input. The eighth admits a version that changes no sentence and lists one
 entry of a shared file in place of the whole file. Both are described below.
-Each edge admits its version only when every
+The ninth edge admits the version that rewrites the reader notes which went
+on using the word registered, and it is the first to name such an entry as a
+seed file. Each edge admits its version only when every
 changed string is its predecessor with the phrases that edge names replaced,
 each as often as that edge counts, and nothing else changed. The edges of an
 event are listed oldest first and peeled newest first.
@@ -846,6 +848,80 @@ RECAST_PROMOTIONS = {
              '72dd3cbb7a0ec97e81fe1ba74bab92259d4e33d7eb41ed3bf9bcab0de2d441f0',
              'research/archive-dossiers.json#el-reno-2013',
              'df0a65da702610a77409f090320638b7de513f423351f2fe60361836d9e91863'),
+        ),
+    }, {
+        'previous_file': 'archive/el-reno-2013-d038ea5d8b351e91eabd.json',
+        'previous_wire': 'f3cb20199206ae3cded469becfe84bd361b3d725f9c4bcb07664ae93a8e4a5c9',
+        'previous': 'd038ea5d8b351e91eabdf2448ae9c5eef4215d2e84ce43e5ccfdd0de337961bc',
+        'current_file': 'archive/el-reno-2013-0f60011d17d7fcd41f88.json',
+        'current_wire': '8d71cc0b5fa1a58de66b7bcc8b1a284e459d3d7e1275d836ca1f183473934339',
+        'current': '0f60011d17d7fcd41f8875b6b7a00bc528460fb7a77beea42b26fffb82a8ca13',
+        'previous_history_file': 'archive/el-reno-2013-history-733440e3a2adf8fb5896.json',
+        'previous_history_wire': '630c8da73224bde7c2f353db9487a9fc167292c0b2e7e70cea67e8d8c59340d5',
+        'history_file': 'archive/el-reno-2013-history-7eaa7cc39e740dea40d7.json',
+        'history_wire': 'eeee431f59fb6c63e74df9da926ee197faa55267e188382b61bb55ca952d1ba0',
+        'previous_index_sha256': '6a5c36706d26f68a7ccd5a310ede6d0f51a4990de023d0ab57ec3e7c3b4459bb',
+        'current_index_sha256': 'd1ce5294f57827f2a0c1d35c694b08c48de95ed8d062e5e30c0697cc9759a411',
+        'candidate_sha256': '0fe9dc6eef10aac22fa57458d7779f2598a4f559970fd1bad4bcd38d32df3910',
+        'strings': 21,
+        # Names of this event that a replacement has to carry over, besides the shared ones.
+        'names': (
+            'El Reno', 'Atlas', 'NWS', 'NOAA', 'EF3', 'EF5', 'UTC', 'PDF', 'Figure', 'Section', 'OKLMA', 'REU',
+            'Nolte', 'GoPro', '23:15:19',
+        ),
+        # The reader notes that used the word registered, or a form of it. Their extra places are the
+        # locator of one source and the review notes of observations and media.
+        'prose_paths': (
+            ('sources', '*', 'locator'),
+            ('observations', '*', 'review'),
+            ('media', '*', 'review'),
+            ('media', '*', 'review', 'unreviewed'),
+        ),
+        # One of the notes also stands in the entry of this event in the configuration file.
+        'seed_files': (
+            ('research/archive-dossiers.json#el-reno-2013',
+             'df0a65da702610a77409f090320638b7de513f423351f2fe60361836d9e91863',
+             'ce760b8bd6f26a86c62e3d085db2e697864dbff2778befa260f44065d1455633'),
+        ),
+        'recasts': (
+            ('A cut review of the whole upload registers four passages,',
+             'A cut review of the whole upload records four passages,', 1),
+            ('No human review or independent registration claimed.',
+             'No human review or independently established time and camera position is claimed.', 1),
+            ('synchronized footage or registered appearance.',
+             'synchronized footage or view tied to a known time and camera position.', 1),
+            ('historical damage generation or temporal/spatial registration.',
+             'historical damage generation or view tied to a known time and camera position.', 1),
+            ('of coordinates or of historical registration.',
+             'of coordinates or of a historical time and camera position.', 1),
+            ('with no calibrated historical geometry or continuous registration.',
+             'with no calibrated historical geometry and no continuous view tied to a known time and camera '
+             'position.', 1),
+            ('and no clock correction or registered appearance interval.',
+             'no clock correction, and no interval of appearance tied to a known time and camera position.', 1),
+            ('No camera offset, alignment, geometry or registered appearance is supplied.',
+             'No camera offset, alignment or geometry is supplied, and no appearance tied to a known time and '
+             'camera position.', 1),
+            ('Exact camera coordinates and capture time remain unregistered.',
+             'Exact camera coordinates and capture time have not been established.', 1),
+            ('No human review, verification of the camera clock or spatial registration is claimed.',
+             'No human review, camera clock verification or spatial registration is claimed.', 1),
+            ('No human visitor or historical registration acceptance.',
+             'No acceptance by a human visitor, and no acceptance of a historical time and camera position.', 1),
+            ('physical width and complete circulation are unregistered.',
+             'physical width and complete circulation have not been established.', 2),
+            ('edit continuity and historical registration.',
+             'edit continuity and the historical time and camera position.', 1),
+            ('the boundary of damaging wind remain unregistered.',
+             'the boundary of damaging wind have not been established.', 1),
+            ('data of the camera original and historical registration.',
+             'data of the camera original and the historical time and camera position.', 1),
+            ('No physical shape, width, lens or complete tornado boundary is registered.',
+             'No physical shape, width, lens or complete tornado boundary has been established.', 3),
+            ('calibrated registration or continuous historical interval.',
+             'calibrated time and camera position or continuous historical interval.', 1),
+            ('No interval of historically registered visual appearance is published.',
+             'No interval of visual appearance tied to a known time and camera position is published.', 1),
         ),
     }),
     'greensburg-2007': ({

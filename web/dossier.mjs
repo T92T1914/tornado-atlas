@@ -20,6 +20,8 @@ function route(values){return 'dossier.html?'+new URLSearchParams(values);}
 function revisionRoute(doc,values={},version){return route({event:doc.id,...values,...(version?{revision:version.dossier_sha256}:{})});}
 async function json(file){const r=await fetch(file);if(!r.ok)throw Error('This evidence could not load. Its source may still be available through the catalogue.');return r.json();}
 const human=value=>value.replaceAll('_',' ');
+// The contract calls a time or a place that no evidence fixes unregistered. A reader gets the plain words.
+const statusText=value=>value==='unregistered'?'not established':human(value);
 function detail(title,value){const n=element('details');n.append(element('summary',title),element('pre',typeof value==='string'?value:JSON.stringify(value,null,2)));return n;}
 function links(rows){const n=element('nav',undefined,'archive-links');for(const row of rows)n.append(link(row.label,row.href));return n;}
 let checkingDownload=false;
@@ -104,7 +106,7 @@ function evidenceCard(item,doc,type,version,comparisonVersion=version){
   const card=element('article',undefined,'archive-card');card.id=`${type}-${item.id}`;
   card.append(element('p',type==='media'?mediaLabel(item,doc):'Observation or attributed claim','eyebrow'),element('h3',item.title),element('p',item.account),element('p',item.limits));
   card.append(element('p','Exact locator: '+item.locator),link('Inspect the source card',revisionRoute(doc,{source:item.source_id},version)+'#source-'+item.source_id));
-  const fields=element('dl');for(const [key,value] of Object.entries(item.status))fields.append(element('dt',human(key)),element('dd',human(value)));card.append(fields);
+  const fields=element('dl');for(const [key,value] of Object.entries(item.status))fields.append(element('dt',human(key)),element('dd',statusText(value)));card.append(fields);
   if(type==='media'){
     card.append(link('Open original media at its source',item.url));
     for(const [role,id] of Object.entries(item.roles)){const name=doc.creators.find(c=>c.id===id);card.append(element('p',human(role)+': '));if(name)card.lastChild.append(link(name.name,route({creator:name.id})));else card.lastChild.append(document.createTextNode('Not established in this record.'));}

@@ -33,7 +33,7 @@ for(const [width,theme] of [[320,'dark'],[1280,'light']])test('source-defined sc
   await page.locator('#replay-survey-jump').click();await page.locator('#survey-observation').waitFor();
   assert.equal(await page.locator('#replay-time').inputValue(),'1261');assert.equal(await page.locator('#photo-status').count(),1);assert.equal(await page.locator('#photo-retry').count(),1);
   await page.locator('#replay-impact-dossier').click();await page.locator('#media-nws-el-reno-roof-loss-04').waitFor();
-  assert.match(await page.locator('#media-nws-el-reno-roof-loss-04').textContent(),/Exact camera coordinates and capture time remain unregistered/);
+  assert.match(await page.locator('#media-nws-el-reno-roof-loss-04').textContent(),/Exact camera coordinates and capture time have not been established/);
   await page.goBack();await page.locator('#replay-time:not([disabled])').waitFor();assert.equal(await page.locator('#replay-time').inputValue(),'1261');
   await page.locator('#replay-time').fill('1269');assert.equal(await section.isVisible(),true);assert.equal(await page.locator('#replay-appearance-canvas').getAttribute('data-partial-form'),'true');
 });

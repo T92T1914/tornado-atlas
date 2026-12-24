@@ -99,7 +99,7 @@ for(const [width,appearance] of [[320,'dark'],[1280,'light']]){
     await page.waitForFunction(()=>document.body?.dataset.ready==='true');
     const card=page.locator('#media-'+photos[1].id);await card.waitFor();
     assert.match(await card.textContent(),/unnamed/i);
-    assert.equal(await card.locator('dt:has-text("Spatial") + dd').textContent(),'unregistered');
+    assert.equal(await card.locator('dt:has-text("Spatial") + dd').textContent(),'not established');
     const {dossier:metadata}=await readDossierDownload(page);
     const item=metadata.media.find(row=>row.id===photos[1].id);
     assert.equal(item.source_id,photos[1].source);

@@ -105,7 +105,7 @@ for(const [width,appearance] of [[320,'dark'],[1280,'light']]){
     const card=page.locator('#media-'+aerial.id);await card.waitFor();
     assert.match(await card.textContent(),/Locality and camera unknown/);
     assert.match(await card.textContent(),/No full-track extent, measured width, wind speed, rating/);
-    assert.equal(await card.locator('dt:has-text("Spatial") + dd').textContent(),'unregistered');
+    assert.equal(await card.locator('dt:has-text("Spatial") + dd').textContent(),'not established');
     assert.equal(await card.locator('dt:has-text("Temporal") + dd').textContent(),'source label');
     const {dossier:doc}=await readDossierDownload(page);
     const item=doc.media.find(row=>row.id===aerial.id);

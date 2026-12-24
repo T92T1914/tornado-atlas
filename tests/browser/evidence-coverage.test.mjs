@@ -58,7 +58,8 @@ for(const [width,appearance] of [[320,'dark'],[390,'dark'],[1280,'light']]){
     await page.locator('[data-event="joplin-2011"] [data-layer="appearance"] > details > summary').click();
     await page.getByRole('link',{name:"Daniel Friskey's view of the Joplin tornado",exact:true}).click();
     await page.locator('#media-friskey-joplin-storm').waitFor();
-    assert.match(await page.locator('#media-friskey-joplin-storm').textContent(),/unregistered/i);
+    assert.equal(await page.locator('#media-friskey-joplin-storm').locator(':scope > dl > dt:has-text("Temporal") + dd').textContent(),'not established');
+    assert.equal(await page.locator('#media-friskey-joplin-storm').locator(':scope > dl > dt:has-text("Spatial") + dd').textContent(),'not established');
   });
 }
 

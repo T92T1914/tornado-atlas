@@ -48,7 +48,8 @@ for(const width of [320,1280])test('derived film still, parent source and additi
  assert.equal(await card.locator(':scope > .eyebrow').textContent(),'Film still');
  assert.match(await card.textContent(),/not a separately taken photograph/);
  assert.match(await card.textContent(),/bohac-archived-extended-film/);
- assert.match(await card.textContent(),/unregistered/);
+ assert.equal(await card.locator(':scope > dl > dt:has-text("Temporal") + dd').textContent(),'not established');
+ assert.equal(await card.locator(':scope > dl > dt:has-text("Spatial") + dd').textContent(),'not established');
  await card.getByRole('link',{name:'Ray Bohac',exact:true}).first().click();
  const contribution=page.locator('#media-bohac-opening-film-still');await contribution.waitFor();
  assert.equal(await contribution.locator(':scope > .eyebrow').textContent(),'Film still','Creator contribution uses the same accurate derived label');

@@ -191,6 +191,13 @@ const LATER_PUBLICATIONS={
       "previous_wire": "cc726406efc5d9bbbd85d0501eea7d6868b2e9341879c0ea2963637b1fca1bbd",
       "file": "el-reno-2013-d038ea5d8b351e91eabd.json",
       "wire": "f3cb20199206ae3cded469becfe84bd361b3d725f9c4bcb07664ae93a8e4a5c9"
+    },
+    {
+      "previous_file": "el-reno-2013-d038ea5d8b351e91eabd.json",
+      "previous_wire": "f3cb20199206ae3cded469becfe84bd361b3d725f9c4bcb07664ae93a8e4a5c9",
+      "file": "el-reno-2013-0f60011d17d7fcd41f88.json",
+      "wire": "8d71cc0b5fa1a58de66b7bcc8b1a284e459d3d7e1275d836ca1f183473934339",
+      "recast": "outline"
     }
   ],
   "blackwell-1955": [
@@ -242,7 +249,8 @@ const LATER_PUBLICATIONS={
 // recast reworded other rows and kept both exactly. A seventh changed no row at all. It
 // names the new digest of the configuration file among the inputs of the dossier. An eighth
 // changed no row either. The dossier lists its own entry of that file from then on, and the
-// newest step of Joplin and of Blackwell is the same one.
+// newest step of Joplin and of Blackwell is the same one. A ninth reworded one sentence in the
+// limits of the reference item.
 // The forecast list holds the nine phrases the first Udall and Blackwell edges share. The aerial
 // and document lists hold the phrases of the second edges that touch each reference item.
 const RECASTS={forecast:[
@@ -383,6 +391,9 @@ const RECASTS={forecast:[
   'This is an aftermath view from the following day.'],
  ['NWS Damage Photos group introduction; no capture hour or independently checked clock.',
   'NWS Damage Photos group introduction, with no capture hour or independently checked clock.']
+],outline:[
+ ['No physical shape, width, lens or complete tornado boundary is registered.',
+  'No physical shape, width, lens or complete tornado boundary has been established.']
 ]};
 const recastWith=pairs=>{
  const recast=value=>typeof value==='string'?pairs.reduce((text,[old,next])=>text.split(old).join(next),value):

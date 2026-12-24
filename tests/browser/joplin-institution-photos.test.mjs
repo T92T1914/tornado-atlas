@@ -55,7 +55,8 @@ for(const [width,palette] of [[320,'dark'],[1280,'light']]){
       const mediaLink=page.locator(`a[href*="media=${item.id}"]`);
       const mediaTarget={href:await mediaLink.evaluate(a=>a.href),elementId:'media-'+item.id};
       await mediaLink.click();await waitForDossier(page,mediaTarget);
-      const media=page.locator('#media-'+item.id);assert.match(await media.textContent(),/unregistered/);
+      const media=page.locator('#media-'+item.id);assert.equal(await media.locator(':scope > dl > dt:has-text("Temporal") + dd').textContent(),'not established');
+      assert.equal(await media.locator(':scope > dl > dt:has-text("Spatial") + dd').textContent(),'not established');
       const sourceLink=media.getByRole('link',{name:'Inspect the source card',exact:true});
       const sourceTarget={href:await sourceLink.evaluate(a=>a.href),elementId:'source-nws-joplin-storymap-damage-photos'};
       await sourceLink.click();await waitForDossier(page,sourceTarget);
