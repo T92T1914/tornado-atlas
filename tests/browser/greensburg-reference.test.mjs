@@ -18,7 +18,7 @@ const GREEN={event:'greensburg-2007',observation:'kiowa-town-impact',source:'nce
  rights:'Attributed paraphrase and original source links. No source photograph, figure, audio or film is copied or licensed by this record.'};
 const MOORE={asset:'assets/moore-2013/IMG_9287-800.jpg',bytes:339582,
  sha256:'f10b6b33fbcecd2c228632d2d681bbef47e58876246b753a04721dda3a58c6bb',
- revision:'2c71bdb17f121b0c00afb869aa7cc6482e1aad99fd51df238d2abbd92b24e167'};
+ revision:'b598d0208963b633a6b43af8f42209c67b96dda02760203b949d4abbc0423d85'};
 const host='#lab-reference-evidence';
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const read=path=>readFile(new URL('../../web/'+path,import.meta.url));

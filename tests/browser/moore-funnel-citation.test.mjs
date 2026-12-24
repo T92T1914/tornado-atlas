@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import {fixture,base} from './harness.mjs';
 import {waitForDossier} from './dossier-readiness.mjs';
 
-// The reviewed Moore version that cites Atkins and colleagues (2014) and the
-// version before it. Both are pinned by hand and not read from the index.
-const revision='2c71bdb17f121b0c00afb869aa7cc6482e1aad99fd51df238d2abbd92b24e167';
+// The current Moore version, the reviewed one that cites Atkins and colleagues (2014)
+// and the version before that. All three are pinned by hand and not read from the index.
+const revision='b598d0208963b633a6b43af8f42209c67b96dda02760203b949d4abbc0423d85';
+const cited='2c71bdb17f121b0c00afb869aa7cc6482e1aad99fd51df238d2abbd92b24e167';
 const previous='5c2ac0ec0006b1eee3e08e0fd8fbf4402ee284c51bded881707e51e7a950ce72';
 const observation='funnel-against-damage-width',beside='reported-path-and-dimensions',source='atkins-2014-moore-analysis';
 const doi='https://doi.org/10.1175/BAMS-D-14-00033.1';
@@ -54,7 +55,13 @@ test('Moore history shows the citation as two added rows and keeps the version b
   const page=await fixture(t,{viewport:{width:1280,height:900},reducedMotion:'reduce'});
   const href=base+'/dossier.html?event=moore-2013#correction-history';
   await page.goto(href);await waitForDossier(page,{href,elementId:'correction-history'});
-  const current=page.locator('#revision-'+revision),changes=await current.innerText();
+  assert.equal(await page.locator('#revision-'+revision).count(),1,'The current version stands in the history too');
+  // The history lists the changed rows of the version a visitor has open, so the citing one is opened first.
+  const citing=page.locator('#revision-'+cited),opened=citing.getByRole('link',{name:'Open this dossier revision',exact:true});
+  const citedHref=await opened.evaluate(node=>node.href);
+  assert.equal(new URL(citedHref).searchParams.get('revision'),cited);
+  await activate(page,opened);await waitForDossier(page,{href:citedHref,elementId:'correction-history'});
+  const changes=await citing.innerText();
   assert.match(changes,/Published source citation\./);
   assert.ok(changes.includes(source)&&changes.includes(observation),'The history names both added rows');
   const prior=page.locator('#revision-'+previous).getByRole('link',{name:'Open this dossier revision',exact:true});

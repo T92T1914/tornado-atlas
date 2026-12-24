@@ -210,15 +210,18 @@ def footage_boundary(case, current, root=ROOT, index_entry=None):
     """Return (retained document, retained index entry) after exact validation.
 
     Events without a footage register edge come back unchanged with the entry
-    supplied. Without an entry, the current document first passes its source
-    citation edge, its wording recast edge and the spacing edges newer than
-    this one, and this edge reads the entry they retained.
+    supplied. Without an entry, the current document first passes its wording
+    recast edges, its source citation edge and the spacing edges newer than
+    this one, and this edge reads the entry they retained. Moore is the one
+    event with a citation edge, and its recast came after it. An event cited
+    after its recast would need the other order, and the pinned bytes refuse
+    it here until then.
     """
     if index_entry is None:
         # Imported here because the spacing module imports this one.
         from spacing_continuation_support import late_spacing_boundary
-        current, index_entry = citation_boundary(case, current, root)
-        current, index_entry = recast_boundary(case, current, root, index_entry)
+        current, index_entry = recast_boundary(case, current, root)
+        current, index_entry = citation_boundary(case, current, root, index_entry)
         current, index_entry = late_spacing_boundary(case, current, root, index_entry)
     spec = FOOTAGE_PROMOTIONS.get(current['id'])
     if spec is None:
@@ -233,7 +236,7 @@ def footage_predecessor(case, current, root=ROOT):
 def footage_index_entry(case, entry, root=ROOT):
     """A historical index view only. The real current index stays as it is."""
     from spacing_continuation_support import late_spacing_index_entry
-    entry = recast_index_entry(case, citation_index_entry(case, entry, root), root)
+    entry = citation_index_entry(case, recast_index_entry(case, entry, root), root)
     entry = late_spacing_index_entry(case, entry, root)
     spec = FOOTAGE_PROMOTIONS.get(entry['id'])
     if spec is None:

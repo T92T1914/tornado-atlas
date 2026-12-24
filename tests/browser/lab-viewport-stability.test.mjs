@@ -94,6 +94,8 @@ const SPACED_PUBLICATIONS={
 // rewords the place note and the alt text of the forecast document.
 // A first recast edge gave Joplin one more version. It rewords its reference item, the Friskey
 // photograph, and the source of that item.
+// A first recast edge gave Moore one more version after the citation. It rewords its reference
+// item, the photograph of the medical center, and the source of that item.
 const LATER_PUBLICATIONS={
   "joplin-2011": [
     {
@@ -116,6 +118,13 @@ const LATER_PUBLICATIONS={
       "previous_wire": "b00333f3cc740e24dd9e8760e00f5ff640518b3ea543f4e7595ab42063c3965b",
       "file": "moore-2013-2c71bdb17f121b0c00af.json",
       "wire": "7ba85ca684ea557d3c9c2d2899c520ad8dfad7e3cdcf6c30711047ede4ea2a80"
+    },
+    {
+      "previous_file": "moore-2013-2c71bdb17f121b0c00af.json",
+      "previous_wire": "7ba85ca684ea557d3c9c2d2899c520ad8dfad7e3cdcf6c30711047ede4ea2a80",
+      "file": "moore-2013-b598d0208963b633a6b4.json",
+      "wire": "16df878f27f67ff65065c30c1608387060b6048fcf0c9c52763d622bf498c858",
+      "recast": "medical"
     }
   ],
   "el-reno-2013": [
@@ -351,6 +360,29 @@ const RECASTS={forecast:[
   'Selected text of the file page inspected October 6, 2026.'],
  ['source and license links, and unchanged-image statement. Any adaptation would require applicable share-alike terms.',
   'source and license links, and the statement that the image is unchanged. Any adaptation would require applicable share alike terms.']
+],medical:[
+ ['command-post caption',
+  'command post caption'],
+ ['Third-party tornado photographs',
+  'Third party tornado photographs'],
+ ['local time; underlying incident and radio logs were not inspected.',
+  'local time. Underlying incident and radio logs were not inspected.'],
+ ['Preliminary labels and older interpretations persist; not a recovered 2013 page edition.',
+  'Preliminary labels and older interpretations persist. This is not a recovered 2013 page edition.'],
+ ['use the NWS government-material policy after exact item review.',
+  'use the NWS policy on government material after exact item review.'],
+ ['other third-party contributions do not inherit that basis.',
+  'other third party contributions do not inherit that basis.'],
+ ['Complete metadata-stripped publication copies independently viewed during authoring.',
+  'Complete publication copies, stripped of metadata, independently viewed during authoring.'],
+ ['Pixel equality and full-frame preservation are recorded',
+  'Pixel equality and preservation of the full frame are recorded'],
+ ['or historical-clock alignment is inferred.',
+  'or alignment with a historical clock is inferred.'],
+ ['This is a following-day aftermath view.',
+  'This is an aftermath view from the following day.'],
+ ['NWS Damage Photos group introduction; no capture hour or independently checked clock.',
+  'NWS Damage Photos group introduction, with no capture hour or independently checked clock.']
 ]};
 const recastWith=pairs=>{
  const recast=value=>typeof value==='string'?pairs.reduce((text,[old,next])=>text.split(old).join(next),value):

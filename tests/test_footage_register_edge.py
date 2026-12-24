@@ -49,10 +49,10 @@ class FootageRegisterEdgeTests(unittest.TestCase):
             if event in FOOTAGE_PROMOTIONS:
                 continue
             with self.subTest(event=event):
-                # A source citation edge and a wording recast edge are newer and are peeled
-                # first, so this edge hands back what they retained.
-                cited, cited_entry = citation_boundary(self, doc)
-                self.assertEqual(footage_boundary(self, doc), recast_boundary(self, cited, ROOT, cited_entry))
+                # The wording recast edges and then a source citation edge are newer and are
+                # peeled first, so this edge hands back what they retained.
+                recast, entry = recast_boundary(self, doc)
+                self.assertEqual(footage_boundary(self, doc), citation_boundary(self, recast, ROOT, entry))
                 if event in CITATION_PROMOTIONS or event in RECAST_PROMOTIONS:
                     continue
                 self.assertEqual(footage_boundary(self, doc), (doc, None))

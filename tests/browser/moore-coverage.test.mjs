@@ -5,7 +5,7 @@ import {waitForDossier} from './dossier-readiness.mjs';
 import {assertReadingReflow} from './reading-reflow-diagnostics.mjs';
 
 // Accepted source identities and report locators, independent of the coverage generator.
-const revision='2c71bdb17f121b0c00afb869aa7cc6482e1aad99fd51df238d2abbd92b24e167';
+const revision='b598d0208963b633a6b43af8f42209c67b96dda02760203b949d4abbc0423d85';
 const damageObservations=[
   'facility-reconnaissance-scope','medical-center-function','plaza-reported-refuge-change',
   'plaza-roof-wall-performance','briarwood-400-refuge-envelope'
@@ -57,7 +57,7 @@ async function assertMooreDamage(page){
   }
   const text=await damage.innerText();
   for(const locator of ['printed page 29 / PDF page 53','printed page 31 / PDF page 55',
-    'printed page 36 / PDF page 60','printed page 38 / PDF page 62'])assert.ok(text.includes(locator),locator);
+    'printed page 36 / PDF page 60','Printed page 38 / PDF page 62'])assert.ok(text.includes(locator),locator);
   assert.match(text,/not registered to Building 400/);
   assert.match(text,/not.*certif.*shelter|no.*shelter certification/i);
   assert.match(text,/following.day/i);
@@ -81,7 +81,7 @@ for(const [width,appearance] of [[320,'dark'],[1280,'light']]){
     const precursor=gaps.locator('.coverage-evidence > li').filter({has:page.getByRole('link',{
       name:'The earlier Newcastle damage has differing source classifications',exact:true})});
     assert.match(await precursor.innerText(),/thunderstorm wind/);
-    assert.match(await precursor.innerText(),/earlier short-lived EF0 tornado/);
+    assert.match(await precursor.innerText(),/a brief earlier EF0 tornado/);
     assert.match(await precursor.innerText(),/Do not add another tornado/);
     const entry=precursor.locator('h4 > a'),href=await entry.evaluate(link=>link.href);
     await entry.focus();await entry.press('Enter');
@@ -184,7 +184,7 @@ for(const width of [320,1280])for(const [kind,id,layerName] of [
   ['media','moore-briarwood-survey','damage'],
 ])test('Moore coverage retries the exact unavailable '+kind+' reader '+width,{timeout:30000},async t=>{
   const page=await fixture(t,{viewport:{width,height:900},reducedMotion:'reduce'});
-  const archive=base+'/archive/moore-2013-2c71bdb17f121b0c00af.json';
+  const archive=base+'/archive/moore-2013-b598d0208963b633a6b4.json';
   let unavailable=true,blocked=0,recovered=0;
   await page.route(archive,route=>{
     assert.equal(route.request().url(),archive);
