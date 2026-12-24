@@ -64,7 +64,7 @@ async function noFunnel(page){
   }
   assert.equal(await page.locator('#anchor-replay canvas').count(),1);
   assert.equal(await page.locator('#anchor-replay img,#anchor-replay video').count(),0);
-  assert.match(await page.locator('#anchor-replay .replay-boundary').textContent(),/The marker has no size and shows no funnel, no width and no wind\./);
+  assert.match(await page.locator('#anchor-replay .anchor-boundary').textContent(),/The marker has no size and shows no funnel, no width and no wind\./);
 }
 // The scene is drawn: some of its pixels differ from its ground.
 async function drawn(page){
@@ -188,6 +188,13 @@ for(const width of [390,1280]){
     assert.deepEqual(await quoted(page,'#anchor-notes'),statementsOf(notes));
     assert.equal((await quoted(page,'#anchor-notes')).flatMap(([,marks])=>marks).length,3);
     assert.deepEqual(await marksDrawn(page,'#anchor-notes'),[true,true,true]);
+    // The notice and the layout of this replay have classes of their own. The tests of the El Reno replay
+    // select its notice and its layout by class, and each of those classes stays on one element of the page.
+    assert.deepEqual(await page.evaluate(()=>['.replay-boundary','.replay-layout','.anchor-boundary','.anchor-layout'].map(selector=>document.querySelectorAll(selector).length)),[1,1,1,1]);
+    assert.deepEqual(await page.locator('.anchor-boundary').evaluate(node=>{const style=getComputedStyle(node);return [style.borderLeftStyle,style.paddingLeft];}),['solid','20px']);
+    assert.equal(await page.locator('.anchor-layout').evaluate(node=>getComputedStyle(node).display),'grid');
+    // The clock and the scene stand beside the reading on a wide page and above it on a narrow one.
+    assert.equal(await page.locator('.anchor-layout').evaluate(node=>getComputedStyle(node).gridTemplateColumns.split(' ').length),width===390?1:2);
     // The footer of the shared page speaks of this replay and not of a reconstruction.
     assert.equal(await page.locator('#replay-footer-note').textContent(),'A published damage outline with estimated time anchors. No funnel, no width and no wind.');
     assert.doesNotMatch(await page.locator('main').innerText()+await page.locator('footer').innerText(),/reconstruction/i);
@@ -361,6 +368,8 @@ test('The legend keeps its filled pin apart from its open pin in forced colors',
   const {open,filled,systemText}=await pinSwatches(page);
   assert.equal(filled,systemText);
   assert.notEqual(filled,open);
+  // The notice above the scene keeps a border on every side, as the notice of the El Reno replay does.
+  assert.deepEqual(await page.locator('.anchor-boundary').evaluate(node=>{const style=getComputedStyle(node);return [style.borderTopStyle,style.borderTopWidth];}),['solid','1px']);
 });
 
 test('A reference that ends on a period of its own gets no second one in the row list or beside the clock',async t=>{
