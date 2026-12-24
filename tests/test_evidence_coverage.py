@@ -21,7 +21,8 @@ class EvidenceCoverageTests(unittest.TestCase):
 
     def test_layers_retain_current_replay_chronology_and_unknown_states(self):
         rows = {row['event']['id']:row for row in coverage_rows()}
-        self.assertEqual(set(rows),set(self.docs))
+        # Every dossier has a row. One more event has a survey time replay and no dossier.
+        self.assertEqual(set(rows),set(self.docs)|{'bridge-creek-moore-1999'})
         self.assertEqual(rows['el-reno-2013']['layers']['geography']['state'],'replay')
         self.assertEqual(rows['el-reno-2013']['layers']['damage']['state'],'survey')
         self.assertEqual(rows['el-reno-2013']['layers']['footage']['state'],'samples')

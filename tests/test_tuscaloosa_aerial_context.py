@@ -204,7 +204,8 @@ class TuscaloosaAerialContextTests(unittest.TestCase):
             ('tuscaloosa.html', 'Tuscaloosa and Birmingham · 2011'),
             ('moore.html', 'Newcastle and Moore · 2013'),
             ('udall.html', 'Udall · 1955'),
-            ('greensburg.html', 'Greensburg · 2007')])
+            ('greensburg.html', 'Greensburg · 2007'),
+            ('bridge-creek-moore.html', 'Bridge Creek and Moore · 1999')])
         self.assertNotIn('\ufffd', self.html)
         for corrupted in ('â—Ž', 'Â·'):
             self.assertNotIn(corrupted, self.html)

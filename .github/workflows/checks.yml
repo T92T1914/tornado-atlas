@@ -104,6 +104,9 @@ jobs:
           node --test tests/funnel-estimate-model.test.mjs
           node --check web/survey-anchors-model.mjs
           node --test tests/survey-anchors-model.test.mjs
+          node --check web/survey-anchors-scene-model.mjs
+          node --check web/survey-anchors-view.mjs
+          node --test tests/survey-anchors-scene-model.test.mjs
           node --check web/wind.js
           node --check web/wind-tracer.mjs
           node --test tests/wind-tracer.test.mjs tests/wind-spatial-interpretation.test.mjs

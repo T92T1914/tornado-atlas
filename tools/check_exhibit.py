@@ -17,6 +17,8 @@ from atlas.survey import load_survey
 from atlas.cameras import load_cameras
 from atlas.survey_attachments import load_survey_attachments
 from atlas.event_package import check_event_packages, same_json
+from atlas.bridge_creek_moore_page import publish as check_bridge_creek_moore
+check_bridge_creek_moore(root, check=True)
 check_event_packages(root)
 bundle = json.loads((root / 'web/data.json').read_text(encoding='utf-8'))
 appearance = json.loads((root / 'exhibits/el-reno-2013/appearance-timeline.json').read_text(encoding='utf-8'))

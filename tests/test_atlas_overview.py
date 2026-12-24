@@ -9,6 +9,8 @@ import re
 import unittest
 from pathlib import Path
 
+from atlas.archive import dossiers
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -26,9 +28,12 @@ class AtlasOverviewTests(unittest.TestCase):
         mapped = sum(1 for record in catalogue["records"] if record.get("point") is not None)
         jma = load("web/jma-cases/index.json")["coverage"]
         china = load("web/china-cases/index.json")["coverage"]
-        # Each exhibit title ends with the year of its tornado.
+        # Each exhibit title ends with the year of its tornado. The panel names source
+        # dossiers as its source, so it counts the events that have one. An event with a
+        # replay and no dossier is a geographic replay and is not an exhibit here.
+        with_dossier = {doc["id"] for doc in dossiers(ROOT)}
         storms = [int(re.search(r"(\d{4})$", event["title"]).group(1))
-                  for event in load("exhibits/events.json")["events"]]
+                  for event in load("exhibits/events.json")["events"] if event["id"] in with_dossier]
         noaa, jma_name = "NOAA Storm Events Database", "Japan Meteorological Agency"
         cls.expected = [
             {"title": "United States", "figures": [

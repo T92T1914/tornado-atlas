@@ -1,0 +1,100 @@
+{
+  "event": "bridge-creek-moore-1999",
+  "page": "bridge-creek-moore.html",
+  "title": "Bridge Creek and Moore, May 3, 1999",
+  "description": "The times printed along the path of the tornado that NWS Norman labels A9, the places where its sources differ, and how Tornado Atlas places each time as an estimate.",
+  "region": "OKLAHOMA / 1999",
+  "eyebrow": "Grady, McClain, Cleveland and Oklahoma Counties, Oklahoma",
+  "heading": "Bridge Creek and Moore",
+  "skip": "Skip to the printed times",
+  "lead": [
+    "The Bridge Creek and Moore tornado crossed Grady, McClain, Cleveland and Oklahoma Counties in central Oklahoma on May 3, 1999. Speheger, Doswell and Stumpf (2002) print its start at {start_printed} UTC and its end at {end_printed} UTC, which is {start_label} to {end_label}. The National Weather Service (NWS) office in Norman labels the tornado A9 and rates it F5, and both tables of its event page give 36 killed.",
+    "This page lists the times that Speheger and colleagues print along the path and shows where the sources differ. It also says how Tornado Atlas places each time on the published damage outline. Every such position is an estimate. Tornado Atlas holds no evidence dossier for this tornado, so the page does not tell its history or describe its damage."
+  ],
+  "replay_link": "Open the replay of the printed times",
+  "sections": {
+    "printed-times": {
+      "heading": "The printed times",
+      "before": [
+        "Table 1 of the paper gives the start and the end of the tornado. Table 2 gives {table_two} times at named places. Each row below keeps the place and the time as printed. The paper prints its times in UTC. The clock label gives the same minute in Central Daylight Time."
+      ],
+      "caption": "Times printed for A9 and where each is placed on the computed midline",
+      "after": [
+        "{pinned} rows are pinned to one point of the midline. {stretch_labels} each name an area, so each is carried as a stretch of the midline with no point."
+      ]
+    },
+    "placement": {
+      "heading": "How a time is placed",
+      "before": [
+        "The NWS Norman damage path file gives the outline of the damage and no line along its middle. The papers print each time at a named place and give no coordinates for it. The center line that the figures of Speheger and colleagues draw has not been traced.",
+        "Tornado Atlas computes a midline of that outline, {midline_km} km long, and places each time on it. The package records the method as follows."
+      ],
+      "after": [
+        "The table above names the feature each row is placed from. The reference features come from seven files of the 2010 TIGER/Line Shapefiles of the Census Bureau.",
+        "Between two pinned rows the replay moves its marker along the midline at one speed. That movement is interpolation. No source gives a position between printed times.",
+        "The replay draws the outline, the midline, the pinned rows and the stretches. It draws no funnel, no width and no wind. It is a replay of printed times on a path and not a reconstruction of how the tornado looked."
+      ]
+    },
+    "source-differences": {
+      "heading": "Where the sources differ",
+      "before": [
+        "The sources give different values for {conflicts} quantities. Each value is listed with the place that prints it, and none is preferred.",
+        "The replay runs its clock on the times of Speheger and colleagues, because their tables print a time at each place named above. That choice of a clock ranks no value above another."
+      ],
+      "statements_heading": "What the papers say about their times"
+    },
+    "sources": {
+      "heading": "Sources",
+      "before": [
+        "The outline comes from one NWS file and the reference features from seven Census files. Each file is named with its SHA-256, the digest of the bytes the package was built from."
+      ]
+    }
+  },
+  "papers": [
+    {
+      "id": "speheger-2002",
+      "citation": "Speheger, Doswell and Stumpf, \"The Tornadoes of 3 May 1999: Event Verification in Central Oklahoma and Related Issues\", Weather and Forecasting 17, pages 362 to 381, 2002",
+      "url": "https://doi.org/10.1175/1520-0434(2002)017%3C0362:TTOMEV%3E2.0.CO;2",
+      "use": "Tables 1 and 2 print the times of this page."
+    },
+    {
+      "id": "burgess-2002",
+      "citation": "Burgess, Magsig, Wurman, Dowell and Richardson, \"Radar Observations of the 3 May 1999 Oklahoma City Tornado\", Weather and Forecasting 17, pages 456 to 471, 2002",
+      "url": "https://doi.org/10.1175/1520-0434(2002)017%3C0456:ROOTMO%3E2.0.CO;2",
+      "use": "Section 2 gives the times and the length that differ from the tables above."
+    },
+    {
+      "id": "wurman-2007",
+      "citation": "Wurman, Alexander, Robinson and Richardson, \"Low-Level Winds in Tornadoes and Potential Catastrophic Tornado Impacts in Urban Areas\", Bulletin of the American Meteorological Society 88, pages 31 to 46, 2007",
+      "url": "https://doi.org/10.1175/BAMS-88-1-31",
+      "use": "It gives a third time at Bridge Creek."
+    }
+  ],
+  "pages": [
+    {
+      "id": "nws-norman-event-page",
+      "title": "NWS Norman, \"The Great Plains Tornado Outbreak of May 3-4, 1999\"",
+      "url": "https://www.weather.gov/oun/events-19990503",
+      "use": "Its two tables give the rating, the killed and the two counts of injured."
+    }
+  ],
+  "records": [
+    {
+      "title": "Method note on survey time anchors",
+      "url": "https://github.com/T92T1914/tornado-atlas/blob/main/docs/bridge-creek-moore-survey-anchors.md"
+    },
+    {
+      "title": "Record of the printed rows and their digits",
+      "url": "https://github.com/T92T1914/tornado-atlas/blob/main/research/bridge-creek-moore-anchors-2026-12-15.md"
+    },
+    {
+      "title": "Record of what three published figures show of the path",
+      "url": "https://github.com/T92T1914/tornado-atlas/blob/main/research/bridge-creek-moore-figures-2026-12-23.md"
+    },
+    {
+      "title": "Source intake for this tornado",
+      "url": "https://github.com/T92T1914/tornado-atlas/blob/main/research/bridge-creek-moore-intake-2026-12-04.md"
+    }
+  ],
+  "footer": "Printed survey times placed on a published damage outline. Every position is an estimate."
+}

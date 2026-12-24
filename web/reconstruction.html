@@ -10,7 +10,7 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to reconstruction</a>
-  <header><a class="brand" href="atlas.html">◎ TORNADO ATLAS</a><!-- museum-navigation --><nav class="project-links" aria-label="Project links"><a href="https://github.com/T92T1914/tornado-atlas">Source on GitHub</a><a href="https://github.com/T92T1914">More projects</a></nav><nav class="museum-nav" aria-label="Museum navigation"><a href="atlas.html">Collection</a><details name="museum-navigation"><summary>Exhibits <span aria-hidden="true">▾</span></summary><div class="museum-menu"><a href="index.html">El Reno · 2013</a><a href="joplin.html">Joplin · 2011</a><a href="blackwell.html">Blackwell · 1955</a><a href="tuscaloosa.html">Tuscaloosa and Birmingham · 2011</a><a href="moore.html">Newcastle and Moore · 2013</a><a href="udall.html">Udall · 1955</a><a href="greensburg.html">Greensburg · 2007</a></div></details><details name="museum-navigation"><summary>Explore <span aria-hidden="true">▾</span></summary><div class="museum-menu"><a href="atlas.html#catalogue">Map and catalogue</a><a href="reconstruction.html" aria-current="page">El Reno spatial replay</a><a href="study.html">Form study</a><a href="wind.html">Wind laboratory</a></div></details><details name="museum-navigation"><summary>Sources <span aria-hidden="true">▾</span></summary><div class="museum-menu"><a href="dossier.html">Event dossiers</a><a href="coverage.html">Reconstruction coverage</a><a href="survey.html">Damage survey</a><a href="radar-source.html">Radar source reader</a><a href="japan.html">Japan source records</a><a href="china.html">China source records</a></div></details></nav><!-- /museum-navigation --><span id="replay-event-name" class="local">SPATIAL REPLAY</span></header>
+  <header><a class="brand" href="atlas.html">◎ TORNADO ATLAS</a><!-- museum-navigation --><nav class="project-links" aria-label="Project links"><a href="https://github.com/T92T1914/tornado-atlas">Source on GitHub</a><a href="https://github.com/T92T1914">More projects</a></nav><nav class="museum-nav" aria-label="Museum navigation"><a href="atlas.html">Collection</a><details name="museum-navigation"><summary>Exhibits <span aria-hidden="true">▾</span></summary><div class="museum-menu"><a href="index.html">El Reno · 2013</a><a href="joplin.html">Joplin · 2011</a><a href="blackwell.html">Blackwell · 1955</a><a href="tuscaloosa.html">Tuscaloosa and Birmingham · 2011</a><a href="moore.html">Newcastle and Moore · 2013</a><a href="udall.html">Udall · 1955</a><a href="greensburg.html">Greensburg · 2007</a><a href="bridge-creek-moore.html">Bridge Creek and Moore · 1999</a></div></details><details name="museum-navigation"><summary>Explore <span aria-hidden="true">▾</span></summary><div class="museum-menu"><a href="atlas.html#catalogue">Map and catalogue</a><a href="reconstruction.html" aria-current="page">El Reno spatial replay</a><a href="study.html">Form study</a><a href="wind.html">Wind laboratory</a></div></details><details name="museum-navigation"><summary>Sources <span aria-hidden="true">▾</span></summary><div class="museum-menu"><a href="dossier.html">Event dossiers</a><a href="coverage.html">Reconstruction coverage</a><a href="survey.html">Damage survey</a><a href="radar-source.html">Radar source reader</a><a href="japan.html">Japan source records</a><a href="china.html">China source records</a></div></details></nav><!-- /museum-navigation --><span id="replay-event-name" class="local">SPATIAL REPLAY</span></header>
   <main id="main">
     <div class="reading-appearance appearance-bar"><label for="reading-appearance">Appearance</label><select id="reading-appearance" disabled><option value="dark" selected>Obscur · Dark</option><option value="light">Clair · Light</option><option value="system">Use system setting</option></select></div>
     <p class="replay-event-control"><label for="replay-event">Event </label><select id="replay-event" disabled><option>Loading reviewed events</option></select></p>
@@ -19,6 +19,54 @@
     <p id="replay-error" role="alert" hidden></p>
     <p id="replay-readiness" role="status" hidden>Geographic timing and source registration still need review. No appearance reconstruction is assigned to this event.</p>
     <section id="replay-chronology" aria-label="Documentary chronology" hidden></section>
+    <section id="anchor-replay" class="anchor-replay" aria-label="Survey time replay" hidden>
+    <p class="replay-boundary"><strong>The outline is published. Each timed position is an estimate.</strong> The line through the outline is a midline that Tornado Atlas computed. It is not a center line from any survey. The marker has no size and shows no funnel, no width and no wind. Ground is flat, with no modeled buildings or terrain.</p>
+    <div class="replay-layout">
+      <div class="replay-main">
+      <section id="anchor-stage" class="replay-stage" aria-label="Path scene">
+        <div class="replay-bar"><strong>Published outline and estimated time anchors</strong><span>GROUND REFERENCE</span></div>
+        <div class="replay-scene-frame"><canvas id="anchor-scene" tabindex="0" role="img" aria-describedby="anchor-status anchor-legend"></canvas></div>
+        <ul id="anchor-legend" class="anchor-legend">
+          <li><span class="anchor-key anchor-key-outline" aria-hidden="true"></span>Damage outline as its source published it</li>
+          <li><span class="anchor-key anchor-key-midline" aria-hidden="true"></span>Midline computed by Tornado Atlas. It is not a surveyed center line</li>
+          <li><span class="anchor-key anchor-key-pin" aria-hidden="true"></span>Pinned row. Estimate</li>
+          <li><span class="anchor-key anchor-key-pin anchor-key-beside" aria-hidden="true"></span>Pinned row beside the marker, or the row the marker is on</li>
+          <li><span class="anchor-key anchor-key-stretch" aria-hidden="true"></span>Stretch of a row with no pinned position. Estimate</li>
+          <li><span class="anchor-key anchor-key-marker" aria-hidden="true"></span>Marker at the selected time. It has no size</li>
+        </ul>
+        <p class="replay-help">Drag to orbit. Scroll to zoom. Keyboard: arrows turn the view, + and - zoom, Home restores the whole outline. Playback pauses when the page is hidden.</p>
+      </section>
+      <section class="replay-stage anchor-clock-panel" aria-label="Clock of printed times">
+        <div class="replay-bar"><strong>Clock of printed times</strong><span>SURVEY TIME ANCHORS</span></div>
+        <p id="anchor-clock" class="anchor-clock"></p>
+        <p id="anchor-status" class="replay-caption anchor-status"></p>
+        <div class="replay-buttons"><button id="anchor-play" type="button" disabled>Play timeline</button><label>Speed <select id="anchor-rate"><option value="1">1×</option><option value="15">15×</option><option value="60" selected>60×</option><option value="120">120×</option></select></label><a id="anchor-link" href="reconstruction.html">Link to this moment</a></div>
+        <label class="replay-time-label" for="anchor-time">Time on the clock of printed times</label>
+        <input id="anchor-time" type="range" min="0" max="1" step="1" value="0" disabled>
+        <p class="replay-caption anchor-pace">The marker changes pace at a pinned row, because each leg between two pinned rows has its own length and its own printed minutes. The pace follows from the placement and is not a measured speed, so no speed is shown.</p>
+      </section>
+      </div>
+      <aside class="replay-controls" aria-label="Scene controls">
+        <h2>Scene controls</h2>
+        <label for="anchor-azimuth">Turn <output id="anchor-azimuth-value"></output></label><input id="anchor-azimuth" type="range" min="-180" max="180" step="1" value="0">
+        <label for="anchor-elevation">Tilt <output id="anchor-elevation-value"></output></label><input id="anchor-elevation" type="range" min="10" max="80" step="1" value="48">
+        <label for="anchor-distance">Distance <output id="anchor-distance-value"></output></label><input id="anchor-distance" type="range" min="1" max="100" step="any" value="50">
+        <label class="replay-check"><input id="anchor-follow" type="checkbox"> Keep the marker at the center</label>
+        <p><button id="anchor-reset" type="button">Whole outline</button></p>
+      </aside>
+    </div>
+    <section id="anchor-notes-section" class="anchor-notes" aria-labelledby="anchor-notes-title">
+      <h2 id="anchor-notes-title">What the sources say at this time</h2>
+      <p class="replay-help">Each value is shown with the place that prints it. None is preferred. The clock of this replay runs on the printed times of one source, named under The outline and the printed times below. That choice of a clock ranks no value above another.</p>
+      <div id="anchor-notes" class="anchor-note-list"></div>
+    </section>
+    <section class="anchor-rows-section" aria-labelledby="anchor-rows-title">
+      <h2 id="anchor-rows-title">Printed rows</h2>
+      <p class="replay-help">Every row keeps the place and the time as printed. A position on the midline is an estimate.</p>
+      <ol id="anchor-rows" class="anchor-rows"></ol>
+    </section>
+    <section class="replay-reading"><article><div class="eyebrow">WHAT IS PUBLISHED</div><h2>The outline and the printed times.</h2><p id="anchor-source-note"></p><p><a id="anchor-geography-source" href="atlas.html" target="_blank" rel="noopener">Open the published outline file</a></p></article><article><div class="eyebrow">WHAT TORNADO ATLAS COMPUTED</div><h2>The midline and each position.</h2><p id="anchor-midline-method"></p><p>The positions were placed from these files.</p><ul id="anchor-placement-sources" class="anchor-files"></ul></article></section>
+    </section>
     <div id="replay-content" hidden>
     <p class="replay-boundary"><strong>The route is historical. The funnel is an illustration, not a reconstruction.</strong> It is an outline of the joined storm funnel of the form study, held still and drawn at one fixed size. Its shape, height and width are drawing choices and come from no rating. The path outline covers the whole event. It is not the tornado's size at the selected time. Ground is flat, with no modeled buildings or terrain.</p>
     <div class="replay-layout">
