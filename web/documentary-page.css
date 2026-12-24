@@ -109,3 +109,15 @@ details.documentary-contents {display:block}
   .county-clock-table tbody tr>:last-child {border-bottom:0}
   .county-clock-table [data-label]::before {content:attr(data-label);display:block;color:var(--muted);font-weight:600;margin-bottom:.2em}
 }
+/* The page of printed times: each note is a card, each value stands above the place that prints it. */
+.anchor-note {margin:18px 0;padding:14px 16px;border:1px solid var(--line);border-radius:6px;background:var(--panel);min-width:0;overflow-wrap:anywhere}
+.anchor-note h3,.anchor-note h4 {margin:0 0 6px;font-family:inherit;font-size:17px;font-weight:600;line-height:1.35}
+.anchor-note ul {margin:8px 0 0;padding-left:18px}
+.anchor-note li {margin-bottom:8px}
+.anchor-note-value {display:block;font-weight:600}
+.anchor-note q.anchor-note-value {font-weight:400}
+.anchor-note-locator {display:block;font-size:14px;color:var(--muted)}
+.anchor-method,.anchor-clock-basis {padding-left:14px;border-left:3px solid var(--line)}
+.anchor-replay-link a {font-weight:600}
+.anchor-statements {margin-top:28px}
+@media(forced-colors:active){.anchor-note{border:1px solid CanvasText}}

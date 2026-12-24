@@ -4,15 +4,25 @@ import re
 from pathlib import Path
 from .museum_reading import element, link, text
 
-ROUTES = ('atlas', 'index', 'joplin', 'blackwell', 'tuscaloosa', 'moore', 'udall', 'greensburg', 'dossier', 'coverage',
+ROUTES = ('atlas', 'index', 'joplin', 'blackwell', 'tuscaloosa', 'moore', 'udall', 'greensburg', 'bridge-creek-moore', 'dossier', 'coverage',
           'reconstruction', 'survey', 'radar-source', 'study', 'wind', 'japan', 'china', 'curator')
 PUBLIC_MUSEUM = 'https://t92t1914.github.io/tornado-atlas/'
 PROJECT_LINKS = (('Source on GitHub', 'https://github.com/T92T1914/tornado-atlas'),
                  ('More projects', 'https://github.com/T92T1914'))
 
 
+def laboratory_events(root):
+    """The events the laboratory holds an account for, read from the list its pages use."""
+    source = (root / 'web/experiment-state.mjs').read_text(encoding='utf-8')
+    listed = re.search(r'export const LAB_EVENTS=Object\.freeze\(\[(.*?)\n\]\);', source, flags=re.S)
+    if listed is None:
+        raise ValueError('The laboratory event list was not found')
+    return set(re.findall(r"Object\.freeze\(\{id:'([a-z0-9-]+)'", listed.group(1)))
+
+
 def navigation(root, route):
     events = json.loads((root / 'exhibits/events.json').read_text(encoding='utf-8'))['events']
+    known = laboratory_events(root)
     def entry(label, destination):
         if route == 'curator':
             return link(label, PUBLIC_MUSEUM + destination, target='_blank', rel='noopener noreferrer')
@@ -20,7 +30,8 @@ def navigation(root, route):
     exhibits = ''.join(entry(event['title'], event['documentary']) for event in events)
     current = next((event for event in events if event['documentary'] == route+'.html'), None)
     def laboratory(destination):
-        return destination + ('?event='+current['id'] if current else '')
+        # A laboratory page refuses an event it holds no account for, so only a listed event is passed on.
+        return destination + ('?event='+current['id'] if current and current['id'] in known else '')
     explore = ''.join(entry(label, destination) for label, destination in [
         ('Map and catalogue', 'atlas.html#catalogue'), ('El Reno spatial replay', 'reconstruction.html'),
         ('Form study', laboratory('study.html')), ('Wind laboratory', laboratory('wind.html'))])

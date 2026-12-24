@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {fixture,base} from './harness.mjs';
 
-const ROUTES=['atlas','index','joplin','blackwell','tuscaloosa','moore','udall','greensburg','dossier','coverage',
+const ROUTES=['atlas','index','joplin','blackwell','tuscaloosa','moore','udall','greensburg','bridge-creek-moore','dossier','coverage',
   'reconstruction','survey','radar-source','study','wind','japan','china','curator'];
 
 // Without an icon link a browser asks for /favicon.ico at the root of the host, which the

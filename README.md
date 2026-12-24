@@ -88,7 +88,21 @@ reconstruction of what the funnel looked like. The
 [design note](docs/el-reno-funnel-estimate.md) gives each assumption and what
 it costs.
 
-The replay also has an explicitly selected
+A second storm has a replay of a different kind. Bridge Creek and Moore, May 3,
+1999, has a published damage outline, and no source read so far gives its
+center line or timed positions as coordinates. So
+[its replay](https://T92T1914.github.io/tornado-atlas/reconstruction.html?event=bridge-creek-moore-1999)
+places the 15 times that Speheger, Doswell and Stumpf (2002) print along the
+path. Thirteen are pinned to a midline computed here from the outline and two
+are carried as stretches of it. Every position is labeled an estimate,
+movement between two pins is labeled interpolation, and the disagreements of
+the sources show beside the clock. It draws no funnel, no width and no wind.
+[A page](https://T92T1914.github.io/tornado-atlas/bridge-creek-moore.html)
+lists each printed row and its sources. The storm has no evidence dossier, and
+the [design note](docs/bridge-creek-moore-survey-anchors.md) gives the method
+and what it costs.
+
+The El Reno replay also has an explicitly selected
 [synthetic ground view comparison](https://t92t1914.github.io/tornado-atlas/reconstruction.html?event=el-reno-2013&appearance_view=ground&ground_view=synthetic-front&t=120#replay-appearance).
 Two declared cameras project the same authored changing form through an explicit
 pinhole lens. The existing clock drives it, with complete analytic reference
@@ -353,6 +367,7 @@ Documentary references load independently of the model. Their updates keep the c
 | --- | --- |
 | Searchable atlas | World outline, 80,318 US source records, combined filters, grouped map markers, paginated results and linked source details |
 | El Reno exhibit | Seven path chapters, 39 timed positions, two credited storm photographs, five footage notes, two notebook entries for original photographs and unresolved evidence questions |
+| Bridge Creek and Moore replay | The published NWS damage outline of May 3, 1999, 15 printed times placed as estimates on a computed midline, interpolation between them and seven notes on what the sources say |
 | Recorded camera samples | Tim Marshall's published locations and directions, 17 samples inside the playback window, explicit sample ages and gaps |
 | History and remembrance | Eleven historical sections, sources for eight names, one approximate vehicle recovery location and five unresolved location accounts |
 | Forecast and evidence clock | Seven original NWS bulletins, issue and observation times, optional archived warning polygons, radar and camera sample availability |

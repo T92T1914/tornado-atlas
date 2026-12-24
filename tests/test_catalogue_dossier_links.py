@@ -124,8 +124,11 @@ class CatalogueDossierLinksTests(unittest.TestCase):
             events['events'][0]['documentary'] = route
             with self.subTest(route=route), self.assertRaisesRegex(ValueError, 'article route'):
                 self.reconcile(events=events)
+        # The last reviewed dossier loses its row. The last row of the index now belongs to an
+        # event with a replay and no dossier, so the row is chosen by the dossier and not by its place.
         events = copy.deepcopy(self.events)
-        events['events'].pop()
+        events['events'] = [row for row in events['events'] if row['id'] != self.reviewed[-1]['id']]
+        self.assertEqual(len(events['events']), len(self.events['events']) - 1)
         with self.assertRaisesRegex(ValueError, 'unique article route'):
             self.reconcile(events=events)
 

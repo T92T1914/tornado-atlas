@@ -163,6 +163,50 @@ def validate_hosted_photo_joins(doc, timeline, web=None):
                     raise ValueError('Hosted full photograph fingerprint differs')
 
 
+def replay_only_row(event, packages):
+    """Coverage of an indexed event that has a survey time replay and no dossier.
+
+    Each layer a dossier would supply is stated as not linked. Nothing is taken
+    from another event. An event without a dossier is refused unless its replay
+    is a version 3 package.
+    """
+    config = packages.get(event['replay']) if event['replay'] else None
+    if config is None or config.get('schema_version') != 3:
+        raise ValueError('Coverage requires the selected event dossier, without borrowing another event')
+    bundle = json.loads(packages[config['bundle']])
+    printed = bundle['anchor_rows']['rows']
+    pinned = sum(row['along_m'] is not None for row in printed)
+    conflicts = sum(note['kind'] == 'source_conflict' for note in bundle['clock_notes']['notes'])
+    replay = 'reconstruction.html?'+urlencode({'event':event['id']})
+    layers = {}
+    def add(identifier, state, label, basis, routes=()):
+        layers[identifier] = {'id':identifier, 'title':LAYERS[identifier], 'state':state,
+                              'label':label, 'basis':basis, 'items':[], 'routes':list(routes)}
+    add('documentary', 'not_linked', 'No evidence dossier published',
+        'This event has a page that lists the printed times of its replay and their sources. '
+        'No evidence dossier is published for it, so no reviewed source card, observation or media record is linked here.',
+        routes=[('Read the page of printed times', event['documentary'])])
+    add('chronology', 'geographic_clock', 'Printed survey times', config['clock']['basis'],
+        routes=[('Open the replay of printed times', replay)])
+    add('geography', 'replay', 'Geographic replay on survey time anchors',
+        f'{pinned} of {len(printed)} printed rows are pinned to a midline that Tornado Atlas computes from the published '
+        'damage outline. Each pinned position is an estimate. Between two pinned rows the marker is interpolated along the '
+        'midline at one speed, and no source gives a position between printed times.',
+        routes=[('Inspect the replay and its sources', replay)])
+    add('damage', 'not_classified', 'No reviewed layer reference linked',
+        'The replay draws the published damage outline. No survey record and no damage photograph is linked for this event.')
+    add('footage', 'not_linked', 'No reviewed video linked', 'No recording is registered for this event.')
+    add('appearance', 'not_admitted', 'No historical interval admitted',
+        'The package registers no appearance interval, no funnel, no width and no wind.')
+    add('radar', 'not_linked', 'No reviewed radar linked', 'The package holds no radar frame.')
+    add('gaps', 'disputed' if conflicts else 'unknown',
+        'Source disagreements and unregistered layers' if conflicts else 'Source limits and unregistered layers',
+        'A missing reviewed layer is a limit of this publication. It does not establish that a historical source does not exist. '
+        f'The replay shows {conflicts} quantities on which its sources differ, each value with the place that prints it.',
+        routes=[('Read where the sources differ', event['documentary']+'#source-differences')])
+    return {'event':event, 'doc':None, 'dossier_sha256':None, 'layers':layers}
+
+
 def coverage_rows(root=ROOT):
     index = reviewed_index(root)
     packages = build_event_packages(root, replay_inputs(root))
@@ -171,10 +215,14 @@ def coverage_rows(root=ROOT):
     for event in index['events']:
         doc = docs.get(event['id'])
         if doc is None:
-            raise ValueError('Coverage requires the selected event dossier, without borrowing another event')
+            rows.append(replay_only_row(event, packages))
+            continue
+        config = packages.get(event['replay']) if event['replay'] else None
+        if config and config.get('schema_version') == 3:
+            # The rows below describe published minute positions. A survey time replay has none.
+            raise ValueError('Coverage of a survey time replay beside a dossier is not written')
         refs = layer_references(root, doc)
         media = reviewed(doc['media'])
-        config = packages.get(event['replay']) if event['replay'] else None
         bundle = json.loads(packages[config['bundle']]) if config else None
         if bundle:
             validate_source_comparison_joins(doc, bundle.get('appearance_timeline', {}))
@@ -363,8 +411,8 @@ def render_page(rows, root=ROOT):
                    '<p id="coverage-status" aria-live="polite"></p><p id="coverage-error" role="alert" hidden></p><div id="coverage-results">'])
     for row in rows:
         event, doc = row['event'], row['doc']
-        source_by_id = {source['id']:source for source in doc['sources']}
-        output.append(f'<article class="coverage-event" data-event="{esc(event["id"])}"><h2>{esc(event["title"])}</h2><p><a href="{esc(event["documentary"])}">Read documentary chapter</a></p>')
+        source_by_id = {source['id']:source for source in doc['sources']} if doc else {}
+        output.append(f'<article class="coverage-event" data-event="{esc(event["id"])}"><h2>{esc(event["title"])}</h2><p><a href="{esc(event["documentary"])}">{"Read documentary chapter" if doc else "Read the page of printed times"}</a></p>')
         for layer in row['layers'].values():
             output.append(f'<section class="coverage-layer" data-layer="{layer["id"]}" data-state="{layer["state"]}" aria-labelledby="{event["id"]}-{layer["id"]}"><h3 id="{event["id"]}-{layer["id"]}">{layer["title"]}</h3><p class="coverage-state">{esc(layer["label"])}</p><p>{esc(layer["basis"])}</p>')
             for label, href in layer['routes']:

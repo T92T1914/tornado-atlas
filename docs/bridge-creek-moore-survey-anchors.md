@@ -5,9 +5,10 @@ which crossed Bridge Creek, Moore and southeast Oklahoma City on May 3 and 4,
 1999 UTC, carries the times its damage survey printed. It was written before
 any of the code. The validators of the new coverage exist now, as
 [the package guide](event-replay-packages.md#survey-time-anchors) describes,
-and so does the build that places the printed times. The event has no row in
-the index, so nothing of it is published, and its scene does not exist. The
-note defines a new coverage
+and so does the build that places the printed times. The event has a row in
+the index, its scene is built and its package is published, without the
+chapters and the radar frames this note describes. The note defines a new
+coverage
 for the replay contract, the method that puts the printed times on the damage
 path, what that placement costs where the path was wide, and why movement
 between the placed times is labeled interpolation.
@@ -539,4 +540,17 @@ present it also checks the extract against them and their digests. Item 6
 holds in [the figure record](../research/bridge-creek-moore-figures-2026-12-23.md),
 which reads both figures from the images stored in the two PDFs, and
 `tests/test_bridge_creek_moore_figures.py` computes its tables again.
-Items 1, 4, 7 and 8 wait for the event's row in the index and its page.
+Items 1, 4, 7 and 8 hold for the published package. The event has a row in
+the index, and `tools/check_exhibit.py` compares the kept bundle and the kept
+page with what the build writes.
+`tests/browser/replay-survey-anchors.test.mjs` finds the labels and the notes
+of item 4 at 390 and 1280 px. Item 7 holds because the package hosts no radar
+frame. `tests/test_bridge_creek_moore_page.py` holds the counts of item 8, and
+it shows that a row moved by one minute or a page that says observed makes
+the kept files stale.
+
+Two parts of "What a visitor sees" are not built. The replay has no chapters
+by county segment, and it shows none of the KTLX frames of the NWS page. The
+scene writes the printed time and the label of a row beside its mark where a
+wide scene has room, and a list under the scene gives the place of every row
+at every width.
