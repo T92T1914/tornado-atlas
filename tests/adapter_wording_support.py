@@ -15,16 +15,16 @@ it by a change of their adapter_sha256 field alone, with no promotion. Their
 dossiers keep the older words, and the digest the configuration file had when
 they were reviewed, until their next versions.
 
-ADAPTER_WORDING records the step: the five phrases, the digest of the
-configuration file before and after, and the digest of each projection before
-and after. With the older words and the older digest of the configuration file
-put back, a projection has the digest its curated record named before. So the
-step changed those five sentences and that one digest.
+ADAPTER_WORDING records the step: the time of its review, the five phrases,
+the digest of the configuration file before and after, and the digest of each
+projection before and after. With the older words and the older digest of the
+configuration file put back, a projection has the digest its curated record
+named before. So the step changed those five sentences and that one digest.
 
 That can be shown only while a curated record still names the projection this
-step left. Later work moves a projection again, when it changes a seed file or
-the configuration file, and the record then takes the new projection through
-a review of its own. record_at_step tells the two apart. A record that names
+step left. Later work moves a projection again, when it changes a seed file,
+the configuration file, the record aliases or the archive code, and the record
+then takes the new projection through a review of its own. record_at_step tells the two apart. A record that names
 another projection has to carry a review later than this step, and the tests
 of that review hold it from there.
 """
@@ -61,14 +61,13 @@ ADAPTER_WORDING = {
         ('GIF frame 151; wseNWRT_Reflectivity_20130531-230137_00.51.png',
          'GIF frame 151, wseNWRT_Reflectivity_20130531-230137_00.51.png'),
     ),
-    # For each seeded event: how many recast edges it had when the adapter changed, the digest of its
-    # projection before and the digest after.
+    # For each seeded event: the digest of its projection before the step and the digest after.
     'events': {
-        'el-reno-2013': (6, 'e489a6f3f20b7121d91f44fbeadbf1b489749dee1abfbd6abfd7d687fde4ab2b',
+        'el-reno-2013': ('e489a6f3f20b7121d91f44fbeadbf1b489749dee1abfbd6abfd7d687fde4ab2b',
                          '5bb90b51750846418bf61d6cb0facfe4bfd581f2a0b1f32c108467130586652f'),
-        'joplin-2011': (0, '1d53026636f7970d3954388a97dfaa9753ec7fc8b70c9f8606db332a9e770460',
+        'joplin-2011': ('1d53026636f7970d3954388a97dfaa9753ec7fc8b70c9f8606db332a9e770460',
                         '0cdae89f1f7483d1b2bdcc7abdd135dcb060fdf59e7fb1eddae33058fd2df289'),
-        'blackwell-1955': (1, '51d56cb1f0c100423c8748081cd95e1be2da642ab1bbda16cf808777b9c9aed5',
+        'blackwell-1955': ('51d56cb1f0c100423c8748081cd95e1be2da642ab1bbda16cf808777b9c9aed5',
                            '8dbba0c9834bb4c2f0def395e680a93c1b8dabacf30eed1e99e8a2f9686e0b5f'),
     },
 }
@@ -91,6 +90,11 @@ def with_older_adapter_words(value):
     return put_back(value, ADAPTER_WORDING['recasts'])
 
 
+def review_time(stamp):
+    """The time a review records, as a value that orders."""
+    return datetime.fromisoformat(stamp.replace('Z', '+00:00'))
+
+
 def record_at_step(case, event, root=ROOT, wording=ADAPTER_WORDING):
     """Whether the curated record of event still names the projection the adapter step left.
 
@@ -98,10 +102,9 @@ def record_at_step(case, event, root=ROOT, wording=ADAPTER_WORDING):
     later than the step, because nothing would then account for the move.
     """
     record = json.loads((root / 'research/archive-curated' / (event + '.json')).read_bytes())
-    if record['adapter_sha256'] == wording['events'][event][2]:
+    if record['adapter_sha256'] == wording['events'][event][1]:
         return True
-    reviewed, step = (datetime.fromisoformat(stamp.replace('Z', '+00:00'))
-                      for stamp in (record['review']['reviewed_at'], wording['reviewed_at']))
+    reviewed, step = review_time(record['review']['reviewed_at']), review_time(wording['reviewed_at'])
     case.assertGreater(reviewed, step, 'A record that left the adapter step was reviewed after it: ' + event)
     return False
 
@@ -115,7 +118,7 @@ def projection_before(case, event, root=ROOT, wording=ADAPTER_WORDING):
     file has the digest the curated record named before.
     """
     today = next(doc for doc in dossiers(root, include_curated=False) if doc['id'] == event)
-    _, before, after = wording['events'][event]
+    before, after = wording['events'][event]
     case.assertEqual(digest(today), after, 'The projection is the one the adapter step left: ' + event)
     older = put_back(today, tuple(wording['recasts']) + (tuple(wording['config'][1:]),))
     case.assertEqual(digest(older), before, 'The adapter step changed only the sentences it names: ' + event)

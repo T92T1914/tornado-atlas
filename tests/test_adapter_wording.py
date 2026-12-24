@@ -27,7 +27,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from adapter_wording_support import ADAPTER_WORDING, CONFIG, projection_before, put_back, record_at_step
+from adapter_wording_support import (ADAPTER_WORDING, CONFIG, projection_before, put_back, record_at_step,
+                                     review_time)
 from atlas.archive import digest, dossiers
 from recast_continuation_support import (RECAST_PROMOTIONS, ROOT, _recast_edge, canonical, explain_recast,
                                          recast_chain, seed_files_chain, seed_files_follow)
@@ -38,7 +39,7 @@ SEEDED = ('el-reno-2013', 'joplin-2011', 'blackwell-1955')
 RECASTS = ADAPTER_WORDING['recasts']
 # How often each projection holds each of the five sentences, in the order of ADAPTER_WORDING['recasts'].
 PROJECTED = {'el-reno-2013': (1, 11, 2, 7, 1), 'joplin-2011': (0, 7, 7, 0, 0), 'blackwell-1955': (0, 2, 2, 0, 0)}
-# How often the reviewed El Reno dossier holds them. Four more of its rows carry the place note.
+# How often the El Reno dossier of the seventh edge holds them. Four more of its rows carry the place note.
 REVIEWED = (1, 15, 2, 7, 1)
 # How often a dossier reviewed before the step holds the place note and the review note in the older words.
 OLDER_NOTES = {'joplin-2011': (13, 7), 'blackwell-1955': (5, 2)}
@@ -142,11 +143,13 @@ class AdapterWordingTests(unittest.TestCase):
     def test_each_of_the_three_curated_records_names_the_projection_the_adapter_builds(self):
         for event in SEEDED:
             with self.subTest(event=event):
-                _, before, after = ADAPTER_WORDING['events'][event]
+                before, _ = ADAPTER_WORDING['events'][event]
                 pinned = record(event)['adapter_sha256']
                 self.assertEqual(pinned, digest(self.built[event]))
                 self.assertNotEqual(pinned, before)
-                self.assertEqual(record_at_step(self, event), pinned == after)
+                # A record that names another projection than the step left fails here, unless a review
+                # later than the step accounts for the move.
+                record_at_step(self, event)
 
     def test_a_record_that_left_the_step_needs_a_review_after_it(self):
         # A copy of a record that names another projection is refused unless its review is later than the step.
@@ -168,7 +171,7 @@ class AdapterWordingTests(unittest.TestCase):
                         else:
                             self.assertFalse(record_at_step(self, event, Path(folder)))
                     # With the projection of the step it is at the step, whatever its review says.
-                    copied['adapter_sha256'] = ADAPTER_WORDING['events'][event][2]
+                    copied['adapter_sha256'] = ADAPTER_WORDING['events'][event][1]
                     target.write_text(json.dumps(copied), encoding='utf-8')
                     with self.subTest(event=event, at_step=label):
                         self.assertTrue(record_at_step(self, event, Path(folder)))
@@ -184,32 +187,35 @@ class AdapterWordingTests(unittest.TestCase):
                     with self.subTest(place=path):
                         self.assertEqual(same_place(today, reviewed, path), text)
         texts = [text for _, text in strings(reviewed)]
-        for (old, new), count in zip(RECASTS, REVIEWED):
-            with self.subTest(reviewed=new):
+        for old, _ in RECASTS:
+            with self.subTest(reviewed=old):
                 self.assertFalse(any(old in text for text in texts))
         if EVENT in self.at_step():
             self.assertEqual(tuple(counts), PROJECTED[EVENT])
-            self.assertEqual(tuple(sum(text.count(new) for text in texts) for _, new in RECASTS), REVIEWED)
 
     def test_a_dossier_reviewed_before_the_step_keeps_the_older_words(self):
-        _, old_config, new_config = ADAPTER_WORDING['config']
+        _, old_config, _ = ADAPTER_WORDING['config']
         notes = RECASTS[1:3]
+        step = review_time(ADAPTER_WORDING['reviewed_at'])
         for event in ('joplin-2011', 'blackwell-1955'):
             today, reviewed = self.built[event], self.reviewed[event]
-            texts = [text for _, text in strings(reviewed)]
             for path, text in strings(today):
                 self.assertFalse(any(old in text for old, _ in RECASTS), 'The adapter writes none of the older words')
-            if reviewed['provenance']['inputs'][CONFIG] != old_config:
-                # The dossier took a version after the step. The tests of that version hold its words.
-                continue
-            # It names the older digest, so it holds each note in the older words wherever the adapter writes it.
-            for path, text in strings(today):
-                if any(new in text for _, new in notes):
-                    with self.subTest(event=event, place=path):
-                        self.assertEqual(same_place(today, reviewed, path), put_back(text, notes))
-            with self.subTest(event=event):
-                self.assertEqual(tuple(sum(text.count(old) for text in texts) for old, _ in notes), OLDER_NOTES[event])
-                self.assertFalse(any(new in text for text in texts for _, new in RECASTS))
+            if reviewed['provenance']['inputs'][CONFIG] == old_config:
+                # A dossier that names the older digest holds each note in the older words wherever the adapter
+                # writes it. Rows a later version adds do not change that.
+                for path, text in strings(today):
+                    if any(new in text for _, new in notes):
+                        with self.subTest(event=event, place=path):
+                            self.assertEqual(same_place(today, reviewed, path), put_back(text, notes))
+            if review_time(record(event)['review']['reviewed_at']) < step:
+                # The record took the step with no promotion, so its dossier is the one reviewed before the step.
+                texts = [text for _, text in strings(reviewed)]
+                with self.subTest(event=event):
+                    self.assertEqual(reviewed['provenance']['inputs'][CONFIG], old_config)
+                    self.assertEqual(tuple(sum(text.count(old) for text in texts) for old, _ in notes),
+                                     OLDER_NOTES[event])
+                    self.assertFalse(any(new in text for text in texts for _, new in RECASTS))
 
 
 class ConfigurationDigestEdgeTests(unittest.TestCase):
@@ -269,12 +275,13 @@ class ConfigurationDigestEdgeTests(unittest.TestCase):
         history = json.loads((ROOT / 'web' / self.spec['history_file']).read_bytes())
         version = next(row for row in history['versions'] if row['dossier_sha256'] == self.spec['current'])
         self.assertEqual((version['changes'], version['review']), ([], review))
-        # The dossier held each of the three sentences in the new words before this version and holds it now.
+        # The edge counts none of its three sentences in the dossier. The dossier held each of the five
+        # sentences of the adapter step in the new words before this version and holds it now.
+        self.assertEqual([count for _, _, count in self.spec['recasts']], [0, 0, 0])
         for doc in (self.previous, self.current):
             texts = [text for _, text in strings(doc)]
-            for (old, new, count), held in zip(self.spec['recasts'], REVIEWED):
+            for (old, new), held in zip(RECASTS, REVIEWED):
                 with self.subTest(phrase=new):
-                    self.assertEqual(count, 0)
                     self.assertFalse(any(old in text for text in texts))
                     self.assertEqual(sum(text.count(new) for text in texts), held)
 
