@@ -104,7 +104,7 @@ for(const [width,appearance] of [[320,'dark'],[1280,'light']]){
     await page.waitForFunction(()=>document.body?.dataset.ready==='true');
     const card=page.locator('#media-'+aerial.id);await card.waitFor();
     assert.match(await card.textContent(),/Locality and camera unknown/);
-    assert.match(await card.textContent(),/No full-track extent, measured width, wind speed, rating/);
+    assert.match(await card.textContent(),/No full track extent, measured width, wind speed, rating/);
     assert.equal(await card.locator('dt:has-text("Spatial") + dd').textContent(),'not established');
     assert.equal(await card.locator('dt:has-text("Temporal") + dd').textContent(),'source label');
     const {dossier:doc}=await readDossierDownload(page);
@@ -117,7 +117,7 @@ for(const [width,appearance] of [[320,'dark'],[1280,'light']]){
     await card.getByRole('link',{name:'Inspect the source card',exact:true}).click();
     const source=page.locator('#source-'+sourceId);await source.waitFor();
     assert.match(await source.textContent(),/Aerial View of Scope of Damage Path/);
-    assert.match(await source.textContent(),/Item-specific agency-material inference/);
+    assert.match(await source.textContent(),/Inference of agency material, specific to the item/);
     assert.match(await source.textContent(),/Photographer employment is unknown/);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     assert.equal(requests.some(url=>!url.startsWith(base+'/')),false);

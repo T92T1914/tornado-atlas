@@ -98,7 +98,7 @@ class TuscaloosaBridgeTests(unittest.TestCase):
             self.assertIsNone(self.item['time'][clock])
         self.assertIn('Train Bridge Demolished', self.item['locator'])
         self.assertIn('NWS BMX', self.source['rights'])
-        self.assertIn('Item-specific agency-material inference', self.source['rights'])
+        self.assertIn('Inference of agency material, specific to the item', self.source['rights'])
         self.assertIn('Photographer employment is unknown', self.source['rights'])
         self.assertIn('485386e762936039cc9d3d404e550ae407e724d8c98db4b0e217c560a413855d', self.source['revision'])
         self.assertNotIn('Black Warrior', self.item['place']['reported'])

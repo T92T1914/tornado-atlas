@@ -109,7 +109,7 @@ for(const [width,appearance] of [[320,'dark'],[1280,'light']]){
     await card.getByRole('link',{name:'Inspect the source card',exact:true}).click();
     const source=page.locator('#source-'+photos[1].source);await source.waitFor();
     assert.match(await source.textContent(),/Apartment Complex Leveled/);
-    assert.match(await source.textContent(),/Item-specific agency-material inference/);
+    assert.match(await source.textContent(),/Inference of agency material, specific to the item/);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     assert.equal(requests.some(url=>!url.startsWith(base+'/')),false);
   });

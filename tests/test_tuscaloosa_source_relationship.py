@@ -74,7 +74,9 @@ class TuscaloosaSourceRelationshipTests(unittest.TestCase):
         self.assertEqual(o['place']['coordinates'], [-87.52420, 33.19472])
         self.assertEqual(o['place']['role'], 'camera')
         self.assertEqual(o['status']['spatial'], 'source_reported')
-        self.assertIn('damage-path centerline', o['account'])
+        self.assertIn('centerline of the damage path', o['account'])
+        # The value the paper reports keeps its own words.
+        self.assertIn('damage-path centerline', o['place']['reported'])
         self.assertIn('not measured field accuracy', o['limits'])
         self.assertIn('does not supply an independent second constraint', o['limits'])
         refs = layer_references(ROOT, self.doc)

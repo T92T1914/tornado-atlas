@@ -159,9 +159,13 @@ class ReportedNoteMoveTests(unittest.TestCase):
         self.assertEqual(sum(text.count(';') for text in found.values()), 7)
 
     def test_the_sort_record_quotes_each_version(self):
-        counted = {'moved': 0, 'whole': 0, 'basis': 0}
+        counted, later = {'moved': 0, 'whole': 0, 'basis': 0}, 0
         for title, places, quoted in entries(self.record):
             self.assertTrue(places, title)
+            # The Tuscaloosa entries belong to the first recast of that dossier, and its own test holds them.
+            if {event for event, *_ in places} == {'tuscaloosa-birmingham-2011'}:
+                later += 1
+                continue
             for event, kind, identity, field in places:
                 _, previous, current = self.edges[event]
                 old, new = holder(previous, kind, identity, field), holder(current, kind, identity, field)
@@ -183,6 +187,7 @@ class ReportedNoteMoveTests(unittest.TestCase):
                         self.assertEqual(new['reported'], old['reported'])
                         counted['basis'] += 1
         self.assertEqual(counted, {'moved': 22, 'whole': 2, 'basis': 2})
+        self.assertEqual(later, 3)
         self.assertEqual(counted['moved'], sum(moves for _, moves, _ in EDGES.values()))
 
     def test_putting_the_notes_back_gives_the_version_before(self):

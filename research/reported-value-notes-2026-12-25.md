@@ -13,8 +13,9 @@ Only strings that held a semicolon were sorted. Other reported values of the sam
 dossiers still end in a sentence of the museum's own. They are counted under What
 the sort found and did not change.
 
-The Tuscaloosa dossier holds six more such values and is outside this record.
-The El Reno dossier holds none.
+The Tuscaloosa dossier holds six more such values. They were sorted with the
+first wording recast of that dossier, in a version of its own, and stand under
+Tuscaloosa below. They are not among the 24. The El Reno dossier holds none.
 
 ## The rule of the sort
 
@@ -31,7 +32,8 @@ such as "with inferred year 2012", stay where they are. They are listed under
 What the sort found.
 
 `tests/test_reported_note_moves.py` holds every value and every basis note quoted
-here to the dossier version that made the move.
+here to the dossier version that made the move. `tests/test_tuscaloosa_recast_edge.py`
+does the same for the Tuscaloosa section.
 
 ## How the sources were read
 
@@ -341,6 +343,98 @@ The basis note now
 The section names the town. The clause after the semicolon said what the museum
 has not located.
 
+## Tuscaloosa
+
+Six reported places of the Tuscaloosa dossier held a semicolon. Five lost a note
+of the museum and one stays whole. The move was made by the version that first
+recast the wording of that dossier, so four of the five basis notes below also
+show a recast of the words that stood there before.
+
+Two addresses were requested on December 25, 2026 at 08:08 UTC and a third at
+08:45 UTC. The second table under Responses gives each answer.
+
+### `usgs-tuscaloosa-landsat-scar`: place
+
+Dossier `tuscaloosa-birmingham-2011`, media item `usgs-tuscaloosa-landsat-scar`, field `place`.
+
+Source: <https://www.usgs.gov/media/images/tuscaloosa-birmingham-tornado-scar-april-2011>, the detailed description. The address answered HTTP 403, so the page was read in the Internet Archive capture of December 17, 2025.
+
+The source gives
+
+> The roughly west-east trail of destruction from the April 27, 2011, Tuscaloosa-Birmingham tornado is clearly visible in these Landsat images.
+
+The string before
+
+> Source-associated with the Tuscaloosa-Birmingham damage corridor. Raster is unregistered in Atlas; no coordinate or camera viewpoint assigned.
+
+The value now
+
+> Source-associated with the Tuscaloosa-Birmingham damage corridor.
+
+The basis note now
+
+> Primary source association only. No registration or measurement from visual resemblance. The raster is unregistered in Atlas, and no coordinate or camera viewpoint is assigned.
+
+The page ties the image to the trail of destruction of that tornado and gives no
+coordinate. The second sentence said what the museum had not done with the image.
+
+### `rosolowski-2022-reported-viewpoint`: place
+
+Dossier `tuscaloosa-birmingham-2011`, observation `rosolowski-2022-reported-viewpoint`, field `place`.
+
+Source: <https://twister.caps.ou.edu/papers/Oliveira_Xue_RobertsBAMS2022.pdf>, Table 2 on PDF page 10 and the sentence that introduces it on PDF page 9.
+
+The source gives, in the row of J. Rosolowski, the location
+
+> 33.19472°N, 87.52420°W
+
+and, in the column headed "Approx. distance to tornado (m)",
+
+> 150–200
+
+Its text says the table shows
+
+> their distances to the tornado's center line (determined from Fig. 5)
+
+and Figure 5 is the map of the early damage path.
+
+The value, kept whole
+
+> 33.19472°N, 87.52420°W; approximately 150–200 m from damage-path centerline
+
+Both halves restate the row, so nothing moved and the semicolon stays. The text
+layer of the file prints each pair of coordinates one line below its
+videographer. The row was read by the order of the three pairs and of the three
+distances.
+
+### The place of the four panels
+
+Dossier `tuscaloosa-birmingham-2011`, observations `rosolowski-2022-panel-a`, `rosolowski-2022-panel-b`, `rosolowski-2022-panel-c`, `rosolowski-2022-panel-d`, field `place`.
+
+Source: the same paper, the caption of Figure 8 on PDF page 13.
+
+The source gives
+
+> Image sequence showing the Tuscaloosa tornado as it passed just north of the observer
+
+The string before
+
+> Source-associated roadside/parking-lot view; reported camera context is retained separately.
+
+The value now
+
+> Source-associated roadside/parking-lot view
+
+The basis note now
+
+> Partial published appearance, with no calibrated frame viewpoint. The reported camera context is retained separately.
+
+The caption names no road and no parking lot. The value is the museum's
+description of what stands in front of the tornado in the four panels, so it
+gives a place its source does not name. The clause after the semicolon pointed
+to the row of the reported viewpoint. Before this version the basis note read
+"Partial published appearance; no calibrated frame viewpoint."
+
 ## What the sort found
 
 1. None of the 24 values is a quotation. Nineteen restate dates or places their
@@ -378,6 +472,12 @@ has not located.
    and timezone unestablished." Three event times of the Moore dossier are plain
    strings that hold a semicolon and have no `reported` field. None of these
    changed.
+7. In the Tuscaloosa dossier one more semicolon stays inside a value, between the
+   coordinates and the distance of the reported viewpoint. The place of the four
+   panels is a sixth value that gives a place its source does not name. Thirty
+   event times of that dossier are plain strings with no `reported` field.
+   Eighteen of them hold a second sentence or a semicolon, and three hold a
+   semicolon. None of the 30 changed.
 
 ## Responses
 
@@ -396,3 +496,12 @@ has not located.
 | <https://www.greensburgks.org/1258/2007-EF5-Tornado> | 200 | 84,774 | `525a8ee52202c5767dcde2da5fc1837e55261efb6cc09b0c8356ea4b7ff41b66` |
 | <https://response.epa.gov/site/site_profile.aspx?site_id=2948> | 200 | 71,723 | `3e7feb2a17d683bea98a74822a1879b4e13f3b5b7be10e25bcc5b61350f5906a` |
 | <https://www.weather.gov/ddc/greensburgfiveyear> | 200 | 50,299 | `e7def09d2734c302545d7a0f78e4d2b41c6551fa7e513c993f6e657b50babe29` |
+
+Requested for the Tuscaloosa section. The capture is counted as served, which is
+compressed.
+
+| Address | Status | Bytes | SHA-256 |
+| --- | --- | --- | --- |
+| <https://twister.caps.ou.edu/papers/Oliveira_Xue_RobertsBAMS2022.pdf> | 200 | 5,600,639 | `d495402ae2f2b6b883ba4517c89fa83d8158c7a969fad26a5e56b8417f06161a` |
+| <https://www.usgs.gov/media/images/tuscaloosa-birmingham-tornado-scar-april-2011> | 403 | 0 | none |
+| <https://web.archive.org/web/20251217002728id_/https://www.usgs.gov/media/images/tuscaloosa-birmingham-tornado-scar-april-2011> | 200 | 12,425 | `56a5073a8fe6fb85538a7fa80073fe4dcdfad9caea49b51a83cdbd4036d95da6` |

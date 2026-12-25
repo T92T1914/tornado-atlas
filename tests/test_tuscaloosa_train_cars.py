@@ -8,6 +8,7 @@ from pathlib import Path
 import unittest
 
 from museum_test_support import assert_preserved_field
+from recast_continuation_support import recast_predecessor
 from reviewed_continuation_support import reviewed_predecessor
 from atlas.archive import digest, dossier_history, dossiers, publication, validate_dossier
 
@@ -138,7 +139,10 @@ class TuscaloosaTrainCarsTests(unittest.TestCase):
         rows = [row for row in directory['entries'] if row['event_id'] == EVENT and row['source']['id'] == SOURCE]
         self.assertEqual(len(rows), 1)
         self.assertEqual((rows[0]['observations'], rows[0]['media']), (0, 1))
-        self.assertEqual(rows[0]['source'], self.source)
+        self.assertEqual(rows[0]['source'], next(s for s in self.current['sources'] if s['id'] == SOURCE))
+        # A later wording recast rewords this row. Before that exactly validated edge it is the reviewed row.
+        before = next(s for s in recast_predecessor(self, self.current)['sources'] if s['id'] == SOURCE)
+        self.assertEqual(before, self.source)
         latest = next(version for version in dossier_history(self.current)['versions']
                       if version['dossier_sha256'] == TRAIN_SHA)
         self.assertEqual(latest['dossier_sha256'], digest(self.doc))
@@ -232,7 +236,11 @@ class TuscaloosaTrainCarsTests(unittest.TestCase):
         self.assertTrue(view.openers[0].get('aria-label'))
         self.assertEqual(len(view.images), 1)
         self.assertEqual(view.images[0]['src'], ASSET)
-        self.assertEqual(view.images[0]['alt'], self.item['transformation']['alt'])
+        # The same recast rewords the alt text, and the page takes the words of the newest version.
+        now = next(item for item in self.current['media'] if item['id'] == MEDIA)
+        self.assertEqual(view.images[0]['alt'], now['transformation']['alt'])
+        before = next(item for item in recast_predecessor(self, self.current)['media'] if item['id'] == MEDIA)
+        self.assertEqual(before['transformation']['alt'], self.item['transformation']['alt'])
         self.assertEqual((view.images[0]['width'], view.images[0]['height'], view.images[0]['loading']),
                          ('800', '600', 'lazy'))
         self.assertIn(MEDIA_ROUTE, {link.get('href') for link in view.links})

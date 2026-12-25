@@ -24,7 +24,7 @@ const photos=[
 ];
 const asset=photo=>'assets/tuscaloosa-birmingham-2011/'+photo.file;
 const train=photos[2];
-const trainAlt='Elevated view of light-colored rail cars along an upper track and others scattered or angled across dark open ground near trees. NWS BMX is printed at bottom left and 04/29/2011 at bottom right.';
+const trainAlt='Elevated view of rail cars of a light color along an upper track and others scattered or angled across dark open ground near trees. NWS BMX is printed at bottom left and 04/29/2011 at bottom right.';
 
 async function transition(page,action,expected){
   // Arm the exact document and evidence wait before activating its real link.
@@ -178,7 +178,7 @@ for(const [width,appearance] of [[320,'dark'],[1280,'light']]){
       await transition(page,()=>sourceLink.click(),sourceRoute);
       const source=page.locator('#source-'+photo.source);await source.waitFor();
       assert.match(await source.textContent(),photo===train?/Train Cars Derailed & Thrown/:/Train Bridge Demolished/);
-      assert.match(await source.textContent(),/Item-specific agency-material inference/);
+      assert.match(await source.textContent(),/Inference of agency material, specific to the item/);
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
       await transition(page,()=>page.goBack(),mediaRoute);
       await page.goBack();
@@ -189,7 +189,7 @@ for(const [width,appearance] of [[320,'dark'],[1280,'light']]){
           href:new URL(await authoredSource.getAttribute('href'),page.url()).href,
           elementId:'source-'+train.source});
         const source=page.locator('#source-'+train.source);
-        assert.match(await source.textContent(),/Photographer employment and rights-holder identity unknown/);
+        assert.match(await source.textContent(),/Photographer employment and rights holder identity unknown/);
         assert.equal(await source.getByRole('link',{name:'Read original source',exact:true}).getAttribute('href'),
           'https://www.weather.gov/images/bmx/significant_events/2011/042711/tuscbirm/5.JPG');
       }
