@@ -113,8 +113,8 @@ for (const viewport of [{width: 320, height: 740}, {width: 390, height: 844},
         assert.equal(await media.locator(':scope > dl > dt:has-text("Spatial") + dd').textContent(),'not established');
         assert.match(await media.textContent(), /permitted hosting/);
         assert.match(await media.textContent(), /Not established in this record/);
-        await pressAtRest(media.getByText('Clock roles and registration', {exact: true}));
-        assert.match(await media.locator('details').filter({hasText: 'Clock roles and registration'}).textContent(), /"alignment": null/);
+        await pressAtRest(media.getByText('Times and dates', {exact: true}));
+        assert.match(await media.locator('details').filter({hasText: 'Times and dates'}).textContent(), /"alignment": null/);
         const sourceLink = media.getByRole('link', {name: 'Inspect the source card', exact: true});
         const sourceTarget = {href: await sourceLink.evaluate(link => link.href), elementId: 'source-nist-hospital-envelope'};
         await evidenceHop(page, () => pressAtRest(sourceLink), sourceTarget);

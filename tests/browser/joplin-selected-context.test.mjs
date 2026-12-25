@@ -67,7 +67,7 @@ test('Joplin selected assessment keeps exact evidence, history, unknown timing a
     const observation=doc.observations.find(row=>row.id===id),card=page.locator('#observation-'+id);
     assert.equal(await card.locator(':scope > p').nth(1).textContent(),observation.account);
     assert.equal(await card.locator(':scope > p').nth(2).textContent(),observation.limits);
-    for(const [heading,value] of [['Clock roles and registration',observation.time],['Place and its limits',observation.place]]){
+    for(const [heading,value] of [['Times and dates',observation.time],['Place and its limits',observation.place]]){
       const disclosure=card.locator('details').filter({has:page.locator('summary').filter({hasText:heading})});
       await disclosure.locator('summary').focus();await page.keyboard.press('Enter');
       assert.equal(await disclosure.getAttribute('open')!==null,true);

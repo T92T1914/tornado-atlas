@@ -6,7 +6,7 @@ const statusLabels={intake:'Publication status',assertion:'Evidence basis',tempo
   spatial:'Place registration',availability:'Record access',rights:'Reuse status'};
 const statusValues={published:'Published record',candidate:'Research lead',source_reported:'Source-reported',
   observed_sample:'Inspected sample recorded',disputed:'Source disagreement',not_researched:'Not researched',
-  unregistered:'Unregistered',source_label:'Source time or date label',discrete_anchor:'Discrete time anchor',
+  unregistered:'Not established',source_label:'Source time or date label',discrete_anchor:'Discrete time anchor',
   reviewed_available:'Reviewed record linked',unavailable:'Unavailable',documented_no_result:'Documented search without a result',
   not_applicable:'Not applicable',links_only:'Source links only',permitted_hosting:'Hosting permission recorded',
   unknown:'Unknown reuse status',restricted:'Restricted reuse'};

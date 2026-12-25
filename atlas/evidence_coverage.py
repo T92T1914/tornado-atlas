@@ -23,7 +23,7 @@ STATUS_TEXT = {
     'source_reported': 'Source-reported account', 'observed_sample': 'Inspected sample recorded',
     'disputed': 'Source disagreement', 'not_researched': 'Not researched',
     'source_label': 'Source time or date label', 'discrete_anchor': 'Discrete time anchor',
-    'unregistered': 'Unregistered', 'links_only': 'Source links only',
+    'unregistered': 'Not established', 'links_only': 'Source links only',
     'permitted_hosting': 'Hosting basis recorded', 'unknown': 'Unknown reuse status',
     'restricted': 'Restricted reuse', 'reviewed_available': 'Reviewed record linked',
     'unavailable': 'Unavailable', 'documented_no_result': 'Documented search without a result',
@@ -200,7 +200,7 @@ def replay_only_row(event, packages):
         'The package registers no appearance interval, no funnel, no width and no wind.')
     add('radar', 'not_linked', 'No reviewed radar linked', 'The package holds no radar frame.')
     add('gaps', 'disputed' if conflicts else 'unknown',
-        'Source disagreements and unregistered layers' if conflicts else 'Source limits and unregistered layers',
+        'Source disagreements and missing layers' if conflicts else 'Source limits and missing layers',
         'A missing reviewed layer is a limit of this publication. It does not establish that a historical source does not exist. '
         f'The replay shows {conflicts} quantities on which its sources differ, each value with the place that prints it.',
         routes=[('Read where the sources differ', event['documentary']+'#source-differences')])
@@ -288,7 +288,7 @@ def coverage_rows(root=ROOT):
             video_basis = (f'{len(anchored)} linked video records retain discrete time anchors. '
                            f'{len(context)} additional video record'+('s supply' if len(context) != 1 else ' supplies')+
                            ' documentary context without a discrete historical anchor. '
-                           'Unregistered records do not inherit another recording’s timing, viewpoint or appearance coverage. '+video_basis)
+                           'A record without an established time or place does not inherit another recording’s timing, viewpoint or appearance coverage. '+video_basis)
         add('footage','samples' if samples else 'context' if videos else 'not_linked',
             'Discrete video samples and separate documentary context' if mixed else
             'Discrete video samples' if samples else 'Recorded video context' if videos else 'No reviewed video linked',
@@ -372,7 +372,7 @@ def coverage_rows(root=ROOT):
                     if item['id'] in refs['gaps'][kind] and not any(k == kind and existing['id'] == item['id'] for k,existing in uncertainties):
                         uncertainties.append((kind,item))
         add('gaps','disputed' if disputed else 'unknown',
-            'Source disagreements and unregistered layers' if disputed else 'Source limits and unregistered layers',
+            'Source disagreements and missing layers' if disputed else 'Source limits and missing layers',
             'A missing reviewed layer is a limit of this publication. It does not establish that a historical source does not exist. '+
             (refs['gaps']['basis'] if refs else 'Inspect the pinned dossier for its recorded limits.'),items=uncertainties,
             routes=[('Inspect all limits in this dossier version','dossier.html?'+urlencode({'event':event['id'],'revision':digest(doc)}))])
@@ -456,7 +456,7 @@ def render_page(rows, root=ROOT):
                     output.append(f'<li><h4><a href="{esc(href)}">{esc(item["title"])}</a></h4><p>{esc(item["account"])}</p><p class="coverage-limits">{esc(item["limits"])}</p>')
                     labels = ['Evidence: '+STATUS_TEXT[item['status']['assertion']],
                               'Time: '+STATUS_TEXT[item['status']['temporal']],
-                              'Place: '+('Source-reported location' if item['status']['spatial'] == 'source_reported' else 'Unregistered'),
+                              'Place: '+('Source-reported location' if item['status']['spatial'] == 'source_reported' else STATUS_TEXT['unregistered']),
                               'Reuse: '+STATUS_TEXT[item['status']['rights']]]
                     output.append('<p class="coverage-basis">'+' · '.join(esc(value) for value in labels)+'</p>')
                     output.append('<details><summary>Recorded time and date roles</summary><dl>')

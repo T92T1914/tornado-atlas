@@ -90,7 +90,7 @@ for(const [width,appearance] of [[320,'dark'],[1280,'light']]) {
     await link.click();await waitForDossier(page,target);
     const card=page.locator('#media-'+id);
     assert.match(await card.textContent(),/not the original of 3376 by 2418 that the source reports/);
-    await card.getByText('Clock roles and registration',{exact:true}).click();
+    await card.getByText('Times and dates',{exact:true}).click();
     assert.match(await card.textContent(),/19:47/);
     await card.getByRole('link',{name:'Inspect the source card',exact:true}).click();
     const record=await page.locator('#source-dvids-joplin-debris-coordination').textContent();
