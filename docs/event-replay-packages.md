@@ -1,8 +1,8 @@
 # Geographic replay packages
 
 `exhibits/events.json` is the reviewed event index. Each entry links to its
-documentary and either a replay manifest or `null`. A documentary without a
-replay opens a page on research readiness. It never borrows the default event's
+documentary and either a replay manifest or `null`. A documentary with
+neither a replay nor a chronology opens a page that says there is no replay yet. It never borrows the default event's
 geometry. An explicit unknown event produces an error. With no event parameter,
 the index's default is used.
 

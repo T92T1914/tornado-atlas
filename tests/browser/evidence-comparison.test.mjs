@@ -80,7 +80,14 @@ for(const [width,appearance] of [[320,'dark'],[390,'light'],[1280,'light']])test
   for(const [card,key] of [[storm,keys[0]],[aftermath,keys[1]]]){
     const item=doc.media.find(row=>'media:'+row.id===key),values=await card.locator(':scope > dl > dd').allTextContents();
     assert.deepEqual([item.status.temporal,item.status.spatial],['unregistered','unregistered'],'The record keeps its status value');
-    assert.deepEqual(Object.keys(item.status).filter((_,index)=>values[index]==='Not established'),['temporal','spatial']);
+    // Both records print a date and a place, so each label names the tie that is missing.
+    assert.ok(item.time.event&&item.place.reported);
+    const shown=Object.fromEntries(Object.keys(item.status).map((name,index)=>[name,values[index]]));
+    assert.equal(shown.temporal,'Tie to the event clock not established');
+    assert.equal(shown.spatial,'Tie to the map not established');
+    const names=await card.locator(':scope > dl > dt').allTextContents();
+    assert.deepEqual([names[Object.keys(item.status).indexOf('temporal')],names[Object.keys(item.status).indexOf('spatial')]],['Time','Place']);
+    assert.doesNotMatch(names.join(' '),/registration/i);
     assert.equal(values.some(value=>/unregistered/i.test(value)),false);
   }
   await aftermath.getByText('Time and date roles',{exact:true}).focus();

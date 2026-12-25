@@ -2,14 +2,26 @@
 // reconciles an account or derives a clock, place, registration or reuse basis.
 const tokenPattern=/^(observation|media):([A-Za-z0-9][A-Za-z0-9_-]*)$/;
 const human=value=>String(value).replaceAll('_',' ');
-const statusLabels={intake:'Publication status',assertion:'Evidence basis',temporal:'Time registration',
-  spatial:'Place registration',availability:'Record access',rights:'Reuse status'};
+const statusLabels={intake:'Publication status',assertion:'Evidence basis',temporal:'Time',
+  spatial:'Place',availability:'Record access',rights:'Reuse status'};
 const statusValues={published:'Published record',candidate:'Research lead',source_reported:'Source-reported',
   observed_sample:'Inspected sample recorded',disputed:'Source disagreement',not_researched:'Not researched',
   unregistered:'Not established',source_label:'Source time or date label',discrete_anchor:'Discrete time anchor',
   reviewed_available:'Reviewed record linked',unavailable:'Unavailable',documented_no_result:'Documented search without a result',
   not_applicable:'Not applicable',links_only:'Source links only',permitted_hosting:'Hosting permission recorded',
   unknown:'Unknown reuse status',restricted:'Restricted reuse'};
+
+// A record can carry an event association, a capture time, a video position or a place while
+// nothing ties it to the event clock or the map.
+// The label then says which tie is missing, so it does not seem to deny the value below it.
+export function statusLabel(item,key){
+  const value=item.status[key];
+  if(value==='unregistered'){
+    if(key==='temporal'&&['event','capture','video'].some(role=>item.time[role]!==null))return 'Tie to the event clock not established';
+    if(key==='spatial'&&item.place.reported!==null)return 'Tie to the map not established';
+  }
+  return statusValues[value]||human(value);
+}
 
 export function comparisonChoices(doc){
   return [...doc.observations.map(item=>({key:'observation:'+item.id,type:'observation',item})),
@@ -110,7 +122,7 @@ export function comparisonSection(doc,revision,values,makeLink,pinned=true){
     const item=row.item,source=row.source,card=node('article',undefined,'archive-card comparison-card');card.dataset.compare=row.key;
     card.append(node('h3',item.title),node('p','Attributed source: '+source.title),node('h4','Recorded account'),node('p',item.account),node('h4','Limits of this evidence'),node('p',item.limits));
     const status=node('dl');
-    for(const [key,value] of Object.entries(item.status))status.append(node('dt',statusLabels[key]||human(key)),node('dd',statusValues[value]||human(value)));
+    for(const key of Object.keys(item.status))status.append(node('dt',statusLabels[key]||human(key)),node('dd',statusLabel(item,key)));
     card.append(status,disclosure('Time and date roles',[
       ['Event association',item.time.event],['Capture time or date',item.time.capture],
       ['Publication time or date',item.time.publication],['Source retrieval',item.time.retrieval],

@@ -88,7 +88,7 @@ function resetView(){const distance=Math.min(60,Math.max(24,43.2*canvas.clientHe
 async function start(){
   const {index,event,config,data,chronology,radarContext,readingContext}=await loadEventPackage(new URLSearchParams(location.search).get('event'));
   const picker=el('replay-event');picker.replaceChildren();
-  for(const row of index.events){const option=document.createElement('option');option.value=row.id;option.textContent=`${row.title}${row.replay?' · Geographic replay':row.chronology?' · Source chronology':' · Research readiness'}`;picker.append(option);}
+  for(const row of index.events){const option=document.createElement('option');option.value=row.id;option.textContent=`${row.title}${row.replay?' · Geographic replay':row.chronology?' · Source chronology':' · No replay yet'}`;picker.append(option);}
   const reportedPanel=el('replay-reported-appearance');
   if(event.id==='el-reno-2013'&&data?.documentary?.reported_appearance){
     reportedPanel.hidden=false;
@@ -119,9 +119,9 @@ async function start(){
     if(!config)return;
   }
   if(!config){
-    document.title=`${event.title} reconstruction readiness | Tornado Atlas`;
-    el('replay-title').textContent=`${event.title}: reconstruction readiness`;
-    el('replay-eyebrow').textContent='DOCUMENTARY AVAILABLE / REPLAY NOT YET REGISTERED';
+    document.title=`${event.title} without a replay | Tornado Atlas`;
+    el('replay-title').textContent=`${event.title}: no replay yet`;
+    el('replay-eyebrow').textContent='DOCUMENTARY AVAILABLE / NO REPLAY YET';
     el('replay-introduction').textContent='The documentary is available. A reviewed geographic replay package has not been published for this event.';
     el('replay-readiness').hidden=false;
     return;

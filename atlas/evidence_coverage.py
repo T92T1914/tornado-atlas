@@ -31,6 +31,21 @@ STATUS_TEXT = {
 }
 
 
+def status_label(item, key):
+    """Name the missing tie when a record prints an event association, a capture time, a video position or a place."""
+    value = item['status'][key]
+    if key == 'spatial' and value == 'source_reported':
+        return 'Source-reported location'
+    if key == 'spatial':
+        value = 'unregistered'
+    if value == 'unregistered':
+        if key == 'temporal' and any(item['time'][role] is not None for role in ('event', 'capture', 'video')):
+            return 'Tie to the event clock not established'
+        if key == 'spatial' and item['place']['reported'] is not None:
+            return 'Tie to the map not established'
+    return STATUS_TEXT[value]
+
+
 def layer_references(root, doc):
     path = root / 'exhibits' / doc['id'] / 'layers.json'
     if not path.exists():
@@ -195,7 +210,7 @@ def replay_only_row(event, packages):
         routes=[('Inspect the replay and its sources', replay)])
     add('damage', 'not_classified', 'No reviewed layer reference linked',
         'The replay draws the published damage outline. No survey record and no damage photograph is linked for this event.')
-    add('footage', 'not_linked', 'No reviewed video linked', 'No recording is registered for this event.')
+    add('footage', 'not_linked', 'No reviewed video linked', 'No recording of this event is linked here.')
     add('appearance', 'not_admitted', 'No historical interval admitted',
         'The package registers no appearance interval, no funnel, no width and no wind.')
     add('radar', 'not_linked', 'No reviewed radar linked', 'The package holds no radar frame.')
@@ -455,8 +470,8 @@ def render_page(rows, root=ROOT):
                     href = 'dossier.html?'+urlencode(query)+'#'+('media-' if kind == 'media' else 'observation-')+item['id']
                     output.append(f'<li><h4><a href="{esc(href)}">{esc(item["title"])}</a></h4><p>{esc(item["account"])}</p><p class="coverage-limits">{esc(item["limits"])}</p>')
                     labels = ['Evidence: '+STATUS_TEXT[item['status']['assertion']],
-                              'Time: '+STATUS_TEXT[item['status']['temporal']],
-                              'Place: '+('Source-reported location' if item['status']['spatial'] == 'source_reported' else STATUS_TEXT['unregistered']),
+                              'Time: '+status_label(item, 'temporal'),
+                              'Place: '+status_label(item, 'spatial'),
                               'Reuse: '+STATUS_TEXT[item['status']['rights']]]
                     output.append('<p class="coverage-basis">'+' · '.join(esc(value) for value in labels)+'</p>')
                     output.append('<details><summary>Recorded time and date roles</summary><dl>')

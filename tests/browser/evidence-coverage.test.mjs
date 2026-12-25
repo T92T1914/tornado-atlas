@@ -44,10 +44,10 @@ for(const [width,appearance] of [[320,'dark'],[390,'dark'],[1280,'light']]){
     assert.equal(target.searchParams.get('event'),'joplin-2011');
     assert.match(target.searchParams.get('revision'),/^[a-f0-9]{64}$/);
     assert.equal(target.searchParams.get('media'),'friskey-joplin-storm');
-    assert.match(await layer.textContent(),/Time: Not established/);
-    assert.match(await layer.textContent(),/Place: Not established/);
+    assert.match(await layer.textContent(),/Time: Tie to the event clock not established/);
+    assert.match(await layer.textContent(),/Place: Tie to the map not established/);
     const statuses=await page.locator('.coverage-basis').allTextContents();
-    assert.ok(statuses.filter(text=>/(Time|Place): Not established/.test(text)).length>100);
+    assert.ok(statuses.filter(text=>/(Time|Place): (Not established|Tie to the (event clock|map) not established)/.test(text)).length>100);
     assert.deepEqual(statuses.filter(text=>/(Time|Place): Unregistered/.test(text)),[]);
     assert.equal(await page.locator('iframe,canvas,img').count(),0);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);

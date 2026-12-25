@@ -53,6 +53,7 @@ for(const [width,appearance] of [[320,'dark'],[1280,'light']])test('recorded Jop
     assert.ok(await endpoint.locator('h5').filter({hasText:'Limits'}).isVisible());
     await context.locator(':scope > summary').focus();await page.keyboard.press('Enter');
     assert.equal(await context.getAttribute('open'),'');
+    assert.equal(await context.locator('summary').filter({hasText:/^Times and dates in this revision$/}).count(),1);
     const reference=number?next:previous,source=documents[number].sources.find(row=>row.id===accounts[number].source_id);
     assert.equal(await endpoint.getByRole('link',{name:'Read original source',exact:true}).getAttribute('href'),source.url);
     const sourceLink=new URL(await endpoint.getByRole('link',{name:'Inspect the source in this revision',exact:true}).getAttribute('href'));
