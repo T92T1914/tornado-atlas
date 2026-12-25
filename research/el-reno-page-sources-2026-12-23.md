@@ -155,7 +155,7 @@ The note until December 23, 2026
 
 The note now
 
-> The opening claims of its abstract support the discussion of field swaths, imagery and radar. Pages 3 and 4, read whole, support the aerial method with Figures 1 and 2. Page 8 supports a dark downward component seen in Figure 6, which the paper labels 23:05:10 UTC. An independent partial schematic, reviewed separately, leaves the camera geometry, the opposite outline, both continuations and all intervening instants unknown. Figures 22 and 23 have their own entry. The rest of the paper was not read for this entry. No figure of the paper is copied here.
+> The opening claims of its abstract support the discussion of field swaths, imagery and radar. The abstract was first read in a copy that breaks off before its end, and the unfinished conclusion of that copy was not used. Pages 3 and 4, read whole, support the aerial method with Figures 1 and 2. Page 8 supports a dark downward component seen in Figure 6, which the paper labels 23:05:10 UTC. An independent partial schematic, reviewed separately, leaves the camera geometry, the opposite outline, both continuations and all intervening instants unknown. Figures 22 and 23 have their own entry. The rest of the paper was not read for this entry. No figure of the paper is copied here.
 
 ## El Reno vehicle discussion
 
