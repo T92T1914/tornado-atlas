@@ -56,7 +56,7 @@ class RecastEdgeTests(unittest.TestCase):
 
     def test_events_without_the_edge_come_back_unchanged(self):
         self.assertEqual(set(RECAST_PROMOTIONS), {EVENT, 'greensburg-2007', 'udall-1955', 'blackwell-1955',
-                                                 'joplin-2011'})
+                                                 'joplin-2011', 'moore-2013'})
         for event, doc in self.docs.items():
             if event in RECAST_PROMOTIONS:
                 continue

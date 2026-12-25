@@ -4,7 +4,8 @@ The Moore dossier says a reported damage width is not the size of the visible
 funnel. Atkins and colleagues (2014) measured both on this tornado, and a dated
 research record holds what their text says. These tests hold the new dossier
 version to an exact edge that adds one source and one observation, both tied
-to that record, and check that the edge refuses anything else.
+to that record, and check that the edge refuses anything else. A wording recast
+came after it, so the tests of the edge read the version that recast retained.
 """
 import copy
 import unittest
@@ -13,6 +14,7 @@ from atlas.archive import dossiers
 from citation_continuation_support import (BASIS, CITATION_PROMOTIONS, ROOT, _citation_edge, canonical,
                                            citation_boundary, citation_index_entry, citation_rows,
                                            explain_successor, record_text, whole_number)
+from recast_continuation_support import recast_boundary
 from spacing_continuation_support import SPACING_PROMOTIONS
 
 EVENT = 'moore-2013'
@@ -24,21 +26,25 @@ class CitationEdgeTests(unittest.TestCase):
         cls.docs = {doc['id']: doc for doc in dossiers(ROOT)}
         cls.spec = CITATION_PROMOTIONS[EVENT]
 
+    def setUp(self):
+        # The version of this edge and its index entry, as the newer recast edge retained them.
+        self.cited, self.entry = recast_boundary(self, self.docs[EVENT])
+
     def rows(self, doc=None):
-        doc = self.docs[EVENT] if doc is None else doc
+        doc = self.cited if doc is None else doc
         source = next(row for row in doc['sources'] if row['id'] == self.spec['source'])
         observation = next(row for row in doc['observations'] if row['id'] == self.spec['observation'])
         return source, observation
 
     def test_the_edge_returns_the_spaced_predecessor_and_its_index_entry(self):
-        self.assertEqual(canonical(self.docs[EVENT]), self.spec['current'])
-        previous, entry = citation_boundary(self, self.docs[EVENT])
+        self.assertEqual(canonical(self.cited), self.spec['current'])
+        previous, entry = citation_boundary(self, self.cited, ROOT, self.entry)
         self.assertEqual(canonical(previous), self.spec['previous'])
         self.assertEqual(canonical(entry), self.spec['previous_index_sha256'])
         spaced = SPACING_PROMOTIONS[EVENT][-1]
         self.assertEqual((self.spec['previous'], self.spec['previous_index_sha256'], self.spec['previous_history_file']),
                          (spaced['current'], spaced['current_index_sha256'], spaced['history_file']))
-        self.assertTrue(self.docs[EVENT]['provenance']['publication_review']['basis'].startswith(BASIS))
+        self.assertTrue(self.cited['provenance']['publication_review']['basis'].startswith(BASIS))
 
     def test_events_without_the_edge_come_back_unchanged(self):
         self.assertEqual(set(CITATION_PROMOTIONS), {EVENT})
@@ -51,8 +57,10 @@ class CitationEdgeTests(unittest.TestCase):
                 self.assertIs(citation_index_entry(self, entry), entry)
 
     def test_the_current_dossier_cites_the_paper_beside_the_width_limit(self):
+        # The recast after this edge left both rows as they were, so the newest dossier holds the same two.
         doc = self.docs[EVENT]
-        source, observation = self.rows()
+        source, observation = self.rows(doc)
+        self.assertEqual((source, observation), self.rows())
         order = [row['id'] for row in doc['observations']]
         beside = order.index(self.spec['beside'])
         self.assertEqual(order[beside + 1], self.spec['observation'])
@@ -72,7 +80,9 @@ class CitationEdgeTests(unittest.TestCase):
         # The source row carries a processing statement the dossier already had, not a new one.
         self.assertIn(source['agent_processing'], [row['agent_processing'] for row in doc['sources'][:-1]])
         # The paper adds no creator, no media and no reconstruction, and every older row is what it was.
-        previous = citation_boundary(self, doc)[0]
+        doc = self.cited
+        source, observation = self.rows(doc)
+        previous = citation_boundary(self, doc, ROOT, self.entry)[0]
         for kind in ('creators', 'media', 'records', 'routes', 'reconstruction', 'summary', 'title', 'coverage'):
             self.assertEqual(doc[kind], previous[kind])
         for kind, added in (('sources', source), ('observations', observation)):
@@ -85,16 +95,16 @@ class CitationEdgeTests(unittest.TestCase):
         }
         for label, change in changes.items():
             with self.subTest(change=label):
-                current = copy.deepcopy(self.docs[EVENT])
+                current = copy.deepcopy(self.cited)
                 change(current)
                 with self.assertRaisesRegex(AssertionError, 'Only the exact reviewed continuation'):
                     citation_boundary(self, current)
 
     def test_the_rebuild_refuses_every_change_it_does_not_name(self):
         # explain_successor reads no pinned bytes, so each change below reaches the rebuild itself.
-        previous = citation_boundary(self, self.docs[EVENT])[0]
+        previous = citation_boundary(self, self.cited, ROOT, self.entry)[0]
         record = record_text(self, self.spec)
-        explain_successor(self, self.spec, previous, copy.deepcopy(self.docs[EVENT]), record)
+        explain_successor(self, self.spec, previous, copy.deepcopy(self.cited), record)
 
         def swap(doc):
             rows = doc['observations']
@@ -125,13 +135,13 @@ class CitationEdgeTests(unittest.TestCase):
         }
         for label, (change, message) in changes.items():
             with self.subTest(change=label):
-                successor = copy.deepcopy(self.docs[EVENT])
+                successor = copy.deepcopy(self.cited)
                 change(successor)
                 with self.assertRaisesRegex(AssertionError, message):
                     explain_successor(self, self.spec, previous, successor, record)
 
     def test_the_named_rows_must_explain_the_successor_exactly(self):
-        current = self.docs[EVENT]
+        current = self.cited
         for label, change, message in (
                 ('another neighbor', {'beside': 'county-impacts'}, 'must explain every change'),
                 ('an older row named as new', {'observation': 'county-impacts'}, 'must be new'),
@@ -143,7 +153,7 @@ class CitationEdgeTests(unittest.TestCase):
                 ('a quotation left out', {'quotations': self.spec['quotations'][:-1]},
                  'exactly the passages this edge names')):
             with self.subTest(change=label), self.assertRaisesRegex(AssertionError, message):
-                _citation_edge(self, current, {**self.spec, **change}, ROOT, None)
+                _citation_edge(self, current, {**self.spec, **change}, ROOT, self.entry)
 
     def test_a_number_stands_in_the_record_only_as_a_whole_number(self):
         record = record_text(self, self.spec)

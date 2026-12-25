@@ -10,9 +10,9 @@ import {noScriptImage} from './no-script-image.mjs';
 
 // Exact reviewed publications, not expectations generated from the current index.
 const stories=[
- {event:'moore-2013',digest:'2c71bdb17f121b0c00afb869aa7cc6482e1aad99fd51df238d2abbd92b24e167',article:'moore.html',section:'weather-support-after-the-tornado',observation:'moore-response-weather-support',source:'nws-event-hub',original:'https://www.weather.gov/oun/events-20130520',
-  file:'archive/moore-2013-2c71bdb17f121b0c00af.json',wire:'7ba85ca684ea557d3c9c2d2899c520ad8dfad7e3cdcf6c30711047ede4ea2a80',bytes:61841,
-  facts:[/Warren Theater parking lot/,/May 21/,/7 a\.m\. to 7 p\.m\./,/Tuesday through Saturday/],limits:/printed shift hours have no separate time-zone label/},
+ {event:'moore-2013',digest:'b598d0208963b633a6b43af8f42209c67b96dda02760203b949d4abbc0423d85',article:'moore.html',section:'weather-support-after-the-tornado',observation:'moore-response-weather-support',source:'nws-event-hub',original:'https://www.weather.gov/oun/events-20130520',
+  file:'archive/moore-2013-b598d0208963b633a6b4.json',wire:'16df878f27f67ff65065c30c1608387060b6048fcf0c9c52763d622bf498c858',bytes:62714,
+  facts:[/Warren Theater parking lot/,/May 21/,/7 a\.m\. to 7 p\.m\./,/Tuesday through Saturday/],limits:/printed shift hours have no separate time zone label/},
  {event:'udall-1955',digest:'3fb81acfc9200aa2fd9b87a829c50c0b528d9a942955e8a2a3ca9ca0c035f203',article:'udall.html',section:'damage-and-aftermath',observation:'udall-directional-damage-comparison',source:'nws-wichita-storm-report',original:'https://www.weather.gov/ict/udall_stormreport',
   file:'archive/udall-1955-3fb81acfc9200aa2fd9b.json',wire:'eb839ed5d50552d555e2e756fba1bce18521ea549fc8756df189a1d06e86d399',bytes:38184,
   facts:[/water tower toward the southwest/,/another group remained on the siding/,/free edge pointed northeast/],limits:/not a newly measured wind field/},
@@ -22,7 +22,7 @@ const stories=[
 ];
 const asset='assets/moore-2013/bruce_command.jpg',imageSHA='b08b9dea73be54a692887caf361d262858561e8e8f4d912518a8dc8737e78281';
 const originalImage='https://www.weather.gov/images/oun/wxevents/20130520/bruce_command.jpg';
-const alt='People standing and sitting around tables with papers and communication equipment inside a fire-station bay.';
+const alt='People standing and sitting around tables with papers and communication equipment inside a fire station bay.';
 const absolute=route=>new URL(route,base+'/').href;
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 async function activate(page,link){await link.scrollIntoViewIfNeeded();await link.focus();assert.equal(await link.evaluate(n=>document.activeElement===n),true);await page.keyboard.press('Enter');}

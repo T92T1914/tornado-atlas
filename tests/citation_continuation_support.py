@@ -246,16 +246,13 @@ def citation_boundary(case, current, root=ROOT, index_entry=None):
     """Return (retained document, retained index entry) after exact validation.
 
     Events without a citation edge come back unchanged with the entry supplied.
-    This is the newest edge of its dossier, so it is peeled before every other.
+    A wording recast of the same dossier is newer, so the caller peels that
+    first and passes on the entry it retained.
     """
     spec = CITATION_PROMOTIONS.get(current['id'])
     if spec is None:
         return copy.deepcopy(current), index_entry
     return _citation_edge(case, current, spec, root, index_entry)
-
-
-def citation_predecessor(case, current, root=ROOT):
-    return citation_boundary(case, current, root)[0]
 
 
 def citation_index_entry(case, entry, root=ROOT):

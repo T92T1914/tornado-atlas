@@ -205,7 +205,7 @@ class ResponseReadingTests(unittest.TestCase):
         images = [attrs for tag, attrs in elements if tag == 'img' and attrs.get('src') == ASSET]
         self.assertEqual(len(images), 1)
         self.assertEqual((images[0]['width'], images[0]['height']), ('2592', '1936'))
-        self.assertEqual(images[0]['alt'], 'People standing and sitting around tables with papers and communication equipment inside a fire-station bay.')
+        self.assertEqual(images[0]['alt'], 'People standing and sitting around tables with papers and communication equipment inside a fire station bay.')
         hrefs = [attrs.get('href') for tag, attrs in elements if tag == 'a']
         self.assertIn('#weather-support-after-the-tornado', hrefs)
         self.assertIn(PHOTO_URL, hrefs)
@@ -262,11 +262,12 @@ class ResponseReadingTests(unittest.TestCase):
         files = [spec[key] for key in ('previous_file', 'current_file', 'previous_history_file', 'history_file')]
         for later in SPACING_PROMOTIONS.get(event, ()):
             files += [later['current_file'], later['history_file']]
-        # A wording recast edge is newer than the spacing edges.
+        # The wording recast edges are newer than every other.
         for later in RECAST_PROMOTIONS.get(event, ()):
             files += [later['current_file'], later['history_file']]
         notes = [NOTE]
-        # A source citation edge is newer still, and it also reads its research record.
+        # A source citation edge comes between the spacing and the recast edges, and it also reads its
+        # research record.
         cited = CITATION_PROMOTIONS.get(event)
         if cited:
             files += [cited['current_file'], cited['history_file']]

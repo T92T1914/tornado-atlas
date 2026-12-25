@@ -270,7 +270,7 @@ class EvidenceCoverageTests(unittest.TestCase):
 
     def test_moore_coverage_links_existing_outcomes_and_unresolved_source_roles(self):
         doc = self.docs['moore-2013']
-        identity = '2c71bdb17f121b0c00afb869aa7cc6482e1aad99fd51df238d2abbd92b24e167'
+        identity = 'b598d0208963b633a6b43af8f42209c67b96dda02760203b949d4abbc0423d85'
         self.assertEqual(digest(doc), identity)
         self.assertEqual({item['id'] for item in doc['observations']}, {
             'one-track-two-records', 'reported-path-and-dimensions', 'funnel-against-damage-width', 'county-impacts',
@@ -336,9 +336,9 @@ class EvidenceCoverageTests(unittest.TestCase):
                     '=' + identifier + '#' + kind + '-' + identifier)
             self.assertIn(html.escape(href), text)
         for locator in ('printed page 29 / PDF page 53', 'printed page 31 / PDF page 55',
-                        'printed page 36 / PDF page 60', 'printed page 38 / PDF page 62'):
+                        'printed page 36 / PDF page 60', 'Printed page 38 / PDF page 62'):
             self.assertIn(locator, text)
-        for statement in ('thunderstorm wind', 'earlier short-lived EF0 tornado',
+        for statement in ('thunderstorm wind', 'a brief earlier EF0 tornado',
                           'not synchronized with the weather clock',
                           'not registered to Building 400', 'maximum for the whole track'):
             self.assertIn(statement, text)
