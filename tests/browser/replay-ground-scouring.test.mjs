@@ -81,5 +81,5 @@ test('native article keeps the original field source and clock link without Java
   t.diagnostic('GROUND_NATIVE_REPLAY_FALLBACK '+JSON.stringify(await page.locator('noscript').evaluateAll(nodes=>nodes.map(node=>({text:node.textContent,html:node.innerHTML,parents:[node,node.parentElement,node.parentElement.parentElement].map(n=>({tag:n.tagName,id:n.id,hidden:n.hidden,display:getComputedStyle(n).display,rect:n.getBoundingClientRect().toJSON()}))})))));
   const fallback=page.locator('#main > noscript > p');await fallback.waitFor();
   assert.equal(await fallback.isVisible(),true);
-  assert.equal(await fallback.textContent(),'The spatial replay requires JavaScript. Historical accounts and source links remain available through the atlas.');
+  assert.equal(await fallback.textContent(),'This page requires JavaScript to show a replay or a chronology. Historical accounts and source links remain available through the atlas.');
 });
