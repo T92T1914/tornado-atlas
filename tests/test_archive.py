@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class ArchiveTests(unittest.TestCase):
     def test_retained_single_source_projection_keeps_its_reviewed_identity(self):
         expected = {
-            'el-reno-2013': 'b82d1a0256b3daf92cf5c6bb5c498cca5c43e850c1fe3d3b46d3bd5bb7d1879c',
+            'el-reno-2013': '174a496e49282bc5ed66b8abc8d122dd4953010f42a6a6a88205821771176411',
             'joplin-2011': 'eaff90b52c90d0e472fd5f50350045287fd5d2e79451d275743569c59ebe4cf0',
             'blackwell-1955': 'f09a3314d9f9773bba222193e43806825aee5632864668e281d85a57becb6f8a',
         }

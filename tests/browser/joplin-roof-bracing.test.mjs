@@ -68,7 +68,8 @@ for (const [viewport, appearance] of [
     const media = page.locator('#media-' + id);
     assert.match(await media.textContent(), /possible failure sequence/);
     assert.match(await media.textContent(), /permitted hosting/);
-    assert.match(await media.textContent(), /unregistered/);
+    assert.equal(await media.locator(':scope > dl > dt:has-text("Temporal") + dd').textContent(),'not established');
+    assert.equal(await media.locator(':scope > dl > dt:has-text("Spatial") + dd').textContent(),'not established');
     await media.getByRole('link', {name: 'Inspect the source card', exact: true}).click();
     await ready(page);
     const sourceCard = page.locator('#source-' + id);

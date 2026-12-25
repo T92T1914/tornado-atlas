@@ -70,7 +70,7 @@ for(const [width,appearance,fallback] of [[320,'dark'],[390,'dark'],[1280,'light
       count:forbiddenRequestCount,samples:forbiddenRequests,omitted:forbiddenRequestCount-forbiddenRequests.length})}`);
     await page.goto(base+'/dossier.html?event=tuscaloosa-birmingham-2011');
     await page.waitForFunction(()=>document.body?.dataset.ready==='true');
-    assert.match(await page.locator('#content').textContent(),/No inspected media|No media|unregistered/i);
+    assert.ok((await page.locator('#content .archive-card > dl > dd').allTextContents()).includes('not established'));
     const source=page.locator('#source-bmx-track-survey');
     assert.equal(await source.count(),1);
     assert.equal(await source.locator('a[href="https://www.weather.gov/bmx/event_04272011tuscbirm"]').count()>0,true);

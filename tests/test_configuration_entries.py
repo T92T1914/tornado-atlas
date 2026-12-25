@@ -182,8 +182,8 @@ class ConfigurationEntryTests(unittest.TestCase):
                 self.assertEqual((version['changes'], version['review']), ([], review))
 
     def test_each_projection_moved_by_that_one_input(self):
-        # Two of the projections had not moved since the adapter step, so the tests of that step go on
-        # holding them under the digests they have now.
+        # Two of the projections had not moved since the adapter step, so the tests of that step took over the
+        # digests this step gave them. The ninth El Reno edge has moved its projection once more since then.
         still = {event: pins for event, pins in LISTED_WHOLE.items() if event != 'joplin-2011'}
         self.assertEqual(ADAPTER_WORDING['relisted'], {event: after for event, (_, after) in still.items()})
         self.assertEqual({event: ADAPTER_WORDING['events'][event][1] for event in still},

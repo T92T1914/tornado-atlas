@@ -65,7 +65,7 @@ for(const [width,height,appearance] of [[320,844,'dark'],[390,844,'light'],[1280
     await record.click();await page.waitForFunction(()=>document.body?.dataset.ready==='true');
     const media=page.locator('#media-'+pairs[0].id);await media.waitFor();
     assert.match(await media.textContent(),/permitted hosting/);
-    assert.match(await media.textContent(),/unregistered/);
+    assert.equal(await media.locator(':scope > dl > dt:has-text("Spatial") + dd').textContent(),'not established');
     await media.getByRole('link',{name:'Inspect the source card',exact:true}).click();
     await page.locator('#source-bmx-kbmx-radar-pair').waitFor();
     await page.goBack();await media.waitFor();await page.goBack();await ready(page);

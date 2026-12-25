@@ -122,7 +122,8 @@ for (const [width,appearance] of [[320,'dark'], [1280,'light']]) {
     await mediaLink.click();await waitForDossier(page,mediaTarget);
     const media=page.locator('#media-'+item.id); await media.waitFor();
     assert.match(await media.textContent(),/May 23, 2011 at 13:19/);
-    assert.match(await media.textContent(),/unregistered/);
+    assert.equal(await media.locator(':scope > dl > dt:has-text("Temporal") + dd').textContent(),'not established');
+    assert.equal(await media.locator(':scope > dl > dt:has-text("Spatial") + dd').textContent(),'not established');
     const sourceLink=media.getByRole('link',{name:'Inspect the source card',exact:true});
     const sourceTarget={href:await sourceLink.evaluate(link=>link.href),elementId:'source-'+item.sourceId};
     await sourceLink.click();await waitForDossier(page,sourceTarget);

@@ -160,7 +160,7 @@ for(const [width,appearance] of [[320,'dark'],[1280,'light']]){
         assert.match(await card.textContent(),/Exact locality and railway, photographer, camera position and calibrated capture clock unknown/);
         assert.equal(await card.locator('dt:has-text("Temporal") + dd').textContent(),'source label');
       }
-      assert.equal(await card.locator('dt:has-text("Spatial") + dd').textContent(),'unregistered');
+      assert.equal(await card.locator('dt:has-text("Spatial") + dd').textContent(),'not established');
       const {dossier:metadata}=await readDossierDownload(page);
       const item=metadata.media.find(row=>row.id===photo.id);
       assert.equal(item.source_id,photo.source);

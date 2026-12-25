@@ -244,12 +244,15 @@ class ConfigurationDigestEdgeTests(unittest.TestCase):
             entry = next(item for item in index['events'] if item['id'] == EVENT)
         self.current_entry = entry
         self.previous, self.entry = chain[-7]
-        # Live pages follow the newest version. Once a newer edge changes a sentence, its own tests compare
-        # them.
-        self.newest = not any(spec['strings'] for spec in self.specs[7:])
-        # The inputs keep the bytes this version names until a later edge names seed files of its own. The
-        # configuration file is held to the retained copy of the whole file, which this version lists.
-        self.seeds_stand = not any(spec.get('seed_files') for spec in self.specs[7:])
+        # Live pages follow the newest version. The checks of the sixth edge stand on them until a later edge
+        # rewords one of the sentences the sixth left.
+        self.pages_stand = not any(new in old or old in new for spec in self.specs[7:]
+                                   for old, _, _ in spec['recasts'] for _, new, _ in self.specs[5]['recasts'])
+        # The inputs keep the bytes this version names until a later edge names one of them. An entry of the
+        # configuration file is not one, since this version lists the whole file, which is read from the copy
+        # retained for it.
+        self.seeds_stand = not any(file in self.current['provenance']['inputs'] for spec in self.specs[7:]
+                                   for file, _, _ in spec.get('seed_files', ()))
 
     def test_this_edge_extends_the_registered_recast(self):
         sixth = self.specs[5]
@@ -395,10 +398,10 @@ class ConfigurationDigestEdgeTests(unittest.TestCase):
             seed_files_follow(self, {**sixth, 'recasts': tuple(row for row in sixth['recasts'] if row[2])})
 
     def test_the_live_pages_keep_what_the_edges_before_this_one_compared(self):
-        if not self.newest:
+        if not self.pages_stand:
             return
-        # The sixth edge compared the live pages while it was the newest. No later edge has changed a
-        # sentence, so this edge carries its checks. No page of the museum and no seed file holds an old
+        # The sixth edge compared the live pages while it was the newest, and this edge carries its checks.
+        # No page of the museum and no seed file holds an old
         # phrase of the sixth edge, and the El Reno page and its data hold every one of its ten new phrases.
         sixth = self.specs[5]
         pages = ('web/index.html', 'web/data.json', 'web/coverage.html', 'web/archive/index.json',

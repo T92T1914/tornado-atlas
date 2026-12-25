@@ -34,6 +34,10 @@ began to list the entry of each event in place of the whole configuration
 file. The El Reno and Blackwell projections had not moved in between, so with
 the whole file listed again they are the ones this step left, and these tests
 go on holding them to it. Joplin had left the step before.
+
+The ninth El Reno recast edge then reworded one note in the entry of that
+event, and its projection moved with the note. With that note and the digest of
+the entry put back first, El Reno is held to this step as before.
 """
 import copy
 import json
@@ -78,10 +82,20 @@ ADAPTER_WORDING = {
         'blackwell-1955': ('51d56cb1f0c100423c8748081cd95e1be2da642ab1bbda16cf808777b9c9aed5',
                            '8dbba0c9834bb4c2f0def395e680a93c1b8dabacf30eed1e99e8a2f9686e0b5f'),
     },
-    # The digest of a projection that has not moved since, apart from the entry it now lists.
+    # The digest a projection has from there on, with its own entry listed and no sentence changed.
     'relisted': {
         'el-reno-2013': 'b82d1a0256b3daf92cf5c6bb5c498cca5c43e850c1fe3d3b46d3bd5bb7d1879c',
         'blackwell-1955': 'f09a3314d9f9773bba222193e43806825aee5632864668e281d85a57becb6f8a',
+    },
+    # The digest of a projection that one later edge moved, and what to put back to undo that edge: the note
+    # it reworded in the entry of the event and the digest of the entry, each before and after.
+    'reworded': {
+        'el-reno-2013': (
+            '174a496e49282bc5ed66b8abc8d122dd4953010f42a6a6a88205821771176411',
+            (('No human review or independent registration claimed.',
+              'No human review or independently established time and camera position is claimed.'),
+             ('df0a65da702610a77409f090320638b7de513f423351f2fe60361836d9e91863',
+              'ce760b8bd6f26a86c62e3d085db2e697864dbff2778befa260f44065d1455633'))),
     },
 }
 
@@ -99,12 +113,16 @@ def put_back(value, pairs):
 
 
 def listing_the_whole_file(projection):
-    """projection with the whole configuration file, as this step left it, in place of the entry it lists."""
+    """projection with the whole configuration file, as this step left it, in place of the entry it lists.
+
+    A note a later edge reworded in that entry is put back first.
+    """
     config, _, digest_after = ADAPTER_WORDING['config']
-    listed, part = copy.deepcopy(projection), config + '#' + projection['id']
+    _, later = ADAPTER_WORDING['reworded'].get(projection['id'], (None, ()))
+    listed, part = put_back(copy.deepcopy(projection), later), config + '#' + projection['id']
     listed['provenance']['inputs'] = dict(
         (config, digest_after) if name == part else (name, value)
-        for name, value in projection['provenance']['inputs'].items())
+        for name, value in listed['provenance']['inputs'].items())
     return listed
 
 
@@ -125,7 +143,8 @@ def record_at_step(case, event, root=ROOT, wording=ADAPTER_WORDING):
     later than the step, because nothing would then account for the move.
     """
     record = json.loads((root / 'research/archive-curated' / (event + '.json')).read_bytes())
-    if record['adapter_sha256'] in (wording['events'][event][1], wording['relisted'].get(event)):
+    reworded, _ = wording['reworded'].get(event, (None, ()))
+    if record['adapter_sha256'] in (wording['events'][event][1], wording['relisted'].get(event), reworded):
         return True
     reviewed, step = review_time(record['review']['reviewed_at']), review_time(wording['reviewed_at'])
     case.assertGreater(reviewed, step, 'A record that left the adapter step was reviewed after it: ' + event)
@@ -136,9 +155,10 @@ def projection_before(case, event, root=ROOT, wording=ADAPTER_WORDING):
     """Return two projections of event: the one the adapter step left and the one before it.
 
     It is for an event whose record is still at the step. It fails unless the
-    projection of today, listing the whole configuration file, has the digest
-    the adapter step left, and unless that projection with the older words and
-    the older digest of the file has the digest the curated record named before.
+    projection of today, listing the whole configuration file and with a note
+    reworded since put back, has the digest the adapter step left, and unless
+    that projection with the older words and the older digest of the file has
+    the digest the curated record named before.
     """
     today = next(doc for doc in dossiers(root, include_curated=False) if doc['id'] == event)
     today = listing_the_whole_file(today)
