@@ -10,8 +10,9 @@ dossier, and check that the page and the dossier still say the same thing.
 
 Names, the zone label of the source, the appendix name and every processing
 statement keep their form. The two record association bases stay as they are
-because the catalogue export copies them into its detail files. The place
-notes stay because a recast edge never reaches a place.
+in this version, because the catalogue export copies them into its detail files.
+A later edge rewords them, and tests/test_association_bases.py holds it. The
+place notes stay because a recast edge never reaches a place.
 """
 import copy
 import hashlib
@@ -179,9 +180,10 @@ class GreensburgRecastEdgeTests(unittest.TestCase):
         for row in current['observations']:
             self.assertEqual(row['place']['reported'],
                              'Comanche and Kiowa Counties, Kansas; places retained as described by the source.')
-        # The catalogue details repeat each association basis, so the edge leaves both as they are.
+        # The edge leaves both association bases as they are, which the field loop above holds. The catalogue
+        # details repeat the bases of the newest version.
         index = json.loads((ROOT / 'web/archive/index.json').read_bytes())
-        for record in current['records']:
+        for record in self.docs[EVENT]['records']:
             with self.subTest(record=record['id']):
                 shard = index['record_shards'][hashlib.sha256(record['id'].encode()).hexdigest()[:2]]
                 detail = json.loads((ROOT / 'web/catalogue' / shard).read_bytes())[record['id']]

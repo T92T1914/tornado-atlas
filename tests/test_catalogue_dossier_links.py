@@ -62,9 +62,14 @@ class CatalogueDossierLinksTests(unittest.TestCase):
         self.assertEqual(hashlib.sha256((ROOT / 'research/record-aliases.json').read_bytes()).hexdigest(),
                          FROZEN['legacy_alias_sha256'])
         result = self.reconcile()
+        # The reviewed dossier says why a record belongs to its event. For these three records every other
+        # field equals the alias file, with nothing added.
+        reviewed = {record['id']: record['basis'] for doc in self.reviewed for record in doc['records']}
         for identifier in ['ncei:453682', 'ncei:296617', 'ncei:296620']:
+            self.assertEqual(result[identifier], {**self.legacy[identifier], 'basis': reviewed[identifier]})
+        for identifier in ['ncei:453682', 'ncei:296620']:
             self.assertEqual(result[identifier], self.legacy[identifier])
-        self.assertEqual(result['ncei:10096417']['basis'], self.legacy['ncei:10096417']['basis'])
+        self.assertEqual(result['ncei:10096417']['basis'], reviewed['ncei:10096417'])
         self.assertEqual(result['ncei:10096417']['sources'], self.legacy['ncei:10096417']['sources'])
         before = copy.deepcopy((self.legacy, self.links, self.events, self.reviewed))
         self.reconcile()

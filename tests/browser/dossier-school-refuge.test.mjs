@@ -40,6 +40,13 @@ assert.deepEqual(currentRecords[0], {
   "status": "reviewed_association",
   "alternatives": []
 });
+// The newest version rewords the note that ties one of the three records to the storm. The record
+// rows are held to its exact bytes, and nothing else in them differs from the continuation above.
+const notesBytes = await readFile(new URL('../../web/archive/joplin-2011-14ed0ee9ce58cc2cd7be.json', import.meta.url));
+assert.equal(createHash('sha256').update(notesBytes).digest('hex'), '226e6ce86cf67f0c3eeb6b4d656cb660fbf062ced9323fb7329259dd49031b47');
+const notedRecords = JSON.parse(notesBytes.toString('utf8')).records;
+assert.ok(rewordedOnly(currentRecords, notedRecords), 'Only a reworded note separates the association records');
+assert.deepEqual(currentRecords.filter((row, index) => row.basis !== notedRecords[index].basis).map(row => row.id), ['ncei:296617']);
 
 async function ready(page) {
   await page.waitForFunction(() => document.body?.dataset.ready === 'true');
@@ -95,8 +102,8 @@ for (const width of [308, 390, 1280]) for (const appearance of ['dark', 'light']
       assert.deepEqual(exported[field].filter(row => retainedIds.has(row.id)), reworded,
         `The current download preserves every complete established ${field} record`);
     }
-    assert.deepEqual(exported.records, currentRecords, 'The download includes the exact reviewed initial Newton segment');
-    assert.deepEqual(exported.records.slice(1), reviewed.records, 'Both complete earlier associations remain unchanged');
+    assert.deepEqual(exported.records, notedRecords, 'The download includes the exact reviewed initial Newton segment');
+    assert.ok(rewordedOnly(reviewed.records, exported.records.slice(1)), 'Only a reworded note separates both earlier associations');
     assert.deepEqual(exported.reconstruction, reviewed.reconstruction);
     assert.deepEqual(exported.routes.slice(0, reviewed.routes.length), reviewed.routes);
     const interview = exported.media[0];

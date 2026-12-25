@@ -21,7 +21,8 @@ names its new digest.
 Every processing statement stays as it is. So do the sentences that say who
 inspected an image, the reported place of the Tonkawa barograph, the record
 association bases, which the catalogue export copies, and the word
-micro-barograph, which the reproduced 1955 report prints.
+micro-barograph, which the reproduced 1955 report prints. A later edge rewords
+the bases, and tests/test_association_bases.py holds it.
 """
 import copy
 import hashlib
@@ -264,14 +265,15 @@ class BlackwellSecondRecastEdgeTests(unittest.TestCase):
                         # With each named note put back, nothing under a time, a place, a status, a role or
                         # a transformation record differs from the version before.
                         self.assertEqual(held_fields(back), held_fields(before))
-            # The catalogue details repeat each association basis, so the edge leaves every one as it is, and
-            # so does the newest version.
+            # The edge leaves every association basis as it is. The catalogue details repeat the bases of the
+            # newest version.
             earlier = {record['id']: record for record in previous['records']}
+            self.assertEqual([record['basis'] for record in self.edges[event][3]['records']],
+                             [record['basis'] for record in previous['records']])
             held = [record for record in self.docs[event]['records'] if record['id'] in earlier]
             self.assertTrue(held)
             for record in held:
                 with self.subTest(event=event, record=record['id']):
-                    self.assertEqual(record['basis'], earlier[record['id']]['basis'])
                     shard = self.index['record_shards'][hashlib.sha256(record['id'].encode()).hexdigest()[:2]]
                     detail = json.loads((ROOT / 'web/catalogue' / shard).read_bytes())[record['id']]
                     self.assertEqual(detail['curation']['basis'], record['basis'])

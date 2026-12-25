@@ -109,12 +109,15 @@ class ArchiveHistoryTests(unittest.TestCase):
         current = next(version for version in history['versions']
                        if version['dossier_sha256'] == 'a90a7539209f7894092248384251566a6db9e4b669d748d498d5df8b4001fc87')
         doc = json.loads((ROOT / 'web' / current['file']).read_text(encoding='utf-8'))
-        for field in ('records', 'reconstruction'):
-            self.assertEqual(latest[field], doc[field])
+        self.assertEqual(latest['reconstruction'], doc['reconstruction'])
         # Validate the complete current promotion before comparing its retained source wording.
         prior_response = response_predecessor(self, latest)
         # Later wording recasts reworded rows of every kind, so their wording is read before the first one.
         before_recast = recast_predecessor(self, latest)
+        # A later edge reworded the note of the association. The row holds everything else as it was.
+        self.assertEqual(before_recast['records'], doc['records'])
+        self.assertEqual([{**row, 'basis': None} for row in latest['records']],
+                         [{**row, 'basis': None} for row in doc['records']])
         for field in ('observations', 'sources', 'media', 'creators', 'routes'):
             for row in doc[field]:
                 self.assertIn(row, prior_response[field] if field == 'sources' else before_recast[field])

@@ -9,8 +9,9 @@ small Blackwell version that rewrites the same sentences in those rows and in
 the two places where the first bulletin repeats them. These tests hold each
 version to one exact recast edge and check that the shared rows stay equal.
 
-The record association bases stay as they are because the catalogue export
-copies them into its detail files. Notes under a time, a place or a
+The record association bases stay as they are in these two versions, because
+the catalogue export copies them into its detail files. A later edge of each
+rewords them, and tests/test_association_bases.py holds it. Notes under a time, a place or a
 transformation record stay in these two versions, and the alt text of the
 forecast document is one of those. A later edge of each dossier names some of
 them, and tests/test_blackwell_second_recast_edge.py holds those edges. The
@@ -191,11 +192,12 @@ class UdallRecastEdgeTests(unittest.TestCase):
                         for key in ('id', 'source_id', 'url', 'status', 'time', 'place', 'kind', 'roles', 'parent',
                                     'transformation', 'agent_processing'):
                             self.assertEqual(item.get(key), before.get(key))
-            # The catalogue details repeat each association basis, so the edge leaves every one as it is, and
-            # so does the newest version.
-            for record, before in zip(self.docs[event]['records'], previous['records']):
+            # The edge leaves every association basis as it is. The catalogue details repeat the bases of the
+            # newest version.
+            self.assertEqual([record['basis'] for record in current['records']],
+                             [record['basis'] for record in previous['records']])
+            for record in self.docs[event]['records']:
                 with self.subTest(event=event, record=record['id']):
-                    self.assertEqual(record['basis'], before['basis'])
                     shard = self.index['record_shards'][hashlib.sha256(record['id'].encode()).hexdigest()[:2]]
                     detail = json.loads((ROOT / 'web/catalogue' / shard).read_bytes())[record['id']]
                     self.assertEqual(detail['curation']['basis'], record['basis'])

@@ -22,8 +22,9 @@ dossier memberships and `exhibits/events.json` before opening the catalogue or
 writing outputs. Unknown, conflicting or ambiguous article associations are
 refused. The older `research/record-aliases.json` retains its exact bytes
 because the historical archive adapters bind that file's hash. Its existing names
-and association text remain in the effective catalogue annotations. Photograph
-associations keep their separate existing builder and permission scope.
+and source links remain in the effective catalogue annotations. The association
+text comes from the reviewed dossier, so a reviewed version can reword it.
+Photograph associations keep their separate existing builder and permission scope.
 
 ## Map and list contract
 

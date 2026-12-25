@@ -5,7 +5,7 @@ import {waitForDossier} from './dossier-readiness.mjs';
 
 // The current Moore version, the reviewed one that cites Atkins and colleagues (2014)
 // and the version before that. All three are pinned by hand and not read from the index.
-const revision='b598d0208963b633a6b43af8f42209c67b96dda02760203b949d4abbc0423d85';
+const revision='a212b870115b7dda201e55d3d6de37a20aa39cab3c179c065e69c72b76d70fa0';
 const cited='2c71bdb17f121b0c00afb869aa7cc6482e1aad99fd51df238d2abbd92b24e167';
 const previous='5c2ac0ec0006b1eee3e08e0fd8fbf4402ee284c51bded881707e51e7a950ce72';
 const observation='funnel-against-damage-width',beside='reported-path-and-dimensions',source='atkins-2014-moore-analysis';
