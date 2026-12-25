@@ -1,7 +1,7 @@
 """Exact wording recast edges over dossier publications.
 
-El Reno has nine of them, over its spaced publication. Blackwell has four,
-Udall and Joplin have three each, and Greensburg and Moore have two each. They
+El Reno has nine of them, over its spaced publication. Blackwell has five,
+Udall and Joplin have four each, and Greensburg and Moore have three each. They
 are described after the El Reno ones. The El Reno
 dossier keeps copies of the labels written around the values Nick Nolte
 reported for his three photographs, and the timeline of the exhibit holds the
@@ -127,9 +127,27 @@ notes under a place, a time or a transformation record named place by place. It
 follows the edge that added a citation to the dossier. No file the dossier lists
 changed with it, so it names no seed file.
 
-The newest edge of Joplin, Blackwell, Greensburg, Moore and Udall rewrites the
+The next edge of Joplin, Blackwell, Greensburg, Moore and Udall rewrites the
 notes that say why a source record belongs to the event, and nothing else. The
 catalogue repeats those notes, so it was exported in the same step.
+
+A value a source reports is sealed. In some rows the museum had written a note
+of its own after such a value, in the same string. An edge can move that note
+into the basis note beside the value. It names the place or the clock, the
+value that stays, the note the value loses, the basis note as it was and the
+sentence it gains. The value has to be the old string up to the note, byte for
+byte, so no edge rewrites what a source reports. The basis note keeps its
+words and takes the sentence after them. A clock that held no basis note
+begins one with it. The sentence holds no semicolon and keeps the digits and
+the names of the note. Every row that holds the note at the named place moves
+it, and the same edge rewrites no phrase of that value or of its basis note.
+
+The edge after that one, for the same five dossiers, moves the notes that
+stood after a reported place or time. Each string was sorted against its
+source first, in research/reported-value-notes-2026-12-25.md. A clause the
+source itself reports stayed in the value, with its semicolon where it had
+one. The Greensburg edge also rewrites the basis note under the place of two
+photographs, which held a semicolon. The other four name no phrase.
 
 Historical preservation tests read the predecessor this module returns. Current
 source, media, rights and reading tests keep reading the current dossier.
@@ -1020,6 +1038,39 @@ RECAST_PROMOTIONS = {
             ('support the association; no coordinate repair or event-field merge.',
              'support the association, with no coordinate repair and no merge of event fields.', 1),
         ),
+    }, {
+        'previous_file': 'archive/greensburg-2007-31ac6b0ea72a83c44669.json',
+        'previous_wire': '028fd9a4928f2a9a9b42b29cc14326faacf33955b8712f7ca8a5c5c6aede1051',
+        'previous': '31ac6b0ea72a83c44669a59b642d9e454a69f96c983d09a634f752b7412d0224',
+        'current_file': 'archive/greensburg-2007-375b5ffa736ac44b3811.json',
+        'current_wire': '24dbf17ea5e706e284939c6e9f88b09a46ac59305383cf41541e16bb7a53a3bd',
+        'current': '375b5ffa736ac44b381177418a7c25a2cbfc9a4275df631f69ee5614ebfb0524',
+        'previous_history_file': 'archive/greensburg-2007-history-7931f826c8747a2cc662.json',
+        'previous_history_wire': '8321b9c366a9d2a0e672c17eb342a6e60771fe0c1bcdd5235edef466cc2d8adb',
+        'history_file': 'archive/greensburg-2007-history-e1032de9df38c45d4355.json',
+        'history_wire': '70e1fa813e4fe0122681f6960382798f36cd79ace09e8aa5a4b027c5bcde0133',
+        'previous_index_sha256': '686ed915d0d7ae7235279855376e733b001a4c5c0c987becb3df3a207ae9c635',
+        'current_index_sha256': '532b5803f006065ea6dc13bcdf2f3c2a8e09e681a75db4e1a6d3d835db772286',
+        'candidate_sha256': 'c4cdc75c204fe0c31dc333a0fa0c3a24c0c897004204eba95add2bca88bab8a7',
+        'strings': 2,
+        'names': ('Comanche', 'Kiowa', 'Kansas'),
+        # Each note stood after a reported value and now stands in the basis note beside it: the place or
+        # clock, the value that stays, the note it loses, the basis note before, the sentence it gains
+        # and how many rows hold it.
+        'moved_notes': (
+            (('observations', '*', 'place'),
+             'Comanche and Kiowa Counties, Kansas',
+             '; places retained as described by the source.',
+             'Attributed source text and separate retained record endpoints. No new surveyed point, camera position '
+             'or continuous track.',
+             'Places are retained as described by the source.', 14),
+        ),
+        # One basis note under a place still held a semicolon.
+        'held_notes': (('media', '*', 'place', 'basis'),),
+        'recasts': (
+            ('Caption wording only; no recovered camera location or bearing.',
+             'Caption wording only, with no recovered camera location or bearing.', 2),
+        ),
     }),
     'udall-1955': ({
         'previous_file': 'archive/udall-1955-38073d38c17d165d603c.json',
@@ -1291,6 +1342,33 @@ RECAST_PROMOTIONS = {
             ('support consistency only; continuation and narrative fields are blank.',
              'support consistency only. Continuation and narrative fields are blank.', 1),
         ),
+    }, {
+        'previous_file': 'archive/udall-1955-d489fead05c0abfebdac.json',
+        'previous_wire': '1dbae20f7efed470c170665817b862a8a0a9fd72606d8ebdc3039cce85106e58',
+        'previous': 'd489fead05c0abfebdac0dc5016241c29a4d0009cd3fc1a3bdd85da4e2fb9bcf',
+        'current_file': 'archive/udall-1955-a29df06f6815eb44950e.json',
+        'current_wire': '74232d613ff8d50dde692adc26b25e5a8c3fb87890bce95eb7988682fe67e325',
+        'current': 'a29df06f6815eb44950e44412dce21c263b9d4cb2603b46f64b2cbea4f9147c6',
+        'previous_history_file': 'archive/udall-1955-history-91356ef6c4d0c3037738.json',
+        'previous_history_wire': 'c7ceb98b63c2853a0c5852f1acc4a37ce363743cae196784b673d1e7d0717b73',
+        'history_file': 'archive/udall-1955-history-48554931b838348a6c6f.json',
+        'history_wire': '6e99276d849d3543caf00201963ac9803e0484969116afd20c691dd59c44605b',
+        'previous_index_sha256': '0d7c50c850cd4e8fbed8c00f6f9f6e56eb54117000a908c9179f8a29b8e02cd0',
+        'current_index_sha256': 'cf3c9b8be3950b6119b5ae549fe40107cd059b48f1db41be298735a664817c6a',
+        'candidate_sha256': '04c043926177e3ba72288497dba613d5532a99c23c043733ab71635bd4b9bfce',
+        'strings': 0,
+        'names': ('Udall', 'Atlas'),
+        # Each note stood after a reported value and now stands in the basis note beside it: the place or
+        # clock, the value that stays, the note it loses, the basis note before, the sentence it gains
+        # and how many rows hold it.
+        'moved_notes': (
+            (('observations', '*', 'place'),
+             'Udall, Kansas',
+             '; individual objects remain unlocated in Atlas.',
+             'Attributed source wording, with no surveyed point or camera registration.',
+             'Individual objects remain unlocated in Atlas.', 1),
+        ),
+        'recasts': (),
     }),
     'blackwell-1955': ({
         'previous_file': 'archive/blackwell-1955-de028afdf56eed787a3e.json',
@@ -1649,6 +1727,33 @@ RECAST_PROMOTIONS = {
             ('County segment length remains 19.6 miles; it is not replaced by the whole-track length.',
              'County segment length remains 19.6 miles and is not replaced by the length of the whole track.', 1),
         ),
+    }, {
+        'previous_file': 'archive/blackwell-1955-61bddac200024e4f99a2.json',
+        'previous_wire': '5df8e968082d3811b07160730c5fc13d3643799d1fc417e1c0e0c5ac89c43d6a',
+        'previous': '61bddac200024e4f99a2de3ef7b620e3faebe574537704a2e020f9027d6f9338',
+        'current_file': 'archive/blackwell-1955-d31f14fab5cb21d616f1.json',
+        'current_wire': '577ac7da990c3ecffc640030a575c85294545e4f6c39013b8d3b9b3e97dd925a',
+        'current': 'd31f14fab5cb21d616f1f8df9318c2099a8bf4aabc26f76d8b16d8997e495a35',
+        'previous_history_file': 'archive/blackwell-1955-history-bb993cb9350805e31c79.json',
+        'previous_history_wire': 'f8a7768785df6cac76f88797456bbfcb9c0565c3d21ac22d7f00876ac0a8d986',
+        'history_file': 'archive/blackwell-1955-history-04126d056b1d1b7f9681.json',
+        'history_wire': '8faa40e7f36410783a022da71b3cdde41e51bb49fe52ff80af3c037c130250e9',
+        'previous_index_sha256': '30624e9039ee685e5c6a294471c13f7865bc346a1cc1afe504cb06a5b91f1b9f',
+        'current_index_sha256': 'e6bdacf28295ff352b31157ebc8ce269ad17297a58fc069630e4d8acd660e888',
+        'candidate_sha256': 'd5b773fc741bd0a6b4b805db4daccbcced1d24246673e394be6b5b83b808d2b0',
+        'strings': 0,
+        'names': ('Tonkawa', 'Atlas'),
+        # Each note stood after a reported value and now stands in the basis note beside it: the place or
+        # clock, the value that stays, the note it loses, the basis note before, the sentence it gains
+        # and how many rows hold it.
+        'moved_notes': (
+            (('observations', '*', 'place'),
+             'Barograph at Tonkawa; a funnel was reported about one mile east of town.',
+             ' The instrument site is not placed at that funnel location.',
+             'Attributed report wording only. No station, funnel, camera or building coordinate is registered.',
+             'The instrument site is not placed at the reported funnel location.', 1),
+        ),
+        'recasts': (),
     }),
     'joplin-2011': ({
         'previous_file': 'archive/joplin-2011-bbea762ba1a842484b4f.json',
@@ -2184,6 +2289,54 @@ RECAST_PROMOTIONS = {
             ('through Jasper County; source title uses the starting locality Central City.',
              'through Jasper County. The source title uses the starting locality Central City.', 1),
         ),
+    }, {
+        'previous_file': 'archive/joplin-2011-14ed0ee9ce58cc2cd7be.json',
+        'previous_wire': '226e6ce86cf67f0c3eeb6b4d656cb660fbf062ced9323fb7329259dd49031b47',
+        'previous': '14ed0ee9ce58cc2cd7bee47c42655407159ea67e463e43097d2da3ca41dbdfff',
+        'current_file': 'archive/joplin-2011-4f44a1575d1e6da818aa.json',
+        'current_wire': 'a712ae59e57779cb6c0fce7d15f7640850de0bd104736bb1249d8d22dc17a0ab',
+        'current': '4f44a1575d1e6da818aa1e3b0e4a9bd5ca9eb1f28d78aee7a740e55d86e80371',
+        'previous_history_file': 'archive/joplin-2011-history-88c5ec6d96f8011d8ffe.json',
+        'previous_history_wire': '0b1ff014e455d0a87a556f826d0637805e37228f70583b886751373e48e4ce87',
+        'history_file': 'archive/joplin-2011-history-952b26e12513c5c8053d.json',
+        'history_wire': '189bd8792a7d6332500bf6e2a39d356f8a31d2e77b03b80e4c52055811d25848',
+        'previous_index_sha256': '0ce06a05b33dafc7f3a5236928ce3eff691ba137d5add38ce5c1710c1bcd876e',
+        'current_index_sha256': '7587460ce720079d36fc9a9aed99d2e3b5abbcad6fd05cb8f6cb0175a8e778b9',
+        'candidate_sha256': 'ef69abf3e6ccd3ee79f767bbc8c3c52596f622171a209c9f4144685567e0b2f1',
+        'strings': 0,
+        'names': ('Joplin', 'Atlas', 'UTC'),
+        # Each note stood after a reported value and now stands in the basis note beside it: the place or
+        # clock, the value that stays, the note it loses, the basis note before, the sentence it gains
+        # and how many rows hold it.
+        'moved_notes': (
+            (('observations', '*', 'time', 'event'),
+             'May 22, 2011 tornado, associated by the source caption',
+             '; this photograph describes later recovery.',
+             None,
+             'This photograph describes later recovery.', 1),
+            (('observations', '*', 'time', 'event'),
+             'May 29, 2011 setup bound; mid-August and early October with contextual year 2011; April 15 with '
+             'inferred year 2012.',
+             ' Separate reported phases, no UTC alignment.',
+             None,
+             'The dates belong to separate reported phases, with no UTC alignment.', 1),
+            (('observations', '*', 'time', 'event'),
+             'May 28, 2011; August 2011 with month precision; 2012 with year precision.',
+             ' Provider-reported opening descriptions, no UTC alignment.',
+             None,
+             'The dates come from opening descriptions reported by the provider, with no UTC alignment.', 1),
+            (('media', '*', 'time', 'event'),
+             'May 22, 2011 tornado, associated by the source caption',
+             '; this photograph describes later recovery.',
+             None,
+             'This photograph describes later recovery.', 1),
+            (('media', '*', 'place'),
+             'Source-associated with Joplin, Missouri.',
+             ' Satellite raster is unregistered in Atlas; no coordinates or camera viewpoint assigned.',
+             'Primary source association only. No registration or measurement from visual resemblance.',
+             'The satellite raster is unregistered in Atlas, and no coordinates or camera viewpoint are assigned.', 1),
+        ),
+        'recasts': (),
     }),
     'moore-2013': ({
         'previous_file': 'archive/moore-2013-2c71bdb17f121b0c00af.json',
@@ -2403,6 +2556,33 @@ RECAST_PROMOTIONS = {
             ('NWS whole-track account',
              'NWS account of the whole track', 2),
         ),
+    }, {
+        'previous_file': 'archive/moore-2013-a212b870115b7dda201e.json',
+        'previous_wire': 'b921c54d07c44d072b9f5a2fa7cd99c2ddd99fe2867ba8e05e4d4259264be244',
+        'previous': 'a212b870115b7dda201e55d3d6de37a20aa39cab3c179c065e69c72b76d70fa0',
+        'current_file': 'archive/moore-2013-898f21a9451f0d565d2c.json',
+        'current_wire': '4bdce0462ef88479d268e986ff3fa0802f55f7f8be3dd8dd287b52270fd94e14',
+        'current': '898f21a9451f0d565d2c301cba84872679f851932e8791e8649e8701704b15eb',
+        'previous_history_file': 'archive/moore-2013-history-bb9d59a3ee2bde91aba5.json',
+        'previous_history_wire': 'd9bec33bf3e75130ef1cb46ee56959a492069f608c3edc6078e2013f601a4d75',
+        'history_file': 'archive/moore-2013-history-a91baf6cb2627f67f092.json',
+        'history_wire': '67c81aa04233258eb501f7b86a05305f45433d1d89e81e2ae72083e7332b421a',
+        'previous_index_sha256': '932be73a677e17ad429eb78a53e477c518992a2a24dde87f6e27e1562b5a547b',
+        'current_index_sha256': 'aab805c77a4fb5905a9900799fac23ad2e537a60d7d8600a371a472482c5a9eb',
+        'candidate_sha256': '086611b5d39058dab492bf956e96fe87d73e2aa8c60e24e12a57443a307b1291',
+        'strings': 0,
+        'names': ('Moore', 'NWS', 'Atlas'),
+        # Each note stood after a reported value and now stands in the basis note beside it: the place or
+        # clock, the value that stays, the note it loses, the basis note before, the sentence it gains
+        # and how many rows hold it.
+        'moved_notes': (
+            (('observations', '*', 'place'),
+             'Moore incident-command locations as described by NWS',
+             '; no surveyed station or camera point.',
+             'Attributed source wording, with no surveyed point or camera registration.',
+             'No surveyed station or camera point is recorded.', 1),
+        ),
+        'recasts': (),
     }),
 }
 # Only strings under these reader prose keys may be recast. The access note of a source is the
@@ -2419,6 +2599,15 @@ HELD_KEYS = {'alignment', 'capture', 'video', 'time', 'place', 'status', 'transf
 SEALED_KEYS = {'status', 'roles'}
 SEALED_LEAVES = {'checked_visible_vst_labels', 'label', 'page_reported_range', 'recipe', 'reported',
                  'reported_date', 'reported_utc', 'role', 'utc', 'visible_label'}
+# The clocks that hold a value a source reports, as a place does. A note the museum wrote after such a
+# value can move into the basis note beside it. The note began after a semicolon or as the next sentence,
+# and what it becomes is one sentence or more of prose that ends in a full stop.
+REPORTED_CLOCKS = ('event', 'capture', 'publication')
+NOTE_START = re.compile(r'\A(?:; | )\S')
+MOVED_SENTENCE = re.compile(r'\A[A-Z]\S*(?: \S+)+\.\Z')
+# The words that deny something. A moved note keeps as many of them as it held.
+DENIAL = re.compile(r'\b(?:no|not|never|none|nor|neither|without|cannot|un[a-z]+ed)\b', re.IGNORECASE)
+DASH = re.compile(r'[\u2013\u2014]|\s-\s')
 NUMBER = re.compile(r'\d+(?:[:.]\d+)*')
 # Names a recast has to carry over as they stand.
 NAMES = ('Nick Nolte', 'GoPro', 'Sony', 'HDR-PJ710V', 'GPS', 'Commons', 'JPEG', 'October')
@@ -2525,6 +2714,95 @@ def sealed(path):
     keys = [part for part in path if isinstance(part, str) and part != '*']
     under_reported = 'reported' in keys[:-1] and keys[-1] != 'basis'
     return bool(SEALED_KEYS & set(keys)) or keys[-1] in SEALED_LEAVES or under_reported
+
+
+def holds_reported(pattern):
+    """Whether pattern names a place or a clock, the objects that hold a value a source reports."""
+    return len(pattern) >= 3 and (pattern[-1] == 'place' or (
+        pattern[-2] == 'time' and pattern[-1] in REPORTED_CLOCKS))
+
+
+def objects_at(doc, pattern, path=()):
+    """Every (path, value) of doc at pattern. A star stands for each position of a list."""
+    if len(path) == len(pattern):
+        yield path, doc
+    elif pattern[len(path)] == '*':
+        if isinstance(doc, list):
+            for index, item in enumerate(doc):
+                yield from objects_at(item, pattern, path + (index,))
+    elif isinstance(doc, dict) and pattern[len(path)] in doc:
+        yield from objects_at(doc[pattern[len(path)]], pattern, path + (pattern[len(path)],))
+
+
+def value_at(doc, path):
+    """The value of doc at an exact path, or None where the path does not lead."""
+    for part in path:
+        if isinstance(doc, dict) and part in doc:
+            doc = doc[part]
+        elif isinstance(doc, list) and isinstance(part, int) and part < len(doc):
+            doc = doc[part]
+        else:
+            return None
+    return doc
+
+
+def moved_note_basis(basis, sentence):
+    """The basis note after a move: the note as it was, kept whole, and the moved sentence after it."""
+    return sentence if basis is None else basis + ' ' + sentence
+
+
+def moved_notes_put_back(case, spec, previous, view, names=()):
+    """Put every note the edge moves back into its reported value in view, and return the paths of those values.
+
+    The museum once wrote a note of its own after a value a source reports, in
+    the same string. An edge names the place or clock, the value that stays,
+    the note the value loses, the basis note as it was and the sentence it
+    gains. The value is the old string up to the note, so the reported words
+    keep their bytes. The sentence keeps the numbers of the note, the names
+    the edge lists and as many words of denial. Its other words are held by
+    the pinned version alone. Every object at the named place that held the
+    value with its note has to have moved it. With each move undone here, the
+    comparison that follows still fails on any other change to a time or a
+    place.
+    """
+    paths = []
+    for at, value, note, basis, sentence, count in spec.get('moved_notes', ()):
+        where = '/'.join(at)
+        case.assertTrue(holds_reported(at), 'A moved note leaves the reported value of a place or a clock: ' + where)
+        case.assertTrue(value and value == value.strip(), 'A move names the value that stays exactly: ' + where)
+        case.assertRegex(note, NOTE_START, 'A moved note begins after a semicolon or as the next sentence: ' + where)
+        case.assertTrue(note.startswith('; ') or value[-1] in '.?!',
+                        'A reported value ends at a semicolon or where its sentence ends: ' + where)
+        case.assertRegex(sentence, MOVED_SENTENCE, 'A moved note becomes a sentence of prose: ' + where)
+        case.assertNotIn(';', sentence, 'A moved note holds no semicolon in the basis note: ' + where)
+        case.assertNotRegex(sentence, DASH, 'A moved note holds no dash in the basis note: ' + where)
+        case.assertEqual(len(DENIAL.findall(sentence)), len(DENIAL.findall(note)),
+                         'A moved note keeps every denial: ' + where)
+        case.assertEqual(NUMBER.findall(sentence), NUMBER.findall(note),
+                         'A moved note keeps every number: ' + where)
+        for name in NAMES + tuple(names):
+            case.assertEqual(sentence.count(name), note.count(name), 'A moved note keeps every name: ' + name)
+        found = 0
+        for path, old in objects_at(previous, at):
+            if not isinstance(old, dict) or old.get('reported') != value + note:
+                continue
+            spot = where + ' at ' + '/'.join(map(str, path))
+            new = value_at(view, path)
+            case.assertIsInstance(new, dict, 'A move keeps the object that holds the value: ' + spot)
+            case.assertEqual(old.get('basis'), basis, 'The basis note before a move is the one the edge names: ' + spot)
+            case.assertEqual(new.get('reported'), value,
+                             'A reported value keeps its words and loses only the named note: ' + spot)
+            case.assertEqual(new.get('basis'), moved_note_basis(basis, sentence),
+                             'The basis note keeps its words and gains the moved sentence: ' + spot)
+            new['reported'] = old['reported']
+            if basis is None:
+                del new['basis']
+            else:
+                new['basis'] = basis
+            found += 1
+            paths.append(path + ('reported',))
+        case.assertEqual(found, count, 'Each named note moves exactly as often as the edge counts: ' + where)
+    return paths
 
 
 def recast_paths(case, before, after, recasts, used, path=(), admitted=(), held=()):
@@ -2640,6 +2918,9 @@ def explain_recast(case, spec, previous, successor):
         case.assertEqual(new_inputs.pop(part, None), part_digest,
                          'The successor names the digest of its own entry: ' + part)
         new_inputs[whole] = whole_digest
+    # A note that moved out of a reported value goes back first, so every other rule reads the two
+    # versions as if it had stayed.
+    moved = moved_notes_put_back(case, spec, previous, view, spec.get('names', ()))
     used = {}
     held = tuple(spec.get('held_notes', ()))
     for pattern in held:
@@ -2654,7 +2935,7 @@ def explain_recast(case, spec, previous, successor):
     case.assertEqual([used.get(index, 0) for index in range(len(spec['recasts']))],
                      [count for _, _, count in spec['recasts']],
                      'Each named phrase is replaced exactly as often as the edge counts')
-    return paths, new_review
+    return paths + moved, new_review
 
 
 def seed_files_follow(case, spec, root=ROOT):
@@ -2809,6 +3090,8 @@ def held_notes_put_back(doc, specs=None):
     comparison with an older version still fails on any other change there.
     Without specs every edge of the event is undone, which suits the newest
     dossier. A version in the middle of the chain passes the edges to undo.
+    A note an edge moved out of a reported value goes back into that value,
+    and the basis note beside it loses the moved sentence again.
     """
     def walk(value, path, patterns, pairs):
         if isinstance(value, dict):
@@ -2821,6 +3104,15 @@ def held_notes_put_back(doc, specs=None):
         return value
     restored = copy.deepcopy(doc)
     for spec in reversed(RECAST_PROMOTIONS.get(doc['id'], ()) if specs is None else specs):
+        for at, value, note, basis, sentence, _ in spec.get('moved_notes', ()):
+            for _, item in objects_at(restored, at):
+                if isinstance(item, dict) and (item.get('reported'), item.get('basis')) == (
+                        value, moved_note_basis(basis, sentence)):
+                    item['reported'] = value + note
+                    if basis is None:
+                        del item['basis']
+                    else:
+                        item['basis'] = basis
         if spec.get('held_notes'):
             restored = walk(restored, (), spec['held_notes'], spec['recasts'])
     return restored

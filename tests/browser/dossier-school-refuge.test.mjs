@@ -40,8 +40,9 @@ assert.deepEqual(currentRecords[0], {
   "status": "reviewed_association",
   "alternatives": []
 });
-// The newest version rewords the note that ties one of the three records to the storm. The record
+// A later version rewords the note that ties one of the three records to the storm. The record
 // rows are held to its exact bytes, and nothing else in them differs from the continuation above.
+// The versions after it leave the record rows as they are, so the download still equals them.
 const notesBytes = await readFile(new URL('../../web/archive/joplin-2011-14ed0ee9ce58cc2cd7be.json', import.meta.url));
 assert.equal(createHash('sha256').update(notesBytes).digest('hex'), '226e6ce86cf67f0c3eeb6b4d656cb660fbf062ced9323fb7329259dd49031b47');
 const notedRecords = JSON.parse(notesBytes.toString('utf8')).records;

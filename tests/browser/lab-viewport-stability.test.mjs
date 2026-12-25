@@ -98,6 +98,8 @@ const SPACED_PUBLICATIONS={
 // item, the photograph of the medical center, and the source of that item.
 // One more edge for each of Joplin, Blackwell, Moore and Udall rewords the notes that say why a source
 // record belongs to the event, and keeps the reference item and its source exactly.
+// The edge after that, for the same four, moves a note out of a reported time or place into the basis
+// note beside it. The rows it changes are other rows, so the reference item and its source stay exact.
 const LATER_PUBLICATIONS={
   "joplin-2011": [
     {
@@ -118,6 +120,12 @@ const LATER_PUBLICATIONS={
       "previous_wire": "f3c3f21c53944cc194779dd15f9221c63828223a5c00a3a0d1097b298570f954",
       "file": "joplin-2011-14ed0ee9ce58cc2cd7be.json",
       "wire": "226e6ce86cf67f0c3eeb6b4d656cb660fbf062ced9323fb7329259dd49031b47"
+    },
+    {
+      "previous_file": "joplin-2011-14ed0ee9ce58cc2cd7be.json",
+      "previous_wire": "226e6ce86cf67f0c3eeb6b4d656cb660fbf062ced9323fb7329259dd49031b47",
+      "file": "joplin-2011-4f44a1575d1e6da818aa.json",
+      "wire": "a712ae59e57779cb6c0fce7d15f7640850de0bd104736bb1249d8d22dc17a0ab"
     }
   ],
   "moore-2013": [
@@ -139,6 +147,12 @@ const LATER_PUBLICATIONS={
       "previous_wire": "16df878f27f67ff65065c30c1608387060b6048fcf0c9c52763d622bf498c858",
       "file": "moore-2013-a212b870115b7dda201e.json",
       "wire": "b921c54d07c44d072b9f5a2fa7cd99c2ddd99fe2867ba8e05e4d4259264be244"
+    },
+    {
+      "previous_file": "moore-2013-a212b870115b7dda201e.json",
+      "previous_wire": "b921c54d07c44d072b9f5a2fa7cd99c2ddd99fe2867ba8e05e4d4259264be244",
+      "file": "moore-2013-898f21a9451f0d565d2c.json",
+      "wire": "4bdce0462ef88479d268e986ff3fa0802f55f7f8be3dd8dd287b52270fd94e14"
     }
   ],
   "el-reno-2013": [
@@ -239,6 +253,12 @@ const LATER_PUBLICATIONS={
       "previous_wire": "3a0bdba412806a86fa371ecbbb68a51cfcf5a8397dd66a08c33b2a564418c1b5",
       "file": "blackwell-1955-61bddac200024e4f99a2.json",
       "wire": "5df8e968082d3811b07160730c5fc13d3643799d1fc417e1c0e0c5ac89c43d6a"
+    },
+    {
+      "previous_file": "blackwell-1955-61bddac200024e4f99a2.json",
+      "previous_wire": "5df8e968082d3811b07160730c5fc13d3643799d1fc417e1c0e0c5ac89c43d6a",
+      "file": "blackwell-1955-d31f14fab5cb21d616f1.json",
+      "wire": "577ac7da990c3ecffc640030a575c85294545e4f6c39013b8d3b9b3e97dd925a"
     }
   ],
   "udall-1955": [
@@ -261,6 +281,12 @@ const LATER_PUBLICATIONS={
       "previous_wire": "eb839ed5d50552d555e2e756fba1bce18521ea549fc8756df189a1d06e86d399",
       "file": "udall-1955-d489fead05c0abfebdac.json",
       "wire": "1dbae20f7efed470c170665817b862a8a0a9fd72606d8ebdc3039cce85106e58"
+    },
+    {
+      "previous_file": "udall-1955-d489fead05c0abfebdac.json",
+      "previous_wire": "1dbae20f7efed470c170665817b862a8a0a9fd72606d8ebdc3039cce85106e58",
+      "file": "udall-1955-a29df06f6815eb44950e.json",
+      "wire": "74232d613ff8d50dde692adc26b25e5a8c3fb87890bce95eb7988682fe67e325"
     }
   ]
 };
