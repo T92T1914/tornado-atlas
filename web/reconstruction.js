@@ -131,6 +131,11 @@ async function start(){
   // scene of its own and nothing below this line runs for it.
   if(config.schema_version===3){mountSurveyReplay({event,config,data});return;}
   if(!context) throw new Error('The scene cannot start in this browser. The source map and historical account remain available.');
+  // The page itself holds words that fit any event, because they stay when a package or its scene
+  // cannot open. The words for published minute positions replace them only here.
+  el('replay-eyebrow').textContent='A DOCUMENTED PATH IN THREE DIMENSIONS';
+  el('replay-introduction').textContent='Follow the published center positions across the landscape. Turn the scene, move through the historical clock and compare the available radar. This is the spatial foundation of a reconstruction.';
+  el('replay-footer-note').textContent='Geographic evidence and reconstruction readiness. No wind or damage prediction.';
   const localStamp=displayClock(config.clock.time_zone),features=data.geometry.features;
   let sharedPhotoViewer=null;
   const openReplayPhoto=photo=>(sharedPhotoViewer??=mountPhotoViewer())(photo);
