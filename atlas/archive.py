@@ -303,7 +303,7 @@ def dossiers(root=ROOT, *, include_curated=True):
                     passages = words[passages - 1] if 1 <= passages <= 9 else str(passages)
                     audit = f' and {passages} passages from a cut review of the whole upload.'
                 else:
-                    audit = '; no continuous audit.'
+                    audit = ' and no continuous audit.'
                 locator = ('Seven retained paused clock samples' if legacy and count == 7
                     else f'{count} retained paused clock {samples}') + audit
                 doc['sources'].append(source(film['id'], film['title'], film['url'], locator,

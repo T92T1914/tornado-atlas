@@ -91,7 +91,7 @@ class ArchiveTests(unittest.TestCase):
             self.assertEqual(creator['name'], second['creator'])
             self.assertEqual(next(row for row in projected['sources'] if row['id'] == second['id'])['rights'], second['rights'])
             self.assertEqual(next(row for row in projected['sources'] if row['id'] == second['id'])['locator'],
-                '1 retained paused clock sample; no continuous audit.')
+                '1 retained paused clock sample and no continuous audit.')
             for old in original['media']:
                 self.assertEqual(next(row for row in projected['media'] if row['id'] == old['id']), old)
             footage['sources'].reverse()
