@@ -15,7 +15,7 @@ class ArchiveTests(unittest.TestCase):
     def test_retained_single_source_projection_keeps_its_reviewed_identity(self):
         expected = {
             'el-reno-2013': '5bb90b51750846418bf61d6cb0facfe4bfd581f2a0b1f32c108467130586652f',
-            'joplin-2011': '0cdae89f1f7483d1b2bdcc7abdd135dcb060fdf59e7fb1eddae33058fd2df289',
+            'joplin-2011': '683f114119cfb665b20e58d96cdeeb048cab62738dab9222942a02212a7223b7',
             'blackwell-1955': '8dbba0c9834bb4c2f0def395e680a93c1b8dabacf30eed1e99e8a2f9686e0b5f',
         }
         self.assertEqual({doc['id']: digest(doc) for doc in dossiers(include_curated=False) if doc['id'] in expected}, expected)

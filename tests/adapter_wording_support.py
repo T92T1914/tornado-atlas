@@ -12,7 +12,7 @@ Each of the three curated records names the projection it sits on, so each
 names a new one. The El Reno record took it through a reviewed version, which
 the seventh El Reno recast edge holds. The Joplin and Blackwell records took
 it by a change of their adapter_sha256 field alone, with no promotion. Their
-dossiers keep the older words, and the digest the configuration file had when
+dossiers kept the older words, and the digest the configuration file had when
 they were reviewed, until their next versions.
 
 ADAPTER_WORDING records the step: the time of its review, the five phrases,

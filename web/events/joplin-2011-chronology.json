@@ -24,7 +24,7 @@
       "precision": "reported_minute",
       "title": "Tornado watch",
       "account": "SPC issues a tornado watch for southwest Missouri through 9 p.m. CDT.",
-      "limits": "A watch describes a threat area. It does not predict a future street-level track.",
+      "limits": "A watch describes a threat area. It does not predict a future track at street level.",
       "source_id": "nws-assessment",
       "page": 8,
       "locator": "Printed page 2, Table 1 chronology. Warning map on PDF page 9, printed page 3."
@@ -47,7 +47,7 @@
       "source_time": "511 pm CDT",
       "precision": "reported_minute",
       "title": "First siren alert",
-      "account": "A three-minute siren alert sounds for Jasper County and Joplin.",
+      "account": "A three minute siren alert sounds for Jasper County and Joplin.",
       "limits": "An alert time does not establish what each resident heard or how they responded.",
       "source_id": "nws-assessment",
       "page": 8,
@@ -83,8 +83,8 @@
       "source_time": "538 pm CDT",
       "precision": "reported_minute",
       "title": "Second siren alert and damage progression",
-      "account": "A second three-minute alert sounds. The chronology places the beginning of EF4 damage as the tornado approaches Schifferdecker Avenue in western Joplin.",
-      "limits": "This combined report entry does not supply a separate building-impact clock or an instantaneous wind field.",
+      "account": "A second three minute alert sounds. The chronology places the beginning of EF4 damage as the tornado approaches Schifferdecker Avenue in western Joplin.",
+      "limits": "This combined report entry does not supply a separate building impact clock or an instantaneous wind field.",
       "source_id": "nws-assessment",
       "page": 8,
       "locator": "Printed page 2, Table 1 chronology. Warning map on PDF page 9, printed page 3."
@@ -147,7 +147,7 @@
         "source_label": "2253 UTC"
       }
     ],
-    "navigation_basis": "The documentary clock selects the latest earlier printed radar minute from the complete report figure. This navigation comparison uses the existing NWS-based chronology. It does not calibrate the radar clock, assign an optical camera viewpoint, locate a building or create an alignment in the radar evidence record."
+    "navigation_basis": "The documentary clock selects the latest earlier printed radar minute from the complete report figure. This navigation comparison uses the existing chronology, which is based on the NWS assessment. It does not calibrate the radar clock, assign an optical camera viewpoint, locate a building or create an alignment in the radar evidence record."
   },
   "reading_context": {
     "event_id": "joplin-2011",
@@ -185,6 +185,6 @@
         ]
       }
     ],
-    "navigation_basis": "These later assessment accounts help explain the selected warning or siren entry. They are not observations registered to this clock. Their individual reception and response times remain unregistered. The Section 3 warning explanation and selected interviews have a different scope from the Section 2 limited case study; they do not share a population denominator."
+    "navigation_basis": "These later assessment accounts help explain the selected warning or siren entry. They are not observations registered to this clock. Their individual reception and response times remain unregistered. The Section 3 warning explanation and selected interviews have a different scope from the Section 2 limited case study, and they do not share a population denominator."
   }
 }

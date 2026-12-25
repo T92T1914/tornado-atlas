@@ -68,7 +68,7 @@ for(const [width,appearance] of [[320,'dark'],[1280,'light']]) {
     await page.goto(base+'/joplin.html?response=notes#debris-removal');await ready(page);
     await page.locator('#reading-appearance').selectOption(appearance);
     const account=await page.locator('#debris-removal').textContent();
-    for(const value of ['FEMA-assigned debris removal','rather than visual identification',notice])
+    for(const value of ['debris removal assigned by FEMA','rather than visual identification',notice])
       assert.ok(account.includes(value),value);
     const opener=page.locator(`[data-photo-id="${id}"]`);
     await opener.scrollIntoViewIfNeeded();await decoded(opener.locator('img'));
@@ -89,7 +89,7 @@ for(const [width,appearance] of [[320,'dark'],[1280,'light']]) {
     const target={href:await link.evaluate(link=>link.href),elementId:'media-'+id};
     await link.click();await waitForDossier(page,target);
     const card=page.locator('#media-'+id);
-    assert.match(await card.textContent(),/not the source-reported 3376 by 2418 original/);
+    assert.match(await card.textContent(),/not the original of 3376 by 2418 that the source reports/);
     await card.getByText('Clock roles and registration',{exact:true}).click();
     assert.match(await card.textContent(),/19:47/);
     await card.getByRole('link',{name:'Inspect the source card',exact:true}).click();
@@ -136,7 +136,7 @@ test('Joplin debris response has a no-script account and inline WebP source rout
   const page=await fixture(t,{javaScriptEnabled:false,viewport:{width:320,height:844}});
   await page.goto(base+'/joplin.html#debris-removal');
   const text=await page.locator('#debris-removal').textContent();
-  for(const value of ['quality-assurance','July 4, 2011','provider display preview','No precise camera position',notice])
+  for(const value of ['quality assurance','July 4, 2011','provider display preview','No precise camera position',notice])
     assert.ok(text.includes(value),value);
   assert.equal(await page.locator('#source-usace-debris a[href="'+source+'"]').count(),1);
   const opener=page.locator(`[data-photo-id="${id}"]`);

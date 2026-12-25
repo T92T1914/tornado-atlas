@@ -119,10 +119,11 @@ class JoplinDebrisCoordinationTests(unittest.TestCase):
         self.assertEqual((self.source['url'], self.media['url'], self.media['source_id']), (PAGE, PAGE, SOURCE))
         self.assertEqual(self.media['roles'], {'creator':'andrew-stamer', 'uploader':None, 'rights_holder':None})
         for text in ('423630', '110704-A-BJ146-018', 'PUBLIC DOMAIN', 'privacy/publicity',
-                     'third-party IP', 'No employment/official-duty proof or separate portrayed-person permissions were independently obtained.', NOTICE):
+                     'third party IP', 'No proof of employment/official duty and no separate permissions from the people portrayed were independently '
+                     'obtained.', NOTICE):
             self.assertIn(text, json.dumps(self.source))
         self.assertIn('caption claims', self.observation['limits'])
-        self.assertIn('Incidental wind and personnel-total', self.observation['limits'])
+        self.assertIn('Incidental claims about wind and personnel totals', self.observation['limits'])
         self.assertEqual(self.media['status']['assertion'], 'observed_sample')
         self.assertEqual(self.observation['status']['assertion'], 'source_reported')
 

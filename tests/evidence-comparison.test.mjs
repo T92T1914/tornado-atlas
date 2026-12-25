@@ -19,7 +19,7 @@ test('comparison joins exact retained evidence and sources without rewriting clo
     assert.equal(row.item.status.temporal,'unregistered');
     assert.equal(row.item.time.alignment,null);
   }
-  assert.match(rows[0].item.limits,/inception field says March 21, 2025/);
+  assert.match(rows[0].item.limits,/inception field of its structured data says March 21, 2025/);
   assert.match(rows[1].item.time.capture.reported,/unverified clock and time zone/);
   assert.equal(JSON.stringify(doc),before);
 });

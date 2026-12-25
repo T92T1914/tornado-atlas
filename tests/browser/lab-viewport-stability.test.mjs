@@ -92,7 +92,18 @@ const SPACED_PUBLICATIONS={
 // A second recast edge gave each of the two one more version. Blackwell's rewords its
 // reference item, the NARA aerial photograph, and the source of that item. Udall's
 // rewords the place note and the alt text of the forecast document.
+// A first recast edge gave Joplin one more version. It rewords its reference item, the Friskey
+// photograph, and the source of that item.
 const LATER_PUBLICATIONS={
+  "joplin-2011": [
+    {
+      "previous_file": "joplin-2011-bbea762ba1a842484b4f.json",
+      "previous_wire": "b9eabfcd3d794e438f7c43d5bc8618ce04685aa24bf0bf4c0dff2b2ec604f5a0",
+      "file": "joplin-2011-c580b983243cd30eee54.json",
+      "wire": "a8cabeec87bd10cb2e5bfb1106827c040b0faf5b7c3a3e505aa0bd1ef1055a88",
+      "recast": "friskey"
+    }
+  ],
   "moore-2013": [
     {
       "previous_file": "moore-2013-5c2ac0ec0006b1eee3e0.json",
@@ -309,6 +320,17 @@ const RECASTS={forecast:[
   'Attributed document wording only, with no registered location, warning polygon or camera point.'],
  ['Typewritten severe-weather forecast with an overtyped issue time and immediate-broadcast request, above a later caption dated May 25, 1955.',
   'Typewritten severe weather forecast with an overtyped issue time and a request for immediate broadcast, above a later caption dated May 25, 1955.']
+],friskey:[
+ ['Attributed source text only; no registered point.',
+  'Attributed source text only, with no registered point.'],
+ ['File history and structured-data inception.',
+  'File history and structured data inception.'],
+ ['while its structured-data inception field says March 21, 2025.',
+  'while the inception field of its structured data says March 21, 2025.'],
+ ['Selected file-page text inspected October 6, 2026.',
+  'Selected text of the file page inspected October 6, 2026.'],
+ ['source and license links, and unchanged-image statement. Any adaptation would require applicable share-alike terms.',
+  'source and license links, and the statement that the image is unchanged. Any adaptation would require applicable share alike terms.']
 ]};
 const recastWith=pairs=>{
  const recast=value=>typeof value==='string'?pairs.reduce((text,[old,next])=>text.split(old).join(next),value):

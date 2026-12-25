@@ -47,6 +47,7 @@ jobs:
           node --test tests/dossier-file-model.test.mjs
           node --check web/evidence-comparison.mjs
           node --test tests/evidence-comparison.test.mjs
+          node --test tests/recast-support.test.mjs
           node --check web/dossier-literal-model.mjs
           node --check web/revision-comparison.mjs
           node --test tests/revision-comparison.test.mjs

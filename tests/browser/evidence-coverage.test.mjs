@@ -112,7 +112,7 @@ test('static Joplin gaps retain conflicting media labels and item inspection pro
   await page.goto(base+'/coverage.html');
   const layer=page.locator('[data-event="joplin-2011"] [data-layer="gaps"]');
   await layer.locator(':scope > details > summary').click();
-  assert.match(await layer.textContent(),/inception field says March 21, 2025/);
+  assert.match(await layer.textContent(),/inception field of its structured data says March 21, 2025/);
   assert.match(await layer.textContent(),/unresolved internal conversion inconsistency/);
   assert.match(await layer.textContent(),/Recorded source revision:/);
   assert.match(await layer.textContent(),/Item inspection record, retained from dossier:/);
