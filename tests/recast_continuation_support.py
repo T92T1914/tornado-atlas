@@ -157,15 +157,16 @@ the two name each other. The chronology first took the newest version there
 was, and the dossier then took a version that changes no sentence and lists the
 new digest of the file. A phrase has to keep its numbers and a digest cannot,
 so the edge names each value that changed in the file under seed_values: the
-file, the value before, the value now and its count. Such a value is a digest
-or the file of a retained version, and it belongs to a seed file the same edge
-names. The rule puts each one back with the phrases, so the file still has to
-equal its predecessor.
+file, the value before, the value now and its count. Such a value is the file,
+the dossier digest or the file digest of a version in the history of the same
+event, and it belongs to a seed file the same edge names. The rule puts each
+one back with the phrases, so the file still has to equal its predecessor.
 
 Historical preservation tests read the predecessor this module returns. Current
 source, media, rights and reading tests keep reading the current dossier.
 """
 import copy
+import functools
 import hashlib
 import json
 from pathlib import Path
@@ -3466,8 +3467,20 @@ def explain_recast(case, spec, previous, successor):
     return paths + moved, new_review
 
 
-# What an edge may name as a value of a seed file: a digest, or the file of a retained dossier version.
-SEED_VALUES = (re.compile(r'[0-9a-f]{64}'), re.compile(r'archive/[a-z0-9-]+-[0-9a-f]{20}\.json'))
+@functools.lru_cache(maxsize=None)
+def version_values(event):
+    """What an edge may name as a value of a seed file: three sets, one for each way to name a version.
+
+    They are the files, the dossier digests and the file digests of the
+    versions in the published history of the event. The digest of a source
+    file, the name of a history file and a version of another event stand in
+    none of them.
+    """
+    index = json.loads((ROOT / 'web/archive/index.json').read_bytes())
+    file, = [row['history_file'] for row in index['events'] if row['id'] == event]
+    versions = json.loads((ROOT / 'web' / file).read_bytes())['versions']
+    return tuple(frozenset(version[key] for version in versions)
+                 for key in ('file', 'dossier_sha256', 'file_sha256'))
 
 
 def seed_values_put_back(case, spec, file, text):
@@ -3476,18 +3489,21 @@ def seed_values_put_back(case, spec, file, text):
     A seed file may name the retained version of the dossier that a replay
     reads rows from. A phrase has to keep its numbers and a digest cannot, so
     an edge names such a value apart from its phrases, as (file, value before,
-    value now, count). Both values are digests, or both are files of a retained
-    version, so no sentence and no number of the file can change this way. The
-    value now stands in the file exactly count times and the value before
-    nowhere, so putting it back is exact.
+    value now, count). Both values name a version in the history of the event
+    of the edge, and both in the same way: by its file, by the digest of the
+    dossier or by the digest of the file. So no sentence, no number and no
+    other digest of the file can change this way. The value now stands in the
+    file exactly count times and the value before nowhere, so putting it back
+    is exact.
     """
     hits = 0
     for name, old, new, count in spec.get('seed_values', ()):
         if name != file:
             continue
-        case.assertTrue(any(shape.fullmatch(old) and shape.fullmatch(new) for shape in SEED_VALUES),
-                        'A named seed value is a digest or the file of a retained version: ' + old)
         case.assertNotEqual(old, new, 'A named seed value changes: ' + old)
+        event = re.fullmatch(r'archive/(.+)-[0-9a-f]{20}\.json', spec['previous_file'])[1]
+        case.assertTrue(any({old, new} <= values for values in version_values(event)),
+                        'A named seed value names a version of its event: ' + old)
         case.assertGreater(count, 0, 'A named seed value stands in its file: ' + new)
         case.assertEqual((text.count(new), text.count(old)), (count, 0),
                          'A seed file holds each named value as often as its edge counts: ' + new)
