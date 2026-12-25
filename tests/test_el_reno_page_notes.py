@@ -323,6 +323,10 @@ class ElRenoPageNotes(unittest.TestCase):
                 self.assertEqual(notes[url]['title'], title)
                 self.assertEqual(notes[url]['use'], now)
                 self.assertNotEqual(before, now)
+        # The older note on the aerial survey said that one part of its abstract was not used. The note still says so.
+        (before, now), = [(before, now) for title, _, before, now in entries if title.startswith('Aerial Damage Survey')]
+        self.assertIn('the unfinished conclusion was not used', before)
+        self.assertIn('The abstract was first read in a copy that breaks off before its end, and the unfinished conclusion of that copy was not used.', now)
         kept = hashlib.sha256('\n'.join(before for _, _, before, _ in entries).encode('utf-8')).hexdigest()
         self.assertEqual(kept, OLD_NOTES_SHA256)
         table = re.findall(r'^\| ([^|]+) \| "([^"]+)" \| "([^"]+)" \|$', record, flags=re.M)
