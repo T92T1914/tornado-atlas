@@ -16,11 +16,13 @@ chronology. The rows the replay reads are the same in both.
 
 Most of these tests hold that step as it was made. They read the chronology as
 this edge left it, with what every later edge of the dossier names put back, so
-a later edge does not disturb them. Two tests read the chronology as it is now.
-One holds the rows of the version it names to the rows of the newest dossier.
-It fails when a later version changes one of those rows, and the reference then
-has to move again by the same two steps. The other holds the document to the
-version the chronology names.
+a later edge does not disturb them. Three tests read the chronology as it is
+now. One holds the rows of the version it names to the rows of the newest
+dossier. It fails when a later version changes one of those rows, and the
+reference then has to move again by the same two steps. The second holds the
+document to the version the chronology names. The third reads it for one
+assertion, that the newest dossier lists the digest the file has now, which
+holds through every later edge.
 """
 import copy
 import hashlib
@@ -196,16 +198,28 @@ class JoplinChronologyReferenceTests(unittest.TestCase):
         values = self.spec['seed_values']
         (file, old_digest, _), = self.spec['seed_files']
         elsewhere = 'exhibits/joplin-2011/layers.json'
+        source, = [row['sha256'] for row in self.chronology['sources']]
+        index = {row['id']: row for row in json.loads((ROOT / 'web/archive/index.json').read_bytes())['events']}
+        other = index['udall-1955']
+        no_version = 'A named seed value names a version of its event'
         cases = (
             ('a value left out', {'seed_values': values[1:]}, 'A seed file is its predecessor'),
             ('a value counted once', {'seed_values': ((*values[0][:3], 1),) + values[1:]}, 'as often as its edge counts'),
             ('a value that did not change', {'seed_values': values + ((FILE, '0' * 64, '0' * 64, 1),)},
              'A named seed value changes'),
             ('a value that is no digest and no version file',
-             {'seed_values': values + ((FILE, '"report_page":19', '"report_page":91', 1),)},
-             'is a digest or the file of a retained version'),
+             {'seed_values': values + ((FILE, '"report_page":19', '"report_page":91', 1),)}, no_version),
             ('a digest named for a version file', {'seed_values': ((FILE, values[0][1], values[1][2], 2),) + values[1:]},
-             'is a digest or the file of a retained version'),
+             no_version),
+            ('a dossier digest named for a file digest',
+             {'seed_values': values[:2] + ((FILE, values[2][1], values[1][2], 2),)}, no_version),
+            ('the digest of a source', {'seed_values': values + ((FILE, '0' * 64, source, 1),)}, no_version),
+            ('the digest of a source that was a version before',
+             {'seed_values': values + ((FILE, self.spec['current'], source, 1),)}, no_version),
+            ('a history file', {'seed_values': ((FILE, self.spec['previous_history_file'], values[0][2], 2),) + values[1:]},
+             no_version),
+            ('a version of another event', {'seed_values': ((FILE, other['file'], values[0][2], 2),) + values[1:]},
+             no_version),
             ('a value of a file the edge does not name', {'seed_values': values + ((elsewhere, 'a', 'b', 1),)},
              'A seed value belongs to a seed file its edge names'),
             ('no value at all', {'seed_values': ()}, 'A named seed file holds a phrase of its edge'),
