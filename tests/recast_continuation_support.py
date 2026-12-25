@@ -1,7 +1,7 @@
 """Exact wording recast edges over dossier publications.
 
-El Reno has nine of them, over its spaced publication. Blackwell has five,
-Udall and Joplin have four each, and Greensburg and Moore have three each. They
+El Reno has nine of them, over its spaced publication. Blackwell and Joplin
+have five each, Udall has four, and Greensburg and Moore have three each. They
 are described after the El Reno ones. The El Reno
 dossier keeps copies of the labels written around the values Nick Nolte
 reported for his three photographs, and the timeline of the exhibit holds the
@@ -148,6 +148,19 @@ source first, in research/reported-value-notes-2026-12-25.md. A clause the
 source itself reports stayed in the value, with its semicolon where it had
 one. The Greensburg edge also rewrites the basis note under the place of two
 photographs, which held a semicolon. The other four name no phrase.
+
+The fifth Joplin edge names no phrase either. The chronology of the Joplin
+exhibit names one retained version of the dossier, and the warning replay reads
+the radar item, its source, its creator and two observations with their source
+from the version it names. The dossier lists that chronology as an input, so
+the two name each other. The chronology first took the newest version there
+was, and the dossier then took a version that changes no sentence and lists the
+new digest of the file. A phrase has to keep its numbers and a digest cannot,
+so the edge names each value that changed in the file under seed_values: the
+file, the value before, the value now and its count. Such a value is a digest
+or the file of a retained version, and it belongs to a seed file the same edge
+names. The rule puts each one back with the phrases, so the file still has to
+equal its predecessor.
 
 Historical preservation tests read the predecessor this module returns. Current
 source, media, rights and reading tests keep reading the current dossier.
@@ -2337,6 +2350,44 @@ RECAST_PROMOTIONS = {
              'The satellite raster is unregistered in Atlas, and no coordinates or camera viewpoint are assigned.', 1),
         ),
         'recasts': (),
+    }, {
+        'previous_file': 'archive/joplin-2011-4f44a1575d1e6da818aa.json',
+        'previous_wire': 'a712ae59e57779cb6c0fce7d15f7640850de0bd104736bb1249d8d22dc17a0ab',
+        'previous': '4f44a1575d1e6da818aa1e3b0e4a9bd5ca9eb1f28d78aee7a740e55d86e80371',
+        'current_file': 'archive/joplin-2011-fbf42614fdb64d356c24.json',
+        'current_wire': '19ffad62ceaa8e5a68533b447014775b8ba6d8735860dcc0df286603b09ddf8b',
+        'current': 'fbf42614fdb64d356c2415f33b91bcddcbabe2c70ccbd6b58089dc0a26a722bc',
+        'previous_history_file': 'archive/joplin-2011-history-952b26e12513c5c8053d.json',
+        'previous_history_wire': '189bd8792a7d6332500bf6e2a39d356f8a31d2e77b03b80e4c52055811d25848',
+        'history_file': 'archive/joplin-2011-history-96f2bcb35712f7b2a3a2.json',
+        'history_wire': '7aeaf6560184c3abc46a89754965e0e23d0c1a960d85bbffc72ebe8ae48ba2c5',
+        'previous_index_sha256': '7587460ce720079d36fc9a9aed99d2e3b5abbcad6fd05cb8f6cb0175a8e778b9',
+        'current_index_sha256': '66f607954be387d6422a6de03565cba431a7fcba20df7386002773a98d178a9a',
+        'candidate_sha256': '8f43f596a162e5a834922af30a43a9cd23ea100374708d202a4d82c034e96c27',
+        # No sentence of the dossier changes, and the edge names no phrase.
+        'strings': 0,
+        'recasts': (),
+        # The chronology of the warning replay changed with this version, and the dossier lists it as an
+        # input. The row gives the file, the digest the dossier listed and the digest it lists now.
+        'seed_files': (
+            ('exhibits/joplin-2011/chronology.json',
+             '7831098e6022d9bb24a763c654925d1d06d5adfc1205adf6f3d0302bf9a0968a',
+             '4f077ee754e3fe81bb0959f9d51bcbfe32c807505688b9045270dc4fc64f1d4e'),
+        ),
+        # The file changed by the retained version it names and by nothing else: the name of the version
+        # file, the digest of the dossier and the digest of the file, each in the radar context and in the
+        # reading context. Each row gives the file, the value before, the value now and its count.
+        'seed_values': (
+            ('exhibits/joplin-2011/chronology.json',
+             'archive/joplin-2011-7c592efa31cda80b84ce.json',
+             'archive/joplin-2011-4f44a1575d1e6da818aa.json', 2),
+            ('exhibits/joplin-2011/chronology.json',
+             '7c592efa31cda80b84ceef2928fa1582b91428f1d0c05e024fa70f6c24e35d68',
+             '4f44a1575d1e6da818aa1e3b0e4a9bd5ca9eb1f28d78aee7a740e55d86e80371', 2),
+            ('exhibits/joplin-2011/chronology.json',
+             '3852134271d99837893f69987a70712901c71fa29e3c874df424c78c9d5a08cd',
+             'a712ae59e57779cb6c0fce7d15f7640850de0bd104736bb1249d8d22dc17a0ab', 2),
+        ),
     }),
     'moore-2013': ({
         'previous_file': 'archive/moore-2013-2c71bdb17f121b0c00af.json',
@@ -3415,6 +3466,35 @@ def explain_recast(case, spec, previous, successor):
     return paths + moved, new_review
 
 
+# What an edge may name as a value of a seed file: a digest, or the file of a retained dossier version.
+SEED_VALUES = (re.compile(r'[0-9a-f]{64}'), re.compile(r'archive/[a-z0-9-]+-[0-9a-f]{20}\.json'))
+
+
+def seed_values_put_back(case, spec, file, text):
+    """text of one seed file with each value its edge names put back, and how many stood in it.
+
+    A seed file may name the retained version of the dossier that a replay
+    reads rows from. A phrase has to keep its numbers and a digest cannot, so
+    an edge names such a value apart from its phrases, as (file, value before,
+    value now, count). Both values are digests, or both are files of a retained
+    version, so no sentence and no number of the file can change this way. The
+    value now stands in the file exactly count times and the value before
+    nowhere, so putting it back is exact.
+    """
+    hits = 0
+    for name, old, new, count in spec.get('seed_values', ()):
+        if name != file:
+            continue
+        case.assertTrue(any(shape.fullmatch(old) and shape.fullmatch(new) for shape in SEED_VALUES),
+                        'A named seed value is a digest or the file of a retained version: ' + old)
+        case.assertNotEqual(old, new, 'A named seed value changes: ' + old)
+        case.assertGreater(count, 0, 'A named seed value stands in its file: ' + new)
+        case.assertEqual((text.count(new), text.count(old)), (count, 0),
+                         'A seed file holds each named value as often as its edge counts: ' + new)
+        text, hits = text.replace(new, old), hits + count
+    return text, hits
+
+
 def seed_files_follow(case, spec, root=ROOT):
     """Hold every seed file an edge names to its pinned bytes and to the phrases of that edge.
 
@@ -3422,8 +3502,12 @@ def seed_files_follow(case, spec, root=ROOT):
     the digest it had before, so the file changed by those phrases and by
     nothing else. This reads the files as they are now, so it holds only while
     no later edge has changed them again. The whole configuration file is read
-    from its retained copy. Returns how often each file holds a new phrase.
+    from its retained copy. A value the edge names for the file goes back the
+    same way. Returns how often each file holds a new phrase or a named value.
     """
+    case.assertLessEqual({name for name, *_ in spec.get('seed_values', ())},
+                         {file for file, *_ in spec.get('seed_files', ())},
+                         'A seed value belongs to a seed file its edge names')
     counts = {}
     for file, old_digest, new_digest in spec.get('seed_files', ()):
         text, hits = seed_text(file, root), 0
@@ -3432,6 +3516,8 @@ def seed_files_follow(case, spec, root=ROOT):
         for old, new, _ in spec['recasts']:
             hits += text.count(new)
             text = text.replace(new, old)
+        text, values = seed_values_put_back(case, spec, file, text)
+        hits += values
         case.assertGreater(hits, 0, 'A named seed file holds a phrase of its edge: ' + file)
         case.assertEqual(hashlib.sha256(text.encode('utf-8')).hexdigest(), old_digest,
                          'A seed file is its predecessor with the named phrases replaced: ' + file)
@@ -3447,11 +3533,12 @@ def seed_files_chain(case, specs, root=ROOT):
     that edge gives for the file before, and the next older edge that names
     the file has to pin that same digest. A phrase with a count of 0 stands in
     no string of the dossier, so it has to stand in a seed file its edge names,
-    as the file was when that edge was reviewed. Where a dossier began to list
+    as the file was when that edge was reviewed. A value an edge names for a
+    seed file goes back with its phrases. Where a dossier began to list
     its own entry of the configuration file, that entry has to stand in the
     retained copy of the whole file, and a later edge that names the entry has
     to begin from it. Returns, for each edge that names seed files, how often
-    each of its files held a new phrase.
+    each of its files held a new phrase or a named value.
     """
     texts, counts = {}, {}
     for position in range(len(specs) - 1, -1, -1):
@@ -3465,6 +3552,9 @@ def seed_files_chain(case, specs, root=ROOT):
             if part in texts:
                 case.assertEqual(text_digest(texts[part]), part_digest,
                                  'A later edge begins from the entry an earlier one names: ' + part)
+        case.assertLessEqual({name for name, *_ in spec.get('seed_values', ())},
+                             {file for file, *_ in spec.get('seed_files', ())},
+                             'A seed value belongs to a seed file its edge names')
         if not spec.get('seed_files'):
             continue
         held, counts[position] = {new: 0 for _, new, _ in spec['recasts']}, {}
@@ -3478,6 +3568,8 @@ def seed_files_chain(case, specs, root=ROOT):
                 found = text.count(new)
                 hits, held[new] = hits + found, held[new] + found
                 text = text.replace(new, old)
+            text, values = seed_values_put_back(case, spec, file, text)
+            hits += values
             case.assertGreater(hits, 0, 'A named seed file holds a phrase of its edge: ' + file)
             case.assertEqual(hashlib.sha256(text.encode('utf-8')).hexdigest(), old_digest,
                              'A seed file is its predecessor with the named phrases replaced: ' + file)

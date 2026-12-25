@@ -16,7 +16,7 @@ const references=[
   rights:['permission, specific to each item','231037.jpg, 231059.jpg and 231202.jpg','fourth still and movie remain outside this grant'],
   limits:['23:10Z','not independently calibrated','Appearance between samples remains unknown'],version:'Unchanged full published JPEG'},
  {event:'joplin-2011',media:'friskey-joplin-storm',source:'commons-friskey-joplin',
-  revision:'4f44a1575d1e6da818aa1e3b0e4a9bd5ca9eb1f28d78aee7a740e55d86e80371',
+  revision:'fbf42614fdb64d356c2415f33b91bcddcbabe2c70ccbd6b58089dc0a26a722bc',
   asset:'assets/joplin-2011/storm.jpg',sha:'5002f48485c7b139bc6ce3b0d2bd2e3359da812ef220b0d761210cab2bf034f1',width:1557,height:932,
   original:'https://commons.wikimedia.org/wiki/File:Joplin,_Missouri_tornado_of_2011.jpg',
   story:'joplin.html?photo=friskey-joplin-storm#visibility',role:/unregistered camera and clock/,credit:'creator: Daniel Friskey',

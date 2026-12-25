@@ -105,9 +105,9 @@
   "radar_context": {
     "event_id": "joplin-2011",
     "reference": {
-      "file": "archive/joplin-2011-7c592efa31cda80b84ce.json",
-      "dossier_sha256": "7c592efa31cda80b84ceef2928fa1582b91428f1d0c05e024fa70f6c24e35d68",
-      "file_sha256": "3852134271d99837893f69987a70712901c71fa29e3c874df424c78c9d5a08cd"
+      "file": "archive/joplin-2011-4f44a1575d1e6da818aa.json",
+      "dossier_sha256": "4f44a1575d1e6da818aa1e3b0e4a9bd5ca9eb1f28d78aee7a740e55d86e80371",
+      "file_sha256": "a712ae59e57779cb6c0fce7d15f7640850de0bd104736bb1249d8d22dc17a0ab"
     },
     "media_id": "nist-joplin-radar-sequence",
     "snapshots": [
@@ -152,9 +152,9 @@
   "reading_context": {
     "event_id": "joplin-2011",
     "reference": {
-      "file": "archive/joplin-2011-7c592efa31cda80b84ce.json",
-      "dossier_sha256": "7c592efa31cda80b84ceef2928fa1582b91428f1d0c05e024fa70f6c24e35d68",
-      "file_sha256": "3852134271d99837893f69987a70712901c71fa29e3c874df424c78c9d5a08cd"
+      "file": "archive/joplin-2011-4f44a1575d1e6da818aa.json",
+      "dossier_sha256": "4f44a1575d1e6da818aa1e3b0e4a9bd5ca9eb1f28d78aee7a740e55d86e80371",
+      "file_sha256": "a712ae59e57779cb6c0fce7d15f7640850de0bd104736bb1249d8d22dc17a0ab"
     },
     "observations": [
       {
