@@ -5,7 +5,7 @@ import {waitForDossier} from './dossier-readiness.mjs';
 import {assertReadingReflow} from './reading-reflow-diagnostics.mjs';
 
 // Accepted source identities and report locators, independent of the coverage generator.
-const revision='a212b870115b7dda201e55d3d6de37a20aa39cab3c179c065e69c72b76d70fa0';
+const revision='898f21a9451f0d565d2c301cba84872679f851932e8791e8649e8701704b15eb';
 const damageObservations=[
   'facility-reconnaissance-scope','medical-center-function','plaza-reported-refuge-change',
   'plaza-roof-wall-performance','briarwood-400-refuge-envelope'
@@ -184,7 +184,7 @@ for(const width of [320,1280])for(const [kind,id,layerName] of [
   ['media','moore-briarwood-survey','damage'],
 ])test('Moore coverage retries the exact unavailable '+kind+' reader '+width,{timeout:30000},async t=>{
   const page=await fixture(t,{viewport:{width,height:900},reducedMotion:'reduce'});
-  const archive=base+'/archive/moore-2013-a212b870115b7dda201e.json';
+  const archive=base+'/archive/moore-2013-898f21a9451f0d565d2c.json';
   let unavailable=true,blocked=0,recovered=0;
   await page.route(archive,route=>{
     assert.equal(route.request().url(),archive);

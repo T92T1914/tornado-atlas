@@ -10,14 +10,14 @@ import {noScriptImage} from './no-script-image.mjs';
 
 // Exact reviewed publications, not expectations generated from the current index.
 const stories=[
- {event:'moore-2013',digest:'a212b870115b7dda201e55d3d6de37a20aa39cab3c179c065e69c72b76d70fa0',article:'moore.html',section:'weather-support-after-the-tornado',observation:'moore-response-weather-support',source:'nws-event-hub',original:'https://www.weather.gov/oun/events-20130520',
-  file:'archive/moore-2013-a212b870115b7dda201e.json',wire:'b921c54d07c44d072b9f5a2fa7cd99c2ddd99fe2867ba8e05e4d4259264be244',bytes:62097,
+ {event:'moore-2013',digest:'898f21a9451f0d565d2c301cba84872679f851932e8791e8649e8701704b15eb',article:'moore.html',section:'weather-support-after-the-tornado',observation:'moore-response-weather-support',source:'nws-event-hub',original:'https://www.weather.gov/oun/events-20130520',
+  file:'archive/moore-2013-898f21a9451f0d565d2c.json',wire:'4bdce0462ef88479d268e986ff3fa0802f55f7f8be3dd8dd287b52270fd94e14',bytes:62151,
   facts:[/Warren Theater parking lot/,/May 21/,/7 a\.m\. to 7 p\.m\./,/Tuesday through Saturday/],limits:/printed shift hours have no separate time zone label/},
- {event:'udall-1955',digest:'d489fead05c0abfebdac0dc5016241c29a4d0009cd3fc1a3bdd85da4e2fb9bcf',article:'udall.html',section:'damage-and-aftermath',observation:'udall-directional-damage-comparison',source:'nws-wichita-storm-report',original:'https://www.weather.gov/ict/udall_stormreport',
-  file:'archive/udall-1955-d489fead05c0abfebdac.json',wire:'1dbae20f7efed470c170665817b862a8a0a9fd72606d8ebdc3039cce85106e58',bytes:38120,
+ {event:'udall-1955',digest:'a29df06f6815eb44950e44412dce21c263b9d4cb2603b46f64b2cbea4f9147c6',article:'udall.html',section:'damage-and-aftermath',observation:'udall-directional-damage-comparison',source:'nws-wichita-storm-report',original:'https://www.weather.gov/ict/udall_stormreport',
+  file:'archive/udall-1955-a29df06f6815eb44950e.json',wire:'74232d613ff8d50dde692adc26b25e5a8c3fb87890bce95eb7988682fe67e325',bytes:38162,
   facts:[/water tower toward the southwest/,/another group remained on the siding/,/free edge pointed northeast/],limits:/not a newly measured wind field/},
- {event:'blackwell-1955',digest:'61bddac200024e4f99a2de3ef7b620e3faebe574537704a2e020f9027d6f9338',article:'blackwell.html',section:'observations',observation:'blackwell-witness-weather-sequences',source:'nws-wichita',original:'https://www.weather.gov/ict/udall_stormreport',
-  file:'archive/blackwell-1955-61bddac200024e4f99a2.json',wire:'5df8e968082d3811b07160730c5fc13d3643799d1fc417e1c0e0c5ac89c43d6a',bytes:56445,
+ {event:'blackwell-1955',digest:'d31f14fab5cb21d616f1f8df9318c2099a8bf4aabc26f76d8b16d8997e495a35',article:'blackwell.html',section:'observations',observation:'blackwell-witness-weather-sequences',source:'nws-wichita',original:'https://www.weather.gov/ict/udall_stormreport',
+  file:'archive/blackwell-1955-d31f14fab5cb21d616f1.json',wire:'577ac7da990c3ecffc640030a575c85294545e4f6c39013b8d3b9b3e97dd925a',bytes:56502,
   facts:[/southern Blackwell/,/account from the north side/,/Arkansas City/,/do not establish an eye or a safe interval/],limits:/Kansas accounts are not moved into Blackwell/}
 ];
 const asset='assets/moore-2013/bruce_command.jpg',imageSHA='b08b9dea73be54a692887caf361d262858561e8e8f4d912518a8dc8737e78281';

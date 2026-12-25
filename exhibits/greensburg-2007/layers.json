@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "event_id": "greensburg-2007",
-  "dossier_sha256": "31ac6b0ea72a83c44669a59b642d9e454a69f96c983d09a634f752b7412d0224",
+  "dossier_sha256": "375b5ffa736ac44b381177418a7c25a2cbfc9a4275df631f69ee5614ebfb0524",
   "survey": null,
   "layers": {
     "geography": {

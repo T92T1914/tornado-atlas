@@ -281,9 +281,12 @@ class BlackwellSecondRecastEdgeTests(unittest.TestCase):
             with self.subTest(event=event, statement=identity, field=field):
                 for doc in (self.docs[event], self.edges[event][3], self.edges[event][1]):
                     self.assertEqual(row(doc, kind, identity)[field].count(statement), 1)
+        # A later edge moved the note after the reported place into the basis note beside it. The newest
+        # version holds the report alone, with the bytes it had.
+        report = TONKAWA[:TONKAWA.index(' The instrument site')]
         for doc in (self.docs[BLACKWELL], self.edges[BLACKWELL][3], self.edges[BLACKWELL][1]):
             barograph = row(doc, 'observations', 'blackwell-tonkawa-barograph')
-            self.assertEqual(barograph['place']['reported'], TONKAWA)
+            self.assertEqual(barograph['place']['reported'], report if doc is self.docs[BLACKWELL] else TONKAWA)
             self.assertEqual(barograph['time']['capture']['reported'], 'about 2055 CST')
             for field in ('locator', 'account'):
                 self.assertEqual(barograph[field].count('micro-barograph'), 1)

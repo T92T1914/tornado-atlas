@@ -219,10 +219,18 @@ class JoplinRecastEdgeTests(unittest.TestCase):
                     # transformation record differs from the version before.
                     self.assertEqual(held_fields(back), held_fields(before))
         self.assertEqual(statements, STATEMENTS)
+        cut = []
         for (kind, identity, *rest), statement in KEPT_SENTENCES.items():
             with self.subTest(row=identity, place=rest):
-                for doc in (self.docs[EVENT], self.current, self.previous):
+                for doc in (self.current, self.previous):
                     self.assertEqual(at(row(doc, kind, identity), rest).count(statement), 1)
+                newest = at(row(self.docs[EVENT], kind, identity), rest)
+                if newest.count(statement) != 1:
+                    self.assertTrue(statement.startswith(newest + ' '), newest)
+                    cut.append((identity, *rest))
+        # A later edge moved the note after one reported place into the basis note beside it. The newest
+        # version holds that value alone, with the bytes it had, and every other sentence whole.
+        self.assertEqual(cut, [('nasa-joplin-aster-may30', 'place', 'reported')])
         # The catalogue detail of the record repeats its association basis, so the edge leaves it as it is.
         for record, before in zip(self.current['records'], self.previous['records']):
             with self.subTest(record=record['id']):
