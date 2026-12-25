@@ -473,11 +473,11 @@ to the row of the reported viewpoint. Before this version the basis note read
    strings that hold a semicolon and have no `reported` field. None of these
    changed.
 7. In the Tuscaloosa dossier one more semicolon stays inside a value, between the
-   coordinates and the distance of the reported viewpoint. The place of the four
-   panels is a sixth value that gives a place its source does not name. Thirty
-   event times of that dossier are plain strings with no `reported` field.
-   Eighteen of them hold a second sentence or a semicolon, and three hold a
-   semicolon. None of the 30 changed.
+   coordinates and the distance of the reported viewpoint. The places of the
+   four panels are four more values that give a place their source does not
+   name. Thirty event times of that dossier are plain strings with no `reported`
+   field. Eighteen hold a second sentence or a semicolon, and three of those
+   hold a semicolon. None of the 30 changed.
 
 ## Responses
 
@@ -497,8 +497,8 @@ to the row of the reported viewpoint. Before this version the basis note read
 | <https://response.epa.gov/site/site_profile.aspx?site_id=2948> | 200 | 71,723 | `3e7feb2a17d683bea98a74822a1879b4e13f3b5b7be10e25bcc5b61350f5906a` |
 | <https://www.weather.gov/ddc/greensburgfiveyear> | 200 | 50,299 | `e7def09d2734c302545d7a0f78e4d2b41c6551fa7e513c993f6e657b50babe29` |
 
-Requested for the Tuscaloosa section. The capture is counted as served, which is
-compressed.
+Requested for the Tuscaloosa section. The byte count of the capture is that of
+the response as served, which was compressed.
 
 | Address | Status | Bytes | SHA-256 |
 | --- | --- | --- | --- |

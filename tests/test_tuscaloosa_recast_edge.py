@@ -11,8 +11,8 @@ museum out of five reported places into the basis note beside each. One reported
 place keeps its semicolon, because Table 2 of its source gives both halves.
 
 No file the dossier lists changed with it. The tests hold the edge to its
-phrases, its moves and the places it names. They check that every clock
-string, every other value a source reports, every processing statement and
+phrases, its moves and the places it names. They check that every event
+time, every other value a source reports, every processing statement and
 every transformation recipe keeps its form, with the sentences that say who
 inspected a record. The Tuscaloosa page repeats some of these sentences, and
 it has to use the words of the dossier.
@@ -99,8 +99,9 @@ PAGE_ALTS = {'apartment-complex-aftermath': 2, 'train-cars-aftermath': 2, 'eo1-t
              'usgs-tuscaloosa-landsat-scar': 1}
 # The compounds the page repeated from the dossier, and the words both use in their place.
 PAGE_COMPOUNDS = ('long-tracked', 'private-sector', 'tornado-related', 'light-colored', 'debris-covered',
-                  'one-kilometer')
-PAGE_WORDS = ('strong tornadoes with long tracks', 'private sector ideas', 'injuries related to the tornado')
+                  'one-kilometer', 'damage-path')
+PAGE_WORDS = ('strong tornadoes with long tracks', 'private sector ideas', 'injuries related to the tornado',
+              '150 to 200 m from the centerline of the damage path')
 # The page keeps one old phrase, in its sentence that says who inspected the two radar images.
 PAGE_KEEPS = {'storm-relative velocity': 1}
 # Where the project term may still stand in a string of the dossier: under a time, a place or a status, in a
@@ -248,7 +249,7 @@ class TuscaloosaRecastEdgeTests(unittest.TestCase):
                     # With each named note put back, nothing under a time, a place, a status, a role or a
                     # transformation record differs from the version before.
                     self.assertEqual(held_fields(back), held_fields(before))
-                    # No clock string changes at all, and a recipe keeps its words.
+                    # No event time changes at all, and a recipe keeps its words.
                     if isinstance(item.get('time'), dict):
                         self.assertEqual(item['time'].get('event'), before['time'].get('event'))
                     if isinstance(item.get('transformation'), dict):
@@ -280,6 +281,10 @@ class TuscaloosaRecastEdgeTests(unittest.TestCase):
                 # The record of the sort quotes the three strings as the dossier holds them.
                 for quoted in (before, value, basis):
                     self.assertIn('\n> ' + quoted + '\n', sort)
+                # The note that gained the sentence holds none of the marks the recast removes and ends as a
+                # sentence does.
+                self.assertFalse(re.search('[;\u2013\u2014]', new['basis']))
+                self.assertTrue(new['basis'].endswith('.'))
         self.assertEqual(sum(count for *_, count in self.spec['moved_notes']), len(MOVED))
         # The sixth reported place with a semicolon stays whole, and the record says why.
         whole = KEPT_SENTENCES[('observations', 'rosolowski-2022-reported-viewpoint', 'place', 'reported')]
@@ -327,6 +332,12 @@ class TuscaloosaRecastEdgeTests(unittest.TestCase):
             with self.subTest(words=words):
                 self.assertIn(words, said)
                 self.assertTrue(any(words in text for text in texts))
+        # The location text of the Landsat image repeats its reported place and the note that moved out of it.
+        place = row(self.docs[EVENT], 'media', 'usgs-tuscaloosa-landsat-scar')['place']
+        note = place['basis'].split('. ')[-1]
+        self.assertIn(note, [moved[4] for moved in self.spec['moved_notes']])
+        shown = re.findall(r'data-photo-location="([^"]*)"', html.unescape(page))
+        self.assertEqual(sum(text.startswith(place['reported'] + ' ' + note + ' ') for text in shown), 1)
 
     def test_the_explanation_refuses_every_change_it_does_not_name(self):
         def edit(path, old, new):

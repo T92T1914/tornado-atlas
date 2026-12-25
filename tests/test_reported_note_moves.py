@@ -31,6 +31,8 @@ EDGES = {
     'moore-2013': (2, 1, 0),
     'udall-1955': (3, 1, 0),
 }
+# The record also holds the values of this dossier, which its first wording recast sorted in a version of its own.
+FIRST_RECAST = 'tuscaloosa-birmingham-2011'
 # Each of these semicolons separates two things the source reports, so the value keeps it.
 SEMICOLONS_KEPT = {
     ('joplin-2011', 'nist-rain-obscured-visual-confirmation', 'time/publication'):
@@ -96,6 +98,8 @@ class ReportedNoteMoveTests(unittest.TestCase):
         for event, (position, _, _) in EDGES.items():
             chain = recast_chain(case, cls.docs[event])
             cls.edges[event] = (RECAST_PROMOTIONS[event][position], chain[-1 - position][0], chain[-2 - position][0])
+        chain = recast_chain(case, cls.docs[FIRST_RECAST])
+        cls.first = (chain[-1][0], chain[-2][0])
 
     def test_each_edge_moves_its_notes_and_changes_nothing_else(self):
         for event, (_, moves, others) in EDGES.items():
@@ -159,35 +163,36 @@ class ReportedNoteMoveTests(unittest.TestCase):
         self.assertEqual(sum(text.count(';') for text in found.values()), 7)
 
     def test_the_sort_record_quotes_each_version(self):
-        counted, later = {'moved': 0, 'whole': 0, 'basis': 0}, 0
+        counted, later = {'moved': 0, 'whole': 0, 'basis': 0}, {'moved': 0, 'whole': 0, 'basis': 0}
         for title, places, quoted in entries(self.record):
             self.assertTrue(places, title)
-            # The Tuscaloosa entries belong to the first recast of that dossier, and its own test holds them.
-            if {event for event, *_ in places} == {'tuscaloosa-birmingham-2011'}:
-                later += 1
-                continue
             for event, kind, identity, field in places:
-                _, previous, current = self.edges[event]
+                # The Tuscaloosa entries belong to the first recast of that dossier. That edge also rewords basis
+                # notes, so a value that stays whole is held to its own words and not to the note beside it.
+                first = event == FIRST_RECAST
+                previous, current = self.first if first else self.edges[event][1:]
+                tally = later if first else counted
                 old, new = holder(previous, kind, identity, field), holder(current, kind, identity, field)
                 with self.subTest(entry=title, row=identity):
                     if 'The value, kept whole' in quoted:
                         self.assertEqual(set(quoted), {'The value, kept whole'})
-                        self.assertEqual((old['reported'], new), (quoted['The value, kept whole'], old))
-                        counted['whole'] += 1
+                        self.assertEqual(old['reported'], quoted['The value, kept whole'])
+                        self.assertEqual(new['reported'] if first else new, old['reported'] if first else old)
+                        tally['whole'] += 1
                     elif 'The string before' in quoted:
                         self.assertEqual(set(quoted), {'The string before', 'The value now', 'The basis note now'})
                         self.assertEqual(old['reported'], quoted['The string before'])
                         self.assertEqual(new['reported'], quoted['The value now'])
                         self.assertEqual(new['basis'], quoted['The basis note now'])
-                        counted['moved'] += 1
+                        tally['moved'] += 1
                     else:
                         self.assertEqual(set(quoted), {'The basis note before', 'The basis note now'})
                         self.assertEqual((old['basis'], new['basis']),
                                          (quoted['The basis note before'], quoted['The basis note now']))
                         self.assertEqual(new['reported'], old['reported'])
-                        counted['basis'] += 1
+                        tally['basis'] += 1
         self.assertEqual(counted, {'moved': 22, 'whole': 2, 'basis': 2})
-        self.assertEqual(later, 3)
+        self.assertEqual(later, {'moved': 5, 'whole': 1, 'basis': 0})
         self.assertEqual(counted['moved'], sum(moves for _, moves, _ in EDGES.values()))
 
     def test_putting_the_notes_back_gives_the_version_before(self):
