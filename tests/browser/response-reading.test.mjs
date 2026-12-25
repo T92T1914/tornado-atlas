@@ -16,8 +16,8 @@ const stories=[
  {event:'udall-1955',digest:'3fb81acfc9200aa2fd9b87a829c50c0b528d9a942955e8a2a3ca9ca0c035f203',article:'udall.html',section:'damage-and-aftermath',observation:'udall-directional-damage-comparison',source:'nws-wichita-storm-report',original:'https://www.weather.gov/ict/udall_stormreport',
   file:'archive/udall-1955-3fb81acfc9200aa2fd9b.json',wire:'eb839ed5d50552d555e2e756fba1bce18521ea549fc8756df189a1d06e86d399',bytes:38184,
   facts:[/water tower toward the southwest/,/another group remained on the siding/,/free edge pointed northeast/],limits:/not a newly measured wind field/},
- {event:'blackwell-1955',digest:'d80ed51936e78a547773f6b675c97b0bf5c5d3d586930a7a7a5ed2204c032266',article:'blackwell.html',section:'observations',observation:'blackwell-witness-weather-sequences',source:'nws-wichita',original:'https://www.weather.gov/ict/udall_stormreport',
-  file:'archive/blackwell-1955-d80ed51936e78a547773.json',wire:'17133007f31e0b15dc55bb3f8cc448b121bc2d3d9ab10cb21a73477ff43665b0',bytes:57464,
+ {event:'blackwell-1955',digest:'27618bc8d5a5bfd1ff7e3a11e61569cd339f60c66b91ca2b30c43249df7d3d53',article:'blackwell.html',section:'observations',observation:'blackwell-witness-weather-sequences',source:'nws-wichita',original:'https://www.weather.gov/ict/udall_stormreport',
+  file:'archive/blackwell-1955-27618bc8d5a5bfd1ff7e.json',wire:'3a0bdba412806a86fa371ecbbb68a51cfcf5a8397dd66a08c33b2a564418c1b5',bytes:56661,
   facts:[/southern Blackwell/,/account from the north side/,/Arkansas City/,/do not establish an eye or a safe interval/],limits:/Kansas accounts are not moved into Blackwell/}
 ];
 const asset='assets/moore-2013/bruce_command.jpg',imageSHA='b08b9dea73be54a692887caf361d262858561e8e8f4d912518a8dc8737e78281';

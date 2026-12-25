@@ -1,7 +1,7 @@
 """Exact wording recast edges over dossier publications.
 
-El Reno has seven of them, over its spaced publication. Greensburg and Joplin
-have one each, and Udall and Blackwell have two each, described after them. The
+El Reno has eight of them, over its spaced publication. Blackwell has three,
+Udall and Joplin have two each and Greensburg has one, described after them. The
 El Reno dossier keeps copies of the labels written around the values Nick Nolte
 reported for his three photographs, and the timeline of the exhibit holds the
 same labels. Six of those phrases were hyphenated compounds, and the first edge
@@ -19,7 +19,8 @@ notes and seed files, both described below. The sixth edge admits the version
 that says in plain words what three sentences meant by registered, and it is
 the first to name phrases that stand in the seed files alone. The seventh
 edge admits a version that changes no sentence and names the new digest of
-one input, described below.
+one input. The eighth admits a version that changes no sentence and lists one
+entry of a shared file in place of the whole file. Both are described below.
 Each edge admits its version only when every
 changed string is its predecessor with the phrases that edge names replaced,
 each as often as that edge counts, and nothing else changed. The edges of an
@@ -68,11 +69,23 @@ changed the file again.
 
 The archive builds its own view of El Reno, Joplin and Blackwell from one
 configuration file, research/archive-dossiers.json, and each of those
-dossiers lists the file as an input. When the file took three sentences in
+dossiers listed the file as an input. When the file took three sentences in
 the words the El Reno dossier had held since its fifth edge, the seventh edge
 named the file as a seed file with both digests and named each sentence with
 a count of 0. No sentence of the dossier changes in such a step. Apart from
 the publication review, the digest of the input is all that moves.
+
+That file holds one entry for each of the three events. While each dossier
+listed the whole file, one changed note moved what all three listed. The
+eighth El Reno edge, the third Blackwell edge and the second Joplin edge each
+admit the version that lists the entry of its own event, under the name of
+the file, a number sign and the event. Such an edge names no phrase. It gives
+the file with the digest the dossier listed and the entry with the digest it
+lists from then on. The file as the dossiers last listed it is retained under
+tests/fixtures, and every edge that names the whole file is held to that copy,
+so a later change to one entry disturbs none of them. A later edge that
+rewrites a note of an entry names the entry as a seed file, and the text it is
+held to is the canonical JSON the digest is taken from.
 
 The Greensburg dossier is authored in its exhibit folder and was published
 without a review of its own. Its edge rewrites the same kind of wording in its
@@ -98,13 +111,13 @@ The El Reno locator of that step enters with a count of 0. The second Udall
 edge rewrites the four notes its first edge left, two of them in the row both
 dossiers hold.
 
-The Joplin edge rewrites the same kind of wording across its dossier, with the
-notes under a place, a time or a transformation record named place by place. It
-is the first recast edge of that dossier, and it names two seed files. One is the
-chronology of the exhibit. Four phrases of the edge stand there as well, and
-two more are notes the dossier does not repeat, which enter with a count of 0.
-The other is research/archive-dossiers.json, with the digests of the adapter
-step, as in the second Blackwell edge.
+The first Joplin edge rewrites the same kind of wording across its dossier, with
+the notes under a place, a time or a transformation record named place by
+place. It names two seed files. One is the chronology of the exhibit. Four
+phrases of the edge stand there as well, and two more are notes the dossier
+does not repeat, which enter with a count of 0. The other is
+research/archive-dossiers.json, with the digests of the adapter step, as in the
+second Blackwell edge.
 
 Historical preservation tests read the predecessor this module returns. Current
 source, media, rights and reading tests keep reading the current dossier.
@@ -117,6 +130,9 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 BASIS = 'Wording recast. '
+# The configuration file three dossiers are built from, and the file as those dossiers last listed it whole.
+CONFIGURATION = 'research/archive-dossiers.json'
+WHOLE_CONFIGURATION = 'tests/fixtures/archive-dossiers-listed-whole.json'
 # For each edge, oldest first: immutable predecessor and successor publications,
 # both histories, both index identities and the reviewed candidate. Then the
 # phrases: old wording, new wording and how many times the dossier held the old one.
@@ -800,6 +816,31 @@ RECAST_PROMOTIONS = {
             ('Retained exhibit review; adapted without expanding inspection coverage.',
              'Retained exhibit review, adapted without expanding inspection coverage.', 0),
         ),
+    }, {
+        'previous_file': 'archive/el-reno-2013-2364ebd07646b58ec0c6.json',
+        'previous_wire': 'cc726406efc5d9bbbd85d0501eea7d6868b2e9341879c0ea2963637b1fca1bbd',
+        'previous': '2364ebd07646b58ec0c6175944da1a60cbebb6ba1e96563c6c8858e3b7a4b46d',
+        'current_file': 'archive/el-reno-2013-d038ea5d8b351e91eabd.json',
+        'current_wire': 'f3cb20199206ae3cded469becfe84bd361b3d725f9c4bcb07664ae93a8e4a5c9',
+        'current': 'd038ea5d8b351e91eabdf2448ae9c5eef4215d2e84ce43e5ccfdd0de337961bc',
+        'previous_history_file': 'archive/el-reno-2013-history-fd9fa107216485d051b7.json',
+        'previous_history_wire': '4e70ce10cc501604e276b518e04bd26f1d7e6e633bc2d65293ef9fc859e74c92',
+        'history_file': 'archive/el-reno-2013-history-733440e3a2adf8fb5896.json',
+        'history_wire': '630c8da73224bde7c2f353db9487a9fc167292c0b2e7e70cea67e8d8c59340d5',
+        'previous_index_sha256': '036c5814c0f1eb10271e6829a31a29ef381d89d62e8e6a4b1c753b087988e022',
+        'current_index_sha256': '6a5c36706d26f68a7ccd5a310ede6d0f51a4990de023d0ab57ec3e7c3b4459bb',
+        'candidate_sha256': '57a0df517f06def94408c92722acd67110b70aa148cdba481b0ff041c7580c70',
+        # No sentence of the dossier changes, and the edge names no phrase.
+        'strings': 0,
+        'recasts': (),
+        # The dossier listed the whole configuration file and lists its own entry of it from here on.
+        # The row gives the file, the digest the dossier listed, the entry and its digest.
+        'input_parts': (
+            ('research/archive-dossiers.json',
+             '72dd3cbb7a0ec97e81fe1ba74bab92259d4e33d7eb41ed3bf9bcab0de2d441f0',
+             'research/archive-dossiers.json#el-reno-2013',
+             'df0a65da702610a77409f090320638b7de513f423351f2fe60361836d9e91863'),
+        ),
     }),
     'greensburg-2007': ({
         'previous_file': 'archive/greensburg-2007-c4d47704a89025e2fc66.json',
@@ -1426,6 +1467,31 @@ RECAST_PROMOTIONS = {
              'Section 2, printed pages 2658 to 2659. Figure 4 panels a to c, page 2664. Figure 9 panels a to '
              'c, page 2672. Figure 11 panels a to c, page 2677.', 0),
         ),
+    }, {
+        'previous_file': 'archive/blackwell-1955-d80ed51936e78a547773.json',
+        'previous_wire': '17133007f31e0b15dc55bb3f8cc448b121bc2d3d9ab10cb21a73477ff43665b0',
+        'previous': 'd80ed51936e78a547773f6b675c97b0bf5c5d3d586930a7a7a5ed2204c032266',
+        'current_file': 'archive/blackwell-1955-27618bc8d5a5bfd1ff7e.json',
+        'current_wire': '3a0bdba412806a86fa371ecbbb68a51cfcf5a8397dd66a08c33b2a564418c1b5',
+        'current': '27618bc8d5a5bfd1ff7e3a11e61569cd339f60c66b91ca2b30c43249df7d3d53',
+        'previous_history_file': 'archive/blackwell-1955-history-739c91bbf9c0a4c2648d.json',
+        'previous_history_wire': '7f5b43ba30f1ba38c7450ee1ae70acd2d7e4844697165eaa38226b4c937b3721',
+        'history_file': 'archive/blackwell-1955-history-c08df3a342fc60291d4a.json',
+        'history_wire': 'de8b0197ae230b5fe0bdc3a1adce7c8e7a6084b76971d575689a14dad423c16f',
+        'previous_index_sha256': 'cb1e1fe962263371aa099c626c2b10fcf39c2d6949283cd369788dfbb036abea',
+        'current_index_sha256': '439510f487ffc511c616013640e16fd9821dd025afb0f42d086f8369f32655cc',
+        'candidate_sha256': '19a92e2a615947b947a7f481929acaf42d0c2c918e0be611c568a2799fa53ad9',
+        # No sentence of the dossier changes, and the edge names no phrase.
+        'strings': 0,
+        'recasts': (),
+        # The dossier listed the whole configuration file and lists its own entry of it from here on.
+        # The row gives the file, the digest the dossier listed, the entry and its digest.
+        'input_parts': (
+            ('research/archive-dossiers.json',
+             '72dd3cbb7a0ec97e81fe1ba74bab92259d4e33d7eb41ed3bf9bcab0de2d441f0',
+             'research/archive-dossiers.json#blackwell-1955',
+             '8e97ae1e91828ccc5f22bb552aad949f3124026607b9c13a17d145654c765a6b'),
+        ),
     }),
     'joplin-2011': ({
         'previous_file': 'archive/joplin-2011-bbea762ba1a842484b4f.json',
@@ -1915,7 +1981,32 @@ RECAST_PROMOTIONS = {
             ('from the Section 2 limited case study; they do not share a population denominator.',
              'from the Section 2 limited case study, and they do not share a population denominator.', 0),
         ),
-    },),
+    }, {
+        'previous_file': 'archive/joplin-2011-c580b983243cd30eee54.json',
+        'previous_wire': 'a8cabeec87bd10cb2e5bfb1106827c040b0faf5b7c3a3e505aa0bd1ef1055a88',
+        'previous': 'c580b983243cd30eee54e1164aa393d29aca6d0b33d88e60140273779b16d8a1',
+        'current_file': 'archive/joplin-2011-a491da0b1786231ed42c.json',
+        'current_wire': 'f3c3f21c53944cc194779dd15f9221c63828223a5c00a3a0d1097b298570f954',
+        'current': 'a491da0b1786231ed42c0e5dae1d31da7e8c251500c46567e64dbd2681d84592',
+        'previous_history_file': 'archive/joplin-2011-history-6609f94a7514863a90a2.json',
+        'previous_history_wire': 'cf57523e6b8429e63ef2dbaec4d1b49bb6c6c91e3b8e48cf25932d0d1b21ec8c',
+        'history_file': 'archive/joplin-2011-history-0abd55010f3000ce59c6.json',
+        'history_wire': '2c0c97b8f8598f0c980de48e9d2bb47bb93139147635d51682b38a94974504bf',
+        'previous_index_sha256': 'fa9a97681f241c89c9000b1ba54c27d018b7f9ca690ad728a8c748c1a32f3fbc',
+        'current_index_sha256': 'a41e5b9a103ecaba1746dc735ab41b686a605b6d43793f9af0477318309d3abd',
+        'candidate_sha256': '84e1f5fd196c24dbaed73605e7f21820fbd4892da2804ecbf8ce8a5b55513f82',
+        # No sentence of the dossier changes, and the edge names no phrase.
+        'strings': 0,
+        'recasts': (),
+        # The dossier listed the whole configuration file and lists its own entry of it from here on.
+        # The row gives the file, the digest the dossier listed, the entry and its digest.
+        'input_parts': (
+            ('research/archive-dossiers.json',
+             '72dd3cbb7a0ec97e81fe1ba74bab92259d4e33d7eb41ed3bf9bcab0de2d441f0',
+             'research/archive-dossiers.json#joplin-2011',
+             '6973c55dc8e61cf48cab48911c241c6333309061319609a3c6f26b83f8213be0'),
+        ),
+    }),
 }
 # Only strings under these reader prose keys may be recast. The access note of a source is the
 # inspection scope a visitor reads beside it.
@@ -1942,9 +2033,42 @@ REVIEW_KEYS = ('basis', 'candidate_sha256', 'previous_dossier_sha256', 'reviewed
 REVIEW_SHAPE = {'reviewer_kind', *REVIEW_KEYS}
 
 
+def canonical_text(doc):
+    return json.dumps(doc, ensure_ascii=False, sort_keys=True, separators=(',', ':'), allow_nan=False)
+
+
+def text_digest(text):
+    return hashlib.sha256(text.encode('utf-8')).hexdigest()
+
+
 def canonical(doc):
-    return hashlib.sha256(json.dumps(doc, ensure_ascii=False, sort_keys=True,
-        separators=(',', ':'), allow_nan=False).encode()).hexdigest()
+    return text_digest(canonical_text(doc))
+
+
+def entry_text(configuration, event):
+    """The canonical JSON of one event's entry in the text of a configuration file."""
+    entry, = [item for item in json.loads(configuration) if item['id'] == event]
+    return canonical_text(entry)
+
+
+def seed_path(file):
+    """The file an edge reads for a seed file name.
+
+    The configuration file under its own name stands for the retained copy of the whole file. An entry of
+    it is read from the file as it is now, and so is every other seed file.
+    """
+    return WHOLE_CONFIGURATION if file == CONFIGURATION else file.partition('#')[0]
+
+
+def seed_text(file, root=ROOT):
+    """The text an edge holds one seed file to, which is canonical JSON for an entry of the configuration file."""
+    text = (root / seed_path(file)).read_bytes().decode('utf-8')
+    name, mark, event = file.partition('#')
+    if not mark:
+        return text
+    if name != CONFIGURATION:
+        raise AssertionError('Only the configuration file is listed by its entries: ' + file)
+    return entry_text(text, event)
 
 
 def _bound(case, root, file, wire, logical=None):
@@ -2111,6 +2235,14 @@ def explain_recast(case, spec, previous, successor):
             case.assertEqual(new_inputs.get(file), new_digest,
                              'The successor names the seed that changed with it: ' + file)
             new_inputs[file] = old_digest
+    # A dossier may stop listing a shared file whole and list its own entry of that file instead.
+    for whole, whole_digest, part, part_digest in spec.get('input_parts', ()):
+        case.assertEqual(part, whole + '#' + successor['id'], 'A dossier lists the entry of its own event: ' + part)
+        case.assertEqual(old_inputs.get(whole), whole_digest, 'The predecessor listed the whole file: ' + whole)
+        case.assertNotIn(whole, new_inputs, 'The successor lists the whole file no more: ' + whole)
+        case.assertEqual(new_inputs.pop(part, None), part_digest,
+                         'The successor names the digest of its own entry: ' + part)
+        new_inputs[whole] = whole_digest
     used = {}
     held = tuple(spec.get('held_notes', ()))
     for pattern in held:
@@ -2134,15 +2266,14 @@ def seed_files_follow(case, spec, root=ROOT):
     Each file has the digest the edge pins. Putting the old phrases back gives
     the digest it had before, so the file changed by those phrases and by
     nothing else. This reads the files as they are now, so it holds only while
-    no later edge has changed them again. Returns how often each file holds a
-    new phrase.
+    no later edge has changed them again. The whole configuration file is read
+    from its retained copy. Returns how often each file holds a new phrase.
     """
     counts = {}
     for file, old_digest, new_digest in spec.get('seed_files', ()):
-        raw = (root / file).read_bytes()
-        case.assertEqual(hashlib.sha256(raw).hexdigest(), new_digest,
+        text, hits = seed_text(file, root), 0
+        case.assertEqual(text_digest(text), new_digest,
                          'A seed file has the bytes its edge pins: ' + file)
-        text, hits = raw.decode('utf-8'), 0
         for old, new, _ in spec['recasts']:
             hits += text.count(new)
             text = text.replace(new, old)
@@ -2161,18 +2292,30 @@ def seed_files_chain(case, specs, root=ROOT):
     that edge gives for the file before, and the next older edge that names
     the file has to pin that same digest. A phrase with a count of 0 stands in
     no string of the dossier, so it has to stand in a seed file its edge names,
-    as the file was when that edge was reviewed. Returns, for each edge that
-    names seed files, how often each of its files held a new phrase.
+    as the file was when that edge was reviewed. Where a dossier began to list
+    its own entry of the configuration file, that entry has to stand in the
+    retained copy of the whole file, and a later edge that names the entry has
+    to begin from it. Returns, for each edge that names seed files, how often
+    each of its files held a new phrase.
     """
     texts, counts = {}, {}
     for position in range(len(specs) - 1, -1, -1):
         spec = specs[position]
+        for whole, whole_digest, part, part_digest in spec.get('input_parts', ()):
+            retained = seed_text(whole, root)
+            case.assertEqual(text_digest(retained), whole_digest,
+                             'A seed file has the bytes its edge pins: ' + whole)
+            case.assertEqual(text_digest(entry_text(retained, part.partition('#')[2])), part_digest,
+                             'The entry a dossier begins to list stands in the retained file: ' + part)
+            if part in texts:
+                case.assertEqual(text_digest(texts[part]), part_digest,
+                                 'A later edge begins from the entry an earlier one names: ' + part)
         if not spec.get('seed_files'):
             continue
         held, counts[position] = {new: 0 for _, new, _ in spec['recasts']}, {}
         for file, old_digest, new_digest in spec['seed_files']:
             if file not in texts:
-                texts[file] = (root / file).read_bytes().decode('utf-8')
+                texts[file] = seed_text(file, root)
             text, hits = texts[file], 0
             case.assertEqual(hashlib.sha256(text.encode('utf-8')).hexdigest(), new_digest,
                              'A seed file has the bytes its edge pins: ' + file)

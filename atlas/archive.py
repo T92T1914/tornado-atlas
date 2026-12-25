@@ -18,6 +18,7 @@ from .footage import validate_footage
 from .publication import json_bytes, write_json
 
 ROOT = Path(__file__).resolve().parents[1]
+CONFIGURATION = 'research/archive-dossiers.json'
 STATUS = {
     'intake': {'published', 'candidate'},
     'assertion': {'source_reported', 'observed_sample', 'disputed', 'not_researched'},
@@ -239,8 +240,13 @@ def _reviewed_dossier(doc, root, include_curated):
     return reviewed
 
 
+def configuration_part(event_id):
+    """The name under which a dossier lists its own entry of the shared configuration file."""
+    return CONFIGURATION + '#' + event_id
+
+
 def dossiers(root=ROOT, *, include_curated=True):
-    config = read(root / 'research/archive-dossiers.json')
+    config = read(root / CONFIGURATION)
     aliases = read(root / 'research/record-aliases.json')
     result = []
     for entry in config:
@@ -255,7 +261,10 @@ def dossiers(root=ROOT, *, include_curated=True):
         for item in entry['sources']:
             doc['sources'].append(source(**item))
         doc['observations'].extend(entry.get('observations', []))
-        inputs = ['research/archive-dossiers.json', 'research/record-aliases.json']
+        # The configuration file holds one entry for each of these events. A dossier lists the digest of
+        # its own entry, so a change to one entry moves the projection of that event alone.
+        entry_digest = digest(entry)
+        inputs = ['research/record-aliases.json']
         if doc['id'] == 'el-reno-2013':
             relative = 'exhibits/el-reno-2013/observations.json'
             notebook = read(root / relative); inputs.append(relative)
@@ -337,7 +346,8 @@ def dossiers(root=ROOT, *, include_curated=True):
                     row['account'], row['limits'], status=status(temporal='source_label'),
                     time=clocks(event={'reported': row['source_time'], 'precision': row['precision']},
                         alignment={'utc': row['utc'], 'basis': chronology['clock']['basis']})))
-        doc['provenance']['inputs'] = {p: hashlib.sha256((root / p).read_bytes()).hexdigest() for p in inputs}
+        doc['provenance']['inputs'] = {configuration_part(doc['id']): entry_digest,
+            **{p: hashlib.sha256((root / p).read_bytes()).hexdigest() for p in inputs}}
         result.append(_reviewed_dossier(doc, root, include_curated))
     # New authored exhibits use the same dossier schema and publication path.
     # Existing adapted exhibits retain their exact source inputs and review hashes.

@@ -51,8 +51,10 @@ FOOTAGE_PROMOTIONS = {
         # seed files, which changed no row this edge names, and again when the sixth reworded four
         # sentences of the footage register itself, two of which the projection carries. It moved a
         # third time when the adapter took the reviewed words for five sentences. Two of them stand
-        # in every sample row this edge names, in its locator and in the basis of its place.
-        'adapter_sha256': '5bb90b51750846418bf61d6cb0facfe4bfd581f2a0b1f32c108467130586652f',
+        # in every sample row this edge names, in its locator and in the basis of its place. It moved a
+        # fourth time when the archive began to list the entry of this event in place of the whole
+        # configuration file, which changed one input and no row.
+        'adapter_sha256': 'b82d1a0256b3daf92cf5c6bb5c498cca5c43e850c1fe3d3b46d3bd5bb7d1879c',
         # The leaves this edge changes, by row. Every one except the locator is
         # copied from the adapter's projection of the reviewed footage register.
         'changes': [
