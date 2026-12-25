@@ -74,7 +74,11 @@ test('evidence cards say not established where the record says unregistered',asy
     assert.deepEqual(said,Object.keys(item.status));
     assert.deepEqual(values,Object.values(item.status).map(value=>value==='unregistered'?'not established':value.replaceAll('_',' ')),item.id);
     plain+=values.filter(value=>value==='not established').length;
+    assert.deepEqual(await page.locator(`#${type}-${item.id} > details > summary`).allTextContents(),
+      [...type==='media'?['Parent and transformation']:[],'Times and dates','Place and its limits','Inspection coverage']);
   }
+  assert.equal(doc.reconstruction.intervals.length,0);
+  assert.equal(await page.getByText('Intervals of visual appearance tied to a known time and camera position: 0',{exact:true}).count(),1);
   assert.ok(plain>0,'The record still holds the value the label stands for');
 });
 test('discovery distinguishes registered evidence and sparse record coverage',async t=>{

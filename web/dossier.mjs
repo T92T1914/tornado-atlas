@@ -112,7 +112,7 @@ function evidenceCard(item,doc,type,version,comparisonVersion=version){
     for(const [role,id] of Object.entries(item.roles)){const name=doc.creators.find(c=>c.id===id);card.append(element('p',human(role)+': '));if(name)card.lastChild.append(link(name.name,route({creator:name.id})));else card.lastChild.append(document.createTextNode('Not established in this record.'));}
     card.append(detail('Parent and transformation', {parent:item.parent,transformation:item.transformation}));
   }
-  card.append(detail('Clock roles and registration',item.time),detail('Place and its limits',item.place),detail('Inspection coverage',item.review),link('Link to this evidence',revisionRoute(doc,{[type]:item.id},version)+'#'+card.id));
+  card.append(detail('Times and dates',item.time),detail('Place and its limits',item.place),detail('Inspection coverage',item.review),link('Link to this evidence',revisionRoute(doc,{[type]:item.id},version)+'#'+card.id));
   if(comparisonVersion)card.append(document.createTextNode(' '),link('Compare this evidence',comparisonRoute(doc,comparisonVersion.dossier_sha256,[type+':'+item.id])));
   if(query.get(type)===item.id)card.append(articleReturn(doc));
   return card;
@@ -174,7 +174,7 @@ function showDossier(doc,entry,index,history,selected,publicationComparison){
   host.append(element('h2','Sources'));
   for(const s of doc.sources.filter(s=>!sourceId||s.id===sourceId)){const card=element('article',undefined,'archive-card');card.id='source-'+s.id;card.append(element('h3',s.title),link('Read original source',s.url),element('p','Locator: '+s.locator),element('p','Access: '+s.access),element('p','Source revision: '+s.revision),element('p','Rights: '+s.rights),element('p',s.agent_processing),link('Evidence drawn from this source',revisionRoute(doc,{source:s.id},version)),document.createTextNode(' '),link('Link to source card',revisionRoute(doc,{source:s.id},version)+'#'+card.id));if(sourceId===s.id)card.append(articleReturn(doc));host.append(card);}
   if(history)host.append(showHistory(doc,history,selected));
-  host.append(element('h2','Reconstruction coverage'),element('p',doc.reconstruction.limits),element('p','Registered appearance intervals: '+doc.reconstruction.intervals.length),detail('Projection provenance',doc.provenance));
+  host.append(element('h2','Reconstruction coverage'),element('p',doc.reconstruction.limits),element('p','Intervals of visual appearance tied to a known time and camera position: '+doc.reconstruction.intervals.length),detail('Projection provenance',doc.provenance));
 }
 async function showRecord(index,id){
   if(!/^ncei:\d+$/.test(id))throw Error('Unrecognized source record ID. Browse the catalogue to find an available record.');

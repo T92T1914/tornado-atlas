@@ -82,7 +82,7 @@ class EvidenceCoverageTests(unittest.TestCase):
         self.assertEqual(footage['label'], 'Discrete video samples and separate documentary context')
         self.assertIn('7 linked video records retain discrete time anchors.', footage['basis'])
         self.assertIn('7 additional video records supply documentary context', footage['basis'])
-        self.assertIn('do not inherit', footage['basis'])
+        self.assertIn('does not inherit', footage['basis'])
         clip = next(item for _, item in footage['items'] if item['id']=='bohac-opening-documentary-motion')
         self.assertEqual(clip['parent'],'bohac-archived-extended-film')
         self.assertEqual(clip['status']['temporal'],'unregistered')
@@ -100,7 +100,7 @@ class EvidenceCoverageTests(unittest.TestCase):
         section = re.search(r'<section class="coverage-layer" data-layer="footage"[\s\S]*?</section>',
                             text).group()
         self.assertEqual(section.count('Time: Discrete time anchor'), 7)
-        self.assertEqual(section.count('Time: Unregistered'), 5)
+        self.assertEqual(section.count('Time: Not established'), 5)
         self.assertEqual(section.count('Time: Source time or date label'), 2)
         for _, item in footage['items']:
             href = ('dossier.html?event=el-reno-2013&revision=' + row['dossier_sha256'] +
@@ -129,7 +129,7 @@ class EvidenceCoverageTests(unittest.TestCase):
         section = re.search(r'<section class="coverage-layer" data-layer="footage"[\s\S]*?</section>',
                             render_page([row]).decode('utf-8')).group()
         self.assertNotIn('Time: Discrete time anchor', section)
-        self.assertEqual(section.count('Time: Unregistered'), 5)
+        self.assertEqual(section.count('Time: Not established'), 5)
         self.assertEqual(section.count('Time: Source time or date label'), 2)
 
     def test_storm_photo_is_context_and_aftermath_does_not_join_appearance(self):

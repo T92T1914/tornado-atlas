@@ -85,7 +85,7 @@ for (const [width, appearance] of [[320, 'dark'], [1280, 'light']]) {
       const captionCard=page.locator('#observation-'+captionId);
       assert.match(await captionCard.textContent(),/not an independent visual description/);
       assert.equal(await page.locator('#observation-'+item.preview).count(),0);
-      const captionTime=await openDetail(page,captionCard,'Clock roles and registration');
+      const captionTime=await openDetail(page,captionCard,'Times and dates');
       assert.equal(captionTime.retrieval,'2026-10-06');
       for(const key of ['capture','publication','video','alignment'])assert.equal(captionTime[key],null);
       const captionSource=captionCard.locator('a').first();
@@ -111,7 +111,7 @@ for (const [width, appearance] of [[320, 'dark'], [1280, 'light']]) {
       for(const value of [version,item.width+' by 150',item.bytes+' bytes',item.sha256])assert.ok(text.includes(value),value);
       assert.equal(await card.locator('img, iframe, video, picture, source').count(),0);
       assert.equal(await page.locator('#observation-'+captionId).count(),0);
-      assert.deepEqual(await openDetail(page,card,'Clock roles and registration'),expectedTime);
+      assert.deepEqual(await openDetail(page,card,'Times and dates'),expectedTime);
       assert.deepEqual(await openDetail(page,card,'Place and its limits'),expectedPlace);
       await page.goBack();
       assert.equal(page.url(),chapter());

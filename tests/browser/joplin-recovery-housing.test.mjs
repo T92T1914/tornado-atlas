@@ -103,7 +103,7 @@ for(const [width,appearance] of [[320,'dark'],[1280,'light']]) {
     const media=page.locator('#media-'+id);await media.waitFor();
     assert.match(await media.textContent(),/not unchanged original bytes or pixels/);
     assert.match(await media.textContent(),/Mark Haviland/);
-    await media.getByText('Clock roles and registration',{exact:true}).click();
+    await media.getByText('Times and dates',{exact:true}).click();
     assert.match(await media.textContent(),/10:24:01/);
     const card=page.locator('#source-commons-usace-joplin-housing');
     await media.getByRole('link',{name:'Inspect the source card',exact:true}).click();await card.waitFor();

@@ -77,6 +77,12 @@ for(const [width,appearance] of [[320,'dark'],[390,'light'],[1280,'light']])test
   const storm=page.locator('[data-compare="'+keys[0]+'"]'),aftermath=page.locator('[data-compare="'+keys[1]+'"]');
   assert.match(await storm.textContent(),/inception field of its structured data says March 21, 2025/);
   assert.match(await aftermath.textContent(),/outcome|depicted location/i);
+  for(const [card,key] of [[storm,keys[0]],[aftermath,keys[1]]]){
+    const item=doc.media.find(row=>'media:'+row.id===key),values=await card.locator(':scope > dl > dd').allTextContents();
+    assert.deepEqual([item.status.temporal,item.status.spatial],['unregistered','unregistered'],'The record keeps its status value');
+    assert.deepEqual(Object.keys(item.status).filter((_,index)=>values[index]==='Not established'),['temporal','spatial']);
+    assert.equal(values.some(value=>/unregistered/i.test(value)),false);
+  }
   await aftermath.getByText('Time and date roles',{exact:true}).focus();
   await page.keyboard.press('Enter');
   assert.match(await aftermath.textContent(),/May 23, 2011 at 13:19/);
