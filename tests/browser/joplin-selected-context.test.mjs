@@ -78,7 +78,7 @@ test('Joplin selected assessment keeps exact evidence, history, unknown timing a
     assert.equal(new URL(page.url()).searchParams.get('revision'),reference.dossier_sha256);
     assert.equal(new URL(page.url()).searchParams.get('source'),'nws-assessment');
     assert.equal(await page.locator('#source-nws-assessment').getByRole('link',{name:'Read original source',exact:true}).getAttribute('href'),report);
-    assert.match(await page.locator('#source-nws-assessment').textContent(),/selected-page reading is not a full-report visual review/);
+    assert.match(await page.locator('#source-nws-assessment').textContent(),/This reading of selected pages is not a visual review of the full report/);
     await page.goBack();await page.locator('#observation-'+id).waitFor();
     await page.goBack();await clockReady(page,13260);await fullContext(page,ids);
   }

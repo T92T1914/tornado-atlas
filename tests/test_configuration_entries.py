@@ -25,7 +25,7 @@ from adapter_wording_support import ADAPTER_WORDING, listing_the_whole_file, rec
 from atlas.archive import CONFIGURATION, configuration_part, digest, dossiers
 from recast_continuation_support import (BASIS, RECAST_PROMOTIONS, ROOT, WHOLE_CONFIGURATION, _recast_edge, entry_text,
                                          explain_recast, recast_chain, seed_files_chain, seed_path, seed_text,
-                                         text_digest)
+                                         seed_values_put_back, text_digest)
 
 SEEDED = ('el-reno-2013', 'joplin-2011', 'blackwell-1955')
 # The digest of each projection while it listed the whole file, as the curated record named it.
@@ -241,6 +241,19 @@ class ConfigurationEntryTests(unittest.TestCase):
             # The retained copy stands in for the live file here, so each chain ends with the edge that took its
             # entry. Edges that come later pin another digest of the entry and are not read.
             to_step = {name: RECAST_PROMOTIONS[name][:step(name)[0] + 1] for name in SEEDED}
+            # A later edge may change a seed file again, as the Joplin edge that moved the version its chronology
+            # names does. The chains here end before such an edge, so the copy takes back what each later edge
+            # names for a file outside the configuration, newest first.
+            for name in SEEDED:
+                for spec in reversed(RECAST_PROMOTIONS[name][step(name)[0] + 1:]):
+                    for file, *_ in spec.get('seed_files', ()):
+                        if file.partition('#')[0] == CONFIGURATION:
+                            continue
+                        text = (root / seed_path(file)).read_bytes().decode('utf-8')
+                        for old, new, _ in spec['recasts']:
+                            text = text.replace(new, old)
+                        text, _ = seed_values_put_back(self, spec, file, text)
+                        (root / seed_path(file)).write_bytes(text.encode('utf-8'))
             held = {name: seed_files_chain(self, to_step[name], root) for name in SEEDED}
             raw = (root / CONFIGURATION).read_bytes().decode('utf-8')
             self.assertEqual(raw.count(NOTE[0]), 1)
@@ -275,7 +288,8 @@ class ConfigurationEntryTests(unittest.TestCase):
             for label, row, message in (
                     ('another entry', (whole, whole_digest, part, '0' * 64), 'stands in the retained file'),
                     ('another file', (whole, '0' * 64, part, part_digest), 'has the bytes its edge pins')):
-                changed = edges[:position] + ({**spec, 'input_parts': (row,)},) + edges[position + 1:]
+                # The chain ends with this edge, as the chains above do.
+                changed = edges[:position] + ({**spec, 'input_parts': (row,)},)
                 with self.subTest(retained=label), self.assertRaisesRegex(AssertionError, message):
                     seed_files_chain(self, changed, root)
             twice = raw.replace(*NOTE).replace('"coverage": "', '"coverage": "A made up ')

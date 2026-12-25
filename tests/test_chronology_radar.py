@@ -36,8 +36,11 @@ class RadarChronologyTests(unittest.TestCase):
 
     def test_metadata_rebase_preserves_the_retained_documentary_account(self):
         reference=self.data['radar_context']['reference']
-        old=json.loads((ROOT/'web'/reference['file']).read_text(encoding='utf-8'))
-        self.assertEqual(digest(old),reference['dossier_sha256'])
+        # The chronology named this version when the rebase was made. Its reference has moved to a later
+        # version since, so the older one is pinned here.
+        first_sha='7c592efa31cda80b84ceef2928fa1582b91428f1d0c05e024fa70f6c24e35d68'
+        old=json.loads((ROOT/'web/archive'/f'joplin-2011-{first_sha[:20]}.json').read_text(encoding='utf-8'))
+        self.assertEqual(digest(old),first_sha)
         current=next(doc for doc in dossiers() if doc['id']=='joplin-2011')
         # The exact accepted metadata rebase remains retained after later additions.
         metadata_sha='c3e7158df532378f4a7f14f59b901f54797160dff84e73e4bc47425cb395272a'
@@ -52,6 +55,7 @@ class RadarChronologyTests(unittest.TestCase):
         history=dossier_history(current)
         retained={version['dossier_sha256'] for version in history['versions']}
         self.assertIn(reference['dossier_sha256'],retained)
+        self.assertIn(first_sha,retained)
         self.assertIn(metadata_sha,retained)
         # A later spacing edge is validated exactly before its predecessor is compared.
         self.assertEqual(spacing_predecessor(self,current)['media'][:len(rebased['media'])],rebased['media'])
@@ -63,7 +67,7 @@ class RadarChronologyTests(unittest.TestCase):
     def test_mixed_malformed_and_overprecise_navigation_fails(self):
         mutations = [lambda c: c.update(event_id='el-reno-2013'),
                      lambda c: c['reference'].update(event_id='el-reno-2013'),
-                     lambda c: c['reference'].update(file='archive/other-7c592efa31cda80b84ce.json'),
+                     lambda c: c['reference'].update(file='archive/other-'+c['reference']['dossier_sha256'][:20]+'.json'),
                      lambda c: c['reference'].update(file_sha256='short'),
                      lambda c: c.update(navigation_basis=''),
                      lambda c: c.update(snapshots=c['snapshots'][:-1]),

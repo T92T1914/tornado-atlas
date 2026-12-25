@@ -542,6 +542,15 @@ record's independent statuses and labels, and the complete PNG's byte digest
 and dimensions. The figure, source, creator credit, inspection, account and
 reuse limits come from that dossier. They are not copied into another registry.
 
+The reference names a retained revision and never the current one. The dossier
+lists the chronology among its inputs with a digest, so a revision cannot be
+named by the file its own digest rests on. When the rows the replay reads are
+reworded, the reference moves to the revision that holds the new words. The
+dossier then takes one more revision that changes no sentence and lists the new
+digest of the chronology. `tests/test_joplin_chronology_reference.py` holds the
+rows of the named revision to the rows of the current dossier, so the replay
+and the dossier page give one account in one wording.
+
 The browser loads this pin once through the shared bounded dossier loader, which
 hashes before it parses. Malformed chronology metadata rejects the package. A separate
 failure of the radar request, verification or record resolution shows unavailable
@@ -599,7 +608,7 @@ The original selected account, limits, Table 1 citation on PDF page 8 and
 qualification of the source clock remain above the later context. Each contextual
 account keeps its complete retained limits, a link to the exact observation
 in dossier revision
-`7c592efa31cda80b84ceef2928fa1582b91428f1d0c05e024fa70f6c24e35d68`,
+`4f44a1575d1e6da818aa1e3b0e4a9bd5ca9eb1f28d78aee7a740e55d86e80371`,
 the original report passage and its static historical chapter section.
 The distinction links PDF page 19 and `joplin.html#warning-context`. Cessation
 links PDF page 11 and `joplin.html#siren-response`. Navigation through source
