@@ -75,7 +75,13 @@
       "id": "nws-norman-event-page",
       "title": "NWS Norman, \"The Great Plains Tornado Outbreak of May 3-4, 1999\"",
       "url": "https://www.weather.gov/oun/events-19990503",
-      "use": "Its two tables give the rating, the killed and the two counts of injured."
+      "use": "Its two tables give the rating, the killed and the two counts of injured. Its Storm Data tab, which the page introduces as preliminary reports, also prints 1823 CDT as the beginning."
+    },
+    {
+      "id": "nws-norman-storm-data",
+      "title": "NWS Norman, Storm Data for May 1999",
+      "url": "https://www.weather.gov/media/oun/stormdata/oun199905.pdf",
+      "use": "Its Grady County entry for this tornado says that the beginning time was changed from 1723 CST to 1726 CST."
     }
   ],
   "records": [

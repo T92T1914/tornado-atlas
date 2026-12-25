@@ -437,14 +437,16 @@ one.
 
 | Quantity | Values | Shown |
 | --- | --- | --- |
-| Start | 23:26, Speheger and colleagues, Table 1, and the KML. 23:26:30, Burgess and colleagues, page 457, who then choose 2327 | From the start to row 1 |
+| Start | 23:26, Speheger and colleagues, Table 1, and the KML. 23:26:30, Burgess and colleagues, page 457, who then choose 2327. 1823 CDT, 23:23 UTC, the preliminary reports in the Storm Data tab of the NWS Norman event page, a beginning that Storm Data later changed to 1726 CST, 23:26 UTC | From the start to row 1 |
 | Bridge Creek | 23:47, Speheger and colleagues, Table 2. About 23:50, Burgess and colleagues, page 457. 2354 UTC, Wurman and colleagues (2007), section "Radar observations of intense tornadoes", for the peak radar wind in a tornado "crossing Bridgecreek" | While the marker is inside the stretch of row 2 |
 | End | 00:48, Speheger and colleagues, Table 1, and the KML. 00:47, Burgess and colleagues, page 457 | From row 13 to the end |
 | Length | 37 miles, Speheger and colleagues, Table 1. 38 miles, the NWS Norman event page. 61 km, Burgess and colleagues, page 457 | Always |
 | Injured | 583, the Tornado Data tab of the NWS Norman event page. 295, the Storm Data tab of the same page | Always |
 
 The table writes each time with a colon. The notes carry the times as their
-sources print them, such as 2326, 2326:30 and about 2350.
+sources print them, such as 2326, 2326:30 and about 2350. The 1823 of the
+event page stands under the heading Time (CDT), so its note adds the UTC
+minute.
 
 The marker is inside the stretch of row 2 at all three Bridge Creek times.
 It is 18.04 km along the midline at 23:50 and 20.71 km at 23:54. At each of

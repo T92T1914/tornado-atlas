@@ -34,6 +34,10 @@ second row starts at 1723 CST, the beginning time Storm Data says was later
 changed to 1726 CST. Its 295 injured does not match the 583 of the first row
 or of Storm Data. Both rows stay as printed.
 
+Added on December 25, 2026. The zone of the first table stands in the heading
+of its column, "Time (CST)", and not in the row. Read as CST, 1726 to 1848 is
+the interval the KML gives in UTC.
+
 The narrative survey says F5 damage was found in two areas of Bridge Creek and
 that "the maximum width of damage in Bridge Creek was estimated to be 1 mile".
 The frequently asked questions say very few places along the path had F5
