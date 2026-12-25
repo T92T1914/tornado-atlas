@@ -104,8 +104,8 @@ for(const width of [390,1280]){
     assert.equal(await page.locator('#anchor-notes .anchor-note > h3').count(),synthetic.bundle.clock_notes.notes.length);
     assert.equal(await page.locator('#anchor-notes h4').count(),0);
     assert.deepEqual(await quoted(page,'#anchor-notes'),statementsOf(synthetic.bundle.clock_notes.notes));
-    // The menu marks no other replay as this page, and the skip link names what it skips to.
-    assert.equal(await page.locator('.museum-nav a[aria-current="page"]').count(),0);
+    // The menu marks this page by a name that fits any storm, and the skip link names what it skips to.
+    assert.deepEqual(await page.locator('.museum-nav a[aria-current="page"]').allTextContents(),['Storm replay and chronology']);
     assert.equal(await page.locator('a.skip').textContent(),'Skip to the replay');
     // At the first second of a pin's printed minute the position is that pin and an estimate.
     for(const pin of pins){
@@ -169,7 +169,7 @@ for(const width of [390,1280]){
     assert.equal(await page.locator('#anchor-time').getAttribute('max'),String(duration));
     assert.equal(await page.locator('#replay-eyebrow').textContent(),'PUBLISHED DAMAGE OUTLINE / ESTIMATED TIME ANCHORS');
     assert.doesNotMatch(await page.locator('.replay-intro').textContent(),/published center positions|reconstruction/i);
-    assert.equal(await page.locator('.museum-nav a[aria-current="page"]').count(),0);
+    assert.deepEqual(await page.locator('.museum-nav a[aria-current="page"]').allTextContents(),['Storm replay and chronology']);
     assert.equal(await page.locator('a.skip').textContent(),'Skip to the replay');
     await noFunnel(page);
     const listed=await page.locator('#anchor-rows > li').evaluateAll(nodes=>nodes.map(node=>({row:node.dataset.row,
