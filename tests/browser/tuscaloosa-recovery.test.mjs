@@ -35,7 +35,7 @@ for(const [width,appearance] of [[320,'dark'],[1280,'light']]){
     assert.equal(await card.getByRole('link',{name:'Read original source',exact:true}).getAttribute('href'),
       'https://www.tuscaloosa.com/tornadorecovery/desktop-dashboard');
     assert.match(await card.textContent(),/not independently inspected|No embedded dashboard/);
-    assert.match(await card.textContent(),/ten-year and fifteen-year/);
+    assert.match(await card.textContent(),/ten years and fifteen years/);
     const continued=page.getByRole('link',{name:'Read recovery planning and local remembrance',exact:true});
     assert.equal(await continued.count(),1);
     await continued.focus();await page.keyboard.press('Enter');

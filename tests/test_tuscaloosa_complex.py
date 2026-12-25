@@ -8,6 +8,7 @@ from pathlib import Path
 import unittest
 
 from museum_test_support import assert_preserved_field
+from recast_continuation_support import recast_predecessor
 from reviewed_continuation_support import reviewed_predecessor
 from atlas.archive import digest, dossiers, publication, validate_dossier
 
@@ -75,8 +76,11 @@ class TuscaloosaComplexTests(unittest.TestCase):
         self.assertEqual(retained['sources'][7]['id'], SOURCE)
         complex_revision = json.loads((ROOT / 'web/archive/tuscaloosa-birmingham-2011-a1d19787e5730aa6216e.json').read_text(encoding='utf-8'))
         self.assertEqual(complex_revision['provenance']['publication_review']['previous_dossier_sha256'], PREVIOUS_SHA)
-        self.assertEqual(self.item, complex_revision['media'][3])
-        self.assertEqual(self.source, complex_revision['sources'][7])
+        # A later wording recast rewords both rows. Before that exactly validated edge they are the reviewed
+        # rows.
+        before = recast_predecessor(self, self.doc)
+        self.assertEqual(next(m for m in before['media'] if m['id'] == MEDIA), complex_revision['media'][3])
+        self.assertEqual(next(s for s in before['sources'] if s['id'] == SOURCE), complex_revision['sources'][7])
         self.assertLess((ROOT / f'exhibits/{EVENT}/dossier.json').stat().st_size, 50_000)
 
     def test_item_attribution_does_not_assign_a_complex_or_camera(self):
@@ -94,7 +98,7 @@ class TuscaloosaComplexTests(unittest.TestCase):
             self.assertIsNone(self.item['time'][clock])
         self.assertIn('Apartment Complex Leveled', self.item['locator'])
         self.assertIn('NWS BMX', self.source['rights'])
-        self.assertIn('Item-specific agency-material inference', self.source['rights'])
+        self.assertIn('Inference of agency material, specific to the item', self.source['rights'])
         self.assertIn('Photographer employment is unknown', self.source['rights'])
         self.assertIn('45a73d56eb19a476511d2121cbfc07049766fe2464655de4e70ef74a0b1ecca0', self.source['revision'])
         self.assertNotIn('Chastain Manor', self.item['place']['reported'])

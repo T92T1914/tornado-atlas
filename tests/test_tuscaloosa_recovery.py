@@ -100,7 +100,7 @@ class TuscaloosaRecoveryTests(unittest.TestCase):
             self.assertIn('No photographs, video, dashboard data, maps or plaque text reproduced', source['rights'])
             self.assertIn('No embedded dashboard', source['agent_processing'])
         area = self.doc['sources'][-3]
-        self.assertIn('ten-year and fifteen-year', area['revision'])
+        self.assertIn('ten years and fifteen years', area['revision'])
         self.assertIn('not independently inspected', area['access'])
 
     def test_clocks_places_and_historical_coverage_do_not_expand(self):

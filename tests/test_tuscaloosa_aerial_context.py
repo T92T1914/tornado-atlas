@@ -8,6 +8,7 @@ from pathlib import Path
 import unittest
 
 from museum_test_support import assert_preserved_field
+from recast_continuation_support import recast_predecessor
 from reviewed_continuation_support import reviewed_predecessor
 from atlas.archive import digest, dossier_history, dossiers, publication, validate_dossier
 
@@ -219,7 +220,10 @@ class TuscaloosaAerialContextTests(unittest.TestCase):
         rows = [row for row in artifacts[sources_file]['entries'] if row['event_id'] == EVENT and row['source']['id'] == SOURCE]
         self.assertEqual(len(rows), 1)
         self.assertEqual((rows[0]['observations'], rows[0]['media']), (0, 1))
-        self.assertEqual(rows[0]['source'], self.source)
+        self.assertEqual(rows[0]['source'], next(s for s in self.current['sources'] if s['id'] == SOURCE))
+        # A later wording recast rewords this row. Before that exactly validated edge it is the reviewed row.
+        before = next(s for s in recast_predecessor(self, self.current)['sources'] if s['id'] == SOURCE)
+        self.assertEqual(before, self.source)
         latest = dossier_history(self.doc)['versions'][0]
         self.assertTrue(latest['predecessor_available'])
         self.assertEqual(latest['review']['previous_dossier_sha256'], PREVIOUS_SHA)

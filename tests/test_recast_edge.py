@@ -56,7 +56,12 @@ class RecastEdgeTests(unittest.TestCase):
 
     def test_events_without_the_edge_come_back_unchanged(self):
         self.assertEqual(set(RECAST_PROMOTIONS), {EVENT, 'greensburg-2007', 'udall-1955', 'blackwell-1955',
-                                                 'joplin-2011', 'moore-2013'})
+                                                 'joplin-2011', 'moore-2013', 'tuscaloosa-birmingham-2011'})
+        # Every dossier has a recast edge now, so the rule is also shown on a document of an event without one.
+        unnamed = {**self.docs[EVENT], 'id': 'event-without-an-edge'}
+        self.assertEqual(recast_boundary(self, unnamed), (unnamed, None))
+        entry = {'id': unnamed['id']}
+        self.assertIs(recast_index_entry(self, entry), entry)
         for event, doc in self.docs.items():
             if event in RECAST_PROMOTIONS:
                 continue

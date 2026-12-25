@@ -30,7 +30,7 @@ const references=[
   rights:['PD-USGov','NARA/NAID 283884','Individual photographer and exact capture time are unestablished'],
   limits:['daylight','aftermath photograph','exposure time'],version:'full frame and annotation preserved'},
  {event:'tuscaloosa-birmingham-2011',media:'oliveira-2019-tornado-video-frames',source:'oliveira-2019-tuscaloosa-figure6',
-  revision:'8f81c2eb355da5d9dc72d27aaf7ee0a77036472a974d72ffe9d012a1be9e3097',
+  revision:'7b36033b05d4a9ec154b07882927a0f909c7df8944b5cdb54c33f81ae7ff0a4f',
   asset:'assets/tuscaloosa-birmingham-2011/tornado-video-frames-oliveira2019.png',sha:'d8e89044ea98c4beab8d568598ea3a1711b73bfe3a425e5afd304af491e48d4f',width:1351,height:767,
   original:'https://repository.library.noaa.gov/view/noaa/26149/noaa_26149_DS1.pdf',item:'https://repository.library.noaa.gov/view/noaa/26149/noaa_26149_DS1.pdf#page=10',
   story:'tuscaloosa.html#photographs-and-film',role:/estimated time labels/,credit:'creator: Maurício I. Oliveira',

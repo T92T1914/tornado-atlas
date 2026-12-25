@@ -90,7 +90,7 @@ for(const width of [1280,390,320]){
     await survey.waitFor();
     const surveyText=await survey.innerText();
     assert.ok(surveyText.includes('198 accounts'));
-    assert.ok(surveyText.includes('no registered camera, visible tornado geometry'));
+    assert.ok(surveyText.includes('no camera tied to a known time and position, visible tornado geometry'));
     assert.equal(await survey.locator('a[href$="dossier.html?creator=nws-birmingham"]').textContent(),'National Weather Service Birmingham');
     assert.equal(await survey.locator('dt:has-text("Temporal") + dd').textContent(),'source label');
     assert.equal(await survey.locator('dt:has-text("Spatial") + dd').textContent(),'not established');

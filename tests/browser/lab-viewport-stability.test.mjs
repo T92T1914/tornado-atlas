@@ -100,6 +100,8 @@ const SPACED_PUBLICATIONS={
 // record belongs to the event, and keeps the reference item and its source exactly.
 // The edge after that, for the same four, moves a note out of a reported time or place into the basis
 // note beside it. The rows it changes are other rows, so the reference item and its source stay exact.
+// A first recast edge gave Tuscaloosa one more version. It rewords its reference item, the figure of
+// video frames, and the source of that item.
 const LATER_PUBLICATIONS={
   "joplin-2011": [
     {
@@ -288,6 +290,15 @@ const LATER_PUBLICATIONS={
       "file": "udall-1955-a29df06f6815eb44950e.json",
       "wire": "74232d613ff8d50dde692adc26b25e5a8c3fb87890bce95eb7988682fe67e325"
     }
+  ],
+  "tuscaloosa-birmingham-2011": [
+    {
+      "previous_file": "tuscaloosa-birmingham-2011-8f81c2eb355da5d9dc72.json",
+      "previous_wire": "22b204454d86d3b7891bc307aa5b90395278d893db4ac25f4aeb852798da0d5d",
+      "file": "tuscaloosa-birmingham-2011-7b36033b05d4a9ec154b.json",
+      "wire": "fcba5e6a31ccb94b56cf6f028b7ab219821b0edd9fe03202648085459fe634e5",
+      "recast": "frames"
+    }
   ]
 };
 // A wording recast edge then rewrote six phrases around the values Nick Nolte
@@ -446,6 +457,27 @@ const RECASTS={forecast:[
 ],outline:[
  ['No physical shape, width, lens or complete tornado boundary is registered.',
   'No physical shape, width, lens or complete tornado boundary has been established.']
+],frames:[
+ ['not camera-original frame files.',
+  'not original camera frame files.'],
+ ['No camera or visible-feature coordinates inferred.',
+  'No camera or visible feature coordinates inferred.'],
+ ['Three annotated video-frame panels',
+  'Three annotated video frame panels'],
+ ['are retained; the publication says the times are estimated.',
+  'are retained. The publication says the times are estimated.'],
+ ['Three published film-frame panels',
+  'Three published film frame panels'],
+ ['its camera-original frames',
+  'its original camera frames'],
+ ['or an exhibit-clock alignment.',
+  'or an alignment with the exhibit clock.'],
+ ['continuous-motion sequence',
+  'continuous motion sequence'],
+ ['Item-specific published-figure reuse basis, with author',
+  'Reuse basis for a published figure, specific to the item, with author'],
+ ['Camera-original footage, exact exposure correspondence, complete films, audio, independent clocks, camera calibration and historical appearance registration.',
+  'Original camera footage, exact exposure correspondence, complete films, audio, independent clocks, camera calibration and the time and camera position of the historical appearance.']
 ]};
 const recastWith=pairs=>{
  const recast=value=>typeof value==='string'?pairs.reduce((text,[old,next])=>text.split(old).join(next),value):
