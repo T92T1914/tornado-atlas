@@ -268,7 +268,7 @@ class BridgeCreekMooreTests(unittest.TestCase):
         notes = {note['id']: note for note in self.bundle['clock_notes']['notes']}
         self.assertEqual(list(notes), ['start-time', 'bridge-creek-time', 'end-time', 'length', 'injured', 'how-timed', 'margin'])
         values = {identity: [value['value'] for value in note['values']] for identity, note in notes.items()}
-        self.assertEqual(values['start-time'], ['2326', '2326:30'])
+        self.assertEqual(values['start-time'], ['2326', '2326:30', '1823 CDT, 2323 UTC'])
         self.assertEqual(values['bridge-creek-time'], ['2347', 'about 2350', '2354 UTC'])
         self.assertEqual(values['end-time'], ['0048', '0047'])
         self.assertEqual(values['length'], ['37 miles', '38 miles', '61 km'])
@@ -289,8 +289,14 @@ class BridgeCreekMooreTests(unittest.TestCase):
             'start-time': 'source_conflict', 'bridge-creek-time': 'source_conflict', 'end-time': 'source_conflict', 'length': 'source_conflict',
             'injured': 'source_conflict', 'how-timed': 'source_statement', 'margin': 'source_statement'})
         locators = [value['locator'] for note in notes.values() for value in note['values']]
-        self.assertEqual(len(locators), 15)
-        self.assertEqual(hashlib.sha256(json.dumps(locators).encode('utf-8')).hexdigest(), '49ead2c0b86073526cc55cfd5f07f87e7f34a58cf0895c4565c07b12bb803bde')
+        # The third start is the one the event page prints and Storm Data later changed. Its note says both.
+        changed = notes['start-time']['values'][2]['locator']
+        self.assertIn('in a table the page introduces as preliminary reports, which prints 1823 under the heading Time (CDT)', changed)
+        self.assertIn('later changed this beginning time from 1723 CST, the same minute, to 1726 CST, 2326 UTC', changed)
+        record = (ROOT / 'research/bridge-creek-moore-anchors-2026-12-15.md').read_text(encoding='utf-8')
+        self.assertIn('"was changed from 1723 CST to 1726 CST"', record)
+        self.assertEqual(len(locators), 16)
+        self.assertEqual(hashlib.sha256(json.dumps(locators).encode('utf-8')).hexdigest(), '794eaf3a18bd022362b4d9cd809f008fbc75de7c926c9a6c576ccf00cf1f8612')
         self.assertIn('1 minute in most cases and 3 minutes in the worst', self.config['clock']['basis'])
 
     def test_a_rule_that_finds_another_number_of_pieces_stops_the_build(self):

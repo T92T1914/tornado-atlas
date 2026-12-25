@@ -128,6 +128,21 @@ Added on December 23, 2026. Burgess and colleagues print the start as
 2326:30, in the sentence that gives their chosen 2327. The table above writes
 that time as 23:26:30.
 
+Added on December 25, 2026. The NWS Norman event page gives a third start. Its
+"Storm Data" tab prints A9 as "1823-1948" under the heading "Time (CDT)", and
+1823 CDT is 23:23 UTC. The page introduces the tables of that tab as "the
+preliminary reports received by the NWS" and refers the reader to Storm Data
+for the final record. The page was read again on that day and still printed
+it (200, 453,475 bytes, SHA-256
+`0e166df4cfc7779fed8134cc749706fa8f4f9bd48208df8df5d3f93431532333`). Its
+"Tornado Data" tab prints "1726-1848" under the heading "Time (CST)". The
+[Storm Data publication for May 1999](https://www.weather.gov/media/oun/stormdata/oun199905.pdf)
+says in its Grady County entry for A9, on PDF page 3, that the beginning time
+"was changed from 1723 CST to 1726 CST". 1723 CST is the minute the event page
+prints as 1823 CDT, and 1726 CST is 23:26 UTC, the start in Table 1 of
+Speheger and colleagues. The file had the bytes the intake record lists. The
+replay shows the third value beside its clock and says that it was changed.
+
 ## What this record leaves open
 
 1. It gives no position for any time. Each row names a place, and the place
@@ -136,6 +151,8 @@ that time as 23:26:30.
    [design note](../docs/bridge-creek-moore-survey-anchors.md) of December
    23, 2026 gives that method.
 2. It does not settle which source is right in each disagreement above. A
-   replay can show both values beside the clock.
-3. The NWS Norman event page itself was not read again for this record. Its
-   values above come from the intake record of December 4, 2026.
+   replay can show every value beside the clock.
+3. The NWS Norman event page itself was not read again when this record was
+   written. Its values in the table above come from the intake record of
+   December 4, 2026. The two rows for A9 were read again on December 25, 2026
+   and print the same times, lengths and counts of injured.
