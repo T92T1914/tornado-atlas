@@ -1,7 +1,7 @@
 # El Reno history and remembrance
 
-I want the history to include the people affected, alongside the path and the
-storm's appearance. The first exhibit now connects seven short chapters to the
+The history includes the people affected, alongside the path and the storm's
+appearance. The first exhibit now connects seven short chapters to the
 published timeline, adds two credited photographs of the tornado, and records
 the names of the eight people reported killed by it. Each name has a public
 source. The section says "Rest in peace" without adding invented biographies,

@@ -168,7 +168,7 @@ photograph bytes and the remembrance, which is scoped to its sources, remain unc
   not a complete WCAG audit.
 
 The [design research](../research/documentary-design-2026-09-20.md) records the
-sources and distinguishes guidance from observed design and our own choices.
+sources and distinguishes guidance from observed design and the choices made for the Atlas.
 No improvement in reader comprehension or engagement has been measured yet.
 
 ## Timeline evidence and simulation update
