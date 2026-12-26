@@ -250,7 +250,8 @@ class TuscaloosaTrainCarsTests(unittest.TestCase):
         caption = ' '.join(view.caption)
         for phrase in ('Train Cars Derailed & Thrown', 'NWS BMX', 'April 29, 2011', 'Individual photographer unknown'):
             self.assertIn(phrase, caption)
-        for phrase in ('source label', 'capture time and time zone are unknown', 'No clock or geographic registration'):
+        for phrase in ('source label', 'capture time and time zone are unknown',
+                       'The image is not aligned with a clock or placed on a map'):
             self.assertIn(phrase, view.figure['data-photo-location'])
         for phrase in ('NWS BMX', 'Individual photographer and employment unknown.',
                        'decoded pixels, agency credit and printed date are unchanged',
