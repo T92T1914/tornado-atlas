@@ -10,7 +10,10 @@ there. The note was written before any code of the track. Of that code the
 repository now holds the reader of the volumes, `atlas/level2.py`, the
 placement of a sweep, `atlas/radar_couplet.py`, and an extract of the volumes
 with the module that runs the method on every sweep of it,
-`atlas/radar_track.py`. No package or page shows a radar point yet.
+`atlas/radar_track.py`.
+[A record](../research/bridge-creek-moore-radar-track-2026-12-26.md) lists
+what the build computes from the extract. No package or page shows a radar
+point yet.
 
 A radar point is not a position of the tornado. It is the place of a velocity
 signature in one sweep of one radar, 146 to 676 m above the antenna in the
@@ -377,8 +380,8 @@ The build computed this table again from the 20 volumes on December 26, 2026
 UTC. Five cells changed by one in the last digit, because the trial had
 rounded each of those values once for its record and once more for the
 table. They are the heights at 00:02:56, 00:07:51 and 00:17:58, the azimuth
-at 00:22:52 and the beam from side to side at 00:42:29. No pair, no center
-and no result changed.
+at 00:22:52 and the beam from side to side at 00:42:29. No pair and no
+result changed.
 
 The second table sets the 17 centers against the package. The marker is that
 of the replay at the same second. The mark is the one Figure 1 of Burgess and
@@ -392,27 +395,36 @@ of tornado signatures" (page 457), so a mark is not a radar position alone.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 23:22:07 | placed | 0.12 | 686, outside |  |  |  |  |
 | 23:27:01 | in doubt | 1.61 | 189, inside | 1.68 | -0.07 |  |  |
-| 23:31:55 | in doubt | 6.31 | 283, inside | 5.94 | +0.38 | 4.53 | +1.78 |
+| 23:31:55 | in doubt | 6.31 | 282, inside | 5.94 | +0.38 | 4.53 | +1.78 |
 | 23:37:08 | placed | 11.22 | 850, outside | 9.43 | +1.79 | 9.57 | +1.65 |
-| 23:42:02 | placed | 14.54 | 976, outside | 12.71 | +1.83 | 13.95 | +0.59 |
+| 23:42:02 | placed | 14.54 | 975, outside | 12.71 | +1.83 | 13.95 | +0.59 |
 | 23:46:56 | placed | 17.35 | 202, inside | 15.99 | +1.37 | 17.14 | +0.21 |
 | 23:51:50 | placed | 20.45 | 48, inside | 19.27 | +1.18 | 19.95 | +0.50 |
 | 23:56:44 | placed | 23.06 | 904, outside | 22.55 | +0.52 | 22.58 | +0.48 |
 | 00:02:56 | in doubt | 26.35 | 407, inside | 27.15 | -0.80 | 27.05 | -0.70 |
 | 00:07:51 | in doubt | 33.12 | 88, inside | 32.46 | +0.66 | 30.85 | +2.27 |
 | 00:12:45 | placed | 34.46 | 70, inside | 35.44 | -0.99 | 34.36 | +0.10 |
-| 00:17:58 | placed | 37.58 | 126, inside | 39.34 | -1.77 | 38.00 | -0.42 |
-| 00:22:52 | placed | 41.82 | 160, inside | 42.82 | -1.00 | 41.47 | +0.35 |
+| 00:17:58 | placed | 37.58 | 126, inside | 39.35 | -1.77 | 38.00 | -0.42 |
+| 00:22:52 | placed | 41.82 | 159, inside | 42.82 | -1.00 | 41.47 | +0.35 |
 | 00:27:46 | placed | 45.27 | 16, inside | 45.90 | -0.63 | 44.66 | +0.61 |
 | 00:32:41 | in doubt | 51.27 | 401, outside | 50.48 | +0.80 | 48.66 | +2.61 |
-| 00:37:35 | placed | 52.86 | 180, inside | 54.10 | -1.24 | 53.29 | -0.43 |
-| 00:42:29 | placed | 56.52 | 93, inside | 56.85 | -0.33 | 56.90 | -0.38 |
+| 00:37:35 | placed | 52.86 | 179, inside | 54.10 | -1.24 | 53.29 | -0.43 |
+| 00:42:29 | placed | 56.52 | 92, inside | 56.85 | -0.33 | 56.90 | -0.38 |
 
 Eight of the twelve placed points lie inside the published outline. The
-farthest from the midline is 976 m from it, at 23:42:02. The point of
+farthest from the midline is 975 m from it, at 23:42:02. The point of
 23:22:07 comes before the clock of the replay starts. It lies 0.12 km along
 the midline and 686 m to one side of it, four minutes before the published
 start.
+
+The build computed the second table again from the extract on December 26,
+2026 UTC. Six cells changed by one in the last digit. Five are distances
+from the midline, at 23:31:55, 23:42:02, 00:22:52, 00:37:35 and 00:42:29. The
+trial had placed the radar at the two values the 2025 file stores, and the
+build places it at the five decimals of step 4, which is 0.42 m away. The
+sixth is the marker at 00:17:58, which the trial had rounded twice.
+[The record](../research/bridge-creek-moore-radar-track-2026-12-26.md) lists
+the six with both values. No pair, no time and no result changed.
 
 Eleven placed points lie inside the clock. They run from 1.77 km behind the
 marker to 1.83 km ahead of it. The five before 00:00 are all ahead of the
@@ -703,7 +715,7 @@ which resolved through the handle service at 07:37 UTC on December 26, 2026.
 | `atlas/radar_track.py` | The cutter of the extract, the reader of the kept extract and the run of the method on every box of it. It is in the repository with its tests |
 | `exhibits/bridge-creek-moore-1999/ktlx-lowest-sweeps.json` | An extract of the 20 volumes, in the repository. For each one it holds the name, the object key, the size and the SHA-256, the Nyquist velocity and the code for the step of the stored velocities, the range of the first gate of the sweep and the gate spacing, the mean elevation of the sweep, its first and last time, the azimuth of the seam and the count of radials kept and left out, the place of the box in the sweep by its first radial and first gate, and for the radials and gates of the box the azimuth, elevation, time and stored velocity bytes. It also names the outline, the plane, the radar position, the numbers of the method it was cut with and the step at which a sweep or a box is refused |
 | `exhibits/bridge-creek-moore-1999/radar-track.json` | The parameters of the method, the radar position, the 20 volumes with their sizes and SHA-256, the gaps of the archive and the step between two radials at which a sweep or a box is refused. It is in the repository |
-| A dated record under `research/` | Every volume with its SHA-256 and every pair, with a test that computes its tables again. It is not written yet |
+| [The record of December 26, 2026](../research/bridge-creek-moore-radar-track-2026-12-26.md) | Every volume with its SHA-256, the box of every sweep, every pair with its center and its variants, and the centers against the package, with a test that computes its tables again. It is in the repository |
 
 The repository keeps the extract and not the volumes, which are 47 MB. The
 box of a sweep holds 17,686 to 19,982 valid gates, about 380,000 in all, and
@@ -755,7 +767,9 @@ same two gates under the method and under each of the three variants.
    present, and it cuts the extract again where the volumes are. The
    comparison with the package waits for the package.
 4. The research record lists every volume with its SHA-256, and a test
-   computes its tables again.
+   computes its tables again. `tests/test_radar_track_record.py` does that
+   from the extract, and it holds the second table of this note to the
+   record.
 5. Browser tests at 390 and 1280 px find the time, the height and the beam
    width on every radar point, the legend word for word, the text of the
    gap, no point for a sweep in doubt and no line between two radar points.
