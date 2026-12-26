@@ -9,6 +9,7 @@ Three more tests run where a directory holds the 20 volumes.
 """
 import copy
 import datetime
+import functools
 import gzip
 import hashlib
 import json
@@ -44,6 +45,14 @@ WRITTEN_NAME = "KTLX20000101_120000"
 WRITTEN_KEY = f"2000/01/01/KTLX/{WRITTEN_NAME}.gz"
 GATES = 200
 CUT_ONCE = {}
+
+
+@functools.lru_cache(maxsize=None)
+def kept():
+    """The placement of the package, the track of the kept extract and the result of every sweep, computed once for all tests."""
+    placement = Placement(ROOT)
+    track = radar_track.read(ROOT / FOLDER, radar_track.frame_of(placement))
+    return placement, track, radar_track.judged(track)
 
 
 def half_second(time):
@@ -583,9 +592,7 @@ class KeptExtractTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.note = NOTE.read_text(encoding="utf-8")
-        cls.frame = radar_track.frame_of(Placement(ROOT))
-        cls.track = radar_track.read(ROOT / FOLDER, cls.frame)
-        cls.judged = radar_track.judged(cls.track)
+        _, cls.track, cls.judged = kept()
         cls.path = ROOT / FOLDER / cls.track.seed["extract"]["file"]
 
     def test_the_extract_holds_the_20_volumes_of_the_note_with_the_times_of_their_sweeps(self):
