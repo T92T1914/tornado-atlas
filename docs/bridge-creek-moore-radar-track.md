@@ -6,8 +6,9 @@ near Oklahoma City, and Level II is its archived base data. The track places
 the middle of the circulation the radar shows on the lowest sweep of each
 archived volume where a stated method can place it, and records each place
 with the time of the sweep, the height of the beam and the size of the beam
-there. The note was written before any code of the track. Nothing in the
-repository reads Level II data today.
+there. The note was written before any code of the track. Of that code the
+repository now holds the reader of the volumes, `atlas/level2.py`, and
+nothing that unfolds a velocity or places a point.
 
 A radar point is not a position of the tornado. It is the place of a velocity
 signature in one sweep of one radar, 146 to 676 m above the antenna in the
@@ -45,6 +46,7 @@ A time of the trial is written with its seconds.
 | Radar Operations Center, [Interface Control Document for the RDA/RPG](https://www.roc.noaa.gov/public-documents/icds/2620002AA.pdf), document 2620002AA, Build 24.0, August 19, 2025, Table III | The layout of a radial of 1999, Message Type 1 | 1,680,397 bytes, SHA-256 `98b29802f0c598c51a768217e37f007ec231571e098e8c2fa0ac92c6059b1a81`, fetched at 02:50 UTC on December 26, 2026 |
 | Radar Operations Center, [Interface Control Document for the Archive II/User](https://www.roc.noaa.gov/public-documents/icds/2620010J.pdf), document 2620010J, Build 23.0, June 25, 2024, section 7.3.3 | The volume header and the 2,432 byte record | 303,745 bytes, SHA-256 `38a383a5b15a496fb02f6c8e3f799aef0b4c65ad0cf3c68e542681841ef1f7fe`, fetched at 02:50 UTC on December 26, 2026 |
 | [Registry of Open Data page of the archive](https://registry.opendata.aws/noaa-nexrad/) | The terms | 18,618 bytes, SHA-256 `af0f7e47ae2703ac7d44e1e4591041eb5e9d368960442adfd1abf25d4f2155bc`, fetched at 02:56 UTC on December 26, 2026 |
+| NCEI, [Next Generation Weather Radar (NEXRAD)](https://www.ncei.noaa.gov/products/radar/next-generation-weather-radar) | The sign of a radial velocity | 66,209 bytes, SHA-256 `05cd4cddbd2a62d66ddbe84ba0beba11cacdbc152fdb4d79ab430737380b605e`, fetched at 04:28 UTC on December 26, 2026 |
 | Burgess and colleagues (2002), sections 2, 3a, 5a and 6, Table 1, Figure 1 and the captions of Figures 14 and 15, and Speheger, Doswell and Stumpf (2002), page 363 | How the signature was defined, what the first paper reports of it and which radars the survey used | As the [anchor record](../research/bridge-creek-moore-anchors-2026-12-15.md) and the [figure record](../research/bridge-creek-moore-figures-2026-12-23.md) give it |
 | McCoy and Stumpf, ["Using a GIS to compare the May 3, 1999 Oklahoma City tornado damage path with WSR-88D signatures"](https://studio.m-anage.com/ams/pdfpapers/46797.pdf), paper P11.1 on the conference paper server of the American Meteorological Society | How a center was placed between the two velocity peaks | 563,525 bytes, SHA-256 `71c71ffe00838d0086fc9ddfcd41ac5705a59cc103f5c99ce0cf952fa8b27559`, fetched at 02:47 UTC on December 26, 2026 |
 | NWS Norman damage path KML, the outline and the midline of the package | The corridor of the search and the distances along the midline | As the note on survey time anchors gives it |
@@ -93,13 +95,15 @@ method keeps, rounded to the second.
 
 A volume of 1999 is a gzip file. Unpacked, it is a header of 24 bytes and
 then records of 2,432 bytes, each a 12 byte channel header, a 16 byte message
-header and a message. The header begins with the characters `ARCHIVE2.` and a
-three digit number, then a date in days counted from January 1, 1970 as day
-1, then the time in milliseconds of the day. The Archive II document of today
-lists names of the form `AR2V00xx` and does not list `ARCHIVE2.`, so the
-layout of these files rests on the cross check below as well. The last four
-bytes of the header, where later files name the radar, are zero in all 20
-volumes. A reader has to be told that the radar is KTLX.
+header, a message and 4 bytes after it. The message of a radial is 2,400
+bytes, and the 4 bytes after it are zero in every record of the 20 volumes.
+The header begins with the characters `ARCHIVE2.` and a three digit number,
+then a date in days counted from January 1, 1970 as day 1, then the time in
+milliseconds of the day. The Archive II document of today lists names of the
+form `AR2V00xx` and does not list `ARCHIVE2.`, so the layout of these files
+rests on the cross check below as well. The last four bytes of the header,
+where later files name the radar, are zero in all 20 volumes. A reader has
+to be told that the radar is KTLX.
 
 The volumes hold messages of two types. Type 1 is one radial, with a header
 of 100 bytes that Table III of the RDA/RPG document still prints. Type 2 is a
@@ -149,6 +153,13 @@ Every reflectivity and velocity gate was equal. In `KTLX19990503_235621` that
 is 339,597 reflectivity gates and 1,305,119 velocity gates. Spectrum width
 was not compared. MetPy refuses `KTLX19990504_000725` as it stands and reads
 it once the last 228 bytes are left off.
+
+The reader of the repository, `atlas/level2.py`, was compared in the same way
+with MetPy and with the trial reader on the same 24 files, on December 26,
+2026 UTC, and spectrum width was compared as well. The 128,697 radials agree
+in every field named above. A gate without a value in one reader is without
+one in the others, and every value is equal: 7,318,233 of reflectivity,
+27,432,866 of velocity and 27,432,866 of spectrum width.
 
 ## What the two papers did
 
@@ -243,10 +254,12 @@ because a build needs rules it can repeat.
 8. The pair. Among the candidate gates of one group, the pair is the two
    gates on different radials, less than 1,850 m apart, with the greater
    velocity at the greater azimuth, whose velocity difference is largest.
-   Velocity away from the radar is positive, so that order of the two gates
-   is the sense of a cyclonic circulation seen from above. Between equal
-   differences the pair whose gate of lower azimuth comes first is taken, by
-   radial and then by range, and then the one whose other gate comes first.
+   NCEI describes base velocity as the radial component of the wind "either
+   toward the radar (negative values) or away from the radar (positive
+   values)", so that order of the two gates is the sense of a cyclonic
+   circulation seen from above. Between equal differences the pair whose
+   gate of lower azimuth comes first is taken, by radial and then by range,
+   and then the one whose other gate comes first.
 9. The center. The center of the sweep is halfway between the two gates on
    the local plane.
 10. The time. The time of the center is halfway between the times of its two
@@ -643,7 +656,7 @@ ellipsoid.
 
 | Part | Holds |
 | --- | --- |
-| `atlas/level2.py` | A reader of the 1999 volume layout: the header, the records and the radials of Message Type 1 |
+| `atlas/level2.py` | A reader of the 1999 volume layout: the header, the records and the radials of Message Type 1. It is in the repository with its tests, and the other parts are not yet |
 | `atlas/radar_couplet.py` | The place of a gate, the corridor, the unfolding, the mending, the pair and the three variants |
 | `exhibits/bridge-creek-moore-1999/ktlx-lowest-sweeps.json` | An extract of the 20 volumes. For each one it holds the name, size and SHA-256, the Nyquist velocity, the range of the first gate of the sweep and the gate spacing, the mean elevation of the sweep, its first and last time and the azimuth of the seam, the place of the box in the sweep by its first radial and first gate, and for the radials and gates of the box the azimuth, elevation, time and stored velocity bytes |
 | `exhibits/bridge-creek-moore-1999/radar-track.json` | The parameters of the method, the radar position and the gaps of the archive |
@@ -670,7 +683,8 @@ code then follows it.
    every one of them back, and a volume cut short inside a record gives its
    whole records and the count of bytes left over. Where the 20 volumes are
    present by their SHA-256, the reader gives the counts of records and
-   radials of this note.
+   radials of this note. `tests/test_level2.py` does both, and it reads the
+   volumes from the directory that `ATLAS_LEVEL2_VOLUMES` names.
 2. On the sweeps written for the test, the center lies within one gate and
    one radial of the known center, and the field with no circulation is not
    placed. A pair across the seam stops the build.
