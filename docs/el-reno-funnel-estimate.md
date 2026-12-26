@@ -1,7 +1,7 @@
 # El Reno: the funnel estimate in the replay
 
-This note says how the El Reno replay draws an estimated funnel. I wrote it
-before any of the code and brought it up to date when the code landed. The
+This note says how the El Reno replay draws an estimated funnel. It was written
+before any of the code and brought up to date when the code landed. The
 estimate is a shaded surface in the path scene, sized
 from the two visible funnel widths Wakimoto and colleagues report and drawn
 only in the seconds those widths cover. It is an estimate. It is not a
@@ -26,8 +26,8 @@ replay clock lies in one of the two periods that have a reported width.
 | 23:24:54 to 23:25:06 | about 800 m | 13 |
 
 Nothing is drawn at any other clock. That includes 23:24:51 to 23:24:53, the
-three seconds between the periods, because the pages I read give no width for
-them and a width is never carried to another clock. The surface does not grow
+three seconds between the periods, because the pages read for this note give no width
+for them and a width is never carried to another clock. The surface does not grow
 from one size to the other. It is the first size, then nothing, then the
 second size.
 
@@ -45,8 +45,8 @@ condensation pressure of the air around it. Four steps give it.
 Bluestein and colleagues (2018, section 4, with Figure 9) fitted a Burgers
 Rott vortex to their composite of the radar data from 23:24:01 to 23:26:11
 UTC. They specify an azimuthal speed of 81.5 m per second at a radius of
-maximum wind of about 800 m. They give no formula. I use the usual form of the
-profile, scaled so that its greatest speed is `V` at the radius `a`.
+maximum wind of about 800 m. They give no formula. The estimate uses the usual form
+of the profile, scaled so that its greatest speed is `V` at the radius `a`.
 
 ```
 v(r) = V * (a / r) * (1 - exp(-b * r^2 / a^2)) / (1 - exp(-b))
@@ -59,7 +59,7 @@ instead of trusting the constant.
 
 ### 2. The pressure that profile implies
 
-I assume cyclostrophic balance, which means the pressure gradient alone holds
+The model assumes cyclostrophic balance, which means the pressure gradient alone holds
 the air on its circle. The pressure at radius `r` then lies below the pressure
 far away by `rho * D(r)`, where `rho` is the air density.
 
@@ -75,7 +75,7 @@ compares this closed form with a direct numerical integral of `v^2 / r`.
 
 ### 3. The condensation surface
 
-I take the surroundings to be at rest, with pressure falling with height as
+The surroundings are taken to be at rest, with pressure falling with height as
 `rho * g * z` and one density from the ground up to the fitted level. Air that is
 lifted to the condensation level `h` reaches its condensation pressure there.
 Inside the vortex the pressure is already that low at a smaller height. The
@@ -94,7 +94,7 @@ change with height.
 
 ### 4. Sizing it to a reported width
 
-The condensation level is the one free number. I do not take it from a
+The condensation level is the one free number. It is not taken from a
 sounding. For each period it is the level that makes the surface meet the
 ground at the reported width `w`.
 
@@ -115,7 +115,7 @@ draws nothing above it. The top is left open and is not a cloud base.
 The drawn width at the ground has to equal the reported width within 1
 percent. The model itself returns it within a millimetre.
 
-## What comes from a paper and what is mine
+## What comes from a paper and what the Atlas assumes
 
 | Part | Where it comes from |
 | --- | --- |
@@ -123,12 +123,12 @@ percent. The model itself returns it within a millimetre.
 | 81.5 m per second at about 800 m, and the Burgers Rott name | Bluestein and colleagues (2018), section 4 |
 | The top of the drawing, about 450 m | Bluestein and colleagues (2018), section 2 |
 | A funnel can lie on the condensation isobar or inside it, and need not follow the surface of greatest wind | Jischke and Parang (1978), pages 84 to 86 |
-| The formula of the profile and the constant `b` | Mine. The paper cites Burgers (1948) and Davies-Jones (1986) and prints no formula |
-| Cyclostrophic balance, still surroundings and one density | Mine |
-| That the visible funnel is the condensation isobar | Mine. It is the fast condensation case of Jischke and Parang, and their own model puts the funnel inside the isobar in other cases |
-| That each reported width is the width at the ground | Mine |
-| The condensation level | Mine. It is fitted to the width and is not a measurement |
-| That one fit for 23:24:01 to 23:26:11 UTC holds in both periods and at every height drawn | Mine |
+| The formula of the profile and the constant `b` | Atlas choice. The paper cites Burgers (1948) and Davies-Jones (1986) and prints no formula |
+| Cyclostrophic balance, still surroundings and one density | Atlas assumption |
+| That the visible funnel is the condensation isobar | Atlas assumption. It is the fast condensation case of Jischke and Parang, and their own model puts the funnel inside the isobar in other cases |
+| That each reported width is the width at the ground | Atlas assumption |
+| The condensation level | Atlas estimate. It is fitted to the width and is not a measurement |
+| That one fit for 23:24:01 to 23:26:11 UTC holds in both periods and at every height drawn | Atlas assumption |
 | The center | The replay's center position, interpolated between the NWS minute positions |
 
 ## What this choice costs
@@ -137,9 +137,9 @@ The estimate is sensitive to its assumptions, and a reader should know how
 much before trusting the picture.
 
 1. The first width was measured at an elevation angle of 2 degrees. At the
-   reported 4.95 km that is about 173 m above the level of the viewpoint, by my
-   arithmetic. I size the surface at the ground anyway, as the second width
-   names no elevation at all. The model's own surface for the first period is
+   reported 4.95 km that is about 173 m above the level of the viewpoint, by
+   Atlas arithmetic. The surface is sized at the ground anyway, as the second
+   width names no elevation at all. The model's own surface for the first period is
    890 m wide at 173 m. If the 500 m belongs at 173 m instead, this model
    cannot draw a funnel that reaches the ground at all. Its surface would end
    about 77 m up. So the shape near the ground is the least certain part of
@@ -147,15 +147,15 @@ much before trusting the picture.
 2. Bluestein and colleagues say the greatest wind of the symmetric circulation
    may have been only 70 m per second. With 70 in place of 81.5 the fitted
    levels fall to 780 m and 685 m, and the surface at 450 m is 1,836 m and
-   2,264 m wide instead of 1,447 m and 1,751 m. I keep 81.5 because it is the
-   value they specify for the fitted vortex.
+   2,264 m wide instead of 1,447 m and 1,751 m. The estimate keeps 81.5 because it
+   is the value they specify for the fitted vortex.
 3. The fitted level moves from 1,057 m to 928 m between two periods with three
    seconds between them. No cloud base moved 129 m in that time. The level takes
    up everything the model leaves out, such as a vortex that was changing,
    condensation that lags the pressure and air that was not uniform.
 4. The same balance puts the pressure at the axis about 124 hPa below the
    surroundings, at an air density of 1.1 kg per cubic metre. Nobody measured
-   that at El Reno. I state it so a reader can judge the profile.
+   that at El Reno. It is stated so a reader can judge the profile.
 5. Tanamachi and colleagues (2013), read as an abstract only, found for another
    tornado that the pressure drop computed from retrieved winds did not
    account for its condensation funnel. A surface computed this way is not a
@@ -181,8 +181,8 @@ much before trusting the picture.
 The path scene is a canvas drawn in two dimensions through its own perspective
 projection, `sceneProject` in `web/reconstruction-model.mjs`. The page's WebGL
 canvas is the separate appearance plane, whose form has no metres and no place
-on the map. The estimate needs both, so it goes in the path scene. My first
-plan for this step expected a WebGL scene there. The scene that carries scale
+on the map. The estimate needs both, so it goes in the path scene. The
+first plan for this step expected a WebGL scene there. The scene that carries scale
 is this one.
 
 The surface is a stack of filled rings in one ink at low opacity, from the
@@ -231,7 +231,7 @@ record draws nothing and needs no change.
    package without the record.
 3. Mutants that must fail those tests: two that widen the surface by a tenth,
    one that draws it five seconds past a period and one whose tag says
-   reconstruction. I ran them by hand. They are not part of the suite.
+   reconstruction. They were run by hand and are not part of the suite.
 4. A test holds that the appearance timeline still registers no window and
    that the package declares the same coverage. The estimate is not an
    appearance window and is not counted as a reconstruction anywhere.
@@ -264,10 +264,10 @@ Run on December 6, 2026 through Consensus.
    Jischke and Parang (1978), listed under Parang alone, and Dergarabedian and
    Fendell, "Estimation of Maximum Wind Speeds in Tornadoes", Tellus, 1970,
    [DOI 10.1111/j.2153-3490.1970.tb00513.x](https://doi.org/10.1111/j.2153-3490.1970.tb00513.x).
-   I read the second as an abstract only. It estimates the greatest swirling
+   The second was read as an abstract only. It estimates the greatest swirling
    speed from the height of the cloud deck and a photograph of the funnel
-   cloud. My estimate runs the other way, from a wind profile to a surface, and
-   I did not read their derivation.
+   cloud. The Atlas estimate runs the other way, from a wind profile to a
+   surface, and their derivation was not read.
 2. Full text of Bluestein and colleagues (2018),
    [DOI 10.1175/MWR-D-18-0073.1](https://doi.org/10.1175/MWR-D-18-0073.1),
    read again for the height of the radar data and the wording of the fit.
