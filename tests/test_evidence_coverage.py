@@ -630,7 +630,7 @@ class PhotoEvidenceCoverageTests(unittest.TestCase):
         row = next(row for row in rows if row['event']['id'] == 'el-reno-2013')
         appearance = row['layers']['appearance']
         self.assertEqual(appearance['state'],'registered')
-        self.assertEqual(appearance['label'],'Registered video intervals and separate photo instants')
+        self.assertEqual(appearance['label'],'Video intervals with a reviewed time and viewpoint, and separate photo instants')
         self.assertEqual(appearance['registered_interval_count'],1)
         self.assertEqual(appearance['photo_sample_count'],3)
         self.assertEqual(appearance['photo_sequence_count'],2)
@@ -639,7 +639,7 @@ class PhotoEvidenceCoverageTests(unittest.TestCase):
         self.assertEqual(row['layers']['damage']['state'],'survey')
         raw = render_page(rows).decode('utf-8')
         self.assertIn('revision='+row['dossier_sha256'],raw)
-        self.assertIn('These photo declarations supply no continuously registered appearance interval.',raw)
+        self.assertIn('These photo declarations supply no continuous appearance interval with a reviewed time and viewpoint.',raw)
         for source in self.docs['el-reno-2013']['sources']:
             if source['id'] in {item['source_id'] for _,item in row['layers']['footage']['items']}:
                 self.assertIn(html.escape(source['url']),raw)

@@ -14,13 +14,14 @@ const statusValues={published:'Published record',candidate:'Research lead',sourc
 // A record can carry an event association, a capture time, a video position or a place while
 // nothing ties it to the event clock or the map.
 // The label then says which tie is missing, so it does not seem to deny the value below it.
+export function missingLabel(item,key){
+  if(key==='temporal'&&['event','capture','video'].some(role=>item.time[role]!==null))return 'Tie to the event clock not established';
+  if(key==='spatial'&&item.place.reported!==null)return 'Tie to the map not established';
+  return statusValues.unregistered;
+}
 export function statusLabel(item,key){
   const value=item.status[key];
-  if(value==='unregistered'){
-    if(key==='temporal'&&['event','capture','video'].some(role=>item.time[role]!==null))return 'Tie to the event clock not established';
-    if(key==='spatial'&&item.place.reported!==null)return 'Tie to the map not established';
-  }
-  return statusValues[value]||human(value);
+  return value==='unregistered'?missingLabel(item,key):statusValues[value]||human(value);
 }
 
 export function comparisonChoices(doc){

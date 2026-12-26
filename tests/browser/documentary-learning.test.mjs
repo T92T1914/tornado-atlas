@@ -51,7 +51,7 @@ for(const width of [320,1280])test('controlled documentary motion and source jou
  await play.click();await page.waitForFunction(()=>!document.querySelector('[data-documentary-clip]').paused);
  await page.evaluate(()=>window.dispatchEvent(new PageTransitionEvent('pagehide')));assert.equal(await video.evaluate(v=>v.paused),true,'Leaving retires playback');
  await region.getByRole('link',{name:'Read the record of this clip, its source film and its reuse'}).click();const card=page.locator('#media-bohac-opening-documentary-motion');await card.waitFor();
- assert.match(await card.textContent(),/bohac-archived-extended-film/);assert.equal(await card.locator(':scope > dl > dt:has-text("Temporal") + dd').textContent(),'not established');assert.equal(await card.locator(':scope > dl > dt:has-text("Spatial") + dd').textContent(),'not established');
+ assert.match(await card.textContent(),/bohac-archived-extended-film/);assert.equal(await card.locator(':scope > dl > dt:has-text("Time") + dd').textContent(),'tie to the event clock not established');assert.equal(await card.locator(':scope > dl > dt:has-text("Place") + dd').textContent(),'not established');
  await page.goBack();await region.waitFor();assert.equal(await video.evaluate(v=>v.paused),true);
 });
 test('failed documentary media retains originals and can retry',async t=>{

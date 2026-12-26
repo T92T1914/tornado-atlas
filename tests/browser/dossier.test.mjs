@@ -60,26 +60,30 @@ for(const width of [390,1280])for(const appearance of ['dark','light'])test(`dos
   if(process.env.ATLAS_SCREENSHOT_DIR){await mkdir(process.env.ATLAS_SCREENSHOT_DIR,{recursive:true});await page.screenshot({path:path.join(process.env.ATLAS_SCREENSHOT_DIR,`dossier-record-${width}-${appearance}.png`),fullPage:true});}
 });
 
-test('evidence cards say not established where the record says unregistered',async t=>{
+test('evidence cards name the missing tie where the record says unregistered',async t=>{
   const page=await fixture(t);
   await openDossier(page,'?event=el-reno-2013');
   const doc=await page.evaluate(async()=>{
     const index=await (await fetch('archive/index.json')).json();
     return (await fetch(index.events.find(event=>event.id==='el-reno-2013').file)).json();
   });
-  let plain=0;
+  let plain=0,tied=0;
   for(const [type,rows] of [['observation',doc.observations],['media',doc.media]])for(const item of rows){
     const list=page.locator(`#${type}-${item.id} > dl`);
     const said=await list.locator('dt').allTextContents(),values=await list.locator('dd').allTextContents();
-    assert.deepEqual(said,Object.keys(item.status));
-    assert.deepEqual(values,Object.values(item.status).map(value=>value==='unregistered'?'not established':value.replaceAll('_',' ')),item.id);
+    assert.deepEqual(said,Object.keys(item.status).map(key=>({temporal:'time',spatial:'place'})[key]||key));
+    // A card that prints a date, a capture time, a video position or a place says which tie is missing.
+    const missing={temporal:item.time.event||item.time.capture||item.time.video?'tie to the event clock not established':'not established',
+      spatial:item.place.reported?'tie to the map not established':'not established'};
+    assert.deepEqual(values,Object.entries(item.status).map(([key,value])=>value==='unregistered'?missing[key]:value.replaceAll('_',' ')),item.id);
     plain+=values.filter(value=>value==='not established').length;
+    tied+=values.filter(value=>/^tie to the /.test(value)).length;
     assert.deepEqual(await page.locator(`#${type}-${item.id} > details > summary`).allTextContents(),
       [...type==='media'?['Parent and transformation']:[],'Times and dates','Place and its limits','Inspection coverage']);
   }
   assert.equal(doc.reconstruction.intervals.length,0);
   assert.equal(await page.getByText('Intervals of visual appearance tied to a known time and camera position: 0',{exact:true}).count(),1);
-  assert.ok(plain>0,'The record still holds the value the label stands for');
+  assert.ok(plain>0&&tied>0,'The record still holds the value each label stands for');
 });
 test('discovery distinguishes registered evidence and sparse record coverage',async t=>{
   const page=await fixture(t);await openDossier(page);

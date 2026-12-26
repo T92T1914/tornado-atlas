@@ -102,7 +102,7 @@ for(const [width,appearance] of [[320,'dark'],[1280,'light']]){
     await page.waitForFunction(()=>document.body?.dataset.ready==='true');
     const media=page.locator('#media-'+item.id);await media.waitFor();
     assert.match(await media.textContent(),/May 2, 2011/);
-    assert.equal(await media.locator(':scope > dl > dt:has-text("Spatial") + dd').textContent(),'not established');
+    assert.equal(await media.locator(':scope > dl > dt:has-text("Place") + dd').textContent(),'tie to the map not established');
     await media.getByRole('link',{name:'Inspect the source card',exact:true}).click();
     await page.locator('#source-'+item.sourceId).waitFor();
     assert.match(await page.locator('#source-'+item.sourceId).textContent(),/Jesse Allen and Robert Simmon/);

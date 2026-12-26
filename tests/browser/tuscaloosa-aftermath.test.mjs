@@ -71,7 +71,7 @@ for(const [width,appearance] of [[320,'dark'],[1280,'light']]){
     await page.waitForFunction(()=>document.body?.dataset.ready==='true');
     const media=page.locator('#media-'+id);await media.waitFor();
     assert.match(await media.textContent(),/printed April 29/);
-    assert.equal(await media.locator(':scope > dl > dt:has-text("Spatial") + dd').textContent(),'not established');
+    assert.equal(await media.locator(':scope > dl > dt:has-text("Place") + dd').textContent(),'tie to the map not established');
     await media.getByRole('link',{name:'Inspect the source card',exact:true}).click();
     await page.locator('#source-bmx-birmingham-aftermath').waitFor();
     assert.match(await page.locator('#source-bmx-birmingham-aftermath').textContent(),/narrow inference/);

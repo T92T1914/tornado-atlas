@@ -74,7 +74,7 @@ for(const item of items)for(const [width,appearance] of [[390,'dark'],[1280,'lig
     const destination={href:await link.evaluate(a=>a.href),elementId:'media-'+item.id};
     await link.click();await waitForDossier(page,destination);
     const media=page.locator('#media-'+item.id);assert.match(await media.textContent(),item.limits);
-    assert.equal(await media.locator(':scope > dl > dt:has-text("Spatial") + dd').textContent(),'not established');
+    assert.equal(await media.locator(':scope > dl > dt:has-text("Place") + dd').textContent(),'tie to the map not established');
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     const source=media.getByRole('link',{name:'Inspect the source card',exact:true});
     const target={href:await source.evaluate(a=>a.href),elementId:'source-'+item.sourceId};
