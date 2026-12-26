@@ -14,7 +14,11 @@ with the module that runs the method on every sweep of it,
 [A record](../research/bridge-creek-moore-radar-track-2026-12-26.md) lists
 what the build computes from the extract. The package of the event carries
 the radar points and the member `radar_track` in replay manifest version 4,
-and both validators check them. No page shows a radar point yet.
+and both validators check them.
+[The replay](https://t92t1914.github.io/tornado-atlas/reconstruction.html?event=bridge-creek-moore-1999)
+draws the 11 points whose sweeps lie inside its clock and lists all 12, and
+[the page of the event](https://t92t1914.github.io/tornado-atlas/bridge-creek-moore.html#radar-volumes)
+lists every volume with its result.
 
 A radar point is not a position of the tornado. It is the place of a velocity
 signature in one sweep of one radar, 146 to 676 m above the antenna in the
@@ -459,8 +463,9 @@ The five sweeps in doubt are these.
    the largest pair of that sweep falls 0.24 km short of the mark along the
    midline and 1,043 m from the midline.
 5. At 00:32:41 the two gates are 1,846 m apart. With the pair limit of 1,400
-   m the center lies 1,499 m away, and with the diagonals joined 1,443 m. The
-   center of the method lies 2.61 km beyond the mark of Figure 1.
+   m the center lies 1,499 m away, and with the diagonals joined 1,444 m,
+   which the trial had as 1,443. The center of the method lies 2.61 km beyond
+   the mark of Figure 1.
 
 Three of the four centers that lie more than 1 km from their marks are among
 the sweeps in doubt. The doubt rule does not read the marks. Cost 8 below
@@ -685,14 +690,16 @@ current one, because a sweep is 19 seconds of a volume that takes five
 minutes. The points are not joined, and the marker keeps to the survey
 anchors.
 
-The legend of the radar points is fixed text of the page, in these words:
+The page writes the legend of the radar points with the name of the radar and
+the limit between the two gates from the package, in these words:
 "Radar track of the parent circulation. KTLX, lowest sweep. A rule of the
 museum places each point halfway between the two radar gates, less than 1.85
 km apart, whose velocities differ most near the damage path, at the height
 given. It is not a position of the tornado." The word tornado appears nowhere
-else in the text of the radar points.
+else in the text the replay gives on the radar points. The section on the
+page of the event holds it once, in the sentence that says the same.
 
-A second fixed text always shows beside the clock, with the notes. It says
+A second text always shows beside the clock, with the notes. It says
 that the archive holds no KTLX volume between 23:00:52 and 23:16:33 UTC, that
 the files of 22:44:04 and 23:00:52 are cut short, and that a sweep the method
 leaves in doubt has no point.
@@ -700,8 +707,14 @@ leaves in doubt has no point.
 The page of the event lists every volume read with its result. A placed
 sweep is listed with the time, the height, both beam sizes and the range. A
 sweep in doubt or not placed is listed with the reason, and it has no point
-in the scene. At 390 px the scene lists the radar points under it, as it does
-the pins. The scene shows no velocity, no velocity difference and no wind.
+in the scene. A list under the scene gives every radar point at every width,
+as it does the pins. A wide scene also writes the label beside a point where
+the labels of the rows leave room. The point of 23:22:07 UTC lies before the
+clock starts, so the list gives it with that remark and with no button. The
+scene shows no velocity, no velocity difference and no wind. It draws each
+point on the flat plane of the outline and not at its height, because the
+package has no height of the ground, and the text above the list says so. The
+list carries the statement the terms of the archive ask for.
 
 ## What stays out
 
@@ -729,6 +742,8 @@ which resolved through the handle service at 07:37 UTC on December 26, 2026.
 | `atlas/radar_track.py` | The cutter of the extract, the reader of the kept extract, the run of the method on every box of it and what a package carries of the result. It is in the repository with its tests |
 | `atlas/survey_anchors.py` and `web/survey-anchors-model.mjs` | The checks of replay manifest version 4, for the build and for the browser. They are in the repository with their tests |
 | `web/events/bridge-creek-moore-1999-bundle.json` | The package of the event, with its 12 radar points and the member `radar_track`. It is in the repository |
+| `web/survey-anchors-scene-model.mjs` and `web/survey-anchors-view.mjs` | The words of the radar points, their diamonds in the scene, the list under it and the text on the archive. They are in the repository with their tests |
+| `atlas/bridge_creek_moore_page.py` | The section on the radar volumes, with the reason for every sweep that gives no point. It is in the repository with its tests |
 | `exhibits/bridge-creek-moore-1999/ktlx-lowest-sweeps.json` | An extract of the 20 volumes, in the repository. For each one it holds the name, the object key, the size and the SHA-256, the Nyquist velocity and the code for the step of the stored velocities, the range of the first gate of the sweep and the gate spacing, the mean elevation of the sweep, its first and last time, the azimuth of the seam and the count of radials kept and left out, the place of the box in the sweep by its first radial and first gate, and for the radials and gates of the box the azimuth, elevation, time and stored velocity bytes. It also names the outline, the plane, the radar position, the numbers of the method it was cut with and the step at which a sweep or a box is refused |
 | `exhibits/bridge-creek-moore-1999/radar-track.json` | The parameters of the method, the radar position, the 20 volumes with their sizes and SHA-256, the gaps of the archive and the step between two radials at which a sweep or a box is refused. It is in the repository |
 | [The record of December 26, 2026](../research/bridge-creek-moore-radar-track-2026-12-26.md) | Every volume with its SHA-256, the box of every sweep, every pair with its center and its variants, and the centers against the package, with a test that computes its tables again. It is in the repository |
@@ -792,6 +807,8 @@ same two gates under the method and under each of the three variants.
    width on every radar point, the legend word for word, the text of the
    gap, no point for a sweep in doubt and no line between two radar points.
    They read the list of the page and find every volume with its result.
+   `tests/browser/replay-radar-points.test.mjs` does that. It reads what the
+   scene draws from the calls the page makes on its canvas.
 6. A browser test fails when the word tornado stands in a label of a radar
    point or anywhere in the legend but its last sentence. Each refusal the
    coverage section lists has a mutant of its own that fails both
@@ -801,7 +818,7 @@ same two gates under the method and under each of the three variants.
    `survey_time_anchors`. `tests/fixtures/radar-track-synthetic.json` lists
    those changed packages, 141 in all, and `tests/test_radar_points.py` and
    `tests/survey-anchors-model.test.mjs` show that both validators refuse
-   each. The browser test of the legend waits for the page.
+   each. The browser file of item 5 holds the labels and the legend to this.
 7. The pins, the legs and the notes of the package do not change, and a test
    shows the marker where it stood at every second of the clock, with the
    radar points present. `tests/test_radar_track_package.py` takes the radar

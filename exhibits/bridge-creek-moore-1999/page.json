@@ -2,14 +2,14 @@
   "event": "bridge-creek-moore-1999",
   "page": "bridge-creek-moore.html",
   "title": "Bridge Creek and Moore, May 3, 1999",
-  "description": "The times printed along the path of the tornado that NWS Norman labels A9, the places where its sources differ, and how Tornado Atlas places each time as an estimate.",
+  "description": "The times printed along the path of the tornado that NWS Norman labels A9, the places where its sources differ, how Tornado Atlas places each time as an estimate, and what a stated rule finds in 20 archived volumes of the radar KTLX.",
   "region": "OKLAHOMA / 1999",
   "eyebrow": "Grady, McClain, Cleveland and Oklahoma Counties, Oklahoma",
   "heading": "Bridge Creek and Moore",
   "skip": "Skip to the printed times",
   "lead": [
     "The Bridge Creek and Moore tornado crossed Grady, McClain, Cleveland and Oklahoma Counties in central Oklahoma on May 3, 1999. Speheger, Doswell and Stumpf (2002) print its start at {start_printed} UTC and its end at {end_printed} UTC, which is {start_label} to {end_label}. The National Weather Service (NWS) office in Norman labels the tornado A9 and rates it F5, and both tables of its event page give 36 killed.",
-    "This page lists the times that Speheger and colleagues print along the path and shows where the sources differ. It also says how Tornado Atlas places each time on the published damage outline. Every such position is an estimate. Tornado Atlas holds no evidence dossier for this tornado, so the page does not tell its history or describe its damage."
+    "This page lists the times that Speheger and colleagues print along the path and shows where the sources differ. It also says how Tornado Atlas places each time on the published damage outline. Every such position is an estimate. The page then lists the {volumes} archived volumes of the radar {radar} behind the radar points of the replay, with what a stated rule gives on each. Tornado Atlas holds no evidence dossier for this tornado, so the page does not tell its history or describe its damage."
   ],
   "replay_link": "Open the replay of the printed times",
   "sections": {
@@ -32,7 +32,7 @@
       "after": [
         "The table above names the feature each row is placed from. The reference features come from {reference_files} files of the 2010 TIGER/Line Shapefiles of the Census Bureau.",
         "Between two pinned rows the replay moves its marker along the midline at one speed. That movement is interpolation. No source gives a position between printed times.",
-        "The replay draws the outline, the midline, the pinned rows and the stretches. It draws no funnel, no width and no wind. It is a replay of printed times on a path and not a reconstruction of how the tornado looked."
+        "The replay draws the outline, the midline, the pinned rows and the stretches. It also draws {inside} of the {placed} radar points that the section on the radar volumes describes. It draws no funnel, no width and no wind. It is a replay of printed times on a path and not a reconstruction of how the tornado looked."
       ]
     },
     "source-differences": {
@@ -43,10 +43,24 @@
       ],
       "statements_heading": "What the papers say about their times"
     },
+    "radar-volumes": {
+      "heading": "The radar volumes",
+      "before": [
+        "{radar} is the NWS radar at Twin Lakes, near Oklahoma City, and Level II is its archived base data. Tornado Atlas computed the radar points from {volumes} volumes of that archive, from the volume of {first_volume} to the volume of {last_volume}. In each one it read the lowest sweep that holds velocity.",
+        "A rule of the museum takes the gates inside the published damage outline or within {margin_km} km of it. Among them it finds the two gates on different radials, less than {pair_limit_km} km apart, whose velocities differ most in the sense of a cyclonic circulation. It places a radar point halfway between the two, at the height of the beam center there. A radar point is the middle of a velocity signature in one sweep of one radar. It is not a position of the tornado, and no funnel, width or wind is taken from it. The rule looks only near the published outline, so a radar point close to the path does not confirm the path.",
+        "The radar can store a velocity only up to a limit, the Nyquist velocity. It stores a larger one moved by a whole interval, which is twice that limit. The rule first unfolds the stored values from each gate to its neighbors. It then mends them, which moves a gate by one interval where the move leaves fewer sharp breaks between that gate and its neighbors. Some breaks remain after the mending. A sweep is not placed when the difference of its two gates stays below a floor of {floor} m per second. A sweep above the floor is placed three more times, each time with one rule changed. The first change also joins gates across the diagonals in the unfolding, the second leaves out the mending, and the third takes a limit of {doubt_pair_limit_km} km between the two gates. The sweep is in doubt when a change moves the center by more than {doubt_m} m or takes the difference below the floor. Only a placed sweep gives a radar point.",
+        "Of the {volumes} sweeps, {placed} are placed, {in_doubt} are in doubt and {not_placed} are not placed. The changed rules and their limits were chosen on these same volumes, so the count is no test of the rule, and a placed sweep is not shown to be right."
+      ],
+      "caption": "The {volumes} {radar} volumes read and what the rule gives on the lowest velocity sweep of each",
+      "after": [
+        "The archive holds no {radar} volume between {gap_from} and {gap_to} UTC, and its files of {short_files} UTC are cut short. One of the {volumes} volumes is cut in its highest sweep, and the sweep read from it is whole. A sweep in doubt or not placed gives no radar point.",
+        "{inside} of the {placed} radar points lie inside the clock of the replay, which draws each of them once the clock reaches the time of its sweep. The point of {outside_times} UTC lies before the clock starts. The replay lists it and does not draw it."
+      ]
+    },
     "sources": {
       "heading": "Sources",
       "before": [
-        "The outline comes from one NWS file and the reference features from {reference_files} Census files. Each file is named with its SHA-256, the digest of the bytes the package was built from."
+        "The outline comes from one NWS file and the reference features from {reference_files} Census files. Each file is named with its SHA-256, the digest of the bytes the package was built from. The replay manifest names each of the {volumes} radar volumes with its size and its SHA-256."
       ]
     }
   },
@@ -96,6 +110,14 @@
     {
       "title": "Record of what three published figures show of the path",
       "url": "https://github.com/T92T1914/tornado-atlas/blob/main/research/bridge-creek-moore-figures-2026-12-23.md"
+    },
+    {
+      "title": "Method note on the radar track",
+      "url": "https://github.com/T92T1914/tornado-atlas/blob/main/docs/bridge-creek-moore-radar-track.md"
+    },
+    {
+      "title": "Record of what the build computes from the radar volumes",
+      "url": "https://github.com/T92T1914/tornado-atlas/blob/main/research/bridge-creek-moore-radar-track-2026-12-26.md"
     },
     {
       "title": "Source intake for this tornado",
