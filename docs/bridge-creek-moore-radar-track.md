@@ -7,8 +7,9 @@ the middle of the circulation the radar shows on the lowest sweep of each
 archived volume where a stated method can place it, and records each place
 with the time of the sweep, the height of the beam and the size of the beam
 there. The note was written before any code of the track. Of that code the
-repository now holds the reader of the volumes, `atlas/level2.py`, and
-nothing that unfolds a velocity or places a point.
+repository now holds the reader of the volumes, `atlas/level2.py`, and the
+placement of a sweep, `atlas/radar_couplet.py`. It holds no extract of the
+volumes yet, and no package or page shows a radar point.
 
 A radar point is not a position of the tornado. It is the place of a velocity
 signature in one sweep of one radar, 146 to 676 m above the antenna in the
@@ -205,13 +206,13 @@ because a build needs rules it can repeat.
    after the antenna is back within half a degree of its first azimuth are
    left out, two or three in each volume. The radials kept are then put in
    order of azimuth, counted from the direction opposite the mean bearing of
-   the outline, so that north never splits the corridor. The first radial
-   and the last one kept are neighbors in azimuth and about 18.6 seconds
-   apart. The record gives the azimuth of that seam for every sweep.
+   the vertices of the outline, so that north never splits the corridor. The
+   first radial and the last one kept are neighbors in azimuth and about 18.6
+   seconds apart. The record gives the azimuth of that seam for every sweep.
 3. The place of a gate. The slant range of a gate is the range of its center
    as the file gives it. Its height above the antenna and its distance over
    the ground follow the model of an Earth of four thirds its radius, with a
-   radius of 6,371,000 m and the mean elevation the sweep records. For a
+   radius of 6,371,000 m and the mean elevation of the radials kept. For a
    slant range r, an elevation e and R equal to four thirds of the radius,
    the height h is the square root of r² + R² + 2rR sin e, less R. The ground
    distance is R times the arc sine of a quotient, r cos e over the sum of R
@@ -236,7 +237,11 @@ because a build needs rules it can repeat.
    radial and then by range, and then the one whose second gate comes first.
    An edge between two groups of gates joins them, and the smaller group
    moves by the whole intervals that bring the two gates of the edge within
-   the Nyquist velocity of each other. Of two groups of one size, the group
+   the Nyquist velocity of each other. A difference exactly halfway between
+   two counts of intervals takes the even count. Stored values lie in steps
+   of 0.5 m per second over a span of 126.5 m per second at most. With
+   Nyquist velocities of 26.10 and 28.19 m per second, no two gates of these
+   volumes can differ so. Of two groups of one size, the group
    of the second gate moves. An edge inside one group changes nothing. When
    every edge is taken, each group is moved as a whole so that the count of
    intervals most common among its gates is zero, and the lower count when
@@ -274,8 +279,9 @@ because a build needs rules it can repeat.
     degrees in radians from top to bottom, and as the slant range times 1.25
     degrees from side to side. The record carries both.
 12. The floor. A sweep whose largest difference is below 40 m per second is
-    recorded as not placed, with its pair. A difference of 40 or more is
-    above the floor. Burgess and colleagues write on page 461 that "values
+    recorded as not placed, with its pair. A sweep with no pair at all is
+    not placed either. A difference of 40 or more is above the floor.
+    Burgess and colleagues write on page 461 that "values
     were already somewhat large before tornado formation", which they give
     as greater than 40 m per second, and on page 463 that values greater
     than 45 "formed through a deep column as the tornado formed". The floor
@@ -286,8 +292,9 @@ because a build needs rules it can repeat.
     the diagonals in step 6. The second leaves out the mending of step 7.
     The third takes a pair limit of 1,400 m in step 8. A sweep is recorded
     as in doubt when a variant puts the center more than 1,000 m from the
-    center of the method, or takes the pair below the floor. Every other
-    sweep above the floor is recorded as placed. The 1,000 m is the height of
+    center of the method, or takes the pair below the floor. A variant that
+    finds no pair counts as one below the floor. Every other sweep above the
+    floor is recorded as placed. The 1,000 m is the height of
     the beam from top to bottom at the far end of the path.
 
 A sweep therefore ends as placed, in doubt or not placed. Only a placed sweep
@@ -659,12 +666,14 @@ radar image. It closes none of the gates of the
 The Python of the repository uses the standard library alone, and the build
 keeps to that. The trial used numpy and pyproj beside MetPy, and all three
 stay outside the repository. The build writes its own placement on the
-ellipsoid.
+ellipsoid, by the direct and inverse formulas of Vincenty (1975),
+[DOI 10.1179/sre.1975.23.176.88](https://doi.org/10.1179/sre.1975.23.176.88),
+which resolved through the handle service at 07:37 UTC on December 26, 2026.
 
 | Part | Holds |
 | --- | --- |
-| `atlas/level2.py` | A reader of the 1999 volume layout: the header, the records and the radials of Message Type 1. It is in the repository with its tests, and the other parts are not yet |
-| `atlas/radar_couplet.py` | The place of a gate, the corridor, the unfolding, the mending, the pair and the three variants |
+| `atlas/level2.py` | A reader of the 1999 volume layout: the header, the records and the radials of Message Type 1. It is in the repository with its tests |
+| `atlas/radar_couplet.py` | The place of a gate, the corridor, the unfolding, the mending, the pair and the three variants. It is in the repository with its tests, and the parts below are not yet |
 | `exhibits/bridge-creek-moore-1999/ktlx-lowest-sweeps.json` | An extract of the 20 volumes. For each one it holds the name, size and SHA-256, the Nyquist velocity, the range of the first gate of the sweep and the gate spacing, the mean elevation of the sweep, its first and last time and the azimuth of the seam, the place of the box in the sweep by its first radial and first gate, and for the radials and gates of the box the azimuth, elevation, time and stored velocity bytes |
 | `exhibits/bridge-creek-moore-1999/radar-track.json` | The parameters of the method, the radar position and the gaps of the archive |
 | A dated record under `research/` | Every volume with its SHA-256 and every pair, with a test that computes its tables again |
@@ -684,6 +693,12 @@ circulation. The real volumes are read after those tests pass. If a test
 shows a rule of this note to be wrong, this note is corrected first and the
 code then follows it.
 
+The placement holds every velocity in whole hundredths of a meter per second.
+Two equal differences then compare as equal, and the rules of steps 6 and 8
+for a tie apply as written. The trial compared floating point numbers. On the
+20 volumes and on the two beside them, the placement and the trial take the
+same two gates under the method and under each of the three variants.
+
 ## What the build has to show
 
 1. A test writes a volume in the 1999 layout with known values and reads
@@ -695,6 +710,9 @@ code then follows it.
 2. On the sweeps written for the test, the center lies within one gate and
    one radial of the known center, and the field with no circulation is not
    placed. A pair across the seam stops the build.
+   `tests/test_radar_couplet.py` does that. Where the 20 volumes are present,
+   it also computes the first table of this note again from them, with the
+   counts this note gives beside it.
 3. A test computes every pair, every center and every result from the
    extract, with the steps and the numbers of this note, and compares them
    with the package. Where the volumes are present, it cuts the extract
