@@ -49,7 +49,7 @@ function dossierDownload(reference,eventId,label,filename){
 }
 function listIndex(index){
   host.replaceChildren(element('h1','Follow an event into its evidence.'),element('p',`${index.coverage.current_source_records.toLocaleString()} US source records remain in the catalogue. These dossiers organize selected reviewed accounts. An empty evidence category means no reviewed item is linked here, not that no source exists.`));
-  host.append(link('Compare evidence coverage across events','coverage.html'),element('p','Find the available chronology, geography, footage, radar and damage layers, with their registration limits.'));
+  host.append(link('Compare evidence coverage across events','coverage.html'),element('p','Find the available chronology, geography, footage, radar and damage layers, with the limits on their times and places.'));
   if(index.source_directory)host.append(link('Browse inspected source cards',route({view:'sources'})),element('p','Search original source titles, locators and inspection records across the published dossiers.'));
   const form=element('form',undefined,'archive-tools');form.setAttribute('aria-label','Evidence discovery');
   const label=element('label','Search dossiers'),search=element('input');search.type='search';search.name='q';search.value=query.get('q')||'';label.append(search);

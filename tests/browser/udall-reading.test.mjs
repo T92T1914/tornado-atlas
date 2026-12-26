@@ -119,8 +119,13 @@ async function coverageReturn(page){
   await card.locator(':scope > details > summary').click();
   const targets=await card.locator('h4 > a').evaluateAll(nodes=>nodes.map(n=>new URL(n.href).searchParams.get('observation')));
   assert.deepEqual(targets,['udall-damage-account','phillips-survey-continuity','eastward-aftermath-scene']);
-  assert.match(await card.innerText(),/Time: Not established/);
-  assert.match(await card.innerText(),/Place: Not established/);
+  // Each of the three records prints a date and a place, so the labels name the missing ties.
+  const labels=await card.locator('.coverage-evidence .coverage-basis').allTextContents();
+  assert.equal(labels.length,targets.length);
+  for(const label of labels){
+    assert.match(label,/ · Time: Tie to the event clock not established · /);
+    assert.match(label,/ · Place: Tie to the map not established · /);
+  }
   assert.equal(await page.locator('[data-event="udall-1955"] [data-layer="appearance"]').getAttribute('data-state'),'not_admitted');
   assert.equal(await page.locator('[data-event="udall-1955"] [data-layer="geography"]').getAttribute('data-state'),'not_classified');
   await assertReadingReflow(page,'Udall reviewed damage context');

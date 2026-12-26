@@ -214,7 +214,8 @@ selected in the inspector.
 
 The replay now opens events through a versioned evidence package. Its clock,
 source identity and bundle must agree before the scene loads. The event selector
-also shows Joplin's research readiness page, with a link to its documentary.
+also lists storms without a replay. Joplin opens a source chronology, and a storm
+with neither opens a page that links its documentary and says there is no replay yet.
 Joplin does not yet have a reviewed replay. The [package contract](docs/event-replay-packages.md)
 explains this first reusable boundary and the evidence still required for another
 storm. A package mismatch leaves a visible error instead of mixing revisions.

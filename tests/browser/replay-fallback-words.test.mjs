@@ -58,6 +58,18 @@ for(const [event,eyebrow] of [['joplin-2011',/^SOURCE CHRONOLOGY/],['udall-1955'
     assert.doesNotMatch(await page.locator('#replay-introduction').textContent(),/center position|landscape|available radar/i);
   });
 
+test('An event with neither a replay nor a chronology says so in plain words',async t=>{
+  const page=await fixture(t);
+  await page.goto(base+'/reconstruction.html?event=udall-1955');
+  await page.locator('#replay-readiness').waitFor({state:'visible'});
+  assert.equal(await page.locator('#replay-eyebrow').textContent(),'DOCUMENTARY AVAILABLE / NO REPLAY YET');
+  assert.match(await page.locator('#replay-title').textContent(),/: no replay yet$/);
+  assert.match(await page.title(),/ without a replay \| Tornado Atlas$/);
+  assert.match(await page.locator('#replay-event option:checked').textContent(),/ · No replay yet$/);
+  for(const selector of ['#replay-eyebrow','#replay-title','#replay-readiness'])
+    assert.doesNotMatch(await page.locator(selector).textContent(),/regist|readiness/i);
+});
+
 test('A scene that cannot start leaves no words about published center positions',async t=>{
   const page=await fixture(t);
   await page.addInitScript(()=>{HTMLCanvasElement.prototype.getContext=()=>null;});

@@ -68,6 +68,7 @@ for(const appearance of ['dark','light'])test(`documentary fallback works withou
   assert.equal(await page.locator('#documentary-js-required').isVisible(),true);
   assert.equal(await page.locator('#content > p').textContent(),'Browse the evidence archive or read a current documentary chapter below.');
   assert.match(await page.locator('#documentary-js-required').textContent(),/search, evidence cards and revision metadata require JavaScript/);
+  assert.match(await page.locator('#main,main').first().textContent(),/That page gives the source links and the limits on each time and place with or without JavaScript\./);
   await appearanceState(page,{choice:'dark',enabled:false,background:'#000000'});
   const sizes=()=>section.locator('h2,p,nav a').evaluateAll(nodes=>nodes.map(node=>parseFloat(getComputedStyle(node).fontSize)));
   const before=await sizes();
@@ -116,6 +117,7 @@ for(const appearance of ['dark','light'])test(`a blocked appearance script retai
 test('initialized appearance restores saved choices and changes the actual palette',{timeout:30000},async t=>{
   const page=await fixture(t,{colorScheme:'light'});
   await page.goto(base+'/dossier.html');await dossierReady(page);
+  assert.match(await page.locator('#content').textContent(),/with the limits on their times and places\./);
   await appearanceState(page,{choice:'dark',enabled:true,background:'#000000'});
   // Native selection dispatches the production change handler, not a test copy.
   await page.locator('#reading-appearance').selectOption('light');

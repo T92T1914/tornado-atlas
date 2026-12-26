@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {comparisonChoices,comparisonEntries,comparisonRoute} from '../web/evidence-comparison.mjs';
+import {comparisonChoices,comparisonEntries,comparisonRoute,statusLabel} from '../web/evidence-comparison.mjs';
 
 const index=JSON.parse(await readFile(new URL('../web/archive/index.json',import.meta.url),'utf8'));
 const entry=index.events.find(event=>event.id==='joplin-2011');
@@ -59,6 +59,33 @@ test('inspection, availability and candidate dimensions remain separate in compa
   assert.equal(selected.item.status.availability,'unavailable');
   assert.equal(selected.item.status.rights,'unknown');
   assert.equal(comparisonChoices(doc).length,doc.observations.length+doc.media.length);
+});
+
+test('a label names the missing tie wherever a record prints a value, as the coverage page does',async()=>{
+  const coverage=await readFile(new URL('../web/coverage.html',import.meta.url),'utf8');
+  const seen={};
+  let compared=0;
+  for(const event of index.events){
+    const dossier=JSON.parse(await readFile(new URL('../web/'+event.file,import.meta.url),'utf8'));
+    for(const {type,item} of comparisonChoices(dossier)){
+      const time=statusLabel(item,'temporal'),place=statusLabel(item,'spatial');
+      if(item.status.temporal==='unregistered'){
+        const printed=item.time.event!==null||item.time.capture!==null||item.time.video!==null;
+        assert.equal(time,printed?'Tie to the event clock not established':'Not established',item.id);
+      }else assert.notEqual(time,'Not established',item.id);
+      if(item.status.spatial==='unregistered')
+        assert.equal(place,item.place.reported!==null?'Tie to the map not established':'Not established',item.id);
+      seen[time]=(seen[time]||0)+1;seen[place]=(seen[place]||0)+1;
+      const start=coverage.indexOf(`event=${event.id}&amp;revision=${event.dossier_sha256}&amp;${type}=${item.id}#`);
+      if(start<0)continue;
+      const labels=coverage.slice(start).match(/<p class="coverage-basis">([^<]*)<\/p>/)[1].split(' · ');
+      if(item.status.temporal==='unregistered')assert.equal(labels[1],'Time: '+time,item.id);
+      if(item.status.spatial==='unregistered')assert.equal(labels[2],'Place: '+place,item.id);
+      compared++;
+    }
+  }
+  assert.ok(compared>100);
+  for(const label of ['Not established','Tie to the event clock not established','Tie to the map not established'])assert.ok(seen[label]>0,label);
 });
 
 test('retained revisions cannot substitute current-only media',async()=>{

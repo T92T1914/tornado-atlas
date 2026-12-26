@@ -10,7 +10,7 @@ from unittest.mock import patch
 from urllib.parse import parse_qs, urlparse
 
 from atlas.archive import digest, dossiers
-from atlas.evidence_coverage import ROOT, coverage_rows, layer_references, publication, published_disputes, render_page, reviewed
+from atlas.evidence_coverage import ROOT, coverage_rows, layer_references, publication, published_disputes, render_page, reviewed, status_label
 from atlas.event_package import build_event_packages, replay_inputs, reviewed_index, utc, validate_appearance_timeline
 
 
@@ -100,7 +100,8 @@ class EvidenceCoverageTests(unittest.TestCase):
         section = re.search(r'<section class="coverage-layer" data-layer="footage"[\s\S]*?</section>',
                             text).group()
         self.assertEqual(section.count('Time: Discrete time anchor'), 7)
-        self.assertEqual(section.count('Time: Not established'), 5)
+        self.assertEqual(section.count('Time: Tie to the event clock not established'), 4)
+        self.assertEqual(section.count('Time: Not established'), 1)
         self.assertEqual(section.count('Time: Source time or date label'), 2)
         for _, item in footage['items']:
             href = ('dossier.html?event=el-reno-2013&revision=' + row['dossier_sha256'] +
@@ -109,6 +110,21 @@ class EvidenceCoverageTests(unittest.TestCase):
         self.assertEqual(row['layers']['appearance']['registered_interval_count'], 0)
         self.assertEqual(row['layers']['appearance']['photo_sample_count'], 8)
         self.assertEqual(self.docs['el-reno-2013']['reconstruction']['appearance'], 'unregistered')
+
+    def test_a_label_names_the_missing_tie_only_where_a_value_is_printed(self):
+        item = next(item for item in self.docs['el-reno-2013']['media'] if item['id'] == 'snyder-genesis-three-samples')
+        item = copy.deepcopy(item)
+        self.assertIsNotNone(item['time']['publication'])
+        self.assertEqual(status_label(item, 'temporal'), 'Not established')
+        for role in ('event', 'capture', 'video'):
+            printed = copy.deepcopy(item)
+            printed['time'][role] = {'reported': 'May 31, 2013'}
+            self.assertEqual(status_label(printed, 'temporal'), 'Tie to the event clock not established')
+        item['place']['reported'] = None
+        self.assertEqual(status_label(item, 'spatial'), 'Not established')
+        item['place']['reported'] = 'Airport Road'
+        self.assertEqual(status_label(item, 'spatial'), 'Tie to the map not established')
+        self.assertEqual((item['status']['temporal'], item['status']['spatial']), ('unregistered', 'unregistered'))
 
     def test_unanchored_video_fixture_remains_context(self):
         # Authored aggregate fixture, without changing any historical source record.
@@ -129,7 +145,8 @@ class EvidenceCoverageTests(unittest.TestCase):
         section = re.search(r'<section class="coverage-layer" data-layer="footage"[\s\S]*?</section>',
                             render_page([row]).decode('utf-8')).group()
         self.assertNotIn('Time: Discrete time anchor', section)
-        self.assertEqual(section.count('Time: Not established'), 5)
+        self.assertEqual(section.count('Time: Tie to the event clock not established'), 4)
+        self.assertEqual(section.count('Time: Not established'), 1)
         self.assertEqual(section.count('Time: Source time or date label'), 2)
 
     def test_storm_photo_is_context_and_aftermath_does_not_join_appearance(self):

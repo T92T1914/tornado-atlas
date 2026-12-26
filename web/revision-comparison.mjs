@@ -86,7 +86,7 @@ export function revisionComparisonSection(comparison,link){
       const node=row.members.get(field);
       if(node){parent.append(make('p',field==='source_id'?'Source identity:':field.charAt(0).toUpperCase()+field.slice(1)+':'));value(parent,literalValue(index,node),field);}
     }
-    for(const [field,label] of [['review','Retained inspection record'],['time','Clock roles in this revision'],['place','Place and its limits in this revision']]){
+    for(const [field,label] of [['review','Retained inspection record'],['time','Times and dates in this revision'],['place','Place and its limits in this revision']]){
       const node=row.members.get(field);
       if(node){const details=make('details');details.append(make('summary',label),make('pre',literalValue(index,node).raw,'literal-raw'));parent.append(details);}
     }
