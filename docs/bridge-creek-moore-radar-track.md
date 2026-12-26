@@ -7,9 +7,13 @@ the middle of the circulation the radar shows on the lowest sweep of each
 archived volume where a stated method can place it, and records each place
 with the time of the sweep, the height of the beam and the size of the beam
 there. The note was written before any code of the track. Of that code the
-repository now holds the reader of the volumes, `atlas/level2.py`, and the
-placement of a sweep, `atlas/radar_couplet.py`. It holds no extract of the
-volumes yet, and no package or page shows a radar point.
+repository now holds the reader of the volumes, `atlas/level2.py`, the
+placement of a sweep, `atlas/radar_couplet.py`, and an extract of the volumes
+with the module that runs the method on every sweep of it,
+`atlas/radar_track.py`.
+[A record](../research/bridge-creek-moore-radar-track-2026-12-26.md) lists
+what the build computes from the extract. No package or page shows a radar
+point yet.
 
 A radar point is not a position of the tornado. It is the place of a velocity
 signature in one sweep of one radar, 146 to 676 m above the antenna in the
@@ -61,7 +65,9 @@ The registry page states the terms of the archive in these words: "NOAA data
 disseminated through NODD are open to the public and can be used as desired."
 It adds that "NOAA requests attribution for the use or dissemination of
 unaltered NOAA data. However, it is not permissible to state or imply
-endorsement by or affiliation with NOAA."
+endorsement by or affiliation with NOAA." The terms end with this sentence:
+"If you modify NOAA data, you may not state or imply that it is original,
+unaltered NOAA data."
 
 | Volume | Bytes | SHA-256 | Records | Lowest Doppler sweep, UTC |
 | --- | --- | --- | --- | --- |
@@ -209,6 +215,27 @@ because a build needs rules it can repeat.
    the vertices of the outline, so that north never splits the corridor. The
    first radial and the last one kept are neighbors in azimuth and about 18.6
    seconds apart. The record gives the azimuth of that seam for every sweep.
+   Two radials next to each other in that order are read as neighbors in
+   space, whatever the angle between them, so a radial missing between them
+   would go unseen. The cutter of the extract therefore refuses a sweep in
+   which two radials recorded one after the other are 1.6 degrees or more
+   apart, and the cutter and the reader refuse a box in which two neighbors
+   are that far apart. In the 20 sweeps the largest step between two radials
+   recorded one after the other is 1.10 degrees. The least that two steps in
+   a row add up to, which is the least a single missing radial could leave,
+   is 1.80 degrees. Three of the boxes hold the seam of their sweep, and the
+   widest of the three seams is 1.41 degrees. A seam can be wider than
+   another step by up to half a degree, because the radials within half a
+   degree of the first azimuth were left out. The limit of 1.6 degrees was
+   chosen on these volumes, above every seam their steps allow and below the
+   least a missing radial could leave. A radial missing beside a seam can
+   leave a seam below 1.6 degrees, which the angle alone does not show. The
+   cutter finds it in the order recorded, where the radials left out follow
+   the last one kept. The cutter and the reader refuse a box that holds the
+   seam of a sweep with no radial left out. The reader has the box alone and
+   cannot see a radial the volume lacked. It refuses a box whose seam does
+   not lie between the two radials whose times the extract gives as the end
+   and the start of the sweep.
 3. The place of a gate. The slant range of a gate is the range of its center
    as the file gives it. Its height above the antenna and its distance over
    the ground follow the model of an Earth of four thirds its radius, with a
@@ -223,7 +250,9 @@ because a build needs rules it can repeat.
    by about 0.2 percent at the ends of the path.
 4. The radar. KTLX stands at 35.33336 N, 97.27776 W. The volume block of the
    2025 file gives that position, a site 370 m above sea level and a feedhorn
-   19 m above the ground. The method assumes the antenna stood there in 1999.
+   19 m above the ground. The file stores 35.3333625793457 and
+   -97.27776336669922 in single precision, and the method takes them to five
+   decimals. The method assumes the antenna stood there in 1999.
 5. The corridor. A gate is a candidate when its place is inside the
    published damage outline or within 3,000 m of it. The corridor is the same
    for every sweep and uses no time.
@@ -351,8 +380,8 @@ The build computed this table again from the 20 volumes on December 26, 2026
 UTC. Five cells changed by one in the last digit, because the trial had
 rounded each of those values once for its record and once more for the
 table. They are the heights at 00:02:56, 00:07:51 and 00:17:58, the azimuth
-at 00:22:52 and the beam from side to side at 00:42:29. No pair, no center
-and no result changed.
+at 00:22:52 and the beam from side to side at 00:42:29. No pair and no
+result changed.
 
 The second table sets the 17 centers against the package. The marker is that
 of the replay at the same second. The mark is the one Figure 1 of Burgess and
@@ -366,27 +395,36 @@ of tornado signatures" (page 457), so a mark is not a radar position alone.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 23:22:07 | placed | 0.12 | 686, outside |  |  |  |  |
 | 23:27:01 | in doubt | 1.61 | 189, inside | 1.68 | -0.07 |  |  |
-| 23:31:55 | in doubt | 6.31 | 283, inside | 5.94 | +0.38 | 4.53 | +1.78 |
+| 23:31:55 | in doubt | 6.31 | 282, inside | 5.94 | +0.38 | 4.53 | +1.78 |
 | 23:37:08 | placed | 11.22 | 850, outside | 9.43 | +1.79 | 9.57 | +1.65 |
-| 23:42:02 | placed | 14.54 | 976, outside | 12.71 | +1.83 | 13.95 | +0.59 |
+| 23:42:02 | placed | 14.54 | 975, outside | 12.71 | +1.83 | 13.95 | +0.59 |
 | 23:46:56 | placed | 17.35 | 202, inside | 15.99 | +1.37 | 17.14 | +0.21 |
 | 23:51:50 | placed | 20.45 | 48, inside | 19.27 | +1.18 | 19.95 | +0.50 |
 | 23:56:44 | placed | 23.06 | 904, outside | 22.55 | +0.52 | 22.58 | +0.48 |
 | 00:02:56 | in doubt | 26.35 | 407, inside | 27.15 | -0.80 | 27.05 | -0.70 |
 | 00:07:51 | in doubt | 33.12 | 88, inside | 32.46 | +0.66 | 30.85 | +2.27 |
 | 00:12:45 | placed | 34.46 | 70, inside | 35.44 | -0.99 | 34.36 | +0.10 |
-| 00:17:58 | placed | 37.58 | 126, inside | 39.34 | -1.77 | 38.00 | -0.42 |
-| 00:22:52 | placed | 41.82 | 160, inside | 42.82 | -1.00 | 41.47 | +0.35 |
+| 00:17:58 | placed | 37.58 | 126, inside | 39.35 | -1.77 | 38.00 | -0.42 |
+| 00:22:52 | placed | 41.82 | 159, inside | 42.82 | -1.00 | 41.47 | +0.35 |
 | 00:27:46 | placed | 45.27 | 16, inside | 45.90 | -0.63 | 44.66 | +0.61 |
 | 00:32:41 | in doubt | 51.27 | 401, outside | 50.48 | +0.80 | 48.66 | +2.61 |
-| 00:37:35 | placed | 52.86 | 180, inside | 54.10 | -1.24 | 53.29 | -0.43 |
-| 00:42:29 | placed | 56.52 | 93, inside | 56.85 | -0.33 | 56.90 | -0.38 |
+| 00:37:35 | placed | 52.86 | 179, inside | 54.10 | -1.24 | 53.29 | -0.43 |
+| 00:42:29 | placed | 56.52 | 92, inside | 56.85 | -0.33 | 56.90 | -0.38 |
 
 Eight of the twelve placed points lie inside the published outline. The
-farthest from the midline is 976 m from it, at 23:42:02. The point of
+farthest from the midline is 975 m from it, at 23:42:02. The point of
 23:22:07 comes before the clock of the replay starts. It lies 0.12 km along
 the midline and 686 m to one side of it, four minutes before the published
 start.
+
+The build computed the second table again from the extract on December 26,
+2026 UTC. Six cells changed by one in the last digit. Five are distances
+from the midline, at 23:31:55, 23:42:02, 00:22:52, 00:37:35 and 00:42:29. The
+trial had placed the radar at the two values the 2025 file stores, and the
+build places it at the five decimals of step 4, which is 0.42 m away. The
+sixth is the marker at 00:17:58, which the trial had rounded twice.
+[The record](../research/bridge-creek-moore-radar-track-2026-12-26.md) lists
+the six with both values. No pair, no time and no result changed.
 
 Eleven placed points lie inside the clock. They run from 1.77 km behind the
 marker to 1.83 km ahead of it. The five before 00:00 are all ahead of the
@@ -673,17 +711,25 @@ which resolved through the handle service at 07:37 UTC on December 26, 2026.
 | Part | Holds |
 | --- | --- |
 | `atlas/level2.py` | A reader of the 1999 volume layout: the header, the records and the radials of Message Type 1. It is in the repository with its tests |
-| `atlas/radar_couplet.py` | The place of a gate, the corridor, the unfolding, the mending, the pair and the three variants. It is in the repository with its tests, and the parts below are not yet |
-| `exhibits/bridge-creek-moore-1999/ktlx-lowest-sweeps.json` | An extract of the 20 volumes. For each one it holds the name, size and SHA-256, the Nyquist velocity, the range of the first gate of the sweep and the gate spacing, the mean elevation of the sweep, its first and last time and the azimuth of the seam, the place of the box in the sweep by its first radial and first gate, and for the radials and gates of the box the azimuth, elevation, time and stored velocity bytes |
-| `exhibits/bridge-creek-moore-1999/radar-track.json` | The parameters of the method, the radar position and the gaps of the archive |
-| A dated record under `research/` | Every volume with its SHA-256 and every pair, with a test that computes its tables again |
+| `atlas/radar_couplet.py` | The place of a gate, the corridor, the unfolding, the mending, the pair and the three variants. It is in the repository with its tests |
+| `atlas/radar_track.py` | The cutter of the extract, the reader of the kept extract and the run of the method on every box of it. It is in the repository with its tests |
+| `exhibits/bridge-creek-moore-1999/ktlx-lowest-sweeps.json` | An extract of the 20 volumes, in the repository. For each one it holds the name, the object key, the size and the SHA-256, the Nyquist velocity and the code for the step of the stored velocities, the range of the first gate of the sweep and the gate spacing, the mean elevation of the sweep, its first and last time, the azimuth of the seam and the count of radials kept and left out, the place of the box in the sweep by its first radial and first gate, and for the radials and gates of the box the azimuth, elevation, time and stored velocity bytes. It also names the outline, the plane, the radar position, the numbers of the method it was cut with and the step at which a sweep or a box is refused |
+| `exhibits/bridge-creek-moore-1999/radar-track.json` | The parameters of the method, the radar position, the 20 volumes with their sizes and SHA-256, the gaps of the archive and the step between two radials at which a sweep or a box is refused. It is in the repository |
+| [The record of December 26, 2026](../research/bridge-creek-moore-radar-track-2026-12-26.md) | Every volume with its SHA-256, the box of every sweep, every pair with its center and its variants, and the centers against the package, with a test that computes its tables again. It is in the repository |
 
 The repository keeps the extract and not the volumes, which are 47 MB. The
-box of a sweep holds 17,686 to 19,982 valid gates in the trial, about 380,000
-in all. A command cuts the extract again from the 20 volumes, compares each
-with the SHA-256 the extract declares before it reads one, and writes nothing
-when one differs. The build computes the track from the extract and fetches
-nothing.
+box of a sweep holds 17,686 to 19,982 valid gates, about 380,000 in all, and
+the extract is a file of 935,961 bytes. The command
+`python -m atlas.radar_track --volumes` with a directory cuts the extract
+again from the 20 volumes. It compares each with the size and the SHA-256
+that `radar-track.json` lists before it reads one, and writes nothing when
+one differs. The extract names by SHA-256 the file of the outline and the
+ring taken from it. It also names the origin of the local plane, the radar
+position, the numbers of the method that set its boxes and the step at which
+a sweep or a box is refused. It is not read
+when one of them differs from what `radar-track.json` and the package give,
+or when its volumes or its statement differ from those of `radar-track.json`.
+The build computes the track from the extract and fetches nothing.
 
 The unfolding is tested first on sweeps written for the test, whose answers
 are known: a circulation of known center and strength folded at the Nyquist
@@ -716,9 +762,14 @@ same two gates under the method and under each of the three variants.
 3. A test computes every pair, every center and every result from the
    extract, with the steps and the numbers of this note, and compares them
    with the package. Where the volumes are present, it cuts the extract
-   again and compares it with the kept one.
+   again and compares it with the kept one. `tests/test_radar_track.py`
+   computes the first table of this note from the extract with no volume
+   present, and it cuts the extract again where the volumes are. The
+   comparison with the package waits for the package.
 4. The research record lists every volume with its SHA-256, and a test
-   computes its tables again.
+   computes its tables again. `tests/test_radar_track_record.py` does that
+   from the extract, and it holds the second table of this note to the
+   record.
 5. Browser tests at 390 and 1280 px find the time, the height and the beam
    width on every radar point, the legend word for word, the text of the
    gap, no point for a sweep in doubt and no line between two radar points.
