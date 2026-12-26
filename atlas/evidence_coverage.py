@@ -318,9 +318,9 @@ def coverage_rows(root=ROOT):
             for kind in ('observations','media'):
                 visual.extend((kind,item) for item in reviewed(doc[kind]) if item['id'] in refs['appearance'][kind])
         add('appearance','registered' if registered else 'not_admitted',
-            'Registered intervals' if registered else 'No historical interval admitted',
-            ('Appearance windows retain their published source and registration basis. ' if registered else
-             'No appearance interval with reviewed historical timing and viewpoint registration is admitted in this event package. ')+
+            'Intervals with a reviewed time and viewpoint' if registered else 'No historical interval admitted',
+            ('Each appearance interval keeps its published source and the basis of its time and viewpoint. ' if registered else
+             'No appearance interval with a reviewed historical time and a reviewed viewpoint is admitted in this event package. ')+
             (refs['appearance']['basis'] if refs else 'No reviewed visual-context classification is linked here.'),items=visual)
         if photos:
             appearance = layers['appearance']
@@ -329,7 +329,7 @@ def coverage_rows(root=ROOT):
                                 for sequence in photos for sample in sequence['samples'])
             appearance.update({
                 'state': 'registered' if registered else 'photo_samples',
-                'label': 'Registered video intervals and separate photo instants' if registered else
+                'label': 'Video intervals with a reviewed time and viewpoint, and separate photo instants' if registered else
                          'Separately declared inspected photo instants',
                 'basis': appearance['basis']+
                          f' {count} separately declared inspected photo instants in {len(photos)} sparse sequences. '+
@@ -460,7 +460,7 @@ def render_page(rows, root=ROOT):
                         'boundary_limits':sample['boundary_limits'],
                         'partial_form':sample.get('partial_form'),
                         'use_and_rights_basis':source['rights'],
-                    })+'</div><p>Numeric pose and calibration are unestablished. Shape and extent are unassigned. These photo declarations supply no continuously registered appearance interval.</p></li>')
+                    })+'</div><p>Numeric pose and calibration are unestablished. Shape and extent are unassigned. These photo declarations supply no continuous appearance interval with a reviewed time and viewpoint.</p></li>')
                 output.append('</ul></details>')
             if layer['items']:
                 output.append(f'<details><summary>Inspect linked evidence ({len(layer["items"])})</summary><ul class="coverage-evidence">')

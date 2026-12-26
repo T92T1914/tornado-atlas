@@ -109,8 +109,8 @@ for (const viewport of [{width: 320, height: 740}, {width: 390, height: 844},
         const mediaTarget = {href: await mediaLink.evaluate(link => link.href), elementId: 'media-' + photo.id};
         await evidenceHop(page, () => pressAtRest(mediaLink), mediaTarget);
         const media = page.locator('#media-' + photo.id);
-        assert.equal(await media.locator(':scope > dl > dt:has-text("Temporal") + dd').textContent(),'not established');
-        assert.equal(await media.locator(':scope > dl > dt:has-text("Spatial") + dd').textContent(),'not established');
+        assert.equal(await media.locator(':scope > dl > dt:has-text("Time") + dd').textContent(),'not established');
+        assert.equal(await media.locator(':scope > dl > dt:has-text("Place") + dd').textContent(),'tie to the map not established');
         assert.match(await media.textContent(), /permitted hosting/);
         assert.match(await media.textContent(), /Not established in this record/);
         await pressAtRest(media.getByText('Times and dates', {exact: true}));

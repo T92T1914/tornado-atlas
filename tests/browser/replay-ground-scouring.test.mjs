@@ -42,8 +42,8 @@ for(const [width,theme] of [[320,'dark'],[1280,'light']])test('original field-sc
   const card=page.locator('#observation-'+observation);await card.waitFor();
   assert.equal(new URL(page.url()).searchParams.get('observation'),observation);
   const record=await card.textContent();for(const fact of ['source reported','links only','around 23:12 UTC','not this RaXPol scan'])assert.ok(record.includes(fact),fact);
-  assert.equal(await card.locator(':scope > dl > dt:has-text("Temporal") + dd').textContent(),'not established');
-  assert.equal(await card.locator(':scope > dl > dt:has-text("Spatial") + dd').textContent(),'not established');
+  assert.equal(await card.locator(':scope > dl > dt:has-text("Time") + dd').textContent(),'tie to the event clock not established');
+  assert.equal(await card.locator(':scope > dl > dt:has-text("Place") + dd').textContent(),'tie to the map not established');
   assert.equal(await card.locator('img,canvas,video,audio').count(),0);
   await page.goBack();await ready(page);assert.equal(await page.locator('#replay-time').inputValue(),'488');
   t.diagnostic('GROUND_ACCOUNT_CLOCK_READING '+JSON.stringify({width,theme,offset:488,enlarged,target,appearance:'unknown; source selection retained',media:'original external link only'}));
