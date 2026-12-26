@@ -1,0 +1,212 @@
+{
+  "event": "bridge-creek-moore-1999",
+  "note": "docs/bridge-creek-moore-radar-track.md",
+  "radar": {
+    "id": "KTLX",
+    "latitude": 35.33336,
+    "longitude": -97.27776,
+    "site_above_sea_level_m": 370,
+    "feedhorn_above_ground_m": 19,
+    "source": {
+      "key": "2025/05/03/KTLX/KTLX20250503_000305_V06",
+      "bytes": 3292133,
+      "sha256": "a41f5f7a9a7b32048184a0321e8fc87c52894367fde687d6760a9017e62782e5",
+      "retrieved": "2026-12-26T02:45Z",
+      "stored_latitude": 35.3333625793457,
+      "stored_longitude": -97.27776336669922
+    },
+    "assumption": "The volumes of 1999 carry no position of the radar. The position comes from the volume block of a file of 2025, and the method assumes the antenna stood there in 1999.",
+    "precision": "The file stores the position in single precision. The latitude and the longitude of this seed are the stored values to five decimals, as step 4 of the note gives them."
+  },
+  "archive": {
+    "source": {
+      "name": "NOAA NEXRAD Level II archive",
+      "bucket": "unidata-nexrad-level2",
+      "managed_by": "Unidata",
+      "url": "https://unidata-nexrad-level2.s3.amazonaws.com/",
+      "terms": {
+        "url": "https://registry.opendata.aws/noaa-nexrad/",
+        "bytes": 18618,
+        "sha256": "af0f7e47ae2703ac7d44e1e4591041eb5e9d368960442adfd1abf25d4f2155bc",
+        "retrieved": "2026-12-26T02:56Z"
+      },
+      "retrieved": "2026-12-26T02:38Z"
+    },
+    "statement": "This file is an extract of 20 volumes of WSR-88D Level II base data of the radar KTLX, from the NOAA NEXRAD Level II archive. NEXRAD on AWS was accessed on December 26, 2026 from https://registry.opendata.aws/noaa-nexrad. The extract is not the original, unaltered NOAA data. It has the angles, the times and the stored velocity bytes of one sweep of each volume near the published damage outline, written as text with their values unchanged. No endorsement by NOAA or affiliation with NOAA is stated or implied.",
+    "volumes": [
+      {
+        "name": "KTLX19990503_231633",
+        "key": "1999/05/03/KTLX/KTLX19990503_231633.gz",
+        "bytes": 2222162,
+        "sha256": "074e165066599367b707fafb17dbcb9a810465e192eb2bae5b3c4890e86df345"
+      },
+      {
+        "name": "KTLX19990503_232134",
+        "key": "1999/05/03/KTLX/KTLX19990503_232134.gz",
+        "bytes": 2268023,
+        "sha256": "4352e30cf8ea0dca3e0eb08ea07a43ec44740dee815fe6ff5d6b1da7e8f1ac78"
+      },
+      {
+        "name": "KTLX19990503_232635",
+        "key": "1999/05/03/KTLX/KTLX19990503_232635.gz",
+        "bytes": 2183811,
+        "sha256": "94fca01611aa8c795ef5f5fc71e2afb1f155cf159047130c605790766a5a1a31"
+      },
+      {
+        "name": "KTLX19990503_233134",
+        "key": "1999/05/03/KTLX/KTLX19990503_233134.gz",
+        "bytes": 2302666,
+        "sha256": "32b6c6aee96bb3f5b9a0c895c097afff69d4ae617570e35ce06bb5f70325e96f"
+      },
+      {
+        "name": "KTLX19990503_233631",
+        "key": "1999/05/03/KTLX/KTLX19990503_233631.gz",
+        "bytes": 2344124,
+        "sha256": "6b831047651437688a0fcae206559c0d1ecb1ede21535401647098bc436cebda"
+      },
+      {
+        "name": "KTLX19990503_234129",
+        "key": "1999/05/03/KTLX/KTLX19990503_234129.gz",
+        "bytes": 2305138,
+        "sha256": "21b656eaaceb9547bf0cdc4e19b86c132834d1fded90f5838733c086bd7ac51c"
+      },
+      {
+        "name": "KTLX19990503_234626",
+        "key": "1999/05/03/KTLX/KTLX19990503_234626.gz",
+        "bytes": 2316694,
+        "sha256": "fbac60def01d5e27fa6dc769327431d4341a039dbb1954a70066955de5441a95"
+      },
+      {
+        "name": "KTLX19990503_235123",
+        "key": "1999/05/03/KTLX/KTLX19990503_235123.gz",
+        "bytes": 2267842,
+        "sha256": "c626e6864e3a7584aac0f1ee6f8440fa6512901ecb512e7834a75caf27208b57"
+      },
+      {
+        "name": "KTLX19990503_235621",
+        "key": "1999/05/03/KTLX/KTLX19990503_235621.gz",
+        "bytes": 2338885,
+        "sha256": "6b57a925e9f036495a977c9a85ae58833c3608773ec627a3d8b0438af0974715"
+      },
+      {
+        "name": "KTLX19990504_000227",
+        "key": "1999/05/04/KTLX/KTLX19990504_000227.gz",
+        "bytes": 2351265,
+        "sha256": "d2cf81debdf8cfbe7d58c3ee0b20b4a6e5d413808f03bc7676949bc398ce73a7"
+      },
+      {
+        "name": "KTLX19990504_000725",
+        "key": "1999/05/04/KTLX/KTLX19990504_000725.gz",
+        "bytes": 2287786,
+        "sha256": "4971472e4153d0b4b1d02b8a1bdf4b074e82ec1c7b854bfb67394c28cfec3e13"
+      },
+      {
+        "name": "KTLX19990504_001223",
+        "key": "1999/05/04/KTLX/KTLX19990504_001223.gz",
+        "bytes": 2371858,
+        "sha256": "953f7628ea496697d0ea187a3418972591e950387177d95bcb6666b88f566644"
+      },
+      {
+        "name": "KTLX19990504_001721",
+        "key": "1999/05/04/KTLX/KTLX19990504_001721.gz",
+        "bytes": 2413987,
+        "sha256": "c470789a8359d5f9faae4f90b7c70105d7e9ad65be338f723594d2662ba8d20d"
+      },
+      {
+        "name": "KTLX19990504_002218",
+        "key": "1999/05/04/KTLX/KTLX19990504_002218.gz",
+        "bytes": 2473255,
+        "sha256": "1d94cbb7680e2ba2e888b098631762cc024924d1e04a0ca3465333dab761bf65"
+      },
+      {
+        "name": "KTLX19990504_002716",
+        "key": "1999/05/04/KTLX/KTLX19990504_002716.gz",
+        "bytes": 2482798,
+        "sha256": "ef51199aa6057cdcae5f7e9610bb63a29738541248bf0de3ce208dc368e373b6"
+      },
+      {
+        "name": "KTLX19990504_003214",
+        "key": "1999/05/04/KTLX/KTLX19990504_003214.gz",
+        "bytes": 2431508,
+        "sha256": "d50aacee3e03b664dd8814a14c1b2aacec8b8d868d81f445080abeaba59e4564"
+      },
+      {
+        "name": "KTLX19990504_003711",
+        "key": "1999/05/04/KTLX/KTLX19990504_003711.gz",
+        "bytes": 2364125,
+        "sha256": "a66c9fc97da8342ed3f55acb37e81ab9c4f769b5558bac9cb52b1e6e59ec9964"
+      },
+      {
+        "name": "KTLX19990504_004208",
+        "key": "1999/05/04/KTLX/KTLX19990504_004208.gz",
+        "bytes": 2387663,
+        "sha256": "a086cf44909d0343f627f309006daac1c3101249151a511c1573c431c800bc3c"
+      },
+      {
+        "name": "KTLX19990504_004706",
+        "key": "1999/05/04/KTLX/KTLX19990504_004706.gz",
+        "bytes": 2458057,
+        "sha256": "7671b8e29c5d8419463b8517e49792889b1a6b79b90c13dc3412cef7d6268348"
+      },
+      {
+        "name": "KTLX19990504_005204",
+        "key": "1999/05/04/KTLX/KTLX19990504_005204.gz",
+        "bytes": 2439471,
+        "sha256": "67a97fdd48f11b899e1cd7dca42a9170758b3be0de66ef5daec1a078d43cb944"
+      }
+    ],
+    "listings": [
+      {
+        "prefix": "1999/05/03/KTLX/",
+        "bytes": 50836,
+        "sha256": "a8c7d8ff753b6f85e581a4518a9313b892b9d168a90d6752910f131771be5c08",
+        "keys": 156
+      },
+      {
+        "prefix": "1999/05/04/KTLX/",
+        "bytes": 93488,
+        "sha256": "99a0d74978dff5b994778c0f793367ba1715a43570b2444f55a8e51e00abc9b1",
+        "keys": 287
+      }
+    ],
+    "gaps": [
+      {
+        "after": "KTLX19990503_214412",
+        "before": "KTLX19990503_221908"
+      },
+      {
+        "after": "KTLX19990503_230052",
+        "before": "KTLX19990503_231633"
+      }
+    ],
+    "short_files": [
+      {
+        "name": "KTLX19990503_224404",
+        "radials": 127
+      },
+      {
+        "name": "KTLX19990503_230052",
+        "radials": 68
+      }
+    ]
+  },
+  "extract": {
+    "file": "ktlx-lowest-sweeps.json",
+    "refused_step_degrees": 1.6
+  },
+  "method": {
+    "earth_radius_m": 6371000.0,
+    "earth_factor": 1.3333333333333333,
+    "turn_left_out_degrees": 0.5,
+    "margin_m": 3000.0,
+    "box_radials": 3,
+    "box_gates": 12,
+    "pair_limit_m": 1850.0,
+    "floor_ms": 40.0,
+    "doubt_m": 1000.0,
+    "doubt_pair_limit_m": 1400.0,
+    "beam_degrees": 0.95,
+    "effective_beam_degrees": 1.25,
+    "mending_passes": 200
+  }
+}
