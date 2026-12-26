@@ -323,15 +323,15 @@ method to the center under one of the three variants of step 13.
 | `19990503_234626` | 23:46:56 | 252.6 | 43.74 | 448 | 725 | 954 | 779 | 78.9 | 463 | placed |
 | `19990503_235123` | 23:51:50 | 254.2 | 40.87 | 412 | 678 | 892 | 658 | 87.9 | 512 | placed |
 | `19990503_235621` | 23:56:44 | 256.8 | 38.74 | 386 | 642 | 845 | 1,302 | 70.7 | 125 | placed |
-| `19990504_000227` | 00:02:56 | 257.1 | 35.24 | 344 | 584 | 769 | 1,828 | 52.7 | 1,513 | in doubt |
-| `19990504_000725` | 00:07:51 | 260.4 | 28.87 | 270 | 479 | 630 | 1,800 | 49.7 | 792, and below the floor | in doubt |
+| `19990504_000227` | 00:02:56 | 257.1 | 35.24 | 343 | 584 | 769 | 1,828 | 52.7 | 1,513 | in doubt |
+| `19990504_000725` | 00:07:51 | 260.4 | 28.87 | 271 | 479 | 630 | 1,800 | 49.7 | 792, and below the floor | in doubt |
 | `19990504_001223` | 00:12:45 | 262.2 | 27.86 | 281 | 462 | 608 | 1,411 | 55.2 | 246 | placed |
-| `19990504_001721` | 00:17:58 | 267.5 | 26.12 | 240 | 433 | 570 | 882 | 81.9 | 230 | placed |
-| `19990504_002218` | 00:22:52 | 273.4 | 22.75 | 205 | 377 | 496 | 473 | 88.9 | 0 | placed |
+| `19990504_001721` | 00:17:58 | 267.5 | 26.12 | 241 | 433 | 570 | 882 | 81.9 | 230 | placed |
+| `19990504_002218` | 00:22:52 | 273.5 | 22.75 | 205 | 377 | 496 | 473 | 88.9 | 0 | placed |
 | `19990504_002716` | 00:27:46 | 278.6 | 19.87 | 176 | 330 | 434 | 351 | 88.9 | 335 | placed |
 | `19990504_003214` | 00:32:41 | 294.4 | 16.50 | 143 | 274 | 360 | 1,846 | 56.7 | 1,499 | in doubt |
 | `19990504_003711` | 00:37:35 | 300.0 | 16.87 | 146 | 280 | 368 | 272 | 92.9 | 149 | placed |
-| `19990504_004208` | 00:42:29 | 311.7 | 17.62 | 167 | 292 | 384 | 609 | 68.4 | 149 | placed |
+| `19990504_004208` | 00:42:29 | 311.7 | 17.62 | 167 | 292 | 385 | 609 | 68.4 | 149 | placed |
 | `19990504_004706` | 00:47:41 | 297.0 | 13.97 | 119 | 232 | 305 | 1,703 | 30.5 |  | not placed |
 | `19990504_005204` | 00:52:35 | 285.5 | 17.11 | 149 | 284 | 374 | 1,789 | 32.2 |  | not placed |
 
@@ -339,6 +339,13 @@ Seventeen sweeps have a pair above the floor. Twelve of them are placed and
 five are in doubt. Three sweeps are not placed. The sweep of 23:16:56 is ten
 minutes before the published start. The sweeps of 00:47:41 and 00:52:35 come
 at and after the published end of 00:48.
+
+The build computed this table again from the 20 volumes on December 26, 2026
+UTC. Five cells changed by one in the last digit, because the trial had
+rounded each of those values once for its record and once more for the
+table. They are the heights at 00:02:56, 00:07:51 and 00:17:58, the azimuth
+at 00:22:52 and the beam from side to side at 00:42:29. No pair, no center
+and no result changed.
 
 The second table sets the 17 centers against the package. The marker is that
 of the replay at the same second. The mark is the one Figure 1 of Burgess and
