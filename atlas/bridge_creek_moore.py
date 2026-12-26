@@ -20,6 +20,7 @@ import re
 from pathlib import Path
 from xml.etree import ElementTree
 
+from . import radar_track
 from .event_package import validate_replay
 from .outline_midline import Midline, Outline, Plane, inside, line_to_lines, shared_border, union_boundary
 from .shapefile import read_layer
@@ -216,7 +217,7 @@ class Placement:
     """The outline, its midline and the reference features, in one local plane."""
 
     def __init__(self, root):
-        folder = Path(root) / FOLDER
+        folder = self.folder = Path(root) / FOLDER
         self.config = read_json(folder / "replay.json")
         self.seed = read_json(folder / "anchors.json")
         self.notes = read_json(folder / "clock-notes.json")
@@ -352,6 +353,14 @@ class Placement:
             "anchor_rows": {"event": EVENT, "rows": rows, "legs": legs},
             "clock_notes": self.notes,
         }
+        if config["schema_version"] == 4:
+            # The radar points stand after the pins and the member after the notes, so everything a version 3
+            # package held keeps its place.
+            sources, points, member = radar_track.published_of(self.folder, radar_track.frame_of(self))
+            if config["radar_sources"] != sources:
+                raise ValueError("The manifest and the seed of the radar track name different radar sources")
+            features.extend(points)
+            bundle["radar_track"] = member
         validate_replay(config, bundle)
         return bundle
 

@@ -3,7 +3,7 @@ import {validateCamera} from './camera-model.mjs';
 import {validateAppearanceTimeline} from './appearance-timeline-model.mjs';
 import {validateReportedWidths} from './reported-widths-model.mjs';
 import {validateFunnelEstimate} from './funnel-estimate-model.mjs';
-import {SURVEY_COVERAGE,validateSurveyAnchors} from './survey-anchors-model.mjs';
+import {SURVEY_COVERAGE,RADAR_COVERAGE,RADAR_ROLE,validateSurveyAnchors} from './survey-anchors-model.mjs';
 import {loadVerifiedDossier} from './dossier-file-model.mjs';
 import {resolveRadarContext} from './chronology-radar-model.mjs';
 import {resolveReadingContext} from './chronology-reading-model.mjs';
@@ -40,10 +40,11 @@ export function displayClock(timeZone){
   return utc=>formatter.format(new Date(utc));
 }
 export function validatePackage(config,event){
-  // Version 3 places times a survey printed. Versions 1 and 2 keep their fields and their rules.
-  const survey=config?.schema_version===3;
-  keys(config,['schema_version','event_id','bundle','bundle_sha256','clock','geography_source','coverage',...(survey?['placement_sources']:[])],'replay');
-  requireValue([1,2,3].includes(config.schema_version)&&config.event_id===event.id,'Replay identity or schema differs from the selected event.');
+  // Version 3 places times a survey printed, and version 4 adds radar points beside them.
+  // Versions 1 and 2 keep their fields and their rules.
+  const radar=config?.schema_version===4,survey=radar||config?.schema_version===3;
+  keys(config,['schema_version','event_id','bundle','bundle_sha256','clock','geography_source','coverage',...(survey?['placement_sources']:[]),...(radar?['radar_sources']:[])],'replay');
+  requireValue([1,2,3,4].includes(config.schema_version)&&config.event_id===event.id,'Replay identity or schema differs from the selected event.');
   requireValue(typeof config.bundle==='string'&&assetPattern.test(config.bundle)&&config.bundle.endsWith('.json'),'Invalid bundle path.');
   requireValue(typeof config.bundle_sha256==='string'&&/^[a-f0-9]{64}$/.test(config.bundle_sha256),'Missing bundle integrity record.');
   keys(config.clock,['start_utc','end_utc','time_zone','precision','basis'],'clock');
@@ -52,9 +53,9 @@ export function validatePackage(config,event){
   requireValue(utc(start)&&utc(end)&&Date.parse(start)<Date.parse(end)&&precision==='minute'&&typeof basis==='string'&&basis.trim(),'Unsupported historical clock coverage.');
   requireValue(typeof zone==='string'&&/^[A-Za-z_]+(?:\/[A-Za-z_+-]+)*$/.test(zone),'Invalid display time zone.');
   displayClock(zone); // Unknown IANA names fail here, including in CI's Node tests.
-  keys(config.coverage,['positions','between_positions','camera','appearance'],'coverage');
+  keys(config.coverage,['positions','between_positions','camera','appearance',...(radar?['radar']:[])],'coverage');
   const coverage=config.coverage;
-  requireValue(survey?Object.entries(SURVEY_COVERAGE).every(([key,value])=>coverage[key]===value):
+  requireValue(survey?Object.entries(radar?RADAR_COVERAGE:SURVEY_COVERAGE).every(([key,value])=>coverage[key]===value):
     coverage.positions==='published_minute_samples'&&coverage.between_positions==='linear_longitude_latitude'&&coverage.camera==='free_orbit'&&
     coverage.appearance===(config.schema_version===1?'illustrative_symbol':'bounded_timeline'),'Unsupported reconstruction coverage.');
   keys(config.geography_source,['url','sha256'],'geography source');
@@ -93,7 +94,7 @@ export async function loadEventPackage(requested=null,{fetcher=globalThis.fetch,
   requireValue(hash===config.bundle_sha256,'The replay and its evidence bundle are from different revisions. Reload after publication finishes.');
   const data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
   requireValue(data.exhibit?.id===event.id&&data.timeline_media?.event===event.id&&data.footage?.event===event.id,'Evidence identity differs from the selected event.');
-  if(config.schema_version===3)validateSurveyAnchors(data,config);
+  if([3,4].includes(config.schema_version))validateSurveyAnchors(data,config);
   else if(config.schema_version===1)requireValue(!Object.hasOwn(data,'appearance_timeline'),'Version 1 replay cannot publish an appearance timeline.');
   else validateAppearanceTimeline(data.appearance_timeline,event.id,config.clock,data.footage);
   if(data.cameras!=null)validateCamera(data.cameras,event.id);
@@ -101,7 +102,8 @@ export async function loadEventPackage(requested=null,{fetcher=globalThis.fetch,
   // An estimate is sized by the reported widths, so it cannot stand without them.
   if(data.funnel_estimate!=null)validateFunnelEstimate(data.funnel_estimate,event.id,data.reported_widths??null);
   requireValue(Object.entries(config.geography_source).every(([key,value])=>data.geometry?.source?.[key]===value),'Geography provenance differs from the reviewed package.');
-  const points=data.geometry.features.filter(f=>f.geometry.type==='Point');
+  // The clock runs from the first pin to the last. A radar point of a version 4 package is no pin.
+  const points=data.geometry.features.filter(f=>f.geometry.type==='Point'&&!(config.schema_version===4&&f.properties.role===RADAR_ROLE));
   requireValue(points.length>=2&&Date.parse(points[0].properties.utc)===Date.parse(config.clock.start_utc)&&Date.parse(points.at(-1).properties.utc)===Date.parse(config.clock.end_utc),'Historical positions differ from the declared coverage.');
   return {index,event,config,data,chronology};
 }

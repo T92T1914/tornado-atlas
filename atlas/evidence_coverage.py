@@ -183,10 +183,11 @@ def replay_only_row(event, packages):
 
     Each layer a dossier would supply is stated as not linked. Nothing is taken
     from another event. An event without a dossier is refused unless its replay
-    is a version 3 package.
+    is a version 3 or a version 4 package. A version 4 package holds radar
+    points, and the radar layer says so and says what they are not.
     """
     config = packages.get(event['replay']) if event['replay'] else None
-    if config is None or config.get('schema_version') != 3:
+    if config is None or config.get('schema_version') not in (3, 4):
         raise ValueError('Coverage requires the selected event dossier, without borrowing another event')
     bundle = json.loads(packages[config['bundle']])
     printed = bundle['anchor_rows']['rows']
@@ -213,7 +214,14 @@ def replay_only_row(event, packages):
     add('footage', 'not_linked', 'No reviewed video linked', 'No recording of this event is linked here.')
     add('appearance', 'not_admitted', 'No historical interval admitted',
         'The package registers no appearance interval, no funnel, no width and no wind.')
-    add('radar', 'not_linked', 'No reviewed radar linked', 'The package holds no radar frame.')
+    radar = 'The package holds no radar frame.'
+    if config['schema_version'] == 4:
+        track = bundle['radar_track']
+        placed = sum(feature['properties']['role'] == 'radar_couplet_center' for feature in bundle['geometry']['features'])
+        radar += (f' It holds {placed} radar points that a rule of the museum places from {len(track["entries"])} archived volumes of the '
+                  f'radar {track["radar"]["id"]}. Each is the middle of a velocity signature in one sweep, at the height of the beam there. '
+                  'It is not a position of the tornado, and the replay does not draw it.')
+    add('radar', 'not_linked', 'No reviewed radar linked', radar)
     add('gaps', 'disputed' if conflicts else 'unknown',
         'Source disagreements and missing layers' if conflicts else 'Source limits and missing layers',
         'A missing reviewed layer is a limit of this publication. It does not establish that a historical source does not exist. '
@@ -233,7 +241,7 @@ def coverage_rows(root=ROOT):
             rows.append(replay_only_row(event, packages))
             continue
         config = packages.get(event['replay']) if event['replay'] else None
-        if config and config.get('schema_version') == 3:
+        if config and config.get('schema_version') in (3, 4):
             # The rows below describe published minute positions. A survey time replay has none.
             raise ValueError('Coverage of a survey time replay beside a dossier is not written')
         refs = layer_references(root, doc)

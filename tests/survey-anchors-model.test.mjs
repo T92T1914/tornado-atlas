@@ -1,4 +1,5 @@
-// Replay manifest version 3 on an authored fixture. Nothing here is a historical record.
+// Replay manifest versions 3 and 4 on two authored fixtures. Nothing in them is a historical record or a
+// radar reading. The last test reads the published package of Bridge Creek and Moore.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -6,15 +7,17 @@ import {webcrypto} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {loadEventPackage,validatePackage} from '../web/event-package-model.mjs';
-import {SURVEY_COVERAGE,validateSurveyAnchors,prepareSurveyTrack,markerAt,distanceAt,positionAtDistance} from '../web/survey-anchors-model.mjs';
+import {SURVEY_COVERAGE,RADAR_COVERAGE,RADAR_ROLE,validateSurveyAnchors,prepareSurveyTrack,markerAt,distanceAt,positionAtDistance} from '../web/survey-anchors-model.mjs';
 
 const fixture=JSON.parse(await readFile(new URL('fixtures/survey-anchors-synthetic.json',import.meta.url),'utf8'));
+// The version 4 fixture is the version 3 fixture with radar sources, radar points and the member radar_track.
+const radarFixture=JSON.parse(await readFile(new URL('fixtures/radar-track-synthetic.json',import.meta.url),'utf8'));
 const elReno=JSON.parse(await readFile(new URL('../web/events/el-reno-2013.json',import.meta.url),'utf8'));
 const repository=fileURLToPath(new URL('../',import.meta.url));
 const copy=value=>JSON.parse(JSON.stringify(value));
 // The fixture after one refusal's steps. Each step sets or deletes the value at a path.
-function changed(steps){
-  const document={config:copy(fixture.config),bundle:copy(fixture.bundle)};
+function changed(steps,source=fixture){
+  const document={config:copy(source.config),bundle:copy(source.bundle)};
   for(const step of steps){
     const path=step.set??step.delete;
     let target=document;
@@ -30,8 +33,8 @@ function admit({config,bundle}){
   validatePackage({...config,bundle_sha256:'0'.repeat(64)},fixture.entry);
   return validateSurveyAnchors(bundle,config);
 }
-function python(script){
-  const completed=spawnSync(process.env.PYTHON||'python',['-c',script],{cwd:repository,encoding:'utf8',timeout:20000,maxBuffer:4*1024*1024});
+function python(script,timeout=20000){
+  const completed=spawnSync(process.env.PYTHON||'python',['-c',script],{cwd:repository,encoding:'utf8',timeout,maxBuffer:16*1024*1024});
   assert.equal(completed.status,0,completed.stderr||String(completed.error));
   return JSON.parse(completed.stdout);
 }
@@ -57,7 +60,8 @@ test('the word check reads ASCII letters as the publication validator does',()=>
   }
 });
 test('an unknown version is refused',()=>{
-  const config={...copy(fixture.config),schema_version:4,bundle_sha256:'0'.repeat(64)};
+  // Version 4 is known since the radar points, so the unknown version here is 5.
+  const config={...copy(fixture.config),schema_version:5,bundle_sha256:'0'.repeat(64)};
   assert.throws(()=>validatePackage(config,fixture.entry),/Unsupported replay fields/);
   delete config.placement_sources;
   assert.throws(()=>validatePackage(config,fixture.entry),/Replay identity or schema differs from the selected event/);
@@ -213,4 +217,129 @@ with tempfile.TemporaryDirectory() as folder:
   const digest=Array.from(new Uint8Array(await webcrypto.subtle.digest('SHA-256',new TextEncoder().encode(raw))),value=>value.toString(16).padStart(2,'0')).join('');
   const mixed={...assets,'fixture/survey.json':raw,'events/synthetic-survey.json':JSON.stringify({...JSON.parse(assets['events/synthetic-survey.json']),bundle_sha256:digest})};
   await assert.rejects(loadEventPackage('synthetic-survey',{fetcher:async path=>new Response(mixed[path]),subtle:webcrypto.subtle}),/registers no appearance, width or funnel estimate/);
+});
+
+// Replay manifest version 4. A radar point is the middle of a velocity signature in one sweep of one radar. It is no pin.
+const radarPoints=bundle=>bundle.geometry.features.filter(feature=>feature.properties.role===RADAR_ROLE);
+// What the two checks of the loader do with a package: admitted, refused with a message of their own, or tripped.
+function verdict(document){
+  try{admit(document);return 'admitted';}
+  catch(error){return error?.constructor===Error?'refused':`tripped ${error?.constructor?.name}: ${error?.message}`;}
+}
+test('the version 4 fixture is admitted',()=>{
+  const document=changed([],radarFixture);
+  assert.equal(admit(document).exhibit.id,'synthetic-survey');
+  assert.equal(document.config.schema_version,4);
+  assert.deepEqual(document.config.coverage,{...RADAR_COVERAGE});
+  assert.deepEqual(document.bundle.radar_track.entries.map(entry=>entry.result),['placed','in_doubt','not_placed','not_placed','placed','in_doubt','in_doubt']);
+  assert.deepEqual(radarPoints(document.bundle).map(point=>point.properties.volume),[document.bundle.radar_track.entries[0].volume,document.bundle.radar_track.entries[4].volume]);
+});
+test('each listed change of the version 4 fixture is refused, as the publication validator refuses it',()=>{
+  assert.equal(radarFixture.refusals.length,141);
+  for(const refusal of radarFixture.refusals)
+    assert.throws(()=>admit(changed(refusal.steps,radarFixture)),error=>error.constructor===Error&&error.message.includes(refusal.browser),refusal.name);
+});
+test('each change of the version 4 fixture inside a limit is still admitted',()=>{
+  assert.equal(radarFixture.admitted.length,11);
+  for(const change of radarFixture.admitted)assert.doesNotThrow(()=>admit(changed(change.steps,radarFixture)),change.name);
+});
+test('both validators give the same verdict on a value of another kind at every place of the radar part',()=>{
+  const {values,rows}=python(`import json
+from tests.test_radar_points import OTHER_KINDS, verdicts
+print(json.dumps({'values': OTHER_KINDS, 'rows': verdicts()}))
+`,120000);
+  assert.ok(rows.length>5000,String(rows.length));
+  let admitted=0;
+  for(const [path,number,expected] of rows){
+    const own=verdict(changed([{set:path,value:copy(values[number])}],radarFixture));
+    assert.equal(own,expected,`${JSON.stringify(path)} set to ${JSON.stringify(values[number])}`);
+    admitted+=own==='admitted';
+  }
+  // Most places hold one kind of value. A few are free numbers or free words, and a value of their kind passes.
+  assert.ok(admitted>0&&admitted<rows.length/20,String(admitted));
+});
+test('the marker never reads a radar point',()=>{
+  const document=changed([],radarFixture);
+  const track=prepareSurveyTrack(document.bundle,document.config),before=prepareSurveyTrack(copy(fixture.bundle),fixture.config);
+  assert.equal(track.pins.length,4);
+  assert.deepEqual(track.pins,before.pins);
+  assert.equal(track.duration,600);
+  for(let step=0;step<=1200;step+=1)assert.deepEqual(markerAt(track,step/2),markerAt(before,step/2),`marker at ${step/2}`);
+  // Every part a version 3 package holds is unchanged, and the radar part stands after it.
+  assert.deepEqual(document.bundle.geometry.features.slice(0,6),fixture.bundle.geometry.features);
+  assert.deepEqual(Object.keys(document.bundle),[...Object.keys(fixture.bundle),'radar_track']);
+  assert.ok(radarPoints(document.bundle)[0].properties.utc<document.config.clock.start_utc);
+});
+test('the word check of the radar track reads ASCII letters as the publication validator does',()=>{
+  for(const [statement,refused] of [['Fixture \u00e9observed',true],['Fixture ob\u017ferved',false],['Fixture OBSERVED',true]]){
+    const document=changed([],radarFixture);
+    document.bundle.radar_track.archive.statement=statement;
+    if(refused)assert.throws(()=>admit(document),/may not call anything observed, surveyed or measured/,statement);
+    else assert.doesNotThrow(()=>admit(document),statement);
+  }
+});
+test('earlier versions read no radar part and refuse its fields',()=>{
+  const entry={id:'el-reno-2013'};
+  // Version 3 has no radar sources, no fifth coverage value and no radar role.
+  const {config,bundle}=changed([]);
+  assert.throws(()=>validatePackage({...config,bundle_sha256:'0'.repeat(64),radar_sources:radarFixture.config.radar_sources},fixture.entry),/Unsupported replay fields/);
+  assert.throws(()=>validatePackage({...config,bundle_sha256:'0'.repeat(64),coverage:{...RADAR_COVERAGE}},fixture.entry),/Unsupported coverage fields/);
+  bundle.geometry.features.push(radarPoints(radarFixture.bundle)[0]);
+  assert.throws(()=>admit({config,bundle}),/Unsupported geographic feature role/);
+  assert.throws(()=>validatePackage({...copy(elReno),radar_sources:radarFixture.config.radar_sources},entry),/Unsupported replay fields/);
+  assert.throws(()=>validatePackage({...copy(elReno),coverage:{...elReno.coverage,radar:'lowest_sweep_velocity_couplet'}},entry),/Unsupported coverage fields/);
+  assert.throws(()=>validatePackage({...copy(elReno),schema_version:4},entry),/Unsupported replay fields/);
+  assert.throws(()=>validatePackage({...copy(elReno),schema_version:4,placement_sources:[],radar_sources:radarFixture.config.radar_sources},entry),/Unsupported coverage fields/);
+  // The survey checks refuse the coverage of version 3 for a version 4 package on their own.
+  const radar=changed([],radarFixture);
+  radar.config.coverage={...SURVEY_COVERAGE};
+  assert.throws(()=>validateSurveyAnchors(radar.bundle,radar.config),/Survey anchors admit one combination/);
+});
+test('a published version 4 packet loads through the shared browser boundary, with its clock read from its pins',async()=>{
+  const assets=python(`import json, tempfile
+from pathlib import Path
+from tests.test_radar_points import radar_replay_root
+from atlas.event_package import build_event_packages
+with tempfile.TemporaryDirectory() as folder:
+    root = Path(folder)
+    packet = build_event_packages(root, radar_replay_root(root))
+    print(json.dumps({name: value.decode('utf-8') if isinstance(value, bytes) else json.dumps(value) for name, value in packet.items()}))
+`);
+  const fetcher=async path=>Object.hasOwn(assets,path)?new Response(assets[path]):new Response('',{status:404});
+  const radar=await loadEventPackage('synthetic-survey',{fetcher,subtle:webcrypto.subtle});
+  assert.equal(radar.config.schema_version,4);
+  assert.deepEqual(radar.config.coverage,{...RADAR_COVERAGE});
+  assert.deepEqual(radar.config.radar_sources,radarFixture.config.radar_sources);
+  // The last Point of the bundle is a radar point 40 seconds before the end of the clock, and the first radar point lies before its start.
+  const points=radar.data.geometry.features.filter(feature=>feature.geometry.type==='Point');
+  assert.deepEqual([points.length,radarPoints(radar.data).length,points.at(-1).properties.role],[6,2,RADAR_ROLE]);
+  assert.deepEqual([points.at(-1).properties.utc,radar.config.clock.end_utc],['2000-01-01T00:09:20Z','2000-01-01T00:10:00Z']);
+  assert.equal(markerAt(prepareSurveyTrack(radar.data,radar.config),300).basis,'interpolation');
+  assert.equal((await loadEventPackage('el-reno-2013',{fetcher,subtle:webcrypto.subtle})).config.schema_version,2);
+});
+test('the published Bridge Creek and Moore package holds 12 radar points, and its marker stands where it stood without them',async()=>{
+  const read=async name=>JSON.parse(await readFile(new URL(`../web/${name}`,import.meta.url),'utf8'));
+  const index=await read('events.json'),config=await read('events/bridge-creek-moore-1999.json');
+  const data=await read(config.bundle);
+  assert.equal(config.schema_version,4);
+  validatePackage(copy(config),index.events.find(event=>event.id===config.event_id));
+  validateSurveyAnchors(data,config);
+  const entries=data.radar_track.entries,count=result=>entries.filter(entry=>entry.result===result).length;
+  assert.deepEqual([entries.length,count('placed'),count('in_doubt'),count('not_placed'),radarPoints(data).length],[20,12,5,3,12]);
+  assert.deepEqual(entries.map(entry=>entry.volume),config.radar_sources.volumes.map(volume=>volume.name));
+  // Eleven of the twelve points lie inside the clock. The sweep of the first is before the first pin.
+  const inside=radarPoints(data).filter(point=>point.properties.utc>=config.clock.start_utc&&point.properties.utc<=config.clock.end_utc);
+  assert.deepEqual([inside.length,radarPoints(data)[0].properties.utc],[11,'1999-05-03T23:22:07Z']);
+  assert.equal(data.geometry.features.filter(feature=>feature.geometry.type==='LineString').length,1);
+  // The same package with its radar part taken out is a version 3 package, and the marker of both is the same at every second.
+  const {radar_track:member,...rest}=copy(data);
+  const without={...rest,geometry:{...rest.geometry,features:rest.geometry.features.filter(feature=>feature.properties.role!==RADAR_ROLE)}};
+  const {radar_sources:sources,...older}=copy(config);
+  const before={...older,schema_version:3,coverage:{...SURVEY_COVERAGE}};
+  validatePackage(copy(before),index.events.find(event=>event.id===config.event_id));
+  validateSurveyAnchors(without,before);
+  const track=prepareSurveyTrack(data,config),plain=prepareSurveyTrack(without,before);
+  assert.deepEqual([track.pins.length,track.duration],[13,4920]);
+  assert.deepEqual(track.pins,plain.pins);
+  for(let second=0;second<=track.duration;second+=1)assert.deepEqual(markerAt(track,second),markerAt(plain,second),`marker at ${second}`);
 });

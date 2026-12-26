@@ -53,7 +53,9 @@ class BridgeCreekMooreTests(unittest.TestCase):
         cls.config = cls.placement.config
         cls.features = cls.bundle['geometry']['features']
         cls.rows = {row['id']: row for row in cls.bundle['anchor_rows']['rows']}
-        cls.points = [feature for feature in cls.features if feature['geometry']['type'] == 'Point']
+        # The pins. A radar point of the package is a Point too, and it is no pin.
+        cls.points = [feature for feature in cls.features
+                      if feature['geometry']['type'] == 'Point' and feature['properties']['role'] == 'estimated_anchor_position']
         cls.line = next(feature for feature in cls.features if feature['geometry']['type'] == 'LineString')
         start = stamp(cls.config['clock']['start_utc'])
         cls.start = start
@@ -191,9 +193,9 @@ class BridgeCreekMooreTests(unittest.TestCase):
 
     def test_the_package_says_estimate_and_interpolation_and_registers_no_appearance(self):
         validate_replay(self.config, copy.deepcopy(self.bundle))
-        self.assertEqual(self.config['schema_version'], 3)
+        self.assertEqual(self.config['schema_version'], 4)
         self.assertEqual(self.config['coverage'], {'positions': 'survey_time_anchors', 'between_positions': 'outline_midline_constant_speed',
-                                                   'camera': 'free_orbit', 'appearance': 'none'})
+                                                   'camera': 'free_orbit', 'appearance': 'none', 'radar': 'lowest_sweep_velocity_couplet'})
         self.assertEqual(len(self.points), 13)
         self.assertEqual({point['properties']['basis'] for point in self.points}, {'estimate'})
         self.assertEqual({row['basis'] for row in self.rows.values()}, {'estimate'})

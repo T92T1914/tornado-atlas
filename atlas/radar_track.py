@@ -8,7 +8,9 @@ the times and the stored velocity bytes. `cut_extract` writes the extract
 again from the volumes, after it has compared every one of them with the
 size and the SHA-256 the seed lists. `read` gives the boxes of the kept
 extract, and `judged` runs the method of `atlas/radar_couplet.py` on each of
-them. Nothing here fetches a file.
+them. `published` writes what a package carries of the result: the sources
+its manifest names, a radar point for every placed sweep and the member
+`radar_track`. Nothing here fetches a file.
 
 A placed sweep gives the middle of a velocity signature in one sweep of one
 radar, at the height of the beam there. It is not a position of a tornado.
@@ -37,6 +39,15 @@ UTC = datetime.timezone.utc
 STAMP = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z")
 SHA256 = re.compile(r"[0-9a-f]{64}")
 VOLUME_NAME = re.compile(r"[A-Z]{4}\d{8}_\d{6}")
+# How a package rounds what it gives of a sweep. A place is given to five decimals of a degree, which is about a meter
+# and far less than the size of the beam. A length is given in whole meters and a velocity in hundredths, as the
+# placement holds it.
+PLACE_DECIMALS = 5
+VELOCITY_DECIMALS = 2
+CENTER_LENGTHS = ("height_above_antenna_m", "beam_height_m", "beam_width_m", "range_m")
+RADAR_ROLE = "radar_couplet_center"
+RADAR_BASIS = "radar_signature"
+_PUBLISHED = {}
 
 
 class Frame(NamedTuple):
@@ -276,6 +287,121 @@ def judged(track):
     A pair across the seam of its sweep stops this with a `SeamError`.
     """
     return [(volume, track.corridor.judge(volume.box)) for volume in track.volumes]
+
+
+def second(time):
+    """A time to the nearest second, as text in UTC. A half second goes up."""
+    return (time + datetime.timedelta(milliseconds=500)).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def sources_of(seed):
+    """What a manifest names as the sources of a track: the bucket, every volume read and the file of the radar position."""
+    position = seed["radar"]["source"]
+    return {"archive": seed["archive"]["source"]["url"],
+            "volumes": [{field: volume[field] for field in VOLUME_FIELDS} for volume in listed(seed)],
+            "radar_position": {field: position[field] for field in ("key", "bytes", "sha256")}}
+
+
+def gate_of(box, gate):
+    """One gate of a pair as a package gives it, with the elevation of its radial.
+
+    The slant range of a gate is a whole count of meters in the file. The
+    radial of a gate is the one of the box with its azimuth and its time.
+    """
+    elevations = [elevation for azimuth, time, elevation in zip(box.azimuths, box.times, box.elevations)
+                  if (azimuth, time) == (gate.azimuth, gate.time)]
+    if len(elevations) != 1:
+        raise ValueError("A gate of a pair lies on no radial of its box, or on more than one")
+    slant = gate.slant_m
+    return {"azimuth": gate.azimuth, "elevation": elevations[0], "slant_range_m": int(slant) if slant == int(slant) else slant,
+            "time": stamp(gate.time), "stored_ms": round(gate.stored, VELOCITY_DECIMALS),
+            "unfolded_ms": round(gate.unfolded, VELOCITY_DECIMALS)}
+
+
+def place_of(placement):
+    return [round(placement.longitude, PLACE_DECIMALS), round(placement.latitude, PLACE_DECIMALS)]
+
+
+def meters_of(distance, limit, side, label):
+    """A distance in whole meters, as a package gives it.
+
+    The method compares a distance with its limit before rounding, and the
+    checks of a package compare it after. Where rounding carries a distance
+    onto its limit or across it the two would disagree, so the build stops.
+    `side` is the side of the limit the method asks about, "below" or "above".
+    """
+    whole = round(distance)
+    asked = (lambda value: value < limit) if side == "below" else (lambda value: value > limit)
+    if asked(distance) != asked(whole):
+        raise ValueError(f"The {label} rounds onto a limit of the method, and a package in whole meters cannot carry it")
+    return whole
+
+
+def entry_of(volume, judgement, method):
+    """One sweep as the member `radar_track` gives it, with the two gates, the result and, above the floor, the center and the variants.
+
+    `method` holds the numbers of the method, as the seed gives them.
+    """
+    box, own = volume.box, judgement.placement
+    entry = {"volume": volume.name, "bytes": volume.size, "sha256": volume.sha256,
+             "sweep": {"start": stamp(box.start), "end": stamp(box.end), "seam_azimuth": box.seam_azimuth, "nyquist_ms": box.nyquist},
+             "pair": None if own is None else {"first": gate_of(box, own.first), "second": gate_of(box, own.second),
+                                              "apart_m": meters_of(own.apart_m, method["pair_limit_m"], "below", "distance between the two gates of a pair"),
+                                              "difference_ms": round(own.difference, VELOCITY_DECIMALS)},
+             "result": judgement.result}
+    if judgement.result != rc.NOT_PLACED:
+        entry["center"] = {"coordinates": place_of(own), "utc": second(own.time), "height_above_antenna_m": round(own.height_m),
+                           "beam_height_m": round(own.beam_height_m), "beam_width_m": round(own.beam_width_m),
+                           "range_m": round(own.range_m)}
+        entry["variants"] = [{"name": variant.name, "coordinates": None if other is None else place_of(other),
+                              "away_m": None if other is None else meters_of(variant.away_m, method["doubt_m"], "above", "distance of a variant"),
+                              "difference_ms": None if other is None else round(other.difference, VELOCITY_DECIMALS)}
+                             for variant in judgement.variants for other in (variant.placement,)]
+    return entry
+
+
+def point_of(entry):
+    """The radar point of a placed sweep. It carries the numbers of the center of its entry and no text of its own."""
+    center = entry["center"]
+    return {"type": "Feature",
+            "properties": {"role": RADAR_ROLE, "volume": entry["volume"], "utc": center["utc"],
+                           **{field: center[field] for field in CENTER_LENGTHS}, "basis": RADAR_BASIS},
+            "geometry": {"type": "Point", "coordinates": list(center["coordinates"])}}
+
+
+def published(track, results):
+    """The radar part of a package: the sources of its manifest, its radar points and its member `radar_track`.
+
+    `results` is what `judged` gives for the track. A sweep in doubt and a
+    sweep that is not placed have an entry and no point.
+    """
+    seed = track.seed
+    archive = seed["archive"]
+    entries = [entry_of(volume, judgement, seed["method"]) for volume, judgement in results]
+    member = {"event": seed["event"], "method": dict(seed["method"]),
+              "radar": {key: value for key, value in seed["radar"].items() if key != "precision"},
+              "archive": {"statement": archive["package_statement"], "gaps": archive["gaps"], "short_files": archive["short_files"]},
+              "entries": entries}
+    return sources_of(seed), [point_of(entry) for entry in entries if entry["result"] == rc.PLACED], member
+
+
+def published_of(folder, frame):
+    """The radar part of the package of an exhibit folder, as `published` gives it.
+
+    The method takes seconds on 20 sweeps, so the result is kept for as long
+    as the seed, the extract and what the extract was cut with stay the
+    same. Each call gives a copy of its own.
+    """
+    folder = Path(folder)
+    seed_raw = (folder / SEED_NAME).read_bytes()
+    seed = json.loads(seed_raw.decode("utf-8"))
+    extract_raw = (folder / seed["extract"]["file"]).read_bytes()
+    key = (hashlib.sha256(seed_raw).hexdigest(), hashlib.sha256(extract_raw).hexdigest(),
+           json.dumps(cut_with(seed, frame), sort_keys=True))
+    if key not in _PUBLISHED:
+        track = read(folder, frame)
+        _PUBLISHED[key] = json.dumps(published(track, judged(track)))
+    return json.loads(_PUBLISHED[key])
 
 
 def dump_extract(document):

@@ -328,8 +328,11 @@ Photograph mode and the study modes draw no estimate.
 Replay manifest version 3 admits a storm whose sources print times at named
 places and publish no timed positions. Its design is in the
 [note on survey time anchors](bridge-creek-moore-survey-anchors.md), written
-for the tornado the NWS labels A9. That tornado, Bridge Creek and Moore of
-May 3, 1999, is the one published package of version 3.
+for the tornado the NWS labels A9. The package of that tornado, Bridge Creek
+and Moore of May 3, 1999, was published as version 3. It is of version 4
+since it carries radar points. Version 4 keeps the rules of this section and
+adds those of [the next](#radar-points), with a fifth coverage value and a
+fourth role.
 `atlas/bridge_creek_moore.py` builds its bundle, and
 `atlas/bridge_creek_moore_page.py` writes the bundle to
 `web/events/bridge-creek-moore-1999-bundle.json` together with the page that
@@ -460,6 +463,123 @@ are not built, because they belong to members that admit only El Reno today.
 They are the chapters by county segment, each on the UTC minute of a pin, and
 the two counts of injured in the history member. The published package shows
 the two counts as a note beside the clock. It holds no radar frame.
+
+## Radar points
+
+Replay manifest version 4 is version 3 with radar points beside the pins. Its
+design is in the [note on the radar track](bridge-creek-moore-radar-track.md).
+A radar point is the middle of a velocity signature in one sweep of one
+radar, at the height of the beam there. It is not a position of the tornado,
+and the marker does not read it. The package of Bridge Creek and Moore is the
+one published package of version 4.
+`atlas/radar_track.py` computes its radar part from the kept extract of 20
+KTLX volumes, and `atlas/bridge_creek_moore.py` puts that part into the
+bundle after the pins and the notes. An authored fixture,
+`tests/fixtures/radar-track-synthetic.json`, exercises both validators, and
+nothing in it is a historical record or a radar reading.
+
+A version 4 manifest carries the fields of version 3 and `radar_sources`.
+That field gives the address of the archive, the name, object key, size and
+SHA-256 of every volume read, and the object key, size and SHA-256 of the
+file the position of the radar was read from. The coverage has a fifth value.
+
+```json
+"coverage": {
+  "positions": "survey_time_anchors",
+  "between_positions": "outline_midline_constant_speed",
+  "camera": "free_orbit",
+  "appearance": "none",
+  "radar": "lowest_sweep_velocity_couplet"
+}
+```
+
+The geometry has a fourth role.
+
+| Geometry | Role | Meaning |
+| --- | --- | --- |
+| Zero or more Points | `radar_couplet_center` | The center of the pair of gates of one placed sweep, with a `basis` of `radar_signature` |
+
+A radar point names its `volume` and gives `utc` to the second,
+`height_above_antenna_m`, `beam_height_m`, `beam_width_m` and `range_m`. It
+has no field for words. It has no `source_url` either, because it comes from
+no file of the geography, and `radar_sources` names what it comes from. A
+radar point may lie outside the clock. The first of the published package is
+of 23:22:07 UTC, nearly four minutes before the first pin.
+
+The member `radar_track` gives what the points are placed from.
+
+| Field | Holds |
+| --- | --- |
+| `method` | The 13 numbers of the method |
+| `radar` | The name and the position of the radar, two heights of its site, the file the position was read from with the values it stores, and what the position assumes |
+| `archive` | The statement the terms of the archive ask for, the gaps of the archive and the files that are cut short |
+| `entries` | One entry for every volume of `radar_sources`, in the same order |
+
+An entry gives the `volume` with its size and SHA-256, the `sweep`, the
+`pair` and a `result` of `placed`, `in_doubt` or `not_placed`. The sweep
+gives its first and last time to the millisecond, the azimuth of its seam and
+its Nyquist velocity. The pair gives its two gates, the distance between them
+in meters and their velocity difference in meters per second. A gate gives
+its azimuth, the elevation of its radial, its slant range, its time, its
+stored velocity and its unfolded velocity. An entry above the floor of the
+method adds a `center` and three `variants`. The center gives the place, the
+time and the four lengths of a radar point. A variant gives its name, its
+center, the distance of that center from the center of the method and its
+velocity difference. A variant that finds no pair gives null for the three.
+
+`validate_radar_track` in `atlas/survey_anchors.py` and `validateRadarTrack`
+in `web/survey-anchors-model.mjs` hold the radar part to its own numbers.
+Each works the result of a sweep out again. A pair below the floor is not
+placed. A sweep above the floor is in doubt when a variant finds no pair,
+lies below the floor or puts its center farther away than the doubt
+distance. A placed entry whose variants put it in doubt is refused, and so is
+an entry in doubt that no variant puts in doubt. The package gives a distance
+in whole meters, and the checks compare that number with the limits of the
+method. The build stops where rounding would carry a distance onto a limit.
+
+Each validator also works the numbers of an entry out again and refuses a
+member that disagrees with them. From the two gates it takes the distance
+between them, the place halfway between them, both beam sizes and the height
+of the beam center. From the place of the center it takes the range from the
+radar and the distance of each variant. The build places a gate on the
+ellipsoid and the checks place it on a sphere, and the two differ by 0.56
+percent at most, at the equator. A distance may differ from the one worked
+out again by 1 percent of it and 3 m. A center may lie 1 percent of its range
+and 3 m from the place halfway between its gates. At the range of the first
+published point that is about 600 m, so this check refuses a center far from
+its gates and admits one a few hundred meters off. In the published package
+the largest such distance is 139 m, 0.23 percent of the range. A beam size
+or a height may differ by 1 m. These are software tolerances and no
+uncertainty of a place. The time of a center is the time halfway between
+its gates to the nearest second, and a half second goes up. An unfolded
+velocity differs from the stored one by whole Nyquist intervals. A radar
+point has to equal the center of a placed entry, every placed entry needs
+its point, and no sweep has two. The words observed, surveyed and measured
+are refused in every text of the member.
+
+These checks read no radar data. They show that the member agrees with
+itself, and they cannot show that the two gates are the ones the method
+takes. `tests/test_radar_track_package.py` shows that. It computes every
+entry again from the kept extract and compares it with the kept bundle.
+
+The fixture lists 141 changes that both validators refuse and 11 that both
+still admit. Six of each lie a little past and a little inside a tolerance. `tests/test_radar_points.py` and
+`tests/survey-anchors-model.test.mjs` apply them. One more test puts a value
+of another kind at every place of the radar sources, the coverage, the
+member and the properties of a radar point, and holds the two validators to
+the same verdict on each. It leaves out the geometry of a radar point, which
+the checks of every feature read before the radar checks do.
+
+The loader reads the clock from the first and the last pin and passes over
+the radar points. `prepareSurveyTrack` takes its pins by their role, so the
+marker of a version 4 package stands where the marker of the same package
+without its radar part stands. Tests hold that at every second for the
+fixture and for the published package. A version 3 package validates as
+before. It has no `radar_sources`, no fifth coverage value and no radar
+role, and both validators refuse each of them in it.
+
+The scene draws no radar point, and the page of the event lists no volume.
+Both belong to the page of the design note, which is not built.
 
 ## Extending reviewed coverage
 

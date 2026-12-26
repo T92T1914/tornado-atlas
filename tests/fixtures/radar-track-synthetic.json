@@ -1,0 +1,4762 @@
+{
+ "note": "Authored software fixture for replay manifest version 4. Nothing in it is a historical record or a radar reading. Each refusal is a change that both validators must reject, with a phrase of each message. Each admitted change is one that both must still accept.",
+ "entry": {
+  "id": "synthetic-survey",
+  "title": "Synthetic survey fixture",
+  "documentary": "fixture.html",
+  "replay": "events/synthetic-survey.json",
+  "chronology": null
+ },
+ "config": {
+  "schema_version": 4,
+  "event_id": "synthetic-survey",
+  "bundle": "fixture/survey.json",
+  "clock": {
+   "start_utc": "2000-01-01T00:00:00Z",
+   "end_utc": "2000-01-01T00:10:00Z",
+   "time_zone": "UTC",
+   "precision": "minute",
+   "basis": "Authored software fixture, not a historical record."
+  },
+  "geography_source": {
+   "url": "https://example.org/synthetic/outline.kml",
+   "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "placement_sources": [
+   {
+    "url": "https://example.org/synthetic/lines.zip",
+    "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+   }
+  ],
+  "radar_sources": {
+   "archive": "https://example.org/synthetic/radar/",
+   "volumes": [
+    {
+     "name": "KSYN19991231_235800",
+     "key": "1999/12/31/KSYN/KSYN19991231_235800.gz",
+     "bytes": 1000,
+     "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    {
+     "name": "KSYN20000101_000300",
+     "key": "2000/01/01/KSYN/KSYN20000101_000300.gz",
+     "bytes": 1001,
+     "sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+    },
+    {
+     "name": "KSYN20000101_000500",
+     "key": "2000/01/01/KSYN/KSYN20000101_000500.gz",
+     "bytes": 1002,
+     "sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+    },
+    {
+     "name": "KSYN20000101_000700",
+     "key": "2000/01/01/KSYN/KSYN20000101_000700.gz",
+     "bytes": 1003,
+     "sha256": "4444444444444444444444444444444444444444444444444444444444444444"
+    },
+    {
+     "name": "KSYN20000101_000900",
+     "key": "2000/01/01/KSYN/KSYN20000101_000900.gz",
+     "bytes": 1004,
+     "sha256": "5555555555555555555555555555555555555555555555555555555555555555"
+    },
+    {
+     "name": "KSYN20000101_001100",
+     "key": "2000/01/01/KSYN/KSYN20000101_001100.gz",
+     "bytes": 1005,
+     "sha256": "6666666666666666666666666666666666666666666666666666666666666666"
+    },
+    {
+     "name": "KSYN20000101_001300",
+     "key": "2000/01/01/KSYN/KSYN20000101_001300.gz",
+     "bytes": 1006,
+     "sha256": "7777777777777777777777777777777777777777777777777777777777777777"
+    }
+   ],
+   "radar_position": {
+    "key": "2025/01/01/KSYN/KSYN20250101_000000_V06",
+    "bytes": 3000,
+    "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   }
+  },
+  "coverage": {
+   "positions": "survey_time_anchors",
+   "between_positions": "outline_midline_constant_speed",
+   "camera": "free_orbit",
+   "appearance": "none",
+   "radar": "lowest_sweep_velocity_couplet"
+  }
+ },
+ "bundle": {
+  "exhibit": {
+   "id": "synthetic-survey"
+  },
+  "geometry": {
+   "type": "FeatureCollection",
+   "source": {
+    "url": "https://example.org/synthetic/outline.kml",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   },
+   "features": [
+    {
+     "type": "Feature",
+     "properties": {
+      "role": "published_damage_outline",
+      "source_name": "Synthetic outline",
+      "source_url": "https://example.org/synthetic/outline.kml",
+      "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     },
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         0,
+         0
+        ],
+        [
+         0.04,
+         0
+        ],
+        [
+         0.04,
+         0.01
+        ],
+        [
+         0,
+         0.01
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "properties": {
+      "role": "derived_outline_midline",
+      "source_url": "https://example.org/synthetic/outline.kml",
+      "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "derivation": "Authored software fixture, not a historical record.",
+      "cumulative_m": [
+       0,
+       1000,
+       2000,
+       3000,
+       4000
+      ]
+     },
+     "geometry": {
+      "type": "LineString",
+      "coordinates": [
+       [
+        0,
+        0.005
+       ],
+       [
+        0.01,
+        0.005
+       ],
+       [
+        0.02,
+        0.005
+       ],
+       [
+        0.03,
+        0.005
+       ],
+       [
+        0.04,
+        0.005
+       ]
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "properties": {
+      "role": "estimated_anchor_position",
+      "row": "start",
+      "utc": "2000-01-01T00:00:00Z",
+      "display_time": "12:00 AM UTC",
+      "along_m": 0,
+      "basis": "estimate",
+      "source_url": "https://example.org/synthetic/outline.kml",
+      "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       0,
+       0.005
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "properties": {
+      "role": "estimated_anchor_position",
+      "row": "row-1",
+      "utc": "2000-01-01T00:02:00Z",
+      "display_time": "12:02 AM UTC",
+      "along_m": 1500,
+      "basis": "estimate",
+      "source_url": "https://example.org/synthetic/outline.kml",
+      "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       0.015,
+       0.005
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "properties": {
+      "role": "estimated_anchor_position",
+      "row": "row-3",
+      "utc": "2000-01-01T00:07:00Z",
+      "display_time": "12:07 AM UTC",
+      "along_m": 3200,
+      "basis": "estimate",
+      "source_url": "https://example.org/synthetic/outline.kml",
+      "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       0.032,
+       0.005
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "properties": {
+      "role": "estimated_anchor_position",
+      "row": "end",
+      "utc": "2000-01-01T00:10:00Z",
+      "display_time": "12:10 AM UTC",
+      "along_m": 4000,
+      "basis": "estimate",
+      "source_url": "https://example.org/synthetic/outline.kml",
+      "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       0.04,
+       0.005
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "properties": {
+      "role": "radar_couplet_center",
+      "volume": "KSYN19991231_235800",
+      "utc": "1999-12-31T23:58:21Z",
+      "height_above_antenna_m": 346,
+      "beam_height_m": 539,
+      "beam_width_m": 709,
+      "range_m": 32495,
+      "basis": "radar_signature"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       0.0254,
+       1e-05
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "properties": {
+      "role": "radar_couplet_center",
+      "volume": "KSYN20000101_000900",
+      "utc": "2000-01-01T00:09:20Z",
+      "height_above_antenna_m": 309,
+      "beam_height_m": 489,
+      "beam_width_m": 644,
+      "range_m": 29496,
+      "basis": "radar_signature"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       0.04846,
+       0.01579
+      ]
+     }
+    }
+   ]
+  },
+  "timeline_media": {
+   "event": "synthetic-survey"
+  },
+  "footage": {
+   "event": "synthetic-survey",
+   "sources": [],
+   "anchors": []
+  },
+  "anchor_rows": {
+   "event": "synthetic-survey",
+   "rows": [
+    {
+     "id": "start",
+     "label": "Start",
+     "place_as_printed": "Synthetic place Start",
+     "time_as_printed": "0000",
+     "utc": "2000-01-01T00:00:00Z",
+     "locator": "Synthetic table, page 1",
+     "placement": "outline_tip",
+     "reference": "Synthetic reference for Start",
+     "placed_from": [
+      {
+       "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "feature": "Main ring of the synthetic outline"
+      }
+     ],
+     "along_m": 0,
+     "range_m": null,
+     "outline_width_m": null,
+     "basis": "estimate"
+    },
+    {
+     "id": "row-1",
+     "label": "Row 1",
+     "place_as_printed": "Synthetic place Row 1",
+     "time_as_printed": "0002",
+     "utc": "2000-01-01T00:02:00Z",
+     "locator": "Synthetic table, page 1",
+     "placement": "line_crossing",
+     "reference": "Synthetic reference for Row 1",
+     "placed_from": [
+      {
+       "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "feature": "Synthetic reference line"
+      }
+     ],
+     "along_m": 1500,
+     "range_m": [
+      1400,
+      1600
+     ],
+     "outline_width_m": 900,
+     "basis": "estimate"
+    },
+    {
+     "id": "row-2",
+     "label": "Row 2",
+     "place_as_printed": "Synthetic place Row 2",
+     "time_as_printed": "0004",
+     "utc": "2000-01-01T00:04:00Z",
+     "locator": "Synthetic table, page 1",
+     "placement": "stretch",
+     "reference": "Synthetic reference for Row 2",
+     "placed_from": [
+      {
+       "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "feature": "Synthetic reference line"
+      }
+     ],
+     "along_m": null,
+     "range_m": [
+      2000,
+      2600
+     ],
+     "outline_width_m": [
+      700,
+      950
+     ],
+     "basis": "estimate"
+    },
+    {
+     "id": "row-3",
+     "label": "Row 3",
+     "place_as_printed": "Synthetic place Row 3",
+     "time_as_printed": "0007",
+     "utc": "2000-01-01T00:07:00Z",
+     "locator": "Synthetic table, page 1",
+     "placement": "junction_point",
+     "reference": "Synthetic reference for Row 3",
+     "placed_from": [
+      {
+       "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "feature": "Main ring of the synthetic outline"
+      },
+      {
+       "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+       "feature": "Synthetic reference line"
+      }
+     ],
+     "along_m": 3200,
+     "range_m": null,
+     "outline_width_m": 400,
+     "basis": "estimate"
+    },
+    {
+     "id": "end",
+     "label": "End",
+     "place_as_printed": "Synthetic place End",
+     "time_as_printed": "0010",
+     "utc": "2000-01-01T00:10:00Z",
+     "locator": "Synthetic table, page 1",
+     "placement": "outline_tip",
+     "reference": "Synthetic reference for End",
+     "placed_from": [
+      {
+       "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "feature": "Main ring of the synthetic outline"
+      }
+     ],
+     "along_m": 4000,
+     "range_m": null,
+     "outline_width_m": null,
+     "basis": "estimate"
+    }
+   ],
+   "legs": [
+    {
+     "from": "start",
+     "to": "row-1",
+     "basis": "interpolation",
+     "length_m": 1500
+    },
+    {
+     "from": "row-1",
+     "to": "row-3",
+     "basis": "interpolation",
+     "length_m": 1700
+    },
+    {
+     "from": "row-3",
+     "to": "end",
+     "basis": "interpolation",
+     "length_m": 800
+    }
+   ]
+  },
+  "clock_notes": {
+   "event": "synthetic-survey",
+   "notes": [
+    {
+     "id": "start-time",
+     "kind": "source_conflict",
+     "quantity": "Start",
+     "statement": null,
+     "shown": {
+      "when": "between_rows",
+      "from": "start",
+      "to": "row-1"
+     },
+     "values": [
+      {
+       "value": "0000",
+       "locator": "Synthetic table, page 1"
+      },
+      {
+       "value": "0001",
+       "locator": "Synthetic paper, page 2"
+      }
+     ]
+    },
+    {
+     "id": "row-2-time",
+     "kind": "source_conflict",
+     "quantity": "Synthetic place Row 2",
+     "statement": null,
+     "shown": {
+      "when": "inside_stretch",
+      "row": "row-2"
+     },
+     "values": [
+      {
+       "value": "0004",
+       "locator": "Synthetic table, page 1"
+      },
+      {
+       "value": "About 0005",
+       "locator": "Synthetic paper, page 2"
+      }
+     ]
+    },
+    {
+     "id": "how-timed",
+     "kind": "source_statement",
+     "quantity": "How the times were made",
+     "statement": "The synthetic table states no margin.",
+     "shown": {
+      "when": "always"
+     },
+     "values": [
+      {
+       "value": "Synthetic quotation.",
+       "locator": "Synthetic paper, page 3"
+      }
+     ]
+    }
+   ]
+  },
+  "radar_track": {
+   "event": "synthetic-survey",
+   "method": {
+    "earth_radius_m": 6371000.0,
+    "earth_factor": 1.3333333333333333,
+    "turn_left_out_degrees": 0.5,
+    "margin_m": 3000.0,
+    "box_radials": 3,
+    "box_gates": 12,
+    "pair_limit_m": 1850.0,
+    "floor_ms": 40.0,
+    "doubt_m": 1000.0,
+    "doubt_pair_limit_m": 1400.0,
+    "beam_degrees": 0.95,
+    "effective_beam_degrees": 1.25,
+    "mending_passes": 200
+   },
+   "radar": {
+    "id": "KSYN",
+    "latitude": 0.1,
+    "longitude": 0.3,
+    "site_above_sea_level_m": 300,
+    "feedhorn_above_ground_m": 20,
+    "source": {
+     "key": "2025/01/01/KSYN/KSYN20250101_000000_V06",
+     "bytes": 3000,
+     "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "retrieved": "2026-12-26T00:00Z",
+     "stored_latitude": 0.10000000149011612,
+     "stored_longitude": 0.30000001192092896
+    },
+    "assumption": "Authored software fixture. No radar stands at this position."
+   },
+   "archive": {
+    "statement": "Authored software fixture. It holds no radar data and comes from no archive.",
+    "gaps": [
+     {
+      "after": "KSYN19991231_235800",
+      "before": "KSYN20000101_000300"
+     }
+    ],
+    "short_files": [
+     {
+      "name": "KSYN19991231_235300",
+      "radials": 100
+     }
+    ]
+   },
+   "entries": [
+    {
+     "volume": "KSYN19991231_235800",
+     "bytes": 1000,
+     "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+     "sweep": {
+      "start": "1999-12-31T23:58:10.000Z",
+      "end": "1999-12-31T23:58:29.000Z",
+      "seam_azimuth": 100.0,
+      "nyquist_ms": 26.0
+     },
+     "pair": {
+      "first": {
+       "azimuth": 249.0,
+       "elevation": 0.48,
+       "slant_range_m": 32750,
+       "time": "1999-12-31T23:58:20.250Z",
+       "stored_ms": -20.0,
+       "unfolded_ms": -20.0
+      },
+      "second": {
+       "azimuth": 251.0,
+       "elevation": 0.52,
+       "slant_range_m": 32250,
+       "time": "1999-12-31T23:58:20.750Z",
+       "stored_ms": -22.0,
+       "unfolded_ms": 30.0
+      },
+      "apart_m": 1240,
+      "difference_ms": 50.0
+     },
+     "result": "placed",
+     "center": {
+      "coordinates": [
+       0.0254,
+       1e-05
+      ],
+      "utc": "1999-12-31T23:58:21Z",
+      "height_above_antenna_m": 346,
+      "beam_height_m": 539,
+      "beam_width_m": 709,
+      "range_m": 32495
+     },
+     "variants": [
+      {
+       "name": "diagonals_joined",
+       "coordinates": [
+        0.0254,
+        1e-05
+       ],
+       "away_m": 0,
+       "difference_ms": 50.0
+      },
+      {
+       "name": "no_mending",
+       "coordinates": [
+        0.0294,
+        1e-05
+       ],
+       "away_m": 445,
+       "difference_ms": 48.0
+      },
+      {
+       "name": "pair_limit",
+       "coordinates": [
+        0.0254,
+        1e-05
+       ],
+       "away_m": 0,
+       "difference_ms": 50.0
+      }
+     ]
+    },
+    {
+     "volume": "KSYN20000101_000300",
+     "bytes": 1001,
+     "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+     "sweep": {
+      "start": "2000-01-01T00:03:10.000Z",
+      "end": "2000-01-01T00:03:29.000Z",
+      "seam_azimuth": 100.0,
+      "nyquist_ms": 26.0
+     },
+     "pair": {
+      "first": {
+       "azimuth": 249.5,
+       "elevation": 0.48,
+       "slant_range_m": 31750,
+       "time": "2000-01-01T00:03:20.250Z",
+       "stored_ms": -18.0,
+       "unfolded_ms": -18.0
+      },
+      "second": {
+       "azimuth": 251.5,
+       "elevation": 0.52,
+       "slant_range_m": 31250,
+       "time": "2000-01-01T00:03:20.750Z",
+       "stored_ms": -24.0,
+       "unfolded_ms": 28.0
+      },
+      "apart_m": 1208,
+      "difference_ms": 46.0
+     },
+     "result": "in_doubt",
+     "center": {
+      "coordinates": [
+       0.03302,
+       0.00541
+      ],
+      "utc": "2000-01-01T00:03:21Z",
+      "height_above_antenna_m": 333,
+      "beam_height_m": 522,
+      "beam_width_m": 687,
+      "range_m": 31495
+     },
+     "variants": [
+      {
+       "name": "diagonals_joined",
+       "coordinates": [
+        0.04652,
+        0.00541
+       ],
+       "away_m": 1501,
+       "difference_ms": 46.0
+      },
+      {
+       "name": "no_mending",
+       "coordinates": [
+        0.03302,
+        0.00541
+       ],
+       "away_m": 0,
+       "difference_ms": 46.0
+      },
+      {
+       "name": "pair_limit",
+       "coordinates": [
+        0.03302,
+        0.00541
+       ],
+       "away_m": 0,
+       "difference_ms": 46.0
+      }
+     ]
+    },
+    {
+     "volume": "KSYN20000101_000500",
+     "bytes": 1002,
+     "sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+     "sweep": {
+      "start": "2000-01-01T00:05:10.000Z",
+      "end": "2000-01-01T00:05:29.000Z",
+      "seam_azimuth": 100.0,
+      "nyquist_ms": 26.0
+     },
+     "pair": {
+      "first": {
+       "azimuth": 250.0,
+       "elevation": 0.48,
+       "slant_range_m": 30750,
+       "time": "2000-01-01T00:05:20.250Z",
+       "stored_ms": -10.0,
+       "unfolded_ms": -10.0
+      },
+      "second": {
+       "azimuth": 252.0,
+       "elevation": 0.52,
+       "slant_range_m": 30250,
+       "time": "2000-01-01T00:05:20.750Z",
+       "stored_ms": 20.0,
+       "unfolded_ms": 20.0
+      },
+      "apart_m": 1176,
+      "difference_ms": 30.0
+     },
+     "result": "not_placed"
+    },
+    {
+     "volume": "KSYN20000101_000700",
+     "bytes": 1003,
+     "sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+     "sweep": {
+      "start": "2000-01-01T00:07:10.000Z",
+      "end": "2000-01-01T00:07:29.000Z",
+      "seam_azimuth": 100.0,
+      "nyquist_ms": 26.0
+     },
+     "pair": null,
+     "result": "not_placed"
+    },
+    {
+     "volume": "KSYN20000101_000900",
+     "bytes": 1004,
+     "sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+     "sweep": {
+      "start": "2000-01-01T00:09:10.000Z",
+      "end": "2000-01-01T00:09:29.000Z",
+      "seam_azimuth": 100.0,
+      "nyquist_ms": 26.0
+     },
+     "pair": {
+      "first": {
+       "azimuth": 250.5,
+       "elevation": 0.48,
+       "slant_range_m": 29750,
+       "time": "2000-01-01T00:09:20.100Z",
+       "stored_ms": -21.0,
+       "unfolded_ms": -21.0
+      },
+      "second": {
+       "azimuth": 252.5,
+       "elevation": 0.52,
+       "slant_range_m": 29250,
+       "time": "2000-01-01T00:09:20.300Z",
+       "stored_ms": -23.0,
+       "unfolded_ms": 29.0
+      },
+      "apart_m": 1145,
+      "difference_ms": 50.0
+     },
+     "result": "placed",
+     "center": {
+      "coordinates": [
+       0.04846,
+       0.01579
+      ],
+      "utc": "2000-01-01T00:09:20Z",
+      "height_above_antenna_m": 309,
+      "beam_height_m": 489,
+      "beam_width_m": 644,
+      "range_m": 29496
+     },
+     "variants": [
+      {
+       "name": "diagonals_joined",
+       "coordinates": [
+        0.04846,
+        0.01579
+       ],
+       "away_m": 0,
+       "difference_ms": 50.0
+      },
+      {
+       "name": "no_mending",
+       "coordinates": [
+        0.04846,
+        0.01579
+       ],
+       "away_m": 0,
+       "difference_ms": 50.0
+      },
+      {
+       "name": "pair_limit",
+       "coordinates": [
+        0.05046,
+        0.01579
+       ],
+       "away_m": 222,
+       "difference_ms": 44.5
+      }
+     ]
+    },
+    {
+     "volume": "KSYN20000101_001100",
+     "bytes": 1005,
+     "sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+     "sweep": {
+      "start": "2000-01-01T00:11:10.000Z",
+      "end": "2000-01-01T00:11:29.000Z",
+      "seam_azimuth": 100.0,
+      "nyquist_ms": 26.0
+     },
+     "pair": {
+      "first": {
+       "azimuth": 251.0,
+       "elevation": 0.48,
+       "slant_range_m": 28750,
+       "time": "2000-01-01T00:11:20.250Z",
+       "stored_ms": -19.0,
+       "unfolded_ms": -19.0
+      },
+      "second": {
+       "azimuth": 253.0,
+       "elevation": 0.52,
+       "slant_range_m": 28250,
+       "time": "2000-01-01T00:11:20.750Z",
+       "stored_ms": 25.0,
+       "unfolded_ms": 25.0
+      },
+      "apart_m": 1113,
+      "difference_ms": 44.0
+     },
+     "result": "in_doubt",
+     "center": {
+      "coordinates": [
+       0.05629,
+       0.02077
+      ],
+      "utc": "2000-01-01T00:11:21Z",
+      "height_above_antenna_m": 297,
+      "beam_height_m": 473,
+      "beam_width_m": 622,
+      "range_m": 28495
+     },
+     "variants": [
+      {
+       "name": "diagonals_joined",
+       "coordinates": [
+        0.05629,
+        0.02077
+       ],
+       "away_m": 0,
+       "difference_ms": 44.0
+      },
+      {
+       "name": "no_mending",
+       "coordinates": null,
+       "away_m": null,
+       "difference_ms": null
+      },
+      {
+       "name": "pair_limit",
+       "coordinates": [
+        0.05629,
+        0.02077
+       ],
+       "away_m": 0,
+       "difference_ms": 44.0
+      }
+     ]
+    },
+    {
+     "volume": "KSYN20000101_001300",
+     "bytes": 1006,
+     "sha256": "7777777777777777777777777777777777777777777777777777777777777777",
+     "sweep": {
+      "start": "2000-01-01T00:13:10.000Z",
+      "end": "2000-01-01T00:13:29.000Z",
+      "seam_azimuth": 100.0,
+      "nyquist_ms": 26.0
+     },
+     "pair": {
+      "first": {
+       "azimuth": 251.5,
+       "elevation": 0.48,
+       "slant_range_m": 27750,
+       "time": "2000-01-01T00:13:20.250Z",
+       "stored_ms": -19.0,
+       "unfolded_ms": -19.0
+      },
+      "second": {
+       "azimuth": 253.5,
+       "elevation": 0.52,
+       "slant_range_m": 27250,
+       "time": "2000-01-01T00:13:20.750Z",
+       "stored_ms": 25.0,
+       "unfolded_ms": 25.0
+      },
+      "apart_m": 1082,
+      "difference_ms": 44.0
+     },
+     "result": "in_doubt",
+     "center": {
+      "coordinates": [
+       0.06418,
+       0.0256
+      ],
+      "utc": "2000-01-01T00:13:21Z",
+      "height_above_antenna_m": 284,
+      "beam_height_m": 456,
+      "beam_width_m": 600,
+      "range_m": 27496
+     },
+     "variants": [
+      {
+       "name": "diagonals_joined",
+       "coordinates": [
+        0.06418,
+        0.0256
+       ],
+       "away_m": 0,
+       "difference_ms": 44.0
+      },
+      {
+       "name": "no_mending",
+       "coordinates": [
+        0.06418,
+        0.0256
+       ],
+       "away_m": 0,
+       "difference_ms": 44.0
+      },
+      {
+       "name": "pair_limit",
+       "coordinates": [
+        0.06518,
+        0.0256
+       ],
+       "away_m": 111,
+       "difference_ms": 38.0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "refusals": [
+  {
+   "name": "coverage with positions set to published_minute_samples",
+   "steps": [
+    {
+     "set": [
+      "config",
+      "coverage",
+      "positions"
+     ],
+     "value": "published_minute_samples"
+    }
+   ],
+   "python": "Unsupported coverage; historical appearance needs a reviewed schema",
+   "browser": "Unsupported reconstruction coverage"
+  },
+  {
+   "name": "coverage with positions set to radar_couplet_centers",
+   "steps": [
+    {
+     "set": [
+      "config",
+      "coverage",
+      "positions"
+     ],
+     "value": "radar_couplet_centers"
+    }
+   ],
+   "python": "Unsupported coverage; historical appearance needs a reviewed schema",
+   "browser": "Unsupported reconstruction coverage"
+  },
+  {
+   "name": "coverage with radar set to another value",
+   "steps": [
+    {
+     "set": [
+      "config",
+      "coverage",
+      "radar"
+     ],
+     "value": "volume_scan_track"
+    }
+   ],
+   "python": "Unsupported coverage; historical appearance needs a reviewed schema",
+   "browser": "Unsupported reconstruction coverage"
+  },
+  {
+   "name": "coverage without its radar value",
+   "steps": [
+    {
+     "delete": [
+      "config",
+      "coverage",
+      "radar"
+     ]
+    }
+   ],
+   "python": "Unsupported coverage; historical appearance needs a reviewed schema",
+   "browser": "Unsupported coverage fields"
+  },
+  {
+   "name": "a manifest without its radar sources",
+   "steps": [
+    {
+     "delete": [
+      "config",
+      "radar_sources"
+     ]
+    }
+   ],
+   "python": "Unexpected replay fields; schema review required",
+   "browser": "Unsupported replay fields"
+  },
+  {
+   "name": "a version 3 manifest over a bundle with radar points",
+   "steps": [
+    {
+     "set": [
+      "config",
+      "schema_version"
+     ],
+     "value": 3
+    },
+    {
+     "delete": [
+      "config",
+      "radar_sources"
+     ]
+    },
+    {
+     "delete": [
+      "config",
+      "coverage",
+      "radar"
+     ]
+    }
+   ],
+   "python": "Unsupported geographic feature role",
+   "browser": "Unsupported geographic feature role"
+  },
+  {
+   "name": "a radar archive without a plain address",
+   "steps": [
+    {
+     "set": [
+      "config",
+      "radar_sources",
+      "archive"
+     ],
+     "value": "http://example.org/synthetic/radar/"
+    }
+   ],
+   "python": "The radar archive needs a plain HTTPS address",
+   "browser": "The radar archive needs a plain HTTPS address"
+  },
+  {
+   "name": "a volume whose key does not end in its name",
+   "steps": [
+    {
+     "set": [
+      "config",
+      "radar_sources",
+      "volumes",
+      2,
+      "key"
+     ],
+     "value": "2000/01/01/KSYN/KSYN20000101_000501.gz"
+    }
+   ],
+   "python": "Radar volumes are named in order of time, each once, with a key that ends in its name",
+   "browser": "Radar volumes are named in order of time, each once, with a key that ends in its name"
+  },
+  {
+   "name": "volumes out of the order of time",
+   "steps": [
+    {
+     "set": [
+      "config",
+      "radar_sources",
+      "volumes",
+      1,
+      "name"
+     ],
+     "value": "KSYN19991231_235700"
+    },
+    {
+     "set": [
+      "config",
+      "radar_sources",
+      "volumes",
+      1,
+      "key"
+     ],
+     "value": "1999/12/31/KSYN/KSYN19991231_235700.gz"
+    }
+   ],
+   "python": "Radar volumes are named in order of time, each once, with a key that ends in its name",
+   "browser": "Radar volumes are named in order of time, each once, with a key that ends in its name"
+  },
+  {
+   "name": "a volume without a digest",
+   "steps": [
+    {
+     "set": [
+      "config",
+      "radar_sources",
+      "volumes",
+      0,
+      "sha256"
+     ],
+     "value": "unknown"
+    }
+   ],
+   "python": "A radar volume needs its object key, its size and its SHA-256",
+   "browser": "A radar volume needs its object key, its size and its SHA-256"
+  },
+  {
+   "name": "a volume with a size that is no whole count",
+   "steps": [
+    {
+     "set": [
+      "config",
+      "radar_sources",
+      "volumes",
+      0,
+      "bytes"
+     ],
+     "value": 1000.5
+    }
+   ],
+   "python": "A radar volume needs its object key, its size and its SHA-256",
+   "browser": "A radar volume needs its object key, its size and its SHA-256"
+  },
+  {
+   "name": "two volumes with one digest",
+   "steps": [
+    {
+     "set": [
+      "config",
+      "radar_sources",
+      "volumes",
+      1,
+      "sha256"
+     ],
+     "value": "1111111111111111111111111111111111111111111111111111111111111111"
+    }
+   ],
+   "python": "Radar volumes are named in order of time, each once, with a key that ends in its name",
+   "browser": "Radar volumes are named in order of time, each once, with a key that ends in its name"
+  },
+  {
+   "name": "a radar position file the member does not name",
+   "steps": [
+    {
+     "set": [
+      "config",
+      "radar_sources",
+      "radar_position",
+      "sha256"
+     ],
+     "value": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    }
+   ],
+   "python": "The radar track and the manifest name different files for the position of the radar",
+   "browser": "The radar track and the manifest name different files for the position of the radar"
+  },
+  {
+   "name": "more volumes than the contract bounds",
+   "steps": [
+    {
+     "set": [
+      "config",
+      "radar_sources",
+      "volumes"
+     ],
+     "value": [
+      {
+       "name": "KSYN20000102_000000",
+       "key": "2000/01/02/KSYN/KSYN20000102_000000.gz",
+       "bytes": 1000,
+       "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      {
+       "name": "KSYN20000102_000001",
+       "key": "2000/01/02/KSYN/KSYN20000102_000001.gz",
+       "bytes": 1001,
+       "sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+      },
+      {
+       "name": "KSYN20000102_000002",
+       "key": "2000/01/02/KSYN/KSYN20000102_000002.gz",
+       "bytes": 1002,
+       "sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      {
+       "name": "KSYN20000102_000003",
+       "key": "2000/01/02/KSYN/KSYN20000102_000003.gz",
+       "bytes": 1003,
+       "sha256": "4444444444444444444444444444444444444444444444444444444444444444"
+      },
+      {
+       "name": "KSYN20000102_000004",
+       "key": "2000/01/02/KSYN/KSYN20000102_000004.gz",
+       "bytes": 1004,
+       "sha256": "5555555555555555555555555555555555555555555555555555555555555555"
+      },
+      {
+       "name": "KSYN20000102_000005",
+       "key": "2000/01/02/KSYN/KSYN20000102_000005.gz",
+       "bytes": 1005,
+       "sha256": "6666666666666666666666666666666666666666666666666666666666666666"
+      },
+      {
+       "name": "KSYN20000102_000006",
+       "key": "2000/01/02/KSYN/KSYN20000102_000006.gz",
+       "bytes": 1006,
+       "sha256": "7777777777777777777777777777777777777777777777777777777777777777"
+      },
+      {
+       "name": "KSYN20000102_000007",
+       "key": "2000/01/02/KSYN/KSYN20000102_000007.gz",
+       "bytes": 1007,
+       "sha256": "8888888888888888888888888888888888888888888888888888888888888888"
+      },
+      {
+       "name": "KSYN20000102_000008",
+       "key": "2000/01/02/KSYN/KSYN20000102_000008.gz",
+       "bytes": 1008,
+       "sha256": "9999999999999999999999999999999999999999999999999999999999999999"
+      },
+      {
+       "name": "KSYN20000102_000009",
+       "key": "2000/01/02/KSYN/KSYN20000102_000009.gz",
+       "bytes": 1009,
+       "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+       "name": "KSYN20000102_000010",
+       "key": "2000/01/02/KSYN/KSYN20000102_000010.gz",
+       "bytes": 1010,
+       "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      {
+       "name": "KSYN20000102_000011",
+       "key": "2000/01/02/KSYN/KSYN20000102_000011.gz",
+       "bytes": 1011,
+       "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      },
+      {
+       "name": "KSYN20000102_000012",
+       "key": "2000/01/02/KSYN/KSYN20000102_000012.gz",
+       "bytes": 1012,
+       "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      },
+      {
+       "name": "KSYN20000102_000013",
+       "key": "2000/01/02/KSYN/KSYN20000102_000013.gz",
+       "bytes": 1013,
+       "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      {
+       "name": "KSYN20000102_000014",
+       "key": "2000/01/02/KSYN/KSYN20000102_000014.gz",
+       "bytes": 1000,
+       "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      {
+       "name": "KSYN20000102_000015",
+       "key": "2000/01/02/KSYN/KSYN20000102_000015.gz",
+       "bytes": 1001,
+       "sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+      },
+      {
+       "name": "KSYN20000102_000016",
+       "key": "2000/01/02/KSYN/KSYN20000102_000016.gz",
+       "bytes": 1002,
+       "sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      {
+       "name": "KSYN20000102_000017",
+       "key": "2000/01/02/KSYN/KSYN20000102_000017.gz",
+       "bytes": 1003,
+       "sha256": "4444444444444444444444444444444444444444444444444444444444444444"
+      },
+      {
+       "name": "KSYN20000102_000018",
+       "key": "2000/01/02/KSYN/KSYN20000102_000018.gz",
+       "bytes": 1004,
+       "sha256": "5555555555555555555555555555555555555555555555555555555555555555"
+      },
+      {
+       "name": "KSYN20000102_000019",
+       "key": "2000/01/02/KSYN/KSYN20000102_000019.gz",
+       "bytes": 1005,
+       "sha256": "6666666666666666666666666666666666666666666666666666666666666666"
+      },
+      {
+       "name": "KSYN20000102_000020",
+       "key": "2000/01/02/KSYN/KSYN20000102_000020.gz",
+       "bytes": 1006,
+       "sha256": "7777777777777777777777777777777777777777777777777777777777777777"
+      },
+      {
+       "name": "KSYN20000102_000021",
+       "key": "2000/01/02/KSYN/KSYN20000102_000021.gz",
+       "bytes": 1007,
+       "sha256": "8888888888888888888888888888888888888888888888888888888888888888"
+      },
+      {
+       "name": "KSYN20000102_000022",
+       "key": "2000/01/02/KSYN/KSYN20000102_000022.gz",
+       "bytes": 1008,
+       "sha256": "9999999999999999999999999999999999999999999999999999999999999999"
+      },
+      {
+       "name": "KSYN20000102_000023",
+       "key": "2000/01/02/KSYN/KSYN20000102_000023.gz",
+       "bytes": 1009,
+       "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+       "name": "KSYN20000102_000024",
+       "key": "2000/01/02/KSYN/KSYN20000102_000024.gz",
+       "bytes": 1010,
+       "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      {
+       "name": "KSYN20000102_000025",
+       "key": "2000/01/02/KSYN/KSYN20000102_000025.gz",
+       "bytes": 1011,
+       "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      },
+      {
+       "name": "KSYN20000102_000026",
+       "key": "2000/01/02/KSYN/KSYN20000102_000026.gz",
+       "bytes": 1012,
+       "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      },
+      {
+       "name": "KSYN20000102_000027",
+       "key": "2000/01/02/KSYN/KSYN20000102_000027.gz",
+       "bytes": 1013,
+       "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      {
+       "name": "KSYN20000102_000028",
+       "key": "2000/01/02/KSYN/KSYN20000102_000028.gz",
+       "bytes": 1000,
+       "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      {
+       "name": "KSYN20000102_000029",
+       "key": "2000/01/02/KSYN/KSYN20000102_000029.gz",
+       "bytes": 1001,
+       "sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+      },
+      {
+       "name": "KSYN20000102_000030",
+       "key": "2000/01/02/KSYN/KSYN20000102_000030.gz",
+       "bytes": 1002,
+       "sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      {
+       "name": "KSYN20000102_000031",
+       "key": "2000/01/02/KSYN/KSYN20000102_000031.gz",
+       "bytes": 1003,
+       "sha256": "4444444444444444444444444444444444444444444444444444444444444444"
+      },
+      {
+       "name": "KSYN20000102_000032",
+       "key": "2000/01/02/KSYN/KSYN20000102_000032.gz",
+       "bytes": 1004,
+       "sha256": "5555555555555555555555555555555555555555555555555555555555555555"
+      },
+      {
+       "name": "KSYN20000102_000033",
+       "key": "2000/01/02/KSYN/KSYN20000102_000033.gz",
+       "bytes": 1005,
+       "sha256": "6666666666666666666666666666666666666666666666666666666666666666"
+      },
+      {
+       "name": "KSYN20000102_000034",
+       "key": "2000/01/02/KSYN/KSYN20000102_000034.gz",
+       "bytes": 1006,
+       "sha256": "7777777777777777777777777777777777777777777777777777777777777777"
+      },
+      {
+       "name": "KSYN20000102_000035",
+       "key": "2000/01/02/KSYN/KSYN20000102_000035.gz",
+       "bytes": 1007,
+       "sha256": "8888888888888888888888888888888888888888888888888888888888888888"
+      },
+      {
+       "name": "KSYN20000102_000036",
+       "key": "2000/01/02/KSYN/KSYN20000102_000036.gz",
+       "bytes": 1008,
+       "sha256": "9999999999999999999999999999999999999999999999999999999999999999"
+      },
+      {
+       "name": "KSYN20000102_000037",
+       "key": "2000/01/02/KSYN/KSYN20000102_000037.gz",
+       "bytes": 1009,
+       "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+       "name": "KSYN20000102_000038",
+       "key": "2000/01/02/KSYN/KSYN20000102_000038.gz",
+       "bytes": 1010,
+       "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      {
+       "name": "KSYN20000102_000039",
+       "key": "2000/01/02/KSYN/KSYN20000102_000039.gz",
+       "bytes": 1011,
+       "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      },
+      {
+       "name": "KSYN20000102_000040",
+       "key": "2000/01/02/KSYN/KSYN20000102_000040.gz",
+       "bytes": 1012,
+       "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      },
+      {
+       "name": "KSYN20000102_000041",
+       "key": "2000/01/02/KSYN/KSYN20000102_000041.gz",
+       "bytes": 1013,
+       "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      {
+       "name": "KSYN20000102_000042",
+       "key": "2000/01/02/KSYN/KSYN20000102_000042.gz",
+       "bytes": 1000,
+       "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      {
+       "name": "KSYN20000102_000043",
+       "key": "2000/01/02/KSYN/KSYN20000102_000043.gz",
+       "bytes": 1001,
+       "sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+      },
+      {
+       "name": "KSYN20000102_000044",
+       "key": "2000/01/02/KSYN/KSYN20000102_000044.gz",
+       "bytes": 1002,
+       "sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      {
+       "name": "KSYN20000102_000045",
+       "key": "2000/01/02/KSYN/KSYN20000102_000045.gz",
+       "bytes": 1003,
+       "sha256": "4444444444444444444444444444444444444444444444444444444444444444"
+      },
+      {
+       "name": "KSYN20000102_000046",
+       "key": "2000/01/02/KSYN/KSYN20000102_000046.gz",
+       "bytes": 1004,
+       "sha256": "5555555555555555555555555555555555555555555555555555555555555555"
+      },
+      {
+       "name": "KSYN20000102_000047",
+       "key": "2000/01/02/KSYN/KSYN20000102_000047.gz",
+       "bytes": 1005,
+       "sha256": "6666666666666666666666666666666666666666666666666666666666666666"
+      },
+      {
+       "name": "KSYN20000102_000048",
+       "key": "2000/01/02/KSYN/KSYN20000102_000048.gz",
+       "bytes": 1006,
+       "sha256": "7777777777777777777777777777777777777777777777777777777777777777"
+      },
+      {
+       "name": "KSYN20000102_000049",
+       "key": "2000/01/02/KSYN/KSYN20000102_000049.gz",
+       "bytes": 1007,
+       "sha256": "8888888888888888888888888888888888888888888888888888888888888888"
+      },
+      {
+       "name": "KSYN20000102_000050",
+       "key": "2000/01/02/KSYN/KSYN20000102_000050.gz",
+       "bytes": 1008,
+       "sha256": "9999999999999999999999999999999999999999999999999999999999999999"
+      },
+      {
+       "name": "KSYN20000102_000051",
+       "key": "2000/01/02/KSYN/KSYN20000102_000051.gz",
+       "bytes": 1009,
+       "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+       "name": "KSYN20000102_000052",
+       "key": "2000/01/02/KSYN/KSYN20000102_000052.gz",
+       "bytes": 1010,
+       "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      {
+       "name": "KSYN20000102_000053",
+       "key": "2000/01/02/KSYN/KSYN20000102_000053.gz",
+       "bytes": 1011,
+       "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      },
+      {
+       "name": "KSYN20000102_000054",
+       "key": "2000/01/02/KSYN/KSYN20000102_000054.gz",
+       "bytes": 1012,
+       "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      },
+      {
+       "name": "KSYN20000102_000055",
+       "key": "2000/01/02/KSYN/KSYN20000102_000055.gz",
+       "bytes": 1013,
+       "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      {
+       "name": "KSYN20000102_000056",
+       "key": "2000/01/02/KSYN/KSYN20000102_000056.gz",
+       "bytes": 1000,
+       "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      {
+       "name": "KSYN20000102_000057",
+       "key": "2000/01/02/KSYN/KSYN20000102_000057.gz",
+       "bytes": 1001,
+       "sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+      },
+      {
+       "name": "KSYN20000102_000058",
+       "key": "2000/01/02/KSYN/KSYN20000102_000058.gz",
+       "bytes": 1002,
+       "sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      {
+       "name": "KSYN20000102_000059",
+       "key": "2000/01/02/KSYN/KSYN20000102_000059.gz",
+       "bytes": 1003,
+       "sha256": "4444444444444444444444444444444444444444444444444444444444444444"
+      },
+      {
+       "name": "KSYN20000102_000060",
+       "key": "2000/01/02/KSYN/KSYN20000102_000060.gz",
+       "bytes": 1004,
+       "sha256": "5555555555555555555555555555555555555555555555555555555555555555"
+      },
+      {
+       "name": "KSYN20000102_000061",
+       "key": "2000/01/02/KSYN/KSYN20000102_000061.gz",
+       "bytes": 1005,
+       "sha256": "6666666666666666666666666666666666666666666666666666666666666666"
+      },
+      {
+       "name": "KSYN20000102_000062",
+       "key": "2000/01/02/KSYN/KSYN20000102_000062.gz",
+       "bytes": 1006,
+       "sha256": "7777777777777777777777777777777777777777777777777777777777777777"
+      },
+      {
+       "name": "KSYN20000102_000063",
+       "key": "2000/01/02/KSYN/KSYN20000102_000063.gz",
+       "bytes": 1007,
+       "sha256": "8888888888888888888888888888888888888888888888888888888888888888"
+      },
+      {
+       "name": "KSYN20000102_000064",
+       "key": "2000/01/02/KSYN/KSYN20000102_000064.gz",
+       "bytes": 1008,
+       "sha256": "9999999999999999999999999999999999999999999999999999999999999999"
+      }
+     ]
+    }
+   ],
+   "python": "Radar sources need a bounded list of volumes",
+   "browser": "Radar sources need a bounded list of volumes"
+  },
+  {
+   "name": "a package without its radar track",
+   "steps": [
+    {
+     "delete": [
+      "bundle",
+      "radar_track"
+     ]
+    }
+   ],
+   "python": "Unexpected radar track fields, which need a schema review",
+   "browser": "Unsupported radar track fields"
+  },
+  {
+   "name": "a radar track of another event",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "event"
+     ],
+     "value": "another-event"
+    }
+   ],
+   "python": "The radar track belongs to a different event",
+   "browser": "The radar track belongs to a different event"
+  },
+  {
+   "name": "an assumption that calls the position surveyed",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "radar",
+      "assumption"
+     ],
+     "value": "The position of the radar was surveyed in 2000."
+    }
+   ],
+   "python": "The radar track may not call anything observed, surveyed or measured",
+   "browser": "The radar track may not call anything observed, surveyed or measured"
+  },
+  {
+   "name": "a statement that calls the data observed",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "archive",
+      "statement"
+     ],
+     "value": "Authored software fixture of observed velocities."
+    }
+   ],
+   "python": "The radar track may not call anything observed, surveyed or measured",
+   "browser": "The radar track may not call anything observed, surveyed or measured"
+  },
+  {
+   "name": "a statement that calls the data measured",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "archive",
+      "statement"
+     ],
+     "value": "Authored software fixture. Measured by no radar."
+    }
+   ],
+   "python": "The radar track may not call anything observed, surveyed or measured",
+   "browser": "The radar track may not call anything observed, surveyed or measured"
+  },
+  {
+   "name": "a method with a floor of zero",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "method",
+      "floor_ms"
+     ],
+     "value": 0
+    }
+   ],
+   "python": "Every number of the radar method must be above zero and bounded, and a count is whole",
+   "browser": "Every number of the radar method must be above zero and bounded, and a count is whole"
+  },
+  {
+   "name": "a method with a number past its bound",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "method",
+      "pair_limit_m"
+     ],
+     "value": 10000000000.0
+    }
+   ],
+   "python": "Every number of the radar method must be above zero and bounded, and a count is whole",
+   "browser": "Every number of the radar method must be above zero and bounded, and a count is whole"
+  },
+  {
+   "name": "a method with an earth radius of one meter",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "method",
+      "earth_radius_m"
+     ],
+     "value": 1.0
+    }
+   ],
+   "python": "The earth radius of the radar method must be a million meters or more",
+   "browser": "The earth radius of the radar method must be a million meters or more"
+  },
+  {
+   "name": "a method with a count that is not whole",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "method",
+      "box_gates"
+     ],
+     "value": 12.5
+    }
+   ],
+   "python": "Every number of the radar method must be above zero and bounded, and a count is whole",
+   "browser": "Every number of the radar method must be above zero and bounded, and a count is whole"
+  },
+  {
+   "name": "a method with a number the contract does not name",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "method",
+      "smoothing_m"
+     ],
+     "value": 500
+    }
+   ],
+   "python": "Unexpected radar method fields, which need a schema review",
+   "browser": "Unsupported radar method fields"
+  },
+  {
+   "name": "a radar without what its position assumes",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "radar",
+      "assumption"
+     ],
+     "value": "2000"
+    }
+   ],
+   "python": "The radar needs its name, its position with the file it was read from and what the position assumes",
+   "browser": "The radar needs its name, its position with the file it was read from and what the position assumes"
+  },
+  {
+   "name": "a radar with a site height past its bound",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "radar",
+      "site_above_sea_level_m"
+     ],
+     "value": 1000000.0
+    }
+   ],
+   "python": "The radar needs its name, its position with the file it was read from and what the position assumes",
+   "browser": "The radar needs its name, its position with the file it was read from and what the position assumes"
+  },
+  {
+   "name": "a radar whose file has no time of retrieval",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "radar",
+      "source",
+      "retrieved"
+     ],
+     "value": "today"
+    }
+   ],
+   "python": "The radar needs its name, its position with the file it was read from and what the position assumes",
+   "browser": "The radar needs its name, its position with the file it was read from and what the position assumes"
+  },
+  {
+   "name": "a radar whose position differs from the one its file stores",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "radar",
+      "latitude"
+     ],
+     "value": 0.1001
+    }
+   ],
+   "python": "The position of the radar differs from the one its file stores",
+   "browser": "The position of the radar differs from the one its file stores"
+  },
+  {
+   "name": "a radar track with a text that cannot be read",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "radar",
+      "assumption"
+     ],
+     "value": "Authored software fixture.\u0007"
+    }
+   ],
+   "python": "Every text of the radar track must be readable and bounded",
+   "browser": "Every text of the radar track must be readable and bounded"
+  },
+  {
+   "name": "a radar whose volumes are named for another",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "radar",
+      "id"
+     ],
+     "value": "KABC"
+    }
+   ],
+   "python": "A radar volume is named for another radar",
+   "browser": "A radar volume is named for another radar"
+  },
+  {
+   "name": "a radar track without the statement of its archive",
+   "steps": [
+    {
+     "delete": [
+      "bundle",
+      "radar_track",
+      "archive",
+      "statement"
+     ]
+    }
+   ],
+   "python": "Unexpected radar archive fields, which need a schema review",
+   "browser": "Unsupported radar archive fields"
+  },
+  {
+   "name": "a statement with no words",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "archive",
+      "statement"
+     ],
+     "value": "12345"
+    }
+   ],
+   "python": "The radar track carries the statement of its archive",
+   "browser": "The radar track carries the statement of its archive"
+  },
+  {
+   "name": "a gap of the archive out of order",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "archive",
+      "gaps",
+      0,
+      "after"
+     ],
+     "value": "KSYN20000101_000400"
+    }
+   ],
+   "python": "A gap of the archive lies between two volume names in order",
+   "browser": "A gap of the archive lies between two volume names in order"
+  },
+  {
+   "name": "a short file with no radials",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "archive",
+      "short_files",
+      0,
+      "radials"
+     ],
+     "value": 0
+    }
+   ],
+   "python": "A short file is given by its name and its count of radials",
+   "browser": "A short file is given by its name and its count of radials"
+  },
+  {
+   "name": "a volume without its entry",
+   "steps": [
+    {
+     "delete": [
+      "bundle",
+      "radar_track",
+      "entries",
+      6
+     ]
+    }
+   ],
+   "python": "The radar track gives one entry for every volume read, in order",
+   "browser": "The radar track gives one entry for every volume read, in order"
+  },
+  {
+   "name": "an entry with the digest of another volume",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      2,
+      "sha256"
+     ],
+     "value": "4444444444444444444444444444444444444444444444444444444444444444"
+    }
+   ],
+   "python": "The radar track gives one entry for every volume read, in order",
+   "browser": "The radar track gives one entry for every volume read, in order"
+  },
+  {
+   "name": "an entry with a note",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      2,
+      "note"
+     ],
+     "value": "Synthetic note"
+    }
+   ],
+   "python": "Unexpected radar entry fields, which need a schema review",
+   "browser": "Unsupported radar entry fields"
+  },
+  {
+   "name": "a sweep that ends before it starts",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      2,
+      "sweep",
+      "end"
+     ],
+     "value": "2000-01-01T00:05:09.000Z"
+    }
+   ],
+   "python": "A radar sweep needs its first and its last time in order, the azimuth of its seam and its Nyquist velocity",
+   "browser": "A radar sweep needs its first and its last time in order, the azimuth of its seam and its Nyquist velocity"
+  },
+  {
+   "name": "a sweep with a time to the second",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      2,
+      "sweep",
+      "start"
+     ],
+     "value": "2000-01-01T00:05:10Z"
+    }
+   ],
+   "python": "A radar sweep needs its first and its last time in order, the azimuth of its seam and its Nyquist velocity",
+   "browser": "A radar sweep needs its first and its last time in order, the azimuth of its seam and its Nyquist velocity"
+  },
+  {
+   "name": "a sweep on a day the calendar does not hold",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      3,
+      "sweep",
+      "start"
+     ],
+     "value": "2000-02-30T00:07:10.000Z"
+    },
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      3,
+      "sweep",
+      "end"
+     ],
+     "value": "2000-02-30T00:07:29.000Z"
+    }
+   ],
+   "python": "A radar sweep needs its first and its last time in order, the azimuth of its seam and its Nyquist velocity",
+   "browser": "A radar sweep needs its first and its last time in order, the azimuth of its seam and its Nyquist velocity"
+  },
+  {
+   "name": "a sweep that ends at hour 24",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      2,
+      "sweep",
+      "end"
+     ],
+     "value": "2000-01-01T24:00:00.000Z"
+    }
+   ],
+   "python": "A radar sweep needs its first and its last time in order, the azimuth of its seam and its Nyquist velocity",
+   "browser": "A radar sweep needs its first and its last time in order, the azimuth of its seam and its Nyquist velocity"
+  },
+  {
+   "name": "a sweep that ends at second 60",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      2,
+      "sweep",
+      "end"
+     ],
+     "value": "2000-01-01T00:05:60.000Z"
+    }
+   ],
+   "python": "A radar sweep needs its first and its last time in order, the azimuth of its seam and its Nyquist velocity",
+   "browser": "A radar sweep needs its first and its last time in order, the azimuth of its seam and its Nyquist velocity"
+  },
+  {
+   "name": "a sweep before the year 1900",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "sweep",
+      "start"
+     ],
+     "value": "1899-12-31T23:58:10.000Z"
+    }
+   ],
+   "python": "A radar sweep needs its first and its last time in order, the azimuth of its seam and its Nyquist velocity",
+   "browser": "A radar sweep needs its first and its last time in order, the azimuth of its seam and its Nyquist velocity"
+  },
+  {
+   "name": "a sweep without its Nyquist velocity",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      2,
+      "sweep",
+      "nyquist_ms"
+     ],
+     "value": 0
+    }
+   ],
+   "python": "A radar sweep needs its first and its last time in order, the azimuth of its seam and its Nyquist velocity",
+   "browser": "A radar sweep needs its first and its last time in order, the azimuth of its seam and its Nyquist velocity"
+  },
+  {
+   "name": "a sweep with a Nyquist velocity below the least",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      2,
+      "sweep",
+      "nyquist_ms"
+     ],
+     "value": 0.5
+    }
+   ],
+   "python": "A radar sweep needs its first and its last time in order, the azimuth of its seam and its Nyquist velocity",
+   "browser": "A radar sweep needs its first and its last time in order, the azimuth of its seam and its Nyquist velocity"
+  },
+  {
+   "name": "a result the contract does not name",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      3,
+      "result"
+     ],
+     "value": "tracked"
+    }
+   ],
+   "python": "Unsupported radar result",
+   "browser": "Unsupported radar result"
+  },
+  {
+   "name": "a gate outside the time of its sweep",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "pair",
+      "second",
+      "time"
+     ],
+     "value": "1999-12-31T23:58:29.001Z"
+    }
+   ],
+   "python": "A radar gate lies outside the time of its sweep",
+   "browser": "A radar gate lies outside the time of its sweep"
+  },
+  {
+   "name": "a gate with a velocity past its bound",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      2,
+      "pair",
+      "second",
+      "unfolded_ms"
+     ],
+     "value": 1020.0
+    }
+   ],
+   "python": "A radar gate needs its azimuth, its elevation, its slant range and its two velocities",
+   "browser": "A radar gate needs its azimuth, its elevation, its slant range and its two velocities"
+  },
+  {
+   "name": "a gate with a slant range past its bound",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      2,
+      "pair",
+      "second",
+      "slant_range_m"
+     ],
+     "value": 10000000.0
+    }
+   ],
+   "python": "A radar gate needs its azimuth, its elevation, its slant range and its two velocities",
+   "browser": "A radar gate needs its azimuth, its elevation, its slant range and its two velocities"
+  },
+  {
+   "name": "a gate unfolded by other than whole Nyquist intervals",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "pair",
+      "second",
+      "unfolded_ms"
+     ],
+     "value": 31.0
+    },
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "pair",
+      "difference_ms"
+     ],
+     "value": 51.0
+    }
+   ],
+   "python": "The unfolded velocity of a gate differs from its stored one by other than whole Nyquist intervals",
+   "browser": "The unfolded velocity of a gate differs from its stored one by other than whole Nyquist intervals"
+  },
+  {
+   "name": "a pair across the seam of its sweep",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "pair",
+      "first",
+      "time"
+     ],
+     "value": "1999-12-31T23:58:20.750Z"
+    },
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "pair",
+      "second",
+      "time"
+     ],
+     "value": "1999-12-31T23:58:20.250Z"
+    }
+   ],
+   "python": "The two gates of a pair lie across the seam of their sweep",
+   "browser": "The two gates of a pair lie across the seam of their sweep"
+  },
+  {
+   "name": "a pair at the pair limit",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "pair",
+      "apart_m"
+     ],
+     "value": 1850
+    }
+   ],
+   "python": "The two gates of a pair lie closer together than the pair limit of the method",
+   "browser": "The two gates of a pair lie closer together than the pair limit of the method"
+  },
+  {
+   "name": "a pair whose distance differs from its gates",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "pair",
+      "apart_m"
+     ],
+     "value": 600
+    }
+   ],
+   "python": "The distance between the two gates of a pair differs from their azimuths and slant ranges",
+   "browser": "The distance between the two gates of a pair differs from their azimuths and slant ranges"
+  },
+  {
+   "name": "a pair whose velocity difference differs from its gates",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "pair",
+      "difference_ms"
+     ],
+     "value": 55.0
+    }
+   ],
+   "python": "The velocity difference of a pair differs from its two gates",
+   "browser": "The velocity difference of a pair differs from its two gates"
+  },
+  {
+   "name": "an entry below the floor marked placed",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      2,
+      "result"
+     ],
+     "value": "placed"
+    }
+   ],
+   "python": "A sweep below the floor is not placed and has no center",
+   "browser": "A sweep below the floor is not placed and has no center"
+  },
+  {
+   "name": "an entry below the floor marked in doubt",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      2,
+      "result"
+     ],
+     "value": "in_doubt"
+    }
+   ],
+   "python": "A sweep below the floor is not placed and has no center",
+   "browser": "A sweep below the floor is not placed and has no center"
+  },
+  {
+   "name": "an entry with no pair marked in doubt",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      3,
+      "result"
+     ],
+     "value": "in_doubt"
+    }
+   ],
+   "python": "A sweep below the floor is not placed and has no center",
+   "browser": "A sweep below the floor is not placed and has no center"
+  },
+  {
+   "name": "an entry below the floor with a center",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      2,
+      "center"
+     ],
+     "value": {
+      "coordinates": [
+       0.0254,
+       1e-05
+      ],
+      "utc": "1999-12-31T23:58:21Z",
+      "height_above_antenna_m": 346,
+      "beam_height_m": 539,
+      "beam_width_m": 709,
+      "range_m": 32495
+     }
+    },
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      2,
+      "variants"
+     ],
+     "value": [
+      {
+       "name": "diagonals_joined",
+       "coordinates": [
+        0.0254,
+        1e-05
+       ],
+       "away_m": 0,
+       "difference_ms": 50.0
+      },
+      {
+       "name": "no_mending",
+       "coordinates": [
+        0.0294,
+        1e-05
+       ],
+       "away_m": 445,
+       "difference_ms": 48.0
+      },
+      {
+       "name": "pair_limit",
+       "coordinates": [
+        0.0254,
+        1e-05
+       ],
+       "away_m": 0,
+       "difference_ms": 50.0
+      }
+     ]
+    }
+   ],
+   "python": "A sweep below the floor is not placed and has no center",
+   "browser": "A sweep below the floor is not placed and has no center"
+  },
+  {
+   "name": "an entry just below the floor marked placed",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "pair",
+      "second",
+      "stored_ms"
+     ],
+     "value": -32.01
+    },
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "pair",
+      "second",
+      "unfolded_ms"
+     ],
+     "value": 19.99
+    },
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "pair",
+      "difference_ms"
+     ],
+     "value": 39.99
+    }
+   ],
+   "python": "A sweep below the floor is not placed and has no center",
+   "browser": "A sweep below the floor is not placed and has no center"
+  },
+  {
+   "name": "an entry above the floor marked not placed",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "result"
+     ],
+     "value": "not_placed"
+    }
+   ],
+   "python": "A sweep above the floor is placed or in doubt",
+   "browser": "A sweep above the floor is placed or in doubt"
+  },
+  {
+   "name": "an entry above the floor without its variants",
+   "steps": [
+    {
+     "delete": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "variants"
+     ]
+    }
+   ],
+   "python": "A sweep above the floor needs its center and its three variants",
+   "browser": "A sweep above the floor needs its center and its three variants"
+  },
+  {
+   "name": "an entry above the floor with two variants",
+   "steps": [
+    {
+     "delete": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "variants",
+      2
+     ]
+    }
+   ],
+   "python": "A sweep above the floor needs its center and its three variants",
+   "browser": "A sweep above the floor needs its center and its three variants"
+  },
+  {
+   "name": "variants out of the order of the method",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "variants",
+      0,
+      "name"
+     ],
+     "value": "no_mending"
+    },
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "variants",
+      1,
+      "name"
+     ],
+     "value": "diagonals_joined"
+    }
+   ],
+   "python": "The variants of a sweep are the three of the method, in its order",
+   "browser": "The variants of a sweep are the three of the method, in its order"
+  },
+  {
+   "name": "a center whose time is not halfway between its gates",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "center",
+      "utc"
+     ],
+     "value": "1999-12-31T23:58:20Z"
+    },
+    {
+     "set": [
+      "bundle",
+      "geometry",
+      "features",
+      6,
+      "properties",
+      "utc"
+     ],
+     "value": "1999-12-31T23:58:20Z"
+    }
+   ],
+   "python": "The time of a radar center is halfway between its two gates, to the nearest second",
+   "browser": "The time of a radar center is halfway between its two gates, to the nearest second"
+  },
+  {
+   "name": "a center without a height",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "center",
+      "height_above_antenna_m"
+     ],
+     "value": 0
+    },
+    {
+     "set": [
+      "bundle",
+      "geometry",
+      "features",
+      6,
+      "properties",
+      "height_above_antenna_m"
+     ],
+     "value": 0
+    }
+   ],
+   "python": "A radar center needs its place, its height, both beam sizes and its range",
+   "browser": "A radar center needs its place, its height, both beam sizes and its range"
+  },
+  {
+   "name": "a center away from the place halfway between its gates",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "center",
+      "coordinates"
+     ],
+     "value": [
+      0.0354,
+      1e-05
+     ]
+    },
+    {
+     "set": [
+      "bundle",
+      "geometry",
+      "features",
+      6,
+      "geometry",
+      "coordinates"
+     ],
+     "value": [
+      0.0354,
+      1e-05
+     ]
+    }
+   ],
+   "python": "A radar center lies away from the place halfway between its two gates",
+   "browser": "A radar center lies away from the place halfway between its two gates"
+  },
+  {
+   "name": "a center whose range differs from its place",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "center",
+      "range_m"
+     ],
+     "value": 34120
+    },
+    {
+     "set": [
+      "bundle",
+      "geometry",
+      "features",
+      6,
+      "properties",
+      "range_m"
+     ],
+     "value": 34120
+    }
+   ],
+   "python": "The range of a radar center differs from its place and the place of the radar",
+   "browser": "The range of a radar center differs from its place and the place of the radar"
+  },
+  {
+   "name": "a center whose height differs from the elevation of its gates",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "center",
+      "height_above_antenna_m"
+     ],
+     "value": 351
+    },
+    {
+     "set": [
+      "bundle",
+      "geometry",
+      "features",
+      6,
+      "properties",
+      "height_above_antenna_m"
+     ],
+     "value": 351
+    }
+   ],
+   "python": "The height of a radar center differs from its slant range and the elevation of its gates",
+   "browser": "The height of a radar center differs from its slant range and the elevation of its gates"
+  },
+  {
+   "name": "a gate with an elevation that hides the height",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      1,
+      "pair",
+      "second",
+      "elevation"
+     ],
+     "value": 2.52
+    }
+   ],
+   "python": "The height of a radar center differs from its slant range and the elevation of its gates",
+   "browser": "The height of a radar center differs from its slant range and the elevation of its gates"
+  },
+  {
+   "name": "a gate without its elevation",
+   "steps": [
+    {
+     "delete": [
+      "bundle",
+      "radar_track",
+      "entries",
+      2,
+      "pair",
+      "first",
+      "elevation"
+     ]
+    }
+   ],
+   "python": "Unexpected radar gate fields, which need a schema review",
+   "browser": "Unsupported radar gate fields"
+  },
+  {
+   "name": "a center whose beam width differs from its slant range",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "center",
+      "beam_width_m"
+     ],
+     "value": 714
+    },
+    {
+     "set": [
+      "bundle",
+      "geometry",
+      "features",
+      6,
+      "properties",
+      "beam_width_m"
+     ],
+     "value": 714
+    }
+   ],
+   "python": "A beam size of a radar center differs from its slant range and the beam angle of the method",
+   "browser": "A beam size of a radar center differs from its slant range and the beam angle of the method"
+  },
+  {
+   "name": "a center whose beam height differs from its slant range",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "center",
+      "beam_height_m"
+     ],
+     "value": 534
+    },
+    {
+     "set": [
+      "bundle",
+      "geometry",
+      "features",
+      6,
+      "properties",
+      "beam_height_m"
+     ],
+     "value": 534
+    }
+   ],
+   "python": "A beam size of a radar center differs from its slant range and the beam angle of the method",
+   "browser": "A beam size of a radar center differs from its slant range and the beam angle of the method"
+  },
+  {
+   "name": "a placed entry with a variant too far away",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "variants",
+      1,
+      "coordinates"
+     ],
+     "value": [
+      0.0389,
+      1e-05
+     ]
+    },
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "variants",
+      1,
+      "away_m"
+     ],
+     "value": 1501
+    }
+   ],
+   "python": "A placed sweep is put in doubt by its own variants",
+   "browser": "A placed sweep is put in doubt by its own variants"
+  },
+  {
+   "name": "a placed entry with a variant just past the doubt distance",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "variants",
+      1,
+      "coordinates"
+     ],
+     "value": [
+      0.0344,
+      1e-05
+     ]
+    },
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "variants",
+      1,
+      "away_m"
+     ],
+     "value": 1001
+    }
+   ],
+   "python": "A placed sweep is put in doubt by its own variants",
+   "browser": "A placed sweep is put in doubt by its own variants"
+  },
+  {
+   "name": "a placed entry with a variant below the floor",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "variants",
+      2,
+      "difference_ms"
+     ],
+     "value": 38.0
+    }
+   ],
+   "python": "A placed sweep is put in doubt by its own variants",
+   "browser": "A placed sweep is put in doubt by its own variants"
+  },
+  {
+   "name": "a placed entry with a variant that found no pair",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "variants",
+      1
+     ],
+     "value": {
+      "name": "no_mending",
+      "coordinates": null,
+      "away_m": null,
+      "difference_ms": null
+     }
+    }
+   ],
+   "python": "A placed sweep is put in doubt by its own variants",
+   "browser": "A placed sweep is put in doubt by its own variants"
+  },
+  {
+   "name": "an entry in doubt that no variant puts in doubt",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      1,
+      "variants",
+      0
+     ],
+     "value": {
+      "name": "diagonals_joined",
+      "coordinates": [
+       0.03302,
+       0.00541
+      ],
+      "away_m": 0,
+      "difference_ms": 46.0
+     }
+    }
+   ],
+   "python": "A sweep in doubt needs a variant that puts it in doubt",
+   "browser": "A sweep in doubt needs a variant that puts it in doubt"
+  },
+  {
+   "name": "a variant whose distance hides how far it lies",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      1,
+      "variants",
+      0,
+      "away_m"
+     ],
+     "value": 900
+    },
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      1,
+      "result"
+     ],
+     "value": "placed"
+    }
+   ],
+   "python": "The distance of a variant differs from its center and the center of the method",
+   "browser": "The distance of a variant differs from its center and the center of the method"
+  },
+  {
+   "name": "a variant with no pair and a distance",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      5,
+      "variants",
+      1,
+      "away_m"
+     ],
+     "value": 0
+    }
+   ],
+   "python": "A variant with no pair has no distance and no velocity difference",
+   "browser": "A variant with no pair has no distance and no velocity difference"
+  },
+  {
+   "name": "a variant with a velocity difference past its bound",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "variants",
+      0,
+      "difference_ms"
+     ],
+     "value": 2500.0
+    }
+   ],
+   "python": "A variant needs its center, its distance from the center of the method and its velocity difference",
+   "browser": "A variant needs its center, its distance from the center of the method and its velocity difference"
+  },
+  {
+   "name": "a variant with no velocity difference",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "variants",
+      0,
+      "difference_ms"
+     ],
+     "value": 0
+    }
+   ],
+   "python": "A variant needs its center, its distance from the center of the method and its velocity difference",
+   "browser": "A variant needs its center, its distance from the center of the method and its velocity difference"
+  },
+  {
+   "name": "a variant that says it is below the floor in a field of its own",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "variants",
+      0,
+      "below_floor"
+     ],
+     "value": false
+    }
+   ],
+   "python": "Unexpected radar variant fields, which need a schema review",
+   "browser": "Unsupported radar variant fields"
+  },
+  {
+   "name": "a radar point with a label",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "geometry",
+      "features",
+      6,
+      "properties",
+      "label"
+     ],
+     "value": "Synthetic label"
+    }
+   ],
+   "python": "Unexpected radar point fields, which need a schema review",
+   "browser": "Unsupported radar point fields"
+  },
+  {
+   "name": "a radar point with a name",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "geometry",
+      "features",
+      6,
+      "properties",
+      "name"
+     ],
+     "value": "Synthetic name"
+    }
+   ],
+   "python": "Unexpected radar point fields, which need a schema review",
+   "browser": "Unsupported radar point fields"
+  },
+  {
+   "name": "a radar point with a title",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "geometry",
+      "features",
+      6,
+      "properties",
+      "title"
+     ],
+     "value": "Synthetic title"
+    }
+   ],
+   "python": "Unexpected radar point fields, which need a schema review",
+   "browser": "Unsupported radar point fields"
+  },
+  {
+   "name": "a radar point with a note",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "geometry",
+      "features",
+      6,
+      "properties",
+      "note"
+     ],
+     "value": "Synthetic note"
+    }
+   ],
+   "python": "Unexpected radar point fields, which need a schema review",
+   "browser": "Unsupported radar point fields"
+  },
+  {
+   "name": "a radar point that names the file of the outline as its source",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "geometry",
+      "features",
+      6,
+      "properties",
+      "source_url"
+     ],
+     "value": "https://example.org/synthetic/outline.kml"
+    }
+   ],
+   "python": "Unexpected radar point fields, which need a schema review",
+   "browser": "Unsupported radar point fields"
+  },
+  {
+   "name": "a radar point with the basis of an estimate",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "geometry",
+      "features",
+      6,
+      "properties",
+      "basis"
+     ],
+     "value": "estimate"
+    }
+   ],
+   "python": "A radar point is the middle of a radar signature and must say so",
+   "browser": "A radar point is the middle of a radar signature and must say so"
+  },
+  {
+   "name": "a radar point with the basis of a published position",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "geometry",
+      "features",
+      6,
+      "properties",
+      "basis"
+     ],
+     "value": "published_position"
+    }
+   ],
+   "python": "A radar point is the middle of a radar signature and must say so",
+   "browser": "A radar point is the middle of a radar signature and must say so"
+  },
+  {
+   "name": "a radar point without an entry",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "geometry",
+      "features",
+      6,
+      "properties",
+      "volume"
+     ],
+     "value": "KSYN20000102_000000"
+    }
+   ],
+   "python": "Each radar point names one sweep of the radar track, and no sweep twice",
+   "browser": "Each radar point names one sweep of the radar track, and no sweep twice"
+  },
+  {
+   "name": "a placed entry without a radar point",
+   "steps": [
+    {
+     "delete": [
+      "bundle",
+      "geometry",
+      "features",
+      7
+     ]
+    }
+   ],
+   "python": "A placed sweep needs its radar point",
+   "browser": "A placed sweep needs its radar point"
+  },
+  {
+   "name": "a radar point for an entry in doubt",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "geometry",
+      "features",
+      6,
+      "properties",
+      "volume"
+     ],
+     "value": "KSYN20000101_000300"
+    }
+   ],
+   "python": "A radar point stands for a sweep that is in doubt or not placed",
+   "browser": "A radar point stands for a sweep that is in doubt or not placed"
+  },
+  {
+   "name": "a radar point for an entry that is not placed",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "geometry",
+      "features",
+      6,
+      "properties",
+      "volume"
+     ],
+     "value": "KSYN20000101_000500"
+    }
+   ],
+   "python": "A radar point stands for a sweep that is in doubt or not placed",
+   "browser": "A radar point stands for a sweep that is in doubt or not placed"
+  },
+  {
+   "name": "two radar points for one sweep",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "geometry",
+      "features",
+      7,
+      "properties",
+      "volume"
+     ],
+     "value": "KSYN19991231_235800"
+    }
+   ],
+   "python": "Each radar point names one sweep of the radar track, and no sweep twice",
+   "browser": "Each radar point names one sweep of the radar track, and no sweep twice"
+  },
+  {
+   "name": "a radar point after the end of its sweep",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "geometry",
+      "features",
+      6,
+      "properties",
+      "utc"
+     ],
+     "value": "1999-12-31T23:58:30Z"
+    }
+   ],
+   "python": "A radar point lies outside the time of its sweep",
+   "browser": "A radar point lies outside the time of its sweep"
+  },
+  {
+   "name": "a radar point before the start of its sweep",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "geometry",
+      "features",
+      6,
+      "properties",
+      "utc"
+     ],
+     "value": "1999-12-31T23:58:09Z"
+    }
+   ],
+   "python": "A radar point lies outside the time of its sweep",
+   "browser": "A radar point lies outside the time of its sweep"
+  },
+  {
+   "name": "a radar point with a time to the millisecond",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "geometry",
+      "features",
+      6,
+      "properties",
+      "utc"
+     ],
+     "value": "1999-12-31T23:58:21.000Z"
+    }
+   ],
+   "python": "A radar point lies outside the time of its sweep",
+   "browser": "A radar point lies outside the time of its sweep"
+  },
+  {
+   "name": "a radar point without its height field",
+   "steps": [
+    {
+     "delete": [
+      "bundle",
+      "geometry",
+      "features",
+      6,
+      "properties",
+      "height_above_antenna_m"
+     ]
+    }
+   ],
+   "python": "Unexpected radar point fields, which need a schema review",
+   "browser": "Unsupported radar point fields"
+  },
+  {
+   "name": "a radar point with a height of zero",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "geometry",
+      "features",
+      6,
+      "properties",
+      "height_above_antenna_m"
+     ],
+     "value": 0
+    }
+   ],
+   "python": "A radar point needs its height, both beam sizes and its range",
+   "browser": "A radar point needs its height, both beam sizes and its range"
+  },
+  {
+   "name": "a radar point without a beam width",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "geometry",
+      "features",
+      6,
+      "properties",
+      "beam_width_m"
+     ],
+     "value": null
+    }
+   ],
+   "python": "A radar point needs its height, both beam sizes and its range",
+   "browser": "A radar point needs its height, both beam sizes and its range"
+  },
+  {
+   "name": "a radar point with a beam height of zero",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "geometry",
+      "features",
+      6,
+      "properties",
+      "beam_height_m"
+     ],
+     "value": 0
+    }
+   ],
+   "python": "A radar point needs its height, both beam sizes and its range",
+   "browser": "A radar point needs its height, both beam sizes and its range"
+  },
+  {
+   "name": "a radar point moved away from the center of its sweep",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "geometry",
+      "features",
+      6,
+      "geometry",
+      "coordinates"
+     ],
+     "value": [
+      0.02542,
+      1e-05
+     ]
+    }
+   ],
+   "python": "A radar point and the center of its sweep differ",
+   "browser": "A radar point and the center of its sweep differ"
+  },
+  {
+   "name": "a radar point a second away from the center of its sweep",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "geometry",
+      "features",
+      6,
+      "properties",
+      "utc"
+     ],
+     "value": "1999-12-31T23:58:22Z"
+    }
+   ],
+   "python": "A radar point and the center of its sweep differ",
+   "browser": "A radar point and the center of its sweep differ"
+  },
+  {
+   "name": "a radar point with another range than the center of its sweep",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "geometry",
+      "features",
+      6,
+      "properties",
+      "range_m"
+     ],
+     "value": 32496
+    }
+   ],
+   "python": "A radar point and the center of its sweep differ",
+   "browser": "A radar point and the center of its sweep differ"
+  },
+  {
+   "name": "radar points out of the order of time",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "geometry",
+      "features",
+      6
+     ],
+     "value": {
+      "type": "Feature",
+      "properties": {
+       "role": "radar_couplet_center",
+       "volume": "KSYN20000101_000900",
+       "utc": "2000-01-01T00:09:20Z",
+       "height_above_antenna_m": 309,
+       "beam_height_m": 489,
+       "beam_width_m": 644,
+       "range_m": 29496,
+       "basis": "radar_signature"
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        0.04846,
+        0.01579
+       ]
+      }
+     }
+    },
+    {
+     "set": [
+      "bundle",
+      "geometry",
+      "features",
+      7
+     ],
+     "value": {
+      "type": "Feature",
+      "properties": {
+       "role": "radar_couplet_center",
+       "volume": "KSYN19991231_235800",
+       "utc": "1999-12-31T23:58:21Z",
+       "height_above_antenna_m": 346,
+       "beam_height_m": 539,
+       "beam_width_m": 709,
+       "range_m": 32495,
+       "basis": "radar_signature"
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        0.0254,
+        1e-05
+       ]
+      }
+     }
+    }
+   ],
+   "python": "Radar points must be ordered by time",
+   "browser": "Radar points must be ordered by time"
+  },
+  {
+   "name": "a line with the radar role",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "geometry",
+      "features",
+      7
+     ],
+     "value": {
+      "type": "Feature",
+      "properties": {
+       "role": "radar_couplet_center"
+      },
+      "geometry": {
+       "type": "LineString",
+       "coordinates": [
+        [
+         0.0254,
+         1e-05
+        ],
+        [
+         0.04846,
+         0.01579
+        ]
+       ]
+      }
+     }
+    }
+   ],
+   "python": "Unsupported geographic feature role",
+   "browser": "Unsupported geographic feature role"
+  },
+  {
+   "name": "a pin with the basis of a radar signature",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "geometry",
+      "features",
+      3,
+      "properties",
+      "basis"
+     ],
+     "value": "radar_signature"
+    }
+   ],
+   "python": "An anchor position is an estimate and must say so",
+   "browser": "An anchor position is an estimate and must say so"
+  },
+  {
+   "name": "a pin given the radar role",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "geometry",
+      "features",
+      3,
+      "properties"
+     ],
+     "value": {
+      "role": "radar_couplet_center",
+      "row": "row-1",
+      "utc": "2000-01-01T00:02:00Z",
+      "display_time": "12:02 AM UTC",
+      "along_m": 1500,
+      "basis": "estimate",
+      "source_url": "https://example.org/synthetic/outline.kml",
+      "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     }
+    }
+   ],
+   "python": "A pinned row and its anchor position differ",
+   "browser": "A pinned row and its anchor position differ"
+  },
+  {
+   "name": "a radar point given the role of a pin",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "geometry",
+      "features",
+      6,
+      "properties",
+      "role"
+     ],
+     "value": "estimated_anchor_position"
+    }
+   ],
+   "python": "Geographic feature provenance differs",
+   "browser": "Geographic feature provenance differs"
+  },
+  {
+   "name": "radar sources with a field of their own",
+   "steps": [
+    {
+     "set": [
+      "config",
+      "radar_sources",
+      "retrieved"
+     ],
+     "value": "2000-01-01"
+    }
+   ],
+   "python": "Unexpected radar source fields, which need a schema review",
+   "browser": "Unsupported radar source fields"
+  },
+  {
+   "name": "radar sources without their archive",
+   "steps": [
+    {
+     "delete": [
+      "config",
+      "radar_sources",
+      "archive"
+     ]
+    }
+   ],
+   "python": "Unexpected radar source fields, which need a schema review",
+   "browser": "Unsupported radar source fields"
+  },
+  {
+   "name": "a volume with a field of its own",
+   "steps": [
+    {
+     "set": [
+      "config",
+      "radar_sources",
+      "volumes",
+      0,
+      "radials"
+     ],
+     "value": 367
+    }
+   ],
+   "python": "Unexpected radar volume fields, which need a schema review",
+   "browser": "Unsupported radar volume fields"
+  },
+  {
+   "name": "a volume without its key",
+   "steps": [
+    {
+     "delete": [
+      "config",
+      "radar_sources",
+      "volumes",
+      0,
+      "key"
+     ]
+    }
+   ],
+   "python": "Unexpected radar volume fields, which need a schema review",
+   "browser": "Unsupported radar volume fields"
+  },
+  {
+   "name": "a radar position file of the manifest with a field of its own",
+   "steps": [
+    {
+     "set": [
+      "config",
+      "radar_sources",
+      "radar_position",
+      "retrieved"
+     ],
+     "value": "2000-01-01T00:00Z"
+    }
+   ],
+   "python": "Unexpected radar position file fields, which need a schema review",
+   "browser": "Unsupported radar position file fields"
+  },
+  {
+   "name": "a radar position file of the manifest without a digest",
+   "steps": [
+    {
+     "set": [
+      "config",
+      "radar_sources",
+      "radar_position",
+      "sha256"
+     ],
+     "value": "unknown"
+    }
+   ],
+   "python": "A radar position file needs its object key, its size and its SHA-256",
+   "browser": "A radar position file needs its object key, its size and its SHA-256"
+  },
+  {
+   "name": "a radar with a field of its own",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "radar",
+      "precision"
+     ],
+     "value": "Authored software fixture."
+    }
+   ],
+   "python": "Unexpected radar fields, which need a schema review",
+   "browser": "Unsupported radar fields"
+  },
+  {
+   "name": "a radar without the height of its feedhorn",
+   "steps": [
+    {
+     "delete": [
+      "bundle",
+      "radar_track",
+      "radar",
+      "feedhorn_above_ground_m"
+     ]
+    }
+   ],
+   "python": "Unexpected radar fields, which need a schema review",
+   "browser": "Unsupported radar fields"
+  },
+  {
+   "name": "a radar position file of the member with a field of its own",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "radar",
+      "source",
+      "url"
+     ],
+     "value": "https://example.org/synthetic/radar/position"
+    }
+   ],
+   "python": "Unexpected radar position file fields, which need a schema review",
+   "browser": "Unsupported radar position file fields"
+  },
+  {
+   "name": "a radar position file of the member without its time of retrieval",
+   "steps": [
+    {
+     "delete": [
+      "bundle",
+      "radar_track",
+      "radar",
+      "source",
+      "retrieved"
+     ]
+    }
+   ],
+   "python": "Unexpected radar position file fields, which need a schema review",
+   "browser": "Unsupported radar position file fields"
+  },
+  {
+   "name": "a radar position file of the member without a digest",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "radar",
+      "source",
+      "sha256"
+     ],
+     "value": "unknown"
+    }
+   ],
+   "python": "A radar position file needs its object key, its size and its SHA-256",
+   "browser": "A radar position file needs its object key, its size and its SHA-256"
+  },
+  {
+   "name": "a gap with a field of its own",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "archive",
+      "gaps",
+      0,
+      "minutes"
+     ],
+     "value": 5
+    }
+   ],
+   "python": "Unexpected archive gap fields, which need a schema review",
+   "browser": "Unsupported archive gap fields"
+  },
+  {
+   "name": "a gap without its later volume",
+   "steps": [
+    {
+     "delete": [
+      "bundle",
+      "radar_track",
+      "archive",
+      "gaps",
+      0,
+      "before"
+     ]
+    }
+   ],
+   "python": "Unexpected archive gap fields, which need a schema review",
+   "browser": "Unsupported archive gap fields"
+  },
+  {
+   "name": "a short file with a field of its own",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "archive",
+      "short_files",
+      0,
+      "bytes"
+     ],
+     "value": 1000
+    }
+   ],
+   "python": "Unexpected short file fields, which need a schema review",
+   "browser": "Unsupported short file fields"
+  },
+  {
+   "name": "a short file without its count of radials",
+   "steps": [
+    {
+     "delete": [
+      "bundle",
+      "radar_track",
+      "archive",
+      "short_files",
+      0,
+      "radials"
+     ]
+    }
+   ],
+   "python": "Unexpected short file fields, which need a schema review",
+   "browser": "Unsupported short file fields"
+  },
+  {
+   "name": "a sweep with a field of its own",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "sweep",
+      "elevation"
+     ],
+     "value": 0.5
+    }
+   ],
+   "python": "Unexpected radar sweep fields, which need a schema review",
+   "browser": "Unsupported radar sweep fields"
+  },
+  {
+   "name": "a sweep without the azimuth of its seam",
+   "steps": [
+    {
+     "delete": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "sweep",
+      "seam_azimuth"
+     ]
+    }
+   ],
+   "python": "Unexpected radar sweep fields, which need a schema review",
+   "browser": "Unsupported radar sweep fields"
+  },
+  {
+   "name": "a pair with a field of its own",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "pair",
+      "shear"
+     ],
+     "value": 0.1
+    }
+   ],
+   "python": "Unexpected radar pair fields, which need a schema review",
+   "browser": "Unsupported radar pair fields"
+  },
+  {
+   "name": "a pair without its distance",
+   "steps": [
+    {
+     "delete": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "pair",
+      "apart_m"
+     ]
+    }
+   ],
+   "python": "Unexpected radar pair fields, which need a schema review",
+   "browser": "Unsupported radar pair fields"
+  },
+  {
+   "name": "a center with a width",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "center",
+      "width_m"
+     ],
+     "value": 500
+    }
+   ],
+   "python": "Unexpected radar center fields, which need a schema review",
+   "browser": "Unsupported radar center fields"
+  },
+  {
+   "name": "a center without its range",
+   "steps": [
+    {
+     "delete": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "center",
+      "range_m"
+     ]
+    }
+   ],
+   "python": "Unexpected radar center fields, which need a schema review",
+   "browser": "Unsupported radar center fields"
+  },
+  {
+   "name": "an entry above the floor without its center",
+   "steps": [
+    {
+     "delete": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "center"
+     ]
+    }
+   ],
+   "python": "A sweep above the floor needs its center and its three variants",
+   "browser": "A sweep above the floor needs its center and its three variants"
+  },
+  {
+   "name": "an entry below the floor with a field of its own",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      2,
+      "note"
+     ],
+     "value": "Authored software fixture."
+    }
+   ],
+   "python": "Unexpected radar entry fields, which need a schema review",
+   "browser": "Unsupported radar entry fields"
+  },
+  {
+   "name": "more gaps than the contract bounds",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "archive",
+      "gaps"
+     ],
+     "value": [
+      {
+       "after": "KSYN19991231_235800",
+       "before": "KSYN20000101_000300"
+      },
+      {
+       "after": "KSYN19991231_235800",
+       "before": "KSYN20000101_000300"
+      },
+      {
+       "after": "KSYN19991231_235800",
+       "before": "KSYN20000101_000300"
+      },
+      {
+       "after": "KSYN19991231_235800",
+       "before": "KSYN20000101_000300"
+      },
+      {
+       "after": "KSYN19991231_235800",
+       "before": "KSYN20000101_000300"
+      },
+      {
+       "after": "KSYN19991231_235800",
+       "before": "KSYN20000101_000300"
+      },
+      {
+       "after": "KSYN19991231_235800",
+       "before": "KSYN20000101_000300"
+      },
+      {
+       "after": "KSYN19991231_235800",
+       "before": "KSYN20000101_000300"
+      },
+      {
+       "after": "KSYN19991231_235800",
+       "before": "KSYN20000101_000300"
+      },
+      {
+       "after": "KSYN19991231_235800",
+       "before": "KSYN20000101_000300"
+      },
+      {
+       "after": "KSYN19991231_235800",
+       "before": "KSYN20000101_000300"
+      },
+      {
+       "after": "KSYN19991231_235800",
+       "before": "KSYN20000101_000300"
+      },
+      {
+       "after": "KSYN19991231_235800",
+       "before": "KSYN20000101_000300"
+      },
+      {
+       "after": "KSYN19991231_235800",
+       "before": "KSYN20000101_000300"
+      },
+      {
+       "after": "KSYN19991231_235800",
+       "before": "KSYN20000101_000300"
+      },
+      {
+       "after": "KSYN19991231_235800",
+       "before": "KSYN20000101_000300"
+      },
+      {
+       "after": "KSYN19991231_235800",
+       "before": "KSYN20000101_000300"
+      }
+     ]
+    }
+   ],
+   "python": "The gaps and the short files of the archive are bounded lists",
+   "browser": "The gaps and the short files of the archive are bounded lists"
+  },
+  {
+   "name": "more short files than the contract bounds",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "archive",
+      "short_files"
+     ],
+     "value": [
+      {
+       "name": "KSYN19991231_235300",
+       "radials": 100
+      },
+      {
+       "name": "KSYN19991231_235300",
+       "radials": 100
+      },
+      {
+       "name": "KSYN19991231_235300",
+       "radials": 100
+      },
+      {
+       "name": "KSYN19991231_235300",
+       "radials": 100
+      },
+      {
+       "name": "KSYN19991231_235300",
+       "radials": 100
+      },
+      {
+       "name": "KSYN19991231_235300",
+       "radials": 100
+      },
+      {
+       "name": "KSYN19991231_235300",
+       "radials": 100
+      },
+      {
+       "name": "KSYN19991231_235300",
+       "radials": 100
+      },
+      {
+       "name": "KSYN19991231_235300",
+       "radials": 100
+      },
+      {
+       "name": "KSYN19991231_235300",
+       "radials": 100
+      },
+      {
+       "name": "KSYN19991231_235300",
+       "radials": 100
+      },
+      {
+       "name": "KSYN19991231_235300",
+       "radials": 100
+      },
+      {
+       "name": "KSYN19991231_235300",
+       "radials": 100
+      },
+      {
+       "name": "KSYN19991231_235300",
+       "radials": 100
+      },
+      {
+       "name": "KSYN19991231_235300",
+       "radials": 100
+      },
+      {
+       "name": "KSYN19991231_235300",
+       "radials": 100
+      },
+      {
+       "name": "KSYN19991231_235300",
+       "radials": 100
+      }
+     ]
+    }
+   ],
+   "python": "The gaps and the short files of the archive are bounded lists",
+   "browser": "The gaps and the short files of the archive are bounded lists"
+  },
+  {
+   "name": "an entry with a truth value for its size",
+   "steps": [
+    {
+     "set": [
+      "config",
+      "radar_sources",
+      "volumes",
+      0,
+      "bytes"
+     ],
+     "value": 1
+    },
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "bytes"
+     ],
+     "value": true
+    }
+   ],
+   "python": "The radar track gives one entry for every volume read, in order",
+   "browser": "The radar track gives one entry for every volume read, in order"
+  },
+  {
+   "name": "a beam height 1.1 m from its slant range",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "center",
+      "beam_height_m"
+     ],
+     "value": 539.9704065532492
+    },
+    {
+     "set": [
+      "bundle",
+      "geometry",
+      "features",
+      6,
+      "properties",
+      "beam_height_m"
+     ],
+     "value": 539.9704065532492
+    }
+   ],
+   "python": "A beam size of a radar center differs from its slant range and the beam angle of the method",
+   "browser": "A beam size of a radar center differs from its slant range and the beam angle of the method"
+  },
+  {
+   "name": "a beam width 1.1 m from its slant range",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "center",
+      "beam_width_m"
+     ],
+     "value": 707.9400086226964
+    },
+    {
+     "set": [
+      "bundle",
+      "geometry",
+      "features",
+      6,
+      "properties",
+      "beam_width_m"
+     ],
+     "value": 707.9400086226964
+    }
+   ],
+   "python": "A beam size of a radar center differs from its slant range and the beam angle of the method",
+   "browser": "A beam size of a radar center differs from its slant range and the beam angle of the method"
+  },
+  {
+   "name": "a height 1.1 m from its slant range and its elevation",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "center",
+      "height_above_antenna_m"
+     ],
+     "value": 344.67672867290673
+    },
+    {
+     "set": [
+      "bundle",
+      "geometry",
+      "features",
+      6,
+      "properties",
+      "height_above_antenna_m"
+     ],
+     "value": 344.67672867290673
+    }
+   ],
+   "python": "The height of a radar center differs from its slant range and the elevation of its gates",
+   "browser": "The height of a radar center differs from its slant range and the elevation of its gates"
+  },
+  {
+   "name": "a range past its tolerance",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "center",
+      "range_m"
+     ],
+     "value": 32134.640323342795
+    },
+    {
+     "set": [
+      "bundle",
+      "geometry",
+      "features",
+      6,
+      "properties",
+      "range_m"
+     ],
+     "value": 32134.640323342795
+    }
+   ],
+   "python": "The range of a radar center differs from its place and the place of the radar",
+   "browser": "The range of a radar center differs from its place and the place of the radar"
+  },
+  {
+   "name": "a distance between two gates past its tolerance",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "pair",
+      "apart_m"
+     ],
+     "value": 1256.6145525422403
+    }
+   ],
+   "python": "The distance between the two gates of a pair differs from their azimuths and slant ranges",
+   "browser": "The distance between the two gates of a pair differs from their azimuths and slant ranges"
+  },
+  {
+   "name": "a center past its tolerance from the place halfway",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "center",
+      "coordinates"
+     ],
+     "value": [
+      0.0254,
+      0.00325
+     ]
+    },
+    {
+     "set": [
+      "bundle",
+      "geometry",
+      "features",
+      6,
+      "geometry",
+      "coordinates"
+     ],
+     "value": [
+      0.0254,
+      0.00325
+     ]
+    },
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "variants",
+      0,
+      "coordinates"
+     ],
+     "value": [
+      0.0254,
+      0.00325
+     ]
+    },
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "variants",
+      1,
+      "coordinates"
+     ],
+     "value": [
+      0.0294,
+      0.00325
+     ]
+    },
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "variants",
+      2,
+      "coordinates"
+     ],
+     "value": [
+      0.0254,
+      0.00325
+     ]
+    }
+   ],
+   "python": "A radar center lies away from the place halfway between its two gates",
+   "browser": "A radar center lies away from the place halfway between its two gates"
+  }
+ ],
+ "admitted": [
+  {
+   "name": "a placed entry with a variant at the doubt distance",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "variants",
+      1,
+      "coordinates"
+     ],
+     "value": [
+      0.03439,
+      1e-05
+     ]
+    },
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "variants",
+      1,
+      "away_m"
+     ],
+     "value": 1000
+    }
+   ]
+  },
+  {
+   "name": "a placed entry with a pair at the floor",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "pair",
+      "second",
+      "stored_ms"
+     ],
+     "value": -32.0
+    },
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "pair",
+      "second",
+      "unfolded_ms"
+     ],
+     "value": 20.0
+    },
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "pair",
+      "difference_ms"
+     ],
+     "value": 40.0
+    }
+   ]
+  },
+  {
+   "name": "a variant whose distance lies inside the tolerance",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "variants",
+      1,
+      "away_m"
+     ],
+     "value": 447
+    }
+   ]
+  },
+  {
+   "name": "a statement that only holds a refused word inside a longer word",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "archive",
+      "statement"
+     ],
+     "value": "Authored software fixture of unobserved velocities."
+    }
+   ]
+  },
+  {
+   "name": "a track with no placed sweep and no radar point",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "variants",
+      1
+     ],
+     "value": {
+      "name": "no_mending",
+      "coordinates": null,
+      "away_m": null,
+      "difference_ms": null
+     }
+    },
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "result"
+     ],
+     "value": "in_doubt"
+    },
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      4,
+      "variants",
+      1
+     ],
+     "value": {
+      "name": "no_mending",
+      "coordinates": null,
+      "away_m": null,
+      "difference_ms": null
+     }
+    },
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      4,
+      "result"
+     ],
+     "value": "in_doubt"
+    },
+    {
+     "delete": [
+      "bundle",
+      "geometry",
+      "features",
+      7
+     ]
+    },
+    {
+     "delete": [
+      "bundle",
+      "geometry",
+      "features",
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a beam height 0.9 m from its slant range",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "center",
+      "beam_height_m"
+     ],
+     "value": 539.7704065532491
+    },
+    {
+     "set": [
+      "bundle",
+      "geometry",
+      "features",
+      6,
+      "properties",
+      "beam_height_m"
+     ],
+     "value": 539.7704065532491
+    }
+   ]
+  },
+  {
+   "name": "a beam width 0.9 m from its slant range",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "center",
+      "beam_width_m"
+     ],
+     "value": 708.1400086226964
+    },
+    {
+     "set": [
+      "bundle",
+      "geometry",
+      "features",
+      6,
+      "properties",
+      "beam_width_m"
+     ],
+     "value": 708.1400086226964
+    }
+   ]
+  },
+  {
+   "name": "a height 0.9 m from its slant range and its elevation",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "center",
+      "height_above_antenna_m"
+     ],
+     "value": 346.67672867290673
+    },
+    {
+     "set": [
+      "bundle",
+      "geometry",
+      "features",
+      6,
+      "properties",
+      "height_above_antenna_m"
+     ],
+     "value": 346.67672867290673
+    }
+   ]
+  },
+  {
+   "name": "a range inside its tolerance",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "center",
+      "range_m"
+     ],
+     "value": 32790.54811552364
+    },
+    {
+     "set": [
+      "bundle",
+      "geometry",
+      "features",
+      6,
+      "properties",
+      "range_m"
+     ],
+     "value": 32790.54811552364
+    }
+   ]
+  },
+  {
+   "name": "a distance between two gates inside its tolerance",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "pair",
+      "apart_m"
+     ],
+     "value": 1253.535196355213
+    }
+   ]
+  },
+  {
+   "name": "a center inside its tolerance from the place halfway",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "center",
+      "coordinates"
+     ],
+     "value": [
+      0.0254,
+      0.00266
+     ]
+    },
+    {
+     "set": [
+      "bundle",
+      "geometry",
+      "features",
+      6,
+      "geometry",
+      "coordinates"
+     ],
+     "value": [
+      0.0254,
+      0.00266
+     ]
+    },
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "variants",
+      0,
+      "coordinates"
+     ],
+     "value": [
+      0.0254,
+      0.00266
+     ]
+    },
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "variants",
+      1,
+      "coordinates"
+     ],
+     "value": [
+      0.0294,
+      0.00266
+     ]
+    },
+    {
+     "set": [
+      "bundle",
+      "radar_track",
+      "entries",
+      0,
+      "variants",
+      2,
+      "coordinates"
+     ],
+     "value": [
+      0.0254,
+      0.00266
+     ]
+    }
+   ]
+  }
+ ]
+}

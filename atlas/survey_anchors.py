@@ -1,13 +1,21 @@
-"""Checks for version 3 of the replay manifest, which places times a survey printed on a published damage outline.
+"""Checks for versions 3 and 4 of the replay manifest, which place times a survey printed on a published damage outline.
 
 No source gives these positions. A pin is an estimate that a stated method
 placed, and every position between two pins is interpolation. The package says
 so on each pin, each row and each leg, and these checks refuse a package that
 says anything else. They hold a package to its own declarations. They do not
 show that a placement is right.
+
+Version 4 adds radar points beside the pins. A radar point is the middle of
+a velocity signature in one sweep of one radar, at the height of the beam
+there, as `docs/bridge-creek-moore-radar-track.md` defines it. It is not a
+position of a tornado, and the marker never reads it. The checks hold every
+radar point to the entry of its sweep in the member `radar_track`, and every
+entry to its own numbers.
 """
 from __future__ import annotations
 
+import calendar
 import math
 import re
 from datetime import datetime
@@ -15,6 +23,54 @@ from datetime import datetime
 SURVEY_COVERAGE = {"positions": "survey_time_anchors",
                    "between_positions": "outline_midline_constant_speed",
                    "camera": "free_orbit", "appearance": "none"}
+RADAR_COVERAGE = {**SURVEY_COVERAGE, "radar": "lowest_sweep_velocity_couplet"}
+RADAR_ROLE = "radar_couplet_center"
+RADAR_BASIS = "radar_signature"
+RADAR_RESULTS = ("placed", "in_doubt", "not_placed")
+# The three placements with one rule changed, in the order step 13 of the note gives them.
+RADAR_VARIANTS = ("diagonals_joined", "no_mending", "pair_limit")
+RADAR_SOURCE_FIELDS = {"archive", "volumes", "radar_position"}
+VOLUME_FIELDS = {"name", "key", "bytes", "sha256"}
+FILE_FIELDS = {"key", "bytes", "sha256"}
+# A radar point has no field for words, so it carries no label, name, title or note.
+RADAR_POINT_FIELDS = {"role", "volume", "utc", "height_above_antenna_m", "beam_height_m", "beam_width_m", "range_m", "basis"}
+CENTER_LENGTHS = ("height_above_antenna_m", "beam_height_m", "beam_width_m", "range_m")
+CENTER_FIELDS = {"coordinates", "utc", *CENTER_LENGTHS}
+TRACK_FIELDS = {"event", "method", "radar", "archive", "entries"}
+METHOD_FIELDS = {"earth_radius_m", "earth_factor", "turn_left_out_degrees", "margin_m", "box_radials", "box_gates", "pair_limit_m",
+                 "floor_ms", "doubt_m", "doubt_pair_limit_m", "beam_degrees", "effective_beam_degrees", "mending_passes"}
+RADAR_FIELDS = {"id", "latitude", "longitude", "site_above_sea_level_m", "feedhorn_above_ground_m", "source", "assumption"}
+ARCHIVE_FIELDS = {"statement", "gaps", "short_files"}
+RADAR_FILE_FIELDS = FILE_FIELDS | {"retrieved", "stored_latitude", "stored_longitude"}
+ENTRY_FIELDS = {"volume", "bytes", "sha256", "sweep", "pair", "result"}
+SWEEP_FIELDS = {"start", "end", "seam_azimuth", "nyquist_ms"}
+PAIR_FIELDS = {"first", "second", "apart_m", "difference_ms"}
+GATE_FIELDS = {"azimuth", "elevation", "slant_range_m", "time", "stored_ms", "unfolded_ms"}
+# The numbers of the method that count something.
+METHOD_COUNTS = ("box_radials", "box_gates", "mending_passes")
+VARIANT_FIELDS = {"name", "coordinates", "away_m", "difference_ms"}
+# Software tolerances of the radar checks. None is an uncertainty of a wind, of a place or of a beam.
+# The first is for the difference of two velocities the package gives in hundredths.
+VELOCITY_TOLERANCE_MS = 0.005
+# The checks work a distance out again on a sphere, from places the package rounds, where the build worked on the
+# ellipsoid. The two differ by 0.56 percent at most, at the equator. A distance may differ from the one worked out
+# again by this share of it and by this many meters. The place of a center may lie this share of its range and this
+# many meters from the place halfway between its gates, which is about 600 m at a range of 60 km.
+DISTANCE_SHARE = 0.01
+DISTANCE_SLACK_M = 3.0
+# A beam size is a slant range times an angle, and the package gives it in whole meters.
+BEAM_TOLERANCE_M = 1.0
+# The position of a radar is the one its file stores, to five decimals of a degree.
+STORED_TOLERANCE_DEGREES = 5.5e-6
+# Bounds that keep every number the checks compute finite, in the build and in the browser alike. They are wider
+# than any radar. They hold a number of the method, a slant range in meters, a velocity in meters per second and
+# the least earth radius and Nyquist velocity the checks divide by.
+METHOD_LIMIT = 1e9
+SLANT_LIMIT_M = 1e6
+VELOCITY_LIMIT_MS = 1000.0
+LEAST_EARTH_RADIUS_M = 1e6
+LEAST_NYQUIST_MS = 1.0
+SITE_LIMIT_M = 1e5
 SURVEY_ROLES = {"Point": "estimated_anchor_position", "LineString": "derived_outline_midline",
                 "Polygon": "published_damage_outline"}
 PLACEMENTS = ("outline_tip", "line_crossing", "edge_contact", "junction_point", "stretch")
@@ -35,6 +91,11 @@ _DIGEST = re.compile(r"[0-9a-f]{64}")
 _MINUTE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:00(?:Z|\+00:00)")
 # Plain addresses only, so the build and the browser read them the same way.
 _ADDRESS = re.compile(r"https://[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?(?:/[A-Za-z0-9._~%+/-]*)?")
+_VOLUME = re.compile(r"[A-Z]{4}[0-9]{8}_[0-9]{6}")
+_KEY = re.compile(r"[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*")
+_SECOND = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z")
+_MILLISECOND = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\.[0-9]{3}Z")
+_RETRIEVED = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}Z")
 _UNREADABLE = re.compile("[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202f\u2060\ud800-\udfff\ufeff]")
 # Words that would turn an estimate into a finding. The museum's own words on a row or a pin may not use them.
 # The pattern reads ASCII letters only, as the browser's does.
@@ -75,6 +136,67 @@ def _minute(value):
 def _fields(value, expected, label):
     if not isinstance(value, dict) or set(value) != expected:
         raise ValueError(f"Unexpected {label} fields, which need a schema review")
+
+
+def _whole(value):
+    """A count above zero that both validators read as the same whole number."""
+    return _number(value) and 0 < value < 2 ** 53 and value == math.floor(value)
+
+
+def _place(value):
+    return (isinstance(value, list) and len(value) == 2 and all(_number(v) for v in value)
+            and -180 <= value[0] <= 180 and -90 <= value[1] <= 90)
+
+
+def _instant(value, pattern):
+    """The milliseconds since 1970 that a UTC text of one exact form names, or None for any other text."""
+    if not isinstance(value, str) or not pattern.fullmatch(value) or value[:2] not in ("19", "20"):
+        return None
+    try:
+        stamp = datetime.strptime(value[:19], "%Y-%m-%dT%H:%M:%S")
+    except ValueError:
+        return None
+    return calendar.timegm(stamp.timetuple()) * 1000 + (int(value[20:23]) if pattern is _MILLISECOND else 0)
+
+
+def _texts(value):
+    """Every text a member holds, at any depth. The walk keeps a list of its own, so no depth of a member stops it."""
+    waiting = [value]
+    while waiting:
+        item = waiting.pop()
+        if isinstance(item, str):
+            yield item
+        elif isinstance(item, dict):
+            waiting.extend(reversed(list(item.values())))
+        elif isinstance(item, list):
+            waiting.extend(reversed(item))
+
+
+def _great_circle_m(first, second, radius):
+    """The distance between two places on a sphere of a stated radius, in meters."""
+    lon1, lat1, lon2, lat2 = (math.radians(value) for value in (*first, *second))
+    half = math.sin((lat2 - lat1) / 2) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin((lon2 - lon1) / 2) ** 2
+    return 2 * radius * math.asin(min(1.0, math.sqrt(half)))
+
+
+def _reached(start, azimuth, distance, radius):
+    """The place a stated distance from a start at a stated azimuth, on a sphere of a stated radius."""
+    lon, lat, turn, arc = math.radians(start[0]), math.radians(start[1]), math.radians(azimuth), distance / radius
+    latitude = math.asin(min(1.0, max(-1.0, math.sin(lat) * math.cos(arc) + math.cos(lat) * math.sin(arc) * math.cos(turn))))
+    longitude = lon + math.atan2(math.sin(turn) * math.sin(arc) * math.cos(lat), math.cos(arc) - math.sin(lat) * math.sin(latitude))
+    return [math.degrees(longitude), math.degrees(latitude)]
+
+
+def _near(value, computed):
+    """Whether a distance the package gives agrees with the same distance worked out again on a sphere."""
+    return abs(value - computed) <= DISTANCE_SHARE * computed + DISTANCE_SLACK_M
+
+
+def _file(value, expected, label):
+    _fields(value, expected, label)
+    if (not isinstance(value["key"], str) or len(value["key"]) > 200 or not _KEY.fullmatch(value["key"]) or not _whole(value["bytes"])
+            or not isinstance(value["sha256"], str) or not _DIGEST.fullmatch(value["sha256"])):
+        raise ValueError(f"A {label} needs its object key, its size and its SHA-256")
 
 
 def position_at_distance(coordinates, cumulative, distance):
@@ -123,13 +245,16 @@ def _width(value):
 
 
 def validate_survey_anchors(config, bundle, start, end):
-    """Check a version 3 package before the shared player may open it.
+    """Check a version 3 or version 4 package before the shared player may open it.
 
     `validate_replay` has already checked the clock, the three feature roles,
-    the provenance of each feature and the order of the timed points.
+    the provenance of each feature and the order of the timed points. In a
+    version 4 package the radar points are no pins. They are set apart here
+    and checked last, with the member `radar_track`.
     """
     event_id, geography = config["event_id"], config["geography_source"]
-    if config["coverage"] != SURVEY_COVERAGE:
+    radar = config["schema_version"] == 4
+    if config["coverage"] != (RADAR_COVERAGE if radar else SURVEY_COVERAGE):
         raise ValueError("Unsupported coverage. Survey anchors admit one combination")
     for member in REFUSED_MEMBERS:
         if member in bundle:
@@ -150,7 +275,7 @@ def validate_survey_anchors(config, bundle, start, end):
     features = bundle["geometry"]["features"]
     outline = next(f for f in features if f["geometry"]["type"] == "Polygon")
     midline = next(f for f in features if f["geometry"]["type"] == "LineString")
-    points = [f for f in features if f["geometry"]["type"] == "Point"]
+    points = [f for f in features if f["geometry"]["type"] == "Point" and not (radar and f["properties"].get("role") == RADAR_ROLE)]
     _fields(outline["properties"], OUTLINE_FIELDS, "damage outline")
     if not _text(outline["properties"]["source_name"]):
         raise ValueError("The damage outline needs its source name")
@@ -301,3 +426,221 @@ def validate_survey_anchors(config, bundle, start, end):
                 raise ValueError("A clock note shown inside a stretch names that stretch")
         else:
             raise ValueError("Unsupported clock note display")
+    if radar:
+        validate_radar_track(config, bundle)
+
+
+def validate_radar_track(config, bundle):
+    """Check the radar part of a version 4 package: its sources, the member `radar_track` and every radar point.
+
+    Each entry of the member is one sweep. The checks work its result out
+    again from the floor and the doubt rule of the method the member states.
+    They hold the center of a sweep to its two gates, its beam sizes to
+    their slant range and each radar point to the center of a placed sweep.
+    They read no radar data, so they cannot show that the two gates are the
+    ones the method takes.
+    """
+    sources = config["radar_sources"]
+    _fields(sources, RADAR_SOURCE_FIELDS, "radar source")
+    if not isinstance(sources["archive"], str) or not _ADDRESS.fullmatch(sources["archive"]):
+        raise ValueError("The radar archive needs a plain HTTPS address")
+    volumes = sources["volumes"]
+    if not isinstance(volumes, list) or not 1 <= len(volumes) <= 64:
+        raise ValueError("Radar sources need a bounded list of volumes")
+    digests = set()
+    for index, volume in enumerate(volumes):
+        _file(volume, VOLUME_FIELDS, "radar volume")
+        name = volume["name"]
+        if (not isinstance(name, str) or not _VOLUME.fullmatch(name) or not volume["key"].endswith(f"/{name}.gz")
+                or (index and name <= volumes[index - 1]["name"]) or volume["sha256"] in digests):
+            raise ValueError("Radar volumes are named in order of time, each once, with a key that ends in its name")
+        digests.add(volume["sha256"])
+    _file(sources["radar_position"], FILE_FIELDS, "radar position file")
+
+    member = bundle.get("radar_track")
+    _fields(member, TRACK_FIELDS, "radar track")
+    if member["event"] != config["event_id"]:
+        raise ValueError("The radar track belongs to a different event")
+    for text in _texts(member):
+        if not _readable(text, 2000):
+            raise ValueError("Every text of the radar track must be readable and bounded")
+        if _CLAIMS_A_FINDING.search(text):
+            raise ValueError("The radar track may not call anything observed, surveyed or measured")
+    method = member["method"]
+    _fields(method, METHOD_FIELDS, "radar method")
+    if (any(not _number(value) or not 0 < value <= METHOD_LIMIT for value in method.values())
+            or any(not _whole(method[field]) for field in METHOD_COUNTS)):
+        raise ValueError("Every number of the radar method must be above zero and bounded, and a count is whole")
+    if method["earth_radius_m"] < LEAST_EARTH_RADIUS_M:
+        raise ValueError("The earth radius of the radar method must be a million meters or more")
+    radar = member["radar"]
+    _fields(radar, RADAR_FIELDS, "radar")
+    _file(radar["source"], RADAR_FILE_FIELDS, "radar position file")
+    if any(radar["source"][field] != sources["radar_position"][field] for field in sorted(FILE_FIELDS)):
+        raise ValueError("The radar track and the manifest name different files for the position of the radar")
+    station = [radar["longitude"], radar["latitude"]]
+    if (not isinstance(radar["id"], str) or not re.fullmatch("[A-Z]{4}", radar["id"]) or not _place(station)
+            or not _place([radar["source"]["stored_longitude"], radar["source"]["stored_latitude"]])
+            or any(not _number(radar[field]) or abs(radar[field]) > SITE_LIMIT_M for field in ("site_above_sea_level_m", "feedhorn_above_ground_m"))
+            or not isinstance(radar["source"]["retrieved"], str) or not _RETRIEVED.fullmatch(radar["source"]["retrieved"])
+            or not _text(radar["assumption"])):
+        raise ValueError("The radar needs its name, its position with the file it was read from and what the position assumes")
+    if (abs(radar["latitude"] - radar["source"]["stored_latitude"]) > STORED_TOLERANCE_DEGREES
+            or abs(radar["longitude"] - radar["source"]["stored_longitude"]) > STORED_TOLERANCE_DEGREES):
+        raise ValueError("The position of the radar differs from the one its file stores")
+    if any(not volume["name"].startswith(radar["id"]) for volume in volumes):
+        raise ValueError("A radar volume is named for another radar")
+    archive = member["archive"]
+    _fields(archive, ARCHIVE_FIELDS, "radar archive")
+    gaps, short = archive["gaps"], archive["short_files"]
+    if not _text(archive["statement"], 2000):
+        raise ValueError("The radar track carries the statement of its archive")
+    if not isinstance(gaps, list) or not isinstance(short, list) or len(gaps) > 16 or len(short) > 16:
+        raise ValueError("The gaps and the short files of the archive are bounded lists")
+    for gap in gaps:
+        _fields(gap, {"after", "before"}, "archive gap")
+        if (not all(isinstance(gap[key], str) and _VOLUME.fullmatch(gap[key]) for key in ("after", "before"))
+                or gap["after"] >= gap["before"]):
+            raise ValueError("A gap of the archive lies between two volume names in order")
+    for item in short:
+        _fields(item, {"name", "radials"}, "short file")
+        if not isinstance(item["name"], str) or not _VOLUME.fullmatch(item["name"]) or not _whole(item["radials"]):
+            raise ValueError("A short file is given by its name and its count of radials")
+
+    entries = member["entries"]
+    if not isinstance(entries, list) or len(entries) != len(volumes):
+        raise ValueError("The radar track gives one entry for every volume read, in order")
+    floor, radius, results, placed = method["floor_ms"], method["earth_radius_m"], {}, {}
+    for entry, volume in zip(entries, volumes):
+        if not isinstance(entry, dict) or not ENTRY_FIELDS <= set(entry) <= ENTRY_FIELDS | {"center", "variants"}:
+            raise ValueError("Unexpected radar entry fields, which need a schema review")
+        if (entry["volume"] != volume["name"] or not _whole(entry["bytes"]) or entry["bytes"] != volume["bytes"]
+                or entry["sha256"] != volume["sha256"]):
+            raise ValueError("The radar track gives one entry for every volume read, in order")
+        sweep = entry["sweep"]
+        _fields(sweep, SWEEP_FIELDS, "radar sweep")
+        start, end = _instant(sweep["start"], _MILLISECOND), _instant(sweep["end"], _MILLISECOND)
+        if (start is None or end is None or start >= end or not _number(sweep["seam_azimuth"])
+                or not 0 <= sweep["seam_azimuth"] < 360 or not _number(sweep["nyquist_ms"])
+                or not LEAST_NYQUIST_MS <= sweep["nyquist_ms"] <= VELOCITY_LIMIT_MS):
+            raise ValueError("A radar sweep needs its first and its last time in order, the azimuth of its seam and its Nyquist velocity")
+        interval = 2 * sweep["nyquist_ms"]
+        if not isinstance(entry["result"], str) or entry["result"] not in RADAR_RESULTS:
+            raise ValueError("Unsupported radar result")
+        results[entry["volume"]] = entry["result"]
+        pair, times = entry["pair"], []
+        if pair is not None:
+            _fields(pair, PAIR_FIELDS, "radar pair")
+            for gate in (pair["first"], pair["second"]):
+                _fields(gate, GATE_FIELDS, "radar gate")
+                if (any(not _number(gate[field]) or not 0 <= gate[field] < 360 for field in ("azimuth", "elevation"))
+                        or not _number(gate["slant_range_m"]) or not 0 < gate["slant_range_m"] <= SLANT_LIMIT_M
+                        or any(not _number(gate[field]) or abs(gate[field]) > VELOCITY_LIMIT_MS for field in ("stored_ms", "unfolded_ms"))):
+                    raise ValueError("A radar gate needs its azimuth, its elevation, its slant range and its two velocities")
+                # Unfolding moves a stored velocity by whole Nyquist intervals and by nothing else.
+                moved = gate["unfolded_ms"] - gate["stored_ms"]
+                if abs(moved - math.floor(moved / interval + 0.5) * interval) > VELOCITY_TOLERANCE_MS:
+                    raise ValueError("The unfolded velocity of a gate differs from its stored one by other than whole Nyquist intervals")
+                moment = _instant(gate["time"], _MILLISECOND)
+                if moment is None or not start <= moment <= end:
+                    raise ValueError("A radar gate lies outside the time of its sweep")
+                times.append(moment)
+            if times[1] < times[0]:
+                raise ValueError("The two gates of a pair lie across the seam of their sweep")
+            first, second = pair["first"], pair["second"]
+            turn = math.radians(second["azimuth"] - first["azimuth"])
+            across = math.sqrt(max(0.0, first["slant_range_m"] ** 2 + second["slant_range_m"] ** 2
+                                   - 2 * first["slant_range_m"] * second["slant_range_m"] * math.cos(turn)))
+            if not _number(pair["apart_m"]) or not 0 < pair["apart_m"] < method["pair_limit_m"]:
+                raise ValueError("The two gates of a pair lie closer together than the pair limit of the method")
+            if not _near(pair["apart_m"], across):
+                raise ValueError("The distance between the two gates of a pair differs from their azimuths and slant ranges")
+            if (not _number(pair["difference_ms"]) or pair["difference_ms"] <= 0
+                    or abs(pair["difference_ms"] - (second["unfolded_ms"] - first["unfolded_ms"])) > VELOCITY_TOLERANCE_MS):
+                raise ValueError("The velocity difference of a pair differs from its two gates")
+        if pair is None or pair["difference_ms"] < floor:
+            if entry["result"] != "not_placed" or set(entry) != ENTRY_FIELDS:
+                raise ValueError("A sweep below the floor is not placed and has no center")
+            continue
+        if set(entry) != ENTRY_FIELDS | {"center", "variants"}:
+            raise ValueError("A sweep above the floor needs its center and its three variants")
+        center = entry["center"]
+        _fields(center, CENTER_FIELDS, "radar center")
+        if not _place(center["coordinates"]) or any(not _number(center[field]) or center[field] <= 0 for field in CENTER_LENGTHS):
+            raise ValueError("A radar center needs its place, its height, both beam sizes and its range")
+        if _instant(center["utc"], _SECOND) != (times[0] + times[1] + 1000) // 2000 * 1000:
+            raise ValueError("The time of a radar center is halfway between its two gates, to the nearest second")
+        reached = [_reached(station, gate["azimuth"], gate["slant_range_m"], radius) for gate in (first, second)]
+        halfway = [(reached[0][0] + reached[1][0]) / 2, (reached[0][1] + reached[1][1]) / 2]
+        if _great_circle_m(center["coordinates"], halfway, radius) > DISTANCE_SHARE * center["range_m"] + DISTANCE_SLACK_M:
+            raise ValueError("A radar center lies away from the place halfway between its two gates")
+        if not _near(center["range_m"], _great_circle_m(station, center["coordinates"], radius)):
+            raise ValueError("The range of a radar center differs from its place and the place of the radar")
+        slant = (first["slant_range_m"] + second["slant_range_m"]) / 2
+        if (abs(center["beam_height_m"] - slant * math.radians(method["beam_degrees"])) > BEAM_TOLERANCE_M
+                or abs(center["beam_width_m"] - slant * math.radians(method["effective_beam_degrees"])) > BEAM_TOLERANCE_M):
+            raise ValueError("A beam size of a radar center differs from its slant range and the beam angle of the method")
+        # The height of the beam center over an Earth of the radius of the method times its factor.
+        swollen = method["earth_factor"] * radius
+        lifted = math.sin(math.radians((first["elevation"] + second["elevation"]) / 2))
+        height = math.sqrt(max(0.0, slant * slant + swollen * swollen + 2 * slant * swollen * lifted)) - swollen
+        if abs(center["height_above_antenna_m"] - height) > BEAM_TOLERANCE_M:
+            raise ValueError("The height of a radar center differs from its slant range and the elevation of its gates")
+        variants = entry["variants"]
+        if not isinstance(variants, list) or len(variants) != len(RADAR_VARIANTS):
+            raise ValueError("A sweep above the floor needs its center and its three variants")
+        doubt = False
+        for variant, name in zip(variants, RADAR_VARIANTS):
+            _fields(variant, VARIANT_FIELDS, "radar variant")
+            if variant["name"] != name:
+                raise ValueError("The variants of a sweep are the three of the method, in its order")
+            if variant["coordinates"] is None:
+                # A variant that finds no pair counts as one below the floor.
+                if variant["away_m"] is not None or variant["difference_ms"] is not None:
+                    raise ValueError("A variant with no pair has no distance and no velocity difference")
+                doubt = True
+                continue
+            if (not _place(variant["coordinates"]) or not _number(variant["away_m"]) or variant["away_m"] < 0
+                    or not _number(variant["difference_ms"]) or not 0 < variant["difference_ms"] <= 2 * VELOCITY_LIMIT_MS):
+                raise ValueError("A variant needs its center, its distance from the center of the method and its velocity difference")
+            if not _near(variant["away_m"], _great_circle_m(center["coordinates"], variant["coordinates"], radius)):
+                raise ValueError("The distance of a variant differs from its center and the center of the method")
+            doubt = doubt or variant["difference_ms"] < floor or variant["away_m"] > method["doubt_m"]
+        if entry["result"] == "not_placed":
+            raise ValueError("A sweep above the floor is placed or in doubt")
+        if entry["result"] == "placed" and doubt:
+            raise ValueError("A placed sweep is put in doubt by its own variants")
+        if entry["result"] == "in_doubt" and not doubt:
+            raise ValueError("A sweep in doubt needs a variant that puts it in doubt")
+        if entry["result"] == "placed":
+            placed[entry["volume"]] = (center, start, end)
+
+    seen, previous = set(), None
+    for point in bundle["geometry"]["features"]:
+        properties = point["properties"]
+        if point["geometry"]["type"] != "Point" or properties.get("role") != RADAR_ROLE:
+            continue
+        _fields(properties, RADAR_POINT_FIELDS, "radar point")
+        if properties["basis"] != RADAR_BASIS:
+            raise ValueError("A radar point is the middle of a radar signature and must say so")
+        volume = properties["volume"]
+        if not isinstance(volume, str) or volume not in results or volume in seen:
+            raise ValueError("Each radar point names one sweep of the radar track, and no sweep twice")
+        if results[volume] != "placed":
+            raise ValueError("A radar point stands for a sweep that is in doubt or not placed")
+        seen.add(volume)
+        center, start, end = placed[volume]
+        if any(not _number(properties[field]) or properties[field] <= 0 for field in CENTER_LENGTHS):
+            raise ValueError("A radar point needs its height, both beam sizes and its range")
+        moment = _instant(properties["utc"], _SECOND)
+        if moment is None or not start // 1000 * 1000 <= moment <= -(-end // 1000) * 1000:
+            raise ValueError("A radar point lies outside the time of its sweep")
+        if (properties["utc"] != center["utc"] or not _place(point["geometry"]["coordinates"])
+                or point["geometry"]["coordinates"] != center["coordinates"]
+                or any(properties[field] != center[field] for field in CENTER_LENGTHS)):
+            raise ValueError("A radar point and the center of its sweep differ")
+        if previous is not None and moment <= previous:
+            raise ValueError("Radar points must be ordered by time")
+        previous = moment
+    if seen != set(placed):
+        raise ValueError("A placed sweep needs its radar point")

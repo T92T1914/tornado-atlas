@@ -17,8 +17,10 @@ A center is the middle of a velocity signature in one sweep of one radar, at
 the height of the beam there. It is not a position of the tornado on the
 ground. Of the 20 sweeps, 12 are placed, five are in doubt and three are not
 placed. Only a placed sweep gives a radar point. The rows of the other eight
-show what the method found and nothing more. No package and no page of the
-museum shows a center.
+show what the method found and nothing more. The replay package of the event
+carries the center of each of the 17 sweeps above the floor in its member
+`radar_track`, and those of the 12 placed sweeps as radar points. No page of
+the museum shows a center.
 
 All times are UTC. The volumes from `KTLX19990504_000227` on are of May 4.
 

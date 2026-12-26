@@ -104,7 +104,8 @@ class SurveyAnchorPackageTests(unittest.TestCase):
 
     def test_an_unknown_version_is_refused(self):
         config, bundle = changed([])
-        config['schema_version'] = 4
+        # Version 4 is known since the radar points, so the unknown version here is 5.
+        config['schema_version'] = 5
         with self.assertRaises(ValueError):
             validate_replay(config, bundle)
         del config['placement_sources']
