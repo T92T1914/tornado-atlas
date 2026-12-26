@@ -33,7 +33,7 @@ def navigation(root, route):
         # A laboratory page refuses an event it holds no account for, so only a listed event is passed on.
         return destination + ('?event='+current['id'] if current and current['id'] in known else '')
     explore = ''.join(entry(label, destination) for label, destination in [
-        ('Map and catalogue', 'atlas.html#catalogue'), ('El Reno spatial replay', 'reconstruction.html'),
+        ('Map and catalogue', 'atlas.html#catalogue'), ('Storm replay and chronology', 'reconstruction.html'),
         ('Form study', laboratory('study.html')), ('Wind laboratory', laboratory('wind.html'))])
     evidence = ''.join(entry(label, destination) for label, destination in [
         ('Event dossiers', 'dossier.html'), ('Reconstruction coverage', 'coverage.html'),
