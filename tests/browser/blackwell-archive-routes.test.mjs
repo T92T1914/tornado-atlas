@@ -105,7 +105,7 @@ for (const [width, appearance] of [[320, 'dark'], [1280, 'light']]) {
       assert.match(text,item.account);assert.match(text,item.limits);
       assert.match(text,/complete coverage of the original print remains unknown/);
       assert.match(text,/Image hosting and derivative permission are not established/);
-      for(const value of ['published','observed sample','not established','reviewed available','links only']) {
+      for(const value of ['published','observed sample','tie to the event clock not established','tie to the map not established','reviewed available','links only']) {
         assert.ok((await card.locator('dd').allTextContents()).includes(value),value);
       }
       for(const value of [version,item.width+' by 150',item.bytes+' bytes',item.sha256])assert.ok(text.includes(value),value);
