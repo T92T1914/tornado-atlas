@@ -213,8 +213,6 @@ for(const width of [390,1280]){
       for(const mark of frame.diamonds)assert.deepEqual([mark.paint,mark.style,mark.width,...mark.reach],['stroke',pointStyle,2,14,14,0,0]);
       assert.notEqual(pointStyle,pinStyle);
       assert.ok(circles(frame,4).every(pin=>pin.style===pinStyle));
-      // A narrow scene writes no label beside a point at any time, whether or not one would fit.
-      if(width<600)assert.equal(frame.state.radarLabels,'',point.volume);
       // No path of the frame runs from one radar point to another.
       assert.deepEqual(joins(frame),[],point.volume);
       // No list item is marked as current at any time.
@@ -314,6 +312,22 @@ for(const width of [390,1280]){
     assert.equal(await page.locator('#radar-volumes').isVisible(),true);
   });
 }
+
+// At 390 px no label of a radar point is short enough to fit, so the limit of 600 px is tested on both sides of it.
+test('A scene under 600 px writes no label beside a radar point and a wider one does',async t=>{
+  const page=await fixture(t,{viewport:{width:620,height:900}});
+  await opened(page,'event='+A9);
+  const {duration}=facts(published),wide=()=>page.locator('#anchor-scene').evaluate(node=>node.getBoundingClientRect().width);
+  const under=await sceneAt(page,duration);
+  assert.ok(await wide()<600&&await wide()>540,String(await wide()));
+  assert.equal(under.diamonds.length,11);
+  assert.deepEqual([under.state.radarLabels,under.state.pinLabels],['','0']);
+  await page.setViewportSize({width:700,height:900});
+  await page.waitForFunction(()=>document.getElementById('anchor-scene').getBoundingClientRect().width>=600);
+  const over=await sceneAt(page,duration-1);
+  assert.equal(over.diamonds.length,11);
+  assert.ok(over.state.radarLabels.split(' ').filter(Boolean).length>=1,'no radar label had room');
+});
 
 test('A version 4 fixture lists both of its radar points and draws only the one inside its clock',async t=>{
   const page=await fixture(t,{viewport:{width:1280,height:900}});
