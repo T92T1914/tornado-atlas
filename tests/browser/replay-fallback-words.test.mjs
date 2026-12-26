@@ -24,6 +24,13 @@ test('The replay page without scripts opens in words that fit any event',async t
   }
   assert.match(await page.locator('#replay-footer-note').textContent(),/No wind or damage prediction\.$/);
   assert.match(await page.locator('noscript').textContent(),/requires JavaScript/);
+  // The menu entry is marked as the current page for every event, and a search engine shows the description.
+  const marked=await page.locator('.museum-nav a[aria-current="page"]').evaluateAll(links=>links.map(link=>[link.getAttribute('href'),link.textContent]));
+  assert.deepEqual(marked,[['reconstruction.html','Storm replay and chronology']]);
+  const description=await page.locator('meta[name="description"]').getAttribute('content');
+  assert.match(description,/^Replays and chronologies of historical tornadoes/);
+  assert.doesNotMatch(description,/paths|shared clock/);
+  for(const text of [marked[0][1],description])assert.doesNotMatch(text,ONE_STORM);
   for(const text of [await page.title(),await page.locator('.skip').textContent(),await page.locator('noscript').textContent()])
     assert.doesNotMatch(text,ONE_STORM);
   // The label in the header is not shown on a narrow screen.
@@ -53,6 +60,7 @@ for(const [event,eyebrow] of [['joplin-2011',/^SOURCE CHRONOLOGY/],['udall-1955'
     await page.goto(base+'/reconstruction.html?event='+event);
     await page.waitForFunction(()=>!/^REVIEWED/.test(document.getElementById('replay-eyebrow').textContent));
     assert.match(await page.locator('#replay-eyebrow').textContent(),eyebrow);
+    assert.deepEqual(await page.locator('.museum-nav a[aria-current="page"]').allTextContents(),['Storm replay and chronology']);
     assert.equal(await page.locator('#replay-error').isHidden(),true);
     assert.equal(await page.locator('#replay-footer-note').textContent(),'Published replays and chronologies from reviewed records. No wind or damage prediction.');
     assert.doesNotMatch(await page.locator('#replay-introduction').textContent(),/center position|landscape|available radar/i);

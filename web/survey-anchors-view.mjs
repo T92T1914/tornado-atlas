@@ -23,8 +23,6 @@ export function mountSurveyReplay({event,config,data}){
   el('replay-documentary').textContent=`Read the page of printed times for ${event.title}`;
   const skip=document.querySelector('a.skip');
   if(skip)skip.textContent='Skip to the replay';
-  // The menu marks the El Reno replay as the current page. This replay is another one.
-  for(const link of document.querySelectorAll('.museum-nav a[aria-current="page"]'))link.removeAttribute('aria-current');
   const track=prepareSurveyTrack(data,config);
   const canvas=el('anchor-scene'),context=canvas.getContext('2d');
   if(!context)throw new Error('The scene cannot start in this browser. The page of printed times remains available.');
