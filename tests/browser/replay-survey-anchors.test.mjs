@@ -28,7 +28,8 @@ function facts({config,bundle}){
   const start=Date.parse(config.clock.start_utc);
   const seconds=utc=>(Date.parse(utc)-start)/1000;
   const rows=bundle.anchor_rows.rows;
-  const pins=bundle.geometry.features.filter(feature=>feature.geometry.type==='Point').map(feature=>({...feature.properties,
+  // A radar point of a version 4 package is a Point too, and it is no pin.
+  const pins=bundle.geometry.features.filter(feature=>feature.properties.role==='estimated_anchor_position').map(feature=>({...feature.properties,
     coordinates:feature.geometry.coordinates,seconds:seconds(feature.properties.utc),printed:rows.find(row=>row.id===feature.properties.row)}));
   return {rows,pins,seconds,stretches:rows.filter(row=>row.placement==='stretch'),notes:bundle.clock_notes.notes,duration:seconds(config.clock.end_utc)};
 }
