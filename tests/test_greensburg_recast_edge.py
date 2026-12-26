@@ -12,7 +12,9 @@ Names, the zone label of the source, the appendix name and every processing
 statement keep their form. The two record association bases stay as they are
 in this version, because the catalogue export copies them into its detail files.
 A later edge rewords them, and tests/test_association_bases.py holds it. The
-place notes stay because a recast edge never reaches a place.
+place notes stay in this version, because a phrase of an edge never reaches a
+reported place. Two later edges change them, one by moving a note and one by
+correcting five places, and tests of their own hold those.
 """
 import copy
 import hashlib

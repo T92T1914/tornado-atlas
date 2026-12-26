@@ -1,7 +1,7 @@
 """Exact wording recast edges over dossier publications.
 
 El Reno has nine of them, over its spaced publication. Blackwell and Joplin
-have five each, Udall has four, and Greensburg and Moore have three each. They
+have five each, Greensburg and Udall have four each, and Moore has three. They
 are described after the El Reno ones. The El Reno
 dossier keeps copies of the labels written around the values Nick Nolte
 reported for his three photographs, and the timeline of the exhibit holds the
@@ -32,8 +32,9 @@ event are listed oldest first and peeled newest first.
 Only strings under reader prose keys, or at the extra places an edge names,
 may change. Capture, alignment and video times, places, statuses, the roles
 of a row, identifiers, links and the provenance of the dossier keep their
-exact bytes. An extra place can be a note inside a media review. The third
-edge names one there, the role a related published photograph plays in the
+exact bytes, apart from a reported place an edge corrects by name, which is
+described at the end. An extra place can be a note inside a media review. The
+third edge names one there, the role a related published photograph plays in the
 record of where that photograph came from. The fourth names the scope and the
 time conflict notes of that same record and the coverage and opening motion
 review notes. Each named replacement keeps the digits of its phrase
@@ -49,7 +50,7 @@ reads those like any other dossier prose. An edge may name such a note under
 its held key. It writes each place out in full and has to change every place
 it names. A status, the roles of a row, the role of a place, a clock value, a
 label or a value copied from a source and the recipe that records what was
-done to a file stay out of reach of every edge, whatever it names. A named
+done to a file stay out of reach of every phrase, whatever an edge names. A named
 note has to hold prose and not a single value, and its replacement keeps the
 digits and the names as any other does.
 
@@ -136,7 +137,7 @@ of its own after such a value, in the same string. An edge can move that note
 into the basis note beside the value. It names the place or the clock, the
 value that stays, the note the value loses, the basis note as it was and the
 sentence it gains. The value has to be the old string up to the note, byte for
-byte, so no edge rewrites what a source reports. The basis note keeps its
+byte, so no move rewrites what a source reports. The basis note keeps its
 words and takes the sentence after them. A clock that held no basis note
 begins one with it. The sentence holds no semicolon and keeps the digits and
 the names of the note. Every row that holds the note at the named place moves
@@ -162,6 +163,17 @@ the dossier digest or the file digest of a version in the history of the same
 event, and it belongs to a seed file the same edge names. The rule puts each
 one back with the phrases, so the file still has to equal its predecessor.
 
+The fourth Greensburg edge rewrites the last project terms of that dossier and
+corrects five reported places. Each of them gave the two counties of the event,
+and the source of its row names one of them or neither. A recast cannot correct
+a value, so the edge names each row under corrected_places: the row, the value
+before, the value now, the basis note as it was and the sentence it gains. That
+sentence keeps the value before and calls it the setting of the tornado, which
+the museum supplies. The review of such a version has to say that it corrects a
+reported place. This is the one way an edge changes a value a source reports.
+research/corrected-places-2026-12-26.md quotes the source of every value now,
+and tests/test_corrected_places.py holds the two together.
+
 Historical preservation tests read the predecessor this module returns. Current
 source, media, rights and reading tests keep reading the current dossier.
 """
@@ -174,6 +186,8 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 BASIS = 'Wording recast. '
+# How the sentence begins that keeps the value a corrected place replaced.
+SETTING = 'The museum supplies the setting of the tornado, '
 # The configuration file three dossiers are built from, and the file as those dossiers last listed it whole.
 CONFIGURATION = 'research/archive-dossiers.json'
 WHOLE_CONFIGURATION = 'tests/fixtures/archive-dossiers-listed-whole.json'
@@ -1084,6 +1098,53 @@ RECAST_PROMOTIONS = {
         'recasts': (
             ('Caption wording only; no recovered camera location or bearing.',
              'Caption wording only, with no recovered camera location or bearing.', 2),
+        ),
+    }, {
+        'previous_file': 'archive/greensburg-2007-375b5ffa736ac44b3811.json',
+        'previous_wire': '24dbf17ea5e706e284939c6e9f88b09a46ac59305383cf41541e16bb7a53a3bd',
+        'previous': '375b5ffa736ac44b381177418a7c25a2cbfc9a4275df631f69ee5614ebfb0524',
+        'current_file': 'archive/greensburg-2007-c04e6b06b6d5ecd8a2ee.json',
+        'current_wire': 'aefb85f200115652d664594f79fbb00f3a27bb31397a0a48567abaddbc640bef',
+        'current': 'c04e6b06b6d5ecd8a2eedc193015afbba6b3cc20d391fc5ec2841fdbf86f402e',
+        'previous_history_file': 'archive/greensburg-2007-history-e1032de9df38c45d4355.json',
+        'previous_history_wire': '70e1fa813e4fe0122681f6960382798f36cd79ace09e8aa5a4b027c5bcde0133',
+        'history_file': 'archive/greensburg-2007-history-881b1c4b5e2192b1c5c6.json',
+        'history_wire': 'a03b1396b9da2e9408780b415432ee56a933795f3bcd612082aad2b3ce3b0abf',
+        'previous_index_sha256': '532b5803f006065ea6dc13bcdf2f3c2a8e09e681a75db4e1a6d3d835db772286',
+        'current_index_sha256': '9bb949f13bc3b1a3c7af5400b5e22517ce642ddab2d0feab3b69ef4e169dc4b2',
+        'candidate_sha256': 'cee8a17e8c20f9d71d070f67fea2c6e4501690bfee868d84a8c89fe0729e326b',
+        'strings': 17,
+        'names': ('CSV',),
+        # The review note of an observation and of a photograph.
+        'prose_paths': (
+            ('observations', '*', 'review'),
+            ('media', '*', 'review'),
+        ),
+        # Five rows gave the two counties of the event as their reported place, where the source of the row names
+        # one of them or neither: the row, the value before, the value now, the basis note before and what it gains.
+        'corrected_places': tuple(('observations', row, 'Comanche and Kiowa Counties, Kansas', now,
+                                   'Attributed source text and separate retained record endpoints. No new surveyed '
+                                   'point, camera position or continuous track. Places are retained as described by '
+                                   'the source.',
+                                   SETTING + 'Comanche and Kiowa Counties, Kansas. ' + names) for row, now, names in (
+            ('warning-sequence', 'Greensburg, Kan.',
+             'The article names only Kiowa County.'),
+            ('tornado-emergency-example', '5 miles south of Greensburg and central Kiowa County, KS',
+             'The example names only Kiowa County.'),
+            ('city-count-scope', 'Greensburg city limits, rural Pratt County and Stafford County',
+             'The page names neither of those two counties.'),
+            ('epa-response', 'Greensburg in Kiowa County, Kan.',
+             'The profile names only Kiowa County.'),
+            ('recovery-views', 'Main Street, Greensburg, Kansas',
+             'The gallery names neither county.'),
+        )),
+        'recasts': (
+            ('historical clock calibration or camera registration is claimed.',
+             'historical clock calibration or recovered camera position or bearing is claimed.', 14),
+            ('No common camera pose, before/after registration, recovery completeness',
+             'No common camera pose, point by point match of the two views, recovery completeness', 1),
+            ('hosting grant or calibrated registration.',
+             'hosting grant or calibrated camera position or bearing.', 2),
         ),
     }),
     'udall-1955': ({
@@ -3116,10 +3177,11 @@ PROSE_KEYS = {'access', 'account', 'basis', 'caption', 'clock_disposition', 'lim
 # Without a held note of its own, a recast never reaches a time, a place, a status, the roles of a row or
 # a transformation record. The provenance of the dossier is held apart from these, by its top level key.
 HELD_KEYS = {'alignment', 'capture', 'video', 'time', 'place', 'status', 'transformation', 'roles'}
-# An edge can name a note under a held key. These stay out of reach of every edge all the same: a status
+# An edge can name a note under a held key. These stay out of reach of every phrase all the same: a status
 # and the roles of a row, and under any held key a clock value, a label or a value copied from a source,
 # the role of a place and the recipe that records what was done to a file. A value a source reports is
-# sealed with everything recorded under it but its basis note.
+# sealed with everything recorded under it but its basis note. A corrected place is the one exception, and
+# corrected_places_put_back holds it.
 SEALED_KEYS = {'status', 'roles'}
 SEALED_LEAVES = {'checked_visible_vst_labels', 'label', 'page_reported_range', 'recipe', 'reported',
                  'reported_date', 'reported_utc', 'role', 'utc', 'visible_label'}
@@ -3230,7 +3292,7 @@ def admitted_path(path, patterns):
 
 
 def sealed(path):
-    """Whether no edge may change the string at path, whatever it names. path may hold stars for list positions.
+    """Whether no phrase may change the string at path, whatever its edge names. path may hold stars for list positions.
 
     A value a source reports is sealed with everything recorded under it. Only the basis note beside it is the
     museum's own sentence.
@@ -3334,6 +3396,46 @@ def moved_notes_put_back(case, spec, previous, view, names=()):
     return paths
 
 
+def corrected_places_put_back(case, spec, previous, view):
+    """Put every reported place the edge corrects back in view, and return the paths of those values.
+
+    A reported place can say something its own source does not. An edge
+    corrects such a value one row at a time, as (kind, row, value before,
+    value now, basis note before, sentence). The basis note keeps its words
+    and gains the sentence, which calls the value before the setting of the
+    tornado, supplied by the museum, so a reader can still see what stood there.
+    This rule cannot read the source. The record of the corrections quotes it,
+    and a test holds each value now to that quotation. With each correction
+    undone here, the comparison that follows still fails on every other change
+    to a place.
+    """
+    paths, rows = [], spec.get('corrected_places', ())
+    case.assertEqual(len({row[:2] for row in rows}), len(rows), 'An edge corrects the place of a row once')
+    for kind, identity, value, now, basis, sentence in rows:
+        where = kind + '/' + identity
+        case.assertIn(kind, ('observations', 'media'), 'A corrected place belongs to a row that has one: ' + where)
+        case.assertNotEqual(now, value, 'A correction changes the reported place: ' + where)
+        case.assertRegex(now, r'\A\S(?:.*\S)?\Z', 'A corrected place holds a value: ' + where)
+        case.assertNotRegex(now + sentence, ';', 'A correction holds no semicolon: ' + where)
+        case.assertNotRegex(now + ' ' + sentence, DASH, 'A correction holds no dash: ' + where)
+        case.assertRegex(sentence, MOVED_SENTENCE, 'A correction explains itself in prose: ' + where)
+        case.assertTrue(sentence.startswith(SETTING + value + '. '),
+                        'The basis note calls the value before a setting the museum supplies: ' + where)
+        found = [index for index, row in enumerate(previous[kind]) if row['id'] == identity]
+        case.assertEqual(len(found), 1, 'A correction names one row of the dossier: ' + where)
+        path = (kind, found[0], 'place')
+        old, new = value_at(previous, path), value_at(view, path)
+        case.assertIsInstance(new, dict, 'A correction keeps the object that holds the place: ' + where)
+        case.assertEqual((old['reported'], old['basis']), (value, basis),
+                         'A correction names the place and the basis note it found: ' + where)
+        case.assertEqual(new.get('reported'), now, 'A corrected place is the value the edge names: ' + where)
+        case.assertEqual(new.get('basis'), moved_note_basis(basis, sentence),
+                         'The basis note keeps its words and says what the museum supplies: ' + where)
+        new['reported'], new['basis'] = value, basis
+        paths.append(path + ('reported',))
+    return paths
+
+
 def recast_paths(case, before, after, recasts, used, path=(), admitted=(), held=()):
     """Return the path of every recast string, failing on any other kind of change.
 
@@ -3419,6 +3521,9 @@ def explain_recast(case, spec, previous, successor):
     case.assertEqual(new_review['candidate_sha256'], spec['candidate_sha256'],
                      'The review names the exact reviewed candidate')
     case.assertTrue(new_review['basis'].startswith(BASIS), 'The review names the wording recast')
+    if spec.get('corrected_places'):
+        case.assertIn('corrects the reported place of ', new_review['basis'],
+                      'The review says that a reported place is corrected')
     for old, new, _ in spec['recasts']:
         keeps_its_values(case, old, new, spec.get('names', ()))
     view = copy.deepcopy(successor)
@@ -3450,6 +3555,7 @@ def explain_recast(case, spec, previous, successor):
     # A note that moved out of a reported value goes back first, so every other rule reads the two
     # versions as if it had stayed.
     moved = moved_notes_put_back(case, spec, previous, view, spec.get('names', ()))
+    corrected = corrected_places_put_back(case, spec, previous, view)
     used = {}
     held = tuple(spec.get('held_notes', ()))
     for pattern in held:
@@ -3464,7 +3570,7 @@ def explain_recast(case, spec, previous, successor):
     case.assertEqual([used.get(index, 0) for index in range(len(spec['recasts']))],
                      [count for _, _, count in spec['recasts']],
                      'Each named phrase is replaced exactly as often as the edge counts')
-    return paths + moved, new_review
+    return paths + moved + corrected, new_review
 
 
 @functools.lru_cache(maxsize=None)
@@ -3676,7 +3782,8 @@ def held_notes_put_back(doc, specs=None):
     Without specs every edge of the event is undone, which suits the newest
     dossier. A version in the middle of the chain passes the edges to undo.
     A note an edge moved out of a reported value goes back into that value,
-    and the basis note beside it loses the moved sentence again.
+    and the basis note beside it loses the moved sentence again. A place an edge
+    corrected takes the value it had, in the same way.
     """
     def walk(value, path, patterns, pairs):
         if isinstance(value, dict):
@@ -3689,6 +3796,11 @@ def held_notes_put_back(doc, specs=None):
         return value
     restored = copy.deepcopy(doc)
     for spec in reversed(RECAST_PROMOTIONS.get(doc['id'], ()) if specs is None else specs):
+        for kind, identity, value, now, basis, sentence in spec.get('corrected_places', ()):
+            for row in restored[kind]:
+                if row['id'] == identity and (row['place']['reported'], row['place']['basis']) == (
+                        now, moved_note_basis(basis, sentence)):
+                    row['place'].update(reported=value, basis=basis)
         for at, value, note, basis, sentence, _ in spec.get('moved_notes', ()):
             kept = None if basis is None else recast(basis, spec['recasts'])
             for _, item in objects_at(restored, at):

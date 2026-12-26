@@ -461,6 +461,8 @@ to the row of the reported viewpoint. Before this version the basis note read
    neither. In those rows the value is the setting of the event and not the place
    that source reports. The note beside those five values still says that places
    are retained as described by the source. A wording recast cannot correct that.
+   The dossier version of December 26, 2026 corrects the five, and
+   [its record](corrected-places-2026-12-26.md) quotes the source of each.
 5. Two basis notes now say nearly the same thing in two sentences, the Moore
    place and the Joplin satellite place. A move keeps every word of the note that
    stood there and adds the moved one after it.
