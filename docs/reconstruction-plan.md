@@ -1,7 +1,8 @@
 # Reconstructing individual tornadoes
 
-I want someone to open a tornado's page and watch what happened: where it formed,
-how it moved, how its appearance changed, and which places were affected. The
+The Atlas is meant to let a visitor open a tornado's page and watch what
+happened: where it formed, how it moved, how its appearance changed, and which
+places were affected. The
 long term goal is to give individual storms their own animations, starting with
 the most infamous and working toward the wider historical collection.
 

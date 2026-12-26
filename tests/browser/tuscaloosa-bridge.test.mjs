@@ -71,7 +71,7 @@ async function textMatches(page,photo){
     assert.match(location,/April 27 tornado/);
     assert.match(location,/Exact locality, railway, camera position, capture time and time zone are unknown\./);
     assert.match(location,/April 29, 2011 is a source label/);
-    assert.match(location,/No clock or geographic registration is assigned\./);
+    assert.match(location,/The image is not aligned with a clock or placed on a map\./);
     assert.equal(await page.locator('#photo-full').getAttribute('alt'),trainAlt);
     assert.equal(/Black Warrior|KBMX|5:38|county crossing/.test(
       await page.locator('#photo-dialog').textContent()),false);

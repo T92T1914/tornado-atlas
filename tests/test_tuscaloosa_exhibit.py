@@ -3,9 +3,11 @@
 import copy
 from datetime import datetime
 import hashlib
+import html
 from html.parser import HTMLParser
 import json
 from pathlib import Path
+import re
 import unittest
 from urllib.parse import parse_qs, urlsplit
 
@@ -253,6 +255,15 @@ class TuscaloosaExhibitTests(unittest.TestCase):
         for text in (self.html, DOSSIER.read_text(encoding='utf-8')):
             for forbidden in ('\u2014', '\u2013', 'C:/Users/', 'C:\\Users\\', 'access_token', 'private_notes'):
                 self.assertNotIn(forbidden, text)
+
+    def test_the_project_term_stands_on_the_page_only_where_the_dossier_says_it(self):
+        # Registration is a word of this project for tying an image to a known time or place. The page says it in
+        # plain words, except in a sentence it repeats from the reviewed dossier. A bare word does not count as one,
+        # because the dossier holds the term as a status value.
+        dossier = json.dumps(self.current, ensure_ascii=False)
+        term = re.compile(r'\b(?:un)?regist(?:er|ers|ered|ering|ration|rations)\b', re.IGNORECASE)
+        sentences = [sentence.strip() for sentence in re.split(r'[.<>"]', html.unescape(self.html)) if term.search(sentence)]
+        self.assertEqual([sentence for sentence in sentences if sentence not in dossier or len(sentence.split()) < 5], [])
 
 
 if __name__ == '__main__':

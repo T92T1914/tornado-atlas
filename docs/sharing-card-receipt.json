@@ -17,12 +17,12 @@
     ],
     "context": "Reviewed dossiers | Sources, creators and uncertainty",
     "footer": "Source records remain distinct from unique tornadoes.",
-    "source_sha256": "b0a6974ac382e28db2bc421d609fcaec74c80b3f1c57a1943d2e3658e1fe51ab"
+    "source_sha256": "6a4016a02132b186bc17b0a831a95b672524a6569467e75def2f565fe6085658"
   },
   "inputs_sha256_lf": {
     "tools/render_share_preview.py": "4fdb47f358bd16a8756c7297fa432565313f6cdb376ce2c817b99a4a0bdf8506",
     "docs/sharing-card.json": "da6ca98d2ef966cd0aa2f6e2c4f1ce582ab6cadee5130f34bd9669e6003abafe",
-    "docs/archive-dossiers.md": "b0a6974ac382e28db2bc421d609fcaec74c80b3f1c57a1943d2e3658e1fe51ab",
+    "docs/archive-dossiers.md": "6a4016a02132b186bc17b0a831a95b672524a6569467e75def2f565fe6085658",
     "docs/obscur-tokens.json": "ed5d464e5b4ff40b532c3a38f0474c7cab5a1c5cb1b97ba85eca3cad51de4f6a"
   },
   "png_sha256": "8bbeb82ed38e20ecfcf7d288b5085a99125badd3d97dc8b3072b0a98da9314c8",

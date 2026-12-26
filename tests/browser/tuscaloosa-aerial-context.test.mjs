@@ -45,7 +45,7 @@ async function metadata(page,photo){
     assert.match(location,/April 27 tornado/);
     assert.match(location,/April 29, 2011 is a source label/);
     assert.match(location,/capture time and time zone are unknown/);
-    assert.match(location,/No clock or geographic registration/);
+    assert.match(location,/The image is not aligned with a clock or placed on a map/);
     assert.equal(await page.locator('#photo-license').getAttribute('href'),'https://www.weather.gov/disclaimer');
   }
 }
