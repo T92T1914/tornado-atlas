@@ -33,6 +33,7 @@
       "retrieved": "2026-12-26T02:38Z"
     },
     "statement": "This file is an extract of 20 volumes of WSR-88D Level II base data of the radar KTLX, from the NOAA NEXRAD Level II archive. NEXRAD on AWS was accessed on December 26, 2026 from https://registry.opendata.aws/noaa-nexrad. The extract is not the original, unaltered NOAA data. It has the angles, the times and the stored velocity bytes of one sweep of each volume near the published damage outline, written as text with their values unchanged. No endorsement by NOAA or affiliation with NOAA is stated or implied.",
+    "package_statement": "The radar track of this package is computed from 20 volumes of WSR-88D Level II base data of the radar KTLX, from the NOAA NEXRAD Level II archive. NEXRAD on AWS was accessed on December 26, 2026 from https://registry.opendata.aws/noaa-nexrad. The track is not the original, unaltered NOAA data. It gives two gates of one sweep of each volume and what a rule of the museum places from them. No endorsement by NOAA or affiliation with NOAA is stated or implied.",
     "volumes": [
       {
         "name": "KTLX19990503_231633",

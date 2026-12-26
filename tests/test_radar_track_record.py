@@ -58,7 +58,7 @@ class Tables:
         self.clock = datetime.fromisoformat(self.placement.config["clock"]["start_utc"].replace("Z", "+00:00"))
         self.pins = [((datetime.fromisoformat(feature["properties"]["utc"].replace("Z", "+00:00")) - self.clock).total_seconds(),
                       feature["properties"]["along_m"])
-                     for feature in bundle["geometry"]["features"] if feature["geometry"]["type"] == "Point"]
+                     for feature in bundle["geometry"]["features"] if feature["properties"]["role"] == "estimated_anchor_position"]
         # The marks of Figure 1 as the figure record prints them, in kilometers along the midline.
         self.marks = [float(row[3]) for row in table_after(FIGURES.read_text(encoding="utf-8"), "### The fifteen ticks")]
 

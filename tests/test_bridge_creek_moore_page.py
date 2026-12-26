@@ -315,7 +315,7 @@ class BridgeCreekMoorePageTests(unittest.TestCase):
         raw = (ROOT / 'web' / BUNDLE).read_bytes()
         self.assertEqual(manifest['bundle_sha256'], hashlib.sha256(raw).hexdigest())
         self.assertEqual(manifest['coverage'], {'positions': 'survey_time_anchors', 'between_positions': 'outline_midline_constant_speed',
-                                                'camera': 'free_orbit', 'appearance': 'none'})
+                                                'camera': 'free_orbit', 'appearance': 'none', 'radar': 'lowest_sweep_velocity_couplet'})
         self.assertEqual(read(ROOT / 'web/events/bridge-creek-moore-1999.json'), manifest)
         self.assertEqual(read(ROOT / 'web/events.json'), index)
         self.assertIn('bridge-creek-moore', ROUTES)

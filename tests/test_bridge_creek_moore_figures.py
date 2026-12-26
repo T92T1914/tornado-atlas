@@ -45,7 +45,7 @@ class FigureOneReadingTests(unittest.TestCase):
         cls.clock = start
         cls.pins = [((datetime.fromisoformat(feature['properties']['utc'].replace('Z', '+00:00')) - start).total_seconds(),
                      feature['properties']['along_m'], feature['properties']['row'])
-                    for feature in bundle['geometry']['features'] if feature['geometry']['type'] == 'Point']
+                    for feature in bundle['geometry']['features'] if feature['properties']['role'] == 'estimated_anchor_position']
         marks = {row[0]: (float(row[1]), float(row[2])) for row in table_after(cls.text, '### The marks that fix the picture')}
         cls.marks = marks
         cls.ticks = [(row[0], float(row[1]), float(row[2]), row[3:]) for row in table_after(cls.text, '### The fifteen ticks')]
@@ -186,7 +186,8 @@ class FigureEightReadingTests(unittest.TestCase):
         bundle = cls.placement.bundle()
         start = datetime.fromisoformat(cls.placement.config['clock']['start_utc'].replace('Z', '+00:00'))
         cls.pins = [((datetime.fromisoformat(feature['properties']['utc'].replace('Z', '+00:00')) - start).total_seconds(),
-                     feature['properties']['along_m']) for feature in bundle['geometry']['features'] if feature['geometry']['type'] == 'Point']
+                     feature['properties']['along_m']) for feature in bundle['geometry']['features']
+                    if feature['properties']['role'] == 'estimated_anchor_position']
         cls.row = next(row for row in bundle['anchor_rows']['rows'] if row['id'] == 'row-2')
 
     def frame(self, panel):

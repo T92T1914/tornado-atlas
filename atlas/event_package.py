@@ -13,7 +13,7 @@ from .history import source_url
 from .cameras import validate_camera_context
 from .reported_widths import validate_reported_widths
 from .funnel_estimate import validate_funnel_estimate
-from .survey_anchors import SURVEY_COVERAGE, SURVEY_ROLES, validate_survey_anchors
+from .survey_anchors import RADAR_COVERAGE, RADAR_ROLE, SURVEY_COVERAGE, SURVEY_ROLES, validate_survey_anchors
 
 COVERAGE = {"positions": "published_minute_samples",
             "between_positions": "linear_longitude_latitude",
@@ -600,16 +600,18 @@ def validate_index(index):
 
 
 def validate_replay(config, bundle):
-    # Version 3 places times a survey printed. Versions 1 and 2 keep their fields and their rules.
-    survey = isinstance(config, dict) and type(config.get("schema_version")) is int and config["schema_version"] == 3
+    # Version 3 places times a survey printed, and version 4 adds radar points beside them.
+    # Versions 1 and 2 keep their fields and their rules.
+    version = config.get("schema_version") if isinstance(config, dict) and type(config.get("schema_version")) is int else None
+    survey, radar = version in (3, 4), version == 4
     fields(config, ("schema_version", "event_id", "bundle", "clock", "geography_source", "coverage")
-           + (("placement_sources",) if survey else ()), "replay")
-    if type(config["schema_version"]) is not int or config["schema_version"] not in (1, 2, 3):
+           + (("placement_sources",) if survey else ()) + (("radar_sources",) if radar else ()), "replay")
+    if type(config["schema_version"]) is not int or config["schema_version"] not in (1, 2, 3, 4):
         raise ValueError("Unsupported replay version")
     if config["event_id"] != bundle["exhibit"]["id"]:
         raise ValueError("Replay and exhibit identities differ")
     asset_path(config["bundle"], "json")
-    coverage = {1: COVERAGE, 2: TIMELINE_COVERAGE, 3: SURVEY_COVERAGE}[config["schema_version"]]
+    coverage = {1: COVERAGE, 2: TIMELINE_COVERAGE, 3: SURVEY_COVERAGE, 4: RADAR_COVERAGE}[config["schema_version"]]
     if config["coverage"] != coverage:
         raise ValueError("Unsupported coverage; historical appearance needs a reviewed schema")
     if config["schema_version"] == 1 and "appearance_timeline" in bundle:
@@ -640,6 +642,9 @@ def validate_replay(config, bundle):
     roles = SURVEY_ROLES if survey else {"Point": "published_center_position", "LineString": "published_center_path", "Polygon": "published_tornado_outline"}
     for feature in bundle["geometry"]["features"]:
         kind = feature["geometry"]["type"]
+        if radar and kind == "Point" and feature["properties"].get("role") == RADAR_ROLE:
+            # A radar point is no pin and comes from no file of the geography. The survey checks hold it to its sweep.
+            continue
         if kind not in kinds or feature["properties"].get("role") != roles[kind]:
             raise ValueError("Unsupported geographic feature role")
         if feature["properties"].get("source_sha256") != source["sha256"] or feature["properties"].get("source_url") != source["url"]:
