@@ -1,12 +1,16 @@
-// The scene of a version 3 replay. It draws the published damage outline, the
-// midline the package computed from it, each estimated pin, each stretch and
-// one marker. It draws no funnel, no width, no wind and no radar frame. Every
-// word about a basis comes from survey-anchors-scene-model.mjs.
+// The scene of a version 3 or version 4 replay. It draws the published damage
+// outline, the midline the package computed from it, each estimated pin, each
+// stretch and one marker. For a version 4 package it also draws each radar
+// point from the second of its sweep on, as an open diamond that is joined to
+// nothing, and lists the points under the scene. It draws no funnel, no width,
+// no wind, no velocity and no radar frame. Every word about a basis or a radar
+// point comes from survey-anchors-scene-model.mjs.
 import {PlaybackClock} from './playback-model.mjs';
 import {displayClock} from './event-package-model.mjs';
 import {localPoint,sceneProject,initialSeconds} from './reconstruction-model.mjs';
-import {prepareSurveyTrack,markerAt} from './survey-anchors-model.mjs';
-import {basisLabel,placementWords,rowDistance,statusText,shownNotes,midlineSlice,allInView,fitDistance,gridStep,labelPlaces,sceneLabel,closed} from './survey-anchors-scene-model.mjs';
+import {prepareSurveyTrack,markerAt,radarPointsAt} from './survey-anchors-model.mjs';
+import {basisLabel,placementWords,rowDistance,statusText,shownNotes,midlineSlice,allInView,fitDistance,gridStep,labelPlaces,sceneLabel,closed,
+  radarWords,radarLabel,radarLines,radarLegend,radarArchiveText,radarShownText} from './survey-anchors-scene-model.mjs';
 
 const el=id=>document.getElementById(id);
 const setText=(node,value)=>{if(node.textContent!==value)node.textContent=value;};
@@ -45,7 +49,7 @@ export function mountSurveyReplay({event,config,data}){
   // The view is fitted until a visitor turns or zooms it. A fitted view is fitted again when the scene changes size.
   let frame=null,drawPending=null,marker=markerAt(track,0),shownSecond=null,fitted=false,fittedSize='';
 
-  canvas.setAttribute('aria-label',`Three dimensional view of the published ${event.title} damage outline with estimated time anchors. Drag or use arrow keys to turn the scene. The controls beside it provide the same options.`);
+  canvas.setAttribute('aria-label',`Three dimensional view of the published ${event.title} damage outline with estimated time anchors${data.radar_track?' and radar points':''}. Drag or use arrow keys to turn the scene. The controls beside it provide the same options.`);
 
   const pinned=track.pins.length,stretches=track.stretches.length;
   el('anchor-source-note').textContent=`The geography source of this package publishes a damage outline and no timed position. The package pins ${pinned} of ${track.rows.size} printed rows on a midline computed from the outline${stretches?` and carries ${stretches} as ${stretches===1?'a stretch':'stretches'} with no point`:''}. ${config.clock.basis}`;
@@ -92,7 +96,31 @@ export function mountSurveyReplay({event,config,data}){
     }
     article.append(values);notesHost.append(article);noteItems.set(note.id,article);
   }
-  el('anchor-notes-section').hidden=!noteItems.size;
+  // The radar points of a version 4 package: the legend, the text on the archive
+  // that always shows with the notes, and the list under the scene. A point
+  // outside the clock is listed and never drawn. No item is marked as current.
+  const member=data.radar_track??null;
+  const stageRadar=track.radar.map(point=>({point,stage:localPoint(point.coordinates,origin)}));
+  for(const id of ['anchor-radar-legend','anchor-radar-archive','anchor-radar-section'])el(id).hidden=!member;
+  canvas.setAttribute('aria-describedby',member?'anchor-status anchor-legend anchor-radar-legend':'anchor-status anchor-legend');
+  const radarList=el('anchor-radar');radarList.replaceChildren();
+  if(member){
+    el('anchor-radar-legend-text').textContent=radarLegend(member);
+    el('anchor-radar-source').textContent=member.archive.statement;
+    el('anchor-radar-archive-text').textContent=radarArchiveText(member,config.radar_sources.volumes.map(volume=>volume.name));
+    for(const point of track.radar){
+      const item=make('li'),words=radarWords(point);
+      item.dataset.volume=point.volume;item.dataset.inClock=String(point.in_clock);
+      const head=make('p','','anchor-radar-head');head.append(make('strong',words.time));
+      item.append(head,make('p',`Clock label ${localStamp(point.utc)}.`,'anchor-radar-clock'),...radarLines(point).map(line=>make('p',line,'replay-help anchor-radar-line')));
+      if(point.in_clock){
+        const button=make('button',`Go to ${words.time}`);button.type='button';
+        button.addEventListener('click',()=>seek(point.seconds));item.append(button);
+      }
+      radarList.append(item);
+    }
+  }
+  el('anchor-notes-section').hidden=!noteItems.size&&!member;
 
   const requestDraw=()=>{if(drawPending===null)drawPending=requestAnimationFrame(()=>{drawPending=null;draw();});};
   const view=()=>({azimuth:Number(el('anchor-azimuth').value),elevation:Number(el('anchor-elevation').value),focus:[0,0,0]});
@@ -123,6 +151,7 @@ export function mountSurveyReplay({event,config,data}){
     canvas.width=Math.max(1,Math.round(rect.width*ratio));canvas.height=Math.max(1,Math.round(rect.height*ratio));
     context.setTransform(ratio,0,0,ratio,0,0);
     const style=getComputedStyle(document.documentElement),text=style.getPropertyValue('--text').trim(),muted=style.getPropertyValue('--muted').trim(),ground=style.getPropertyValue('--bg');
+    const radarColor=style.getPropertyValue('--control-line').trim()||muted;
     context.fillStyle=ground;context.fillRect(0,0,rect.width,rect.height);
     const center=localPoint(marker.coordinates,origin),camera=readCamera(center),project=point=>sceneProject(point,camera,rect.width,rect.height);
     function line(points,color,width,{close=false,alpha=1,dash=[]}={}){
@@ -172,6 +201,27 @@ export function mountSurveyReplay({event,config,data}){
       context.globalAlpha=.82;context.fillStyle=ground;context.fillRect(label.left-3,label.top-1,label.right-label.left+6,label.bottom-label.top+2);
       context.globalAlpha=1;context.fillStyle=text;context.fillText(sceneLabel(track.rows.get(label.id)),label.left,label.bottom-3);
     }
+    // A radar point is an open gray diamond on the flat plane. Each stands alone
+    // from the second of its sweep on. No path joins two of them, and every
+    // one is drawn alike, so none reads as the current one. It is drawn over
+    // the labels of the rows, and a pin under it stays in sight.
+    const radarMarks=[];
+    for(const point of radarPointsAt(track,clock.seconds)){
+      const p=project(stageRadar.find(item=>item.point===point).stage);
+      if(!p||p.x<0||p.x>rect.width||p.y<0||p.y>rect.height)continue;
+      context.beginPath();context.moveTo(p.x,p.y-7);context.lineTo(p.x+7,p.y);context.lineTo(p.x,p.y+7);context.lineTo(p.x-7,p.y);context.closePath();
+      context.strokeStyle=radarColor;context.lineWidth=2;context.stroke();
+      radarMarks.push({id:point.volume,x:p.x,y:p.y,width:context.measureText(radarLabel(point)).width});
+    }
+    // A wide scene writes the three numbers of a radar point beside it where
+    // the labels of the rows, the pins and the other points leave room.
+    const around=(mark,reach)=>({left:mark.x-reach,top:mark.y-reach,right:mark.x+reach,bottom:mark.y+reach});
+    const radarLabels=rect.width>=600?labelPlaces(radarMarks,rect.width,rect.height,14,13,[captionBox,...labels,...marks.map(mark=>around(mark,5)),...radarMarks.map(mark=>around(mark,7))]):[];
+    const radarText=new Map(radarPointsAt(track,clock.seconds).map(point=>[point.volume,radarLabel(point)]));
+    for(const label of radarLabels){
+      context.globalAlpha=.82;context.fillStyle=ground;context.fillRect(label.left-3,label.top-1,label.right-label.left+6,label.bottom-label.top+2);
+      context.globalAlpha=1;context.fillStyle=muted;context.fillText(radarText.get(label.id),label.left,label.bottom-3);
+    }
     const spot=project(center);
     if(spot){
       context.strokeStyle=text;context.lineWidth=2;context.beginPath();context.arc(spot.x,spot.y,8,0,Math.PI*2);context.stroke();
@@ -182,6 +232,7 @@ export function mountSurveyReplay({event,config,data}){
     context.fillStyle=muted;context.font='11px '+family;
     context.fillText(caption,16,22);
     const record={pinsInView:String(marks.length),pinLabels:String(labels.length),stretches:String(stageStretches.length),
+      radarInView:radarMarks.map(mark=>mark.id).join(' '),radarLabels:radarLabels.map(label=>label.id).join(' '),
       outlineInView:String(allInView(stageOutline,camera,rect.width,rect.height)),
       markerInView:String(Boolean(spot)&&spot.x>=0&&spot.x<=rect.width&&spot.y>=0&&spot.y<=rect.height)};
     for(const [key,value] of Object.entries(record))if(canvas.dataset[key]!==value)canvas.dataset[key]=value;
@@ -208,6 +259,7 @@ export function mountSurveyReplay({event,config,data}){
       const current=String(id===marker.row||marker.stretches.includes(id));
       if(item.getAttribute('aria-current')!==current)item.setAttribute('aria-current',current);
     }
+    if(member)setText(el('anchor-radar-shown'),radarShownText(track,radarPointsAt(track,second).length));
     el('anchor-link').href=momentURL(second).href;
   }
   function momentURL(seconds){

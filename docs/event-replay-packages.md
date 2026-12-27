@@ -578,8 +578,19 @@ fixture and for the published package. A version 3 package validates as
 before. It has no `radar_sources`, no fifth coverage value and no radar
 role, and both validators refuse each of them in it.
 
-The scene draws no radar point, and the page of the event lists no volume.
-Both belong to the page of the design note, which is not built.
+`prepareSurveyTrack` also gives the radar points in the order of their
+sweeps, each with its second on the clock and whether that second lies inside
+the clock. `radarPointsAt` takes a second and gives the points the scene
+draws there. A point is drawn from the second of its sweep to the end of the
+clock, and a point outside the clock is never drawn. The scene draws each
+point as an open gray diamond on the flat plane and not at its height, joins
+no two of them and marks none as the current one. The legend takes the name
+of the radar and the limit between the two gates from the package, and the
+text on the archive takes its gaps and its short files from there. The list
+ends with the statement on the archive that the package carries. A version 3
+replay shows none of this.
+`tests/browser/replay-radar-points.test.mjs` tests the scene, the list under
+it and the list of volumes on the page of the event.
 
 ## Extending reviewed coverage
 
@@ -593,7 +604,9 @@ the first. Its documentary route is `bridge-creek-moore.html`, a page that
 `atlas/bridge_creek_moore_page.py` writes from the bundle, so the page prints
 no row and no note the package does not hold. `tools/check_exhibit.py`
 compares the kept bundle and the kept page with what the build writes. The
-coverage page states each layer a dossier would supply as not linked. The
+coverage page states each layer a dossier would supply as not linked, except
+the radar layer of a version 4 package. That layer has the state `context`
+and a label that says what the radar points are. The
 count of exhibits in the README figure counts source dossiers and leaves the
 event out. The menu does not pass the event to the two laboratory pages,
 which hold no account for it.
