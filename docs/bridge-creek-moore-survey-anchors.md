@@ -3,15 +3,14 @@
 This note defines how a geographic replay of the tornado the NWS labels A9,
 which crossed Bridge Creek, Moore and southeast Oklahoma City on May 3 and 4,
 1999 UTC, carries the times its damage survey printed. It was written before
-any of the code. The validators of the new coverage exist now, as
-[the package guide](event-replay-packages.md#survey-time-anchors) describes,
-and so does the build that places the printed times. The event has a row in
-the index, its scene is built and its package is published, without the
-chapters and the radar frames this note describes. The note defines a new
-coverage
-for the replay contract, the method that puts the printed times on the damage
-path, what that placement costs where the path was wide, and why movement
-between the placed times is labeled interpolation.
+any of the code. The validators of the new coverage exist now, as [the package
+guide](event-replay-packages.md#survey-time-anchors) describes, and so does
+the build that places the printed times. The event has a row in the index, its
+scene is built and its package is published, without the radar frames this
+note describes. The note defines a new coverage for the replay contract, the
+method that puts the printed times on the damage path, what that placement
+costs where the path was wide, and why movement between the placed times is
+labeled interpolation.
 
 No source read so far gives a center line or timed positions for A9 as
 coordinates. The NWS damage path is a filled polygon with one start time and
@@ -170,8 +169,7 @@ its printed time.
 
 The replay validator reads the `timeline_media`, `footage` and optional
 `cameras` members of every package, and version 3 keeps those rules. Three
-validators of single members admit only the El Reno event today, and the build
-widens them for a second event without changing what they ask of El Reno.
+validators of single members admit only the El Reno event.
 `validate_footage` needs one to eight sources and at least one anchor. A9 has
 no registered footage and no camera record, so its footage member lists none.
 `validate_timeline_media` needs at least one frame, dated May 31, 2013 under
@@ -182,7 +180,9 @@ one select a published minute of one hour, from 4 to 42, which is the El Reno
 clock. The A9 clock crosses an hour, so a version 3 chapter names the UTC
 minute of a pin, and the validators refuse a chapter at any other time.
 `validate_history` also asks for one count of injured. The sources of A9 give
-two, so its history member has to hold both.
+two, so its history member has to hold both. That member has a schema of its
+own, and [the package guide](event-replay-packages.md#chapters-of-a-survey-replay)
+describes it.
 
 ## The midline
 
@@ -441,7 +441,7 @@ one.
 | Bridge Creek | 23:47, Speheger and colleagues, Table 2. About 23:50, Burgess and colleagues, page 457. 2354 UTC, Wurman and colleagues (2007), section "Radar observations of intense tornadoes", for the peak radar wind in a tornado "crossing Bridgecreek" | While the marker is inside the stretch of row 2 |
 | End | 00:48, Speheger and colleagues, Table 1, and the KML. 00:47, Burgess and colleagues, page 457 | From row 13 to the end |
 | Length | 37 miles, Speheger and colleagues, Table 1. 38 miles, the NWS Norman event page. 61 km, Burgess and colleagues, page 457 | Always |
-| Injured | 583, the Tornado Data tab of the NWS Norman event page. 295, the Storm Data tab of the same page | Always |
+| Injured | 583, the Tornado Data tab of the NWS Norman event page, which says that the number was estimated. 295, the preliminary reports in the Storm Data tab of the same page | Always |
 
 The table writes each time with a colon. The notes carry the times as their
 sources print them, such as 2326, 2326:30 and about 2350. The 1823 of the
@@ -486,8 +486,10 @@ explains, and is not a source for it.
 
 ## The build
 
-`atlas/bridge_creek_moore.py` computes the bundle from five files in
-`exhibits/bridge-creek-moore-1999/` and fetches nothing.
+`atlas/bridge_creek_moore.py` computes the bundle from these six files in
+`exhibits/bridge-creek-moore-1999/` and fetches nothing. The radar points
+come from files that [their own note](bridge-creek-moore-radar-track.md)
+describes.
 
 | File | Holds |
 | --- | --- |
@@ -495,6 +497,7 @@ explains, and is not a source for it.
 | `reference-lines.json` | The extract of the seven Census files, with the address, size and SHA-256 of each |
 | `anchors.json` | The parameters of the method, and each row as printed with its locator and its rule |
 | `clock-notes.json` | The notes beside the clock |
+| `history.json` | The four chapters by county segment and the two counts of injured |
 | `replay.json` | The manifest seed, with the clock, the coverage and the digests of the eight source files |
 
 `atlas/outline_midline.py` holds the plane geometry, and
@@ -553,8 +556,7 @@ frame. `tests/test_bridge_creek_moore_page.py` holds the counts of item 8, and
 it shows that a row moved by one minute or a page that says observed makes
 the kept files stale.
 
-Two parts of "What a visitor sees" are not built. The replay has no chapters
-by county segment, and it shows none of the KTLX frames of the NWS page. The
-scene writes the printed time and the label of a row beside its mark where a
-wide scene has room, and a list under the scene gives the place of every row
-at every width.
+One part of "What a visitor sees" is not built. The replay shows none of the
+KTLX frames of the NWS page. The scene writes the printed time and the label
+of a row beside its mark where a wide scene has room, and a list under the
+scene gives the place of every row at every width.

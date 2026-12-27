@@ -68,6 +68,20 @@ Data summary and the first page table except for its 38 miles. The layout
 extraction puts stray county labels beside the McClain row, so that row was read
 again in reading order. The PDF was not rendered as an image.
 
+Added on December 27, 2026. The PDF was fetched again at 01:00 UTC with the
+same bytes. The four rows stand on PDF pages 3 and 4. The line under each row
+names tornado A9 and its county, and the times, places and counts read as
+above. The PDF prints the two times of a row one under the other with `CST`
+after each. The event page was fetched again at 01:23 UTC, now 453,452 bytes
+with SHA-256
+`e2844b699c600df18e654ebecb85d1dcc3b472526420749fd6b14e66ebf93994`. Both of
+its rows for A9 read as above. It says that "The number of injuries was
+estimated at 583, based on numbers provided from the Oklahoma Department of
+Health, which were then adjusted to account for people assumed to be
+unaccounted for." The table with the 295 stands under the sentence "These were
+the preliminary reports received by the NWS." The replay takes the four
+segments as its chapters.
+
 ## Papers
 
 None of the papers in this table was read past its metadata, apart from the

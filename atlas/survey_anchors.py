@@ -12,6 +12,11 @@ there, as `docs/bridge-creek-moore-radar-track.md` defines it. It is not a
 position of a tornado, and the marker never reads it. The checks hold every
 radar point to the entry of its sweep in the member `radar_track`, and every
 entry to its own numbers.
+
+Either version may also hold a member `history` with the chapters of the
+path. A chapter begins on the UTC minute of a pin, so the marker stands on a
+printed row when a chapter opens. The member gives every count of injured the
+sources print and prefers none.
 """
 from __future__ import annotations
 
@@ -83,6 +88,13 @@ ROW_FIELDS = {"id", "label", "place_as_printed", "time_as_printed", "utc", "loca
               "reference", "placed_from", "along_m", "range_m", "outline_width_m", "basis"}
 LEG_FIELDS = {"from", "to", "basis", "length_m"}
 NOTE_FIELDS = {"id", "kind", "quantity", "shown", "statement", "values"}
+# Schema 1 of a history member is the one of El Reno, which `atlas/history.py` checks.
+HISTORY_SCHEMA = 2
+HISTORY_FIELDS = {"schema", "event", "source", "chapters", "injured"}
+HISTORY_SOURCE_FIELDS = {"name", "url", "sha256"}
+CHAPTER_FIELDS = {"id", "title", "utc", "begins_as_printed", "ends_as_printed", "place_as_printed", "killed", "injured",
+                  "locator"}
+COUNT_FIELDS = {"count", "locator", "url"}
 # Software tolerances. Neither is a historical uncertainty.
 PIN_TOLERANCE_DEGREES = 5e-6
 LENGTH_TOLERANCE_M = 0.01
@@ -141,6 +153,11 @@ def _fields(value, expected, label):
 def _whole(value):
     """A count above zero that both validators read as the same whole number."""
     return _number(value) and 0 < value < 2 ** 53 and value == math.floor(value)
+
+
+def _count(value):
+    """A count of people that both validators read as the same whole number. It may be zero."""
+    return _number(value) and 0 <= value < 2 ** 53 and value == math.floor(value)
 
 
 def _place(value):
@@ -426,8 +443,60 @@ def validate_survey_anchors(config, bundle, start, end):
                 raise ValueError("A clock note shown inside a stretch names that stretch")
         else:
             raise ValueError("Unsupported clock note display")
+    if "history" in bundle:
+        validate_segment_history(bundle["history"], event_id, {stamp for stamp, _ in pins.values()})
     if radar:
         validate_radar_track(config, bundle)
+
+
+def validate_segment_history(member, event_id, minutes):
+    """Check the chapters of a version 3 or version 4 package and its counts of injured.
+
+    `minutes` holds the printed minute of every pin. A chapter that begins at
+    any other time is refused, because the marker would stand between two rows
+    there and its place would be interpolated. Each count of injured is listed
+    once.
+    """
+    _fields(member, HISTORY_FIELDS, "history")
+    if member["schema"] != HISTORY_SCHEMA or member["event"] != event_id:
+        raise ValueError("The history belongs to a different event or needs a schema review")
+    source = member["source"]
+    _fields(source, HISTORY_SOURCE_FIELDS, "history source")
+    if (not _text(source["name"]) or not isinstance(source["url"], str) or not _ADDRESS.fullmatch(source["url"])
+            or not isinstance(source["sha256"], str) or not _DIGEST.fullmatch(source["sha256"])):
+        raise ValueError("The chapters need the name, the plain HTTPS address and the SHA-256 of their source")
+    chapters = member["chapters"]
+    if not isinstance(chapters, list) or not 1 <= len(chapters) <= 32:
+        raise ValueError("A history needs a bounded list of chapters")
+    seen, previous = set(), None
+    for chapter in chapters:
+        _fields(chapter, CHAPTER_FIELDS, "chapter")
+        if not _identity(chapter["id"]) or chapter["id"] in seen:
+            raise ValueError("Chapters need distinct identities")
+        seen.add(chapter["id"])
+        if not _text(chapter["title"], 80) or _CLAIMS_A_FINDING.search(chapter["title"]):
+            raise ValueError("A chapter needs a plain title")
+        if not (_readable(chapter["begins_as_printed"], 40) and _readable(chapter["ends_as_printed"], 40)
+                and _text(chapter["place_as_printed"]) and _text(chapter["locator"])):
+            raise ValueError("A chapter needs its printed times, its printed place and a locator")
+        stamp = _minute(chapter["utc"])
+        if stamp not in minutes:
+            raise ValueError("A chapter begins on the printed minute of a pinned row")
+        if previous is not None and stamp <= previous:
+            raise ValueError("Chapters must be ordered and begin at different times")
+        previous = stamp
+        if not _count(chapter["killed"]) or not _count(chapter["injured"]):
+            raise ValueError("A chapter gives its killed and its injured as whole numbers")
+    counts = member["injured"]
+    if not isinstance(counts, list) or not 1 <= len(counts) <= 8:
+        raise ValueError("A history gives every count of injured in a bounded list")
+    for item in counts:
+        _fields(item, COUNT_FIELDS, "count of injured")
+        if (not _count(item["count"]) or not _text(item["locator"]) or not isinstance(item["url"], str)
+                or not _ADDRESS.fullmatch(item["url"])):
+            raise ValueError("A count of injured needs a whole number, a locator and a plain HTTPS address")
+    if len({item["count"] for item in counts}) != len(counts):
+        raise ValueError("Counts of injured are listed once each")
 
 
 def validate_radar_track(config, bundle):

@@ -9,7 +9,8 @@ places each printed time on it by the rules of
 estimate, and every leg between two pins is interpolation.
 
 It reads the retained KML, an extract of the Census files that hold the named
-lines, and the rows as printed. It fetches nothing.
+lines, the rows as printed and the chapters by county segment. It fetches
+nothing.
 """
 from __future__ import annotations
 
@@ -221,6 +222,7 @@ class Placement:
         self.config = read_json(folder / "replay.json")
         self.seed = read_json(folder / "anchors.json")
         self.notes = read_json(folder / "clock-notes.json")
+        self.history = read_json(folder / "history.json")
         self.references = read_json(folder / "reference-lines.json")
         self.kml = (folder / KML_NAME).read_bytes()
         geography = self.config["geography_source"]
@@ -361,6 +363,12 @@ class Placement:
                 raise ValueError("The manifest and the seed of the radar track name different radar sources")
             features.extend(points)
             bundle["radar_track"] = member
+        # The clock note and the history member both give the counts of injured, so one cannot change without the other.
+        noted = next(note["values"] for note in self.notes["notes"] if note["id"] == "injured")
+        if [(str(item["count"]), item["locator"]) for item in self.history["injured"]] != [(item["value"], item["locator"]) for item in noted]:
+            raise ValueError("The history member and the clock note give different counts of injured")
+        # The member stands last, so everything the package held before it keeps its place.
+        bundle["history"] = self.history
         validate_replay(config, bundle)
         return bundle
 

@@ -440,7 +440,7 @@ class BridgeCreekMoorePageTests(unittest.TestCase):
         exhibits = next(panel for panel in read(ROOT / 'docs/atlas-overview.json')['panels'] if panel['title'] == 'Tornado exhibits')
         self.assertEqual(exhibits['figures'][0]['value'], str(len(with_dossier)))
         # Funnel estimates and appearance: the package registers none of either.
-        for member in ('funnel_estimate', 'reported_widths', 'appearance_timeline', 'cameras', 'history'):
+        for member in ('funnel_estimate', 'reported_widths', 'appearance_timeline', 'cameras'):
             self.assertNotIn(member, self.bundle)
         self.assertEqual((self.bundle['timeline_media']['frames'], self.bundle['footage']['sources'], self.bundle['footage']['anchors']),
                          ([], [], []))

@@ -297,8 +297,12 @@ class BridgeCreekMooreTests(unittest.TestCase):
         self.assertIn('later changed this beginning time from 1723 CST, the same minute, to 1726 CST, 2326 UTC', changed)
         record = (ROOT / 'research/bridge-creek-moore-anchors-2026-12-15.md').read_text(encoding='utf-8')
         self.assertIn('"was changed from 1723 CST to 1726 CST"', record)
+        # The page calls one count of injured an estimate and the table with the other one preliminary.
+        estimated, preliminary = [value['locator'] for value in notes['injured']['values']]
+        self.assertIn('The page says that the number was estimated', estimated)
+        self.assertIn('in a table the page introduces as preliminary reports', preliminary)
         self.assertEqual(len(locators), 16)
-        self.assertEqual(hashlib.sha256(json.dumps(locators).encode('utf-8')).hexdigest(), '794eaf3a18bd022362b4d9cd809f008fbc75de7c926c9a6c576ccf00cf1f8612')
+        self.assertEqual(hashlib.sha256(json.dumps(locators).encode('utf-8')).hexdigest(), 'f955ffc8951dd220f10d79fe487079409d29d9e62ffe1072bfb011c2b65ddca4')
         self.assertIn('1 minute in most cases and 3 minutes in the worst', self.config['clock']['basis'])
 
     def test_a_rule_that_finds_another_number_of_pieces_stops_the_build(self):

@@ -105,11 +105,11 @@
       "values": [
         {
           "value": "583",
-          "locator": "NWS Norman event page for May 3, 1999, Tornado Data tab"
+          "locator": "NWS Norman event page for May 3, 1999, Tornado Data tab. The page says that the number was estimated from figures of the Department of Health"
         },
         {
           "value": "295",
-          "locator": "NWS Norman event page for May 3, 1999, Storm Data tab"
+          "locator": "NWS Norman event page for May 3, 1999, Storm Data tab, in a table the page introduces as preliminary reports"
         }
       ]
     },
