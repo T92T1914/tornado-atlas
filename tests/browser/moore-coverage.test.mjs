@@ -5,7 +5,7 @@ import {waitForDossier} from './dossier-readiness.mjs';
 import {assertReadingReflow} from './reading-reflow-diagnostics.mjs';
 
 // Accepted source identities and report locators, independent of the coverage generator.
-const revision='898f21a9451f0d565d2c301cba84872679f851932e8791e8649e8701704b15eb';
+const revision='77a05726a3541d9b70d8cc7ca39ce6af894140801e18b0d84a276b20372410b6';
 const damageObservations=[
   'facility-reconnaissance-scope','medical-center-function','plaza-reported-refuge-change',
   'plaza-roof-wall-performance','briarwood-400-refuge-envelope'
@@ -58,7 +58,7 @@ async function assertMooreDamage(page){
   const text=await damage.innerText();
   for(const locator of ['printed page 29 / PDF page 53','printed page 31 / PDF page 55',
     'printed page 36 / PDF page 60','Printed page 38 / PDF page 62'])assert.ok(text.includes(locator),locator);
-  assert.match(text,/not registered to Building 400/);
+  assert.match(text,/has not been matched to Building 400/);
   assert.match(text,/not.*certif.*shelter|no.*shelter certification/i);
   assert.match(text,/following.day/i);
   assert.equal(await page.locator('img,iframe,canvas').count(),0);
@@ -184,7 +184,7 @@ for(const width of [320,1280])for(const [kind,id,layerName] of [
   ['media','moore-briarwood-survey','damage'],
 ])test('Moore coverage retries the exact unavailable '+kind+' reader '+width,{timeout:30000},async t=>{
   const page=await fixture(t,{viewport:{width,height:900},reducedMotion:'reduce'});
-  const archive=base+'/archive/moore-2013-898f21a9451f0d565d2c.json';
+  const archive=base+'/archive/moore-2013-77a05726a3541d9b70d8.json';
   let unavailable=true,blocked=0,recovered=0;
   await page.route(archive,route=>{
     assert.equal(route.request().url(),archive);

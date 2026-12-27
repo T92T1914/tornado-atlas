@@ -287,7 +287,7 @@ class EvidenceCoverageTests(unittest.TestCase):
 
     def test_moore_coverage_links_existing_outcomes_and_unresolved_source_roles(self):
         doc = self.docs['moore-2013']
-        identity = '898f21a9451f0d565d2c301cba84872679f851932e8791e8649e8701704b15eb'
+        identity = '77a05726a3541d9b70d8cc7ca39ce6af894140801e18b0d84a276b20372410b6'
         self.assertEqual(digest(doc), identity)
         self.assertEqual({item['id'] for item in doc['observations']}, {
             'one-track-two-records', 'reported-path-and-dimensions', 'funnel-against-damage-width', 'county-impacts',
@@ -357,7 +357,7 @@ class EvidenceCoverageTests(unittest.TestCase):
             self.assertIn(locator, text)
         for statement in ('thunderstorm wind', 'a brief earlier EF0 tornado',
                           'not synchronized with the weather clock',
-                          'not registered to Building 400', 'maximum for the whole track'):
+                          'has not been matched to Building 400', 'maximum for the whole track'):
             self.assertIn(statement, text)
         for identifier, asset, size, sha in (
                 ('moore-briarwood-survey', 'assets/moore-2013/IMG_2314-800.jpg', 410330,

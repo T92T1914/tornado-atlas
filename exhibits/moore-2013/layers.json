@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "event_id": "moore-2013",
-  "dossier_sha256": "898f21a9451f0d565d2c301cba84872679f851932e8791e8649e8701704b15eb",
+  "dossier_sha256": "77a05726a3541d9b70d8cc7ca39ce6af894140801e18b0d84a276b20372410b6",
   "survey": null,
   "layers": {
     "geography": {
@@ -15,7 +15,7 @@
       "media": []
     },
     "damage": {
-      "basis": "The limited NIST reconnaissance keeps teacher interviews, surveyed building outcomes and proposed structural explanations distinct. The two agency survey photographs retain their context from the following day and their inspection and rights records for each item. The Briarwood photograph is not registered to Building 400 or its refuge spaces. These records supply no measured local wind, calibrated failure sequence, exact collapse time or shelter certification.",
+      "basis": "The limited NIST reconnaissance keeps teacher interviews, surveyed building outcomes and proposed structural explanations distinct. The two agency survey photographs retain their context from the following day and their inspection and rights records for each item. The Briarwood photograph has not been matched to Building 400 or its refuge spaces. These records supply no measured local wind, calibrated failure sequence, exact collapse time or shelter certification.",
       "observations": [
         "facility-reconnaissance-scope",
         "medical-center-function",

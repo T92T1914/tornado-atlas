@@ -138,7 +138,7 @@ class MooreDocumentaryTests(unittest.TestCase):
         briarwood = observations['briarwood-400-refuge-envelope']
         self.assertIn('EF4', briarwood['limits'])
         self.assertIn('initial EF5', briarwood['limits'])
-        self.assertIn('not registered to Building 400', briarwood['limits'])
+        self.assertIn('has not been matched to Building 400', briarwood['limits'])
         self.assertEqual(self.doc['reconstruction']['intervals'], [])
 
     def test_school_reader_routes_keep_their_article_and_lab_context(self):

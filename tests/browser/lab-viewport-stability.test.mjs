@@ -105,10 +105,10 @@ const SPACED_PUBLICATIONS={
 // rewords notes of other rows, so the reference item and its source stay exact.
 // One more Joplin version changes no sentence. It lists the new digest of the chronology of the warning
 // replay, which names a newer version of the dossier, so the reference item and its source stay exact.
-// Then Joplin, Blackwell and Udall each put the word registered in their reader notes into plain words. The storm,
-// photograph and cities lists hold the phrases that touch the three reference items. The place of the
-// Udall forecast also loses a sentence, which its basis note gains. The last Joplin version changes no
-// sentence and lists the new digest of the chronology again.
+// Then Joplin, Blackwell, Udall and Moore each put the word registered in their reader notes into plain words. The
+// storm, photograph, cities and direction lists hold the phrases that touch the four reference items. The place of
+// the Udall forecast and the one of the Moore photograph also lose a sentence, which their basis notes gain. The
+// last Joplin version changes no sentence and lists the new digest of the chronology again.
 const LATER_PUBLICATIONS={
   "joplin-2011": [
     {
@@ -181,6 +181,13 @@ const LATER_PUBLICATIONS={
       "previous_wire": "b921c54d07c44d072b9f5a2fa7cd99c2ddd99fe2867ba8e05e4d4259264be244",
       "file": "moore-2013-898f21a9451f0d565d2c.json",
       "wire": "4bdce0462ef88479d268e986ff3fa0802f55f7f8be3dd8dd287b52270fd94e14"
+    },
+    {
+      "previous_file": "moore-2013-898f21a9451f0d565d2c.json",
+      "previous_wire": "4bdce0462ef88479d268e986ff3fa0802f55f7f8be3dd8dd287b52270fd94e14",
+      "file": "moore-2013-77a05726a3541d9b70d8.json",
+      "wire": "93c5455f6ffbf78c540f76578bc444a48bf30627f195ba3105dbf33fd775eb08",
+      "recast": "direction"
     }
   ],
   "el-reno-2013": [
@@ -541,6 +548,11 @@ const RECASTS={forecast:[
   'A broad region described through Dodge City, Amarillo, Wichita Falls, Ardmore and Wichita.'],
  ['Attributed document wording only, with no registered location, warning polygon or camera point.',
   'Attributed document wording only, with no registered location, warning polygon or camera point. The forecast describes its area by five cities. It does not show that it was received in Blackwell.']
+],direction:[
+ ['Moore Medical Center in the background, looking ENE as reported by the caption. Camera position unregistered.',
+  'Moore Medical Center in the background, looking ENE as reported by the caption.'],
+ ['Source caption, group attribution and inspected complete image. No camera registration.',
+  'Source caption, group attribution and inspected complete image. No camera registration. The caption gives the direction of the view. It does not give the position of the camera.']
 ]};
 const recastWith=pairs=>{
  const recast=value=>typeof value==='string'?pairs.reduce((text,[old,next])=>text.split(old).join(next),value):

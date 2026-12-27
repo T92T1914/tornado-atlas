@@ -10,8 +10,8 @@ import {noScriptImage} from './no-script-image.mjs';
 
 // Exact reviewed publications, not expectations generated from the current index.
 const stories=[
- {event:'moore-2013',digest:'898f21a9451f0d565d2c301cba84872679f851932e8791e8649e8701704b15eb',article:'moore.html',section:'weather-support-after-the-tornado',observation:'moore-response-weather-support',source:'nws-event-hub',original:'https://www.weather.gov/oun/events-20130520',
-  file:'archive/moore-2013-898f21a9451f0d565d2c.json',wire:'4bdce0462ef88479d268e986ff3fa0802f55f7f8be3dd8dd287b52270fd94e14',bytes:62151,
+ {event:'moore-2013',digest:'77a05726a3541d9b70d8cc7ca39ce6af894140801e18b0d84a276b20372410b6',article:'moore.html',section:'weather-support-after-the-tornado',observation:'moore-response-weather-support',source:'nws-event-hub',original:'https://www.weather.gov/oun/events-20130520',
+  file:'archive/moore-2013-77a05726a3541d9b70d8.json',wire:'93c5455f6ffbf78c540f76578bc444a48bf30627f195ba3105dbf33fd775eb08',bytes:62639,
   facts:[/Warren Theater parking lot/,/May 21/,/7 a\.m\. to 7 p\.m\./,/Tuesday through Saturday/],limits:/printed shift hours have no separate time zone label/},
  {event:'udall-1955',digest:'3a46214c304f4c51f3a1561f101526466b05e38809671d6ab7c45c0738bdb712',article:'udall.html',section:'damage-and-aftermath',observation:'udall-directional-damage-comparison',source:'nws-wichita-storm-report',original:'https://www.weather.gov/ict/udall_stormreport',
   file:'archive/udall-1955-3a46214c304f4c51f3a1.json',wire:'7fadca0adcbb9cb830077877d8ea81e6f0c99f198276b51ccb1a6e38535cf4da',bytes:38495,

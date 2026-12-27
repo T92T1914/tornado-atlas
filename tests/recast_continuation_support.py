@@ -1,7 +1,7 @@
 """Exact wording recast edges over dossier publications.
 
 El Reno has nine of them, over its spaced publication. Joplin has seven,
-Blackwell six, Udall five, Greensburg four, Moore three and Tuscaloosa two.
+Blackwell six, Udall five, Greensburg four, Moore four and Tuscaloosa two.
 They are described after the El Reno ones. The El Reno
 dossier keeps copies of the labels written around the values Nick Nolte
 reported for his three photographs, and the timeline of the exhibit holds the
@@ -141,7 +141,7 @@ byte, so no move rewrites what a source reports. The basis note keeps its
 words and takes the sentence after them. A clock that held no basis note
 begins one with it. The sentence holds no semicolon and keeps the digits and
 the names of the note. Every row that holds the note at the named place moves
-it, and the same edge rewrites no phrase of that value or of its basis note.
+it, and the same edge rewrites no phrase of that value.
 
 The edge after that one, for the same five dossiers, moves the notes that
 stood after a reported place or time. Each string was sorted against its
@@ -193,6 +193,10 @@ sorts each value against its source. The Joplin edge names the chronology of
 the warning replay, which took three of the phrases. The seventh Joplin edge is
 the same step as the fifth. The chronology names the version of the sixth, and
 the dossier lists the new digest of that file.
+
+The fourth Moore edge takes the word out of the reader notes of the Moore
+dossier and moves three notes. One of the three is the end of a sentence. The
+basis note of that row is also reworded, because it said one thing twice.
 
 Historical preservation tests read the predecessor this module returns. Current
 source, media, rights and reading tests keep reading the current dossier.
@@ -3084,6 +3088,65 @@ RECAST_PROMOTIONS = {
              'No surveyed station or camera point is recorded.', 1),
         ),
         'recasts': (),
+    }, {
+        'previous_file': 'archive/moore-2013-898f21a9451f0d565d2c.json',
+        'previous_wire': '4bdce0462ef88479d268e986ff3fa0802f55f7f8be3dd8dd287b52270fd94e14',
+        'previous': '898f21a9451f0d565d2c301cba84872679f851932e8791e8649e8701704b15eb',
+        'current_file': 'archive/moore-2013-77a05726a3541d9b70d8.json',
+        'current_wire': '93c5455f6ffbf78c540f76578bc444a48bf30627f195ba3105dbf33fd775eb08',
+        'current': '77a05726a3541d9b70d8cc7ca39ce6af894140801e18b0d84a276b20372410b6',
+        'previous_history_file': 'archive/moore-2013-history-a91baf6cb2627f67f092.json',
+        'previous_history_wire': '67c81aa04233258eb501f7b86a05305f45433d1d89e81e2ae72083e7332b421a',
+        'history_file': 'archive/moore-2013-history-d37ea43eb8180aa30373.json',
+        'history_wire': '4aca170ef7fa934ee1c8157764c13fe8b9b070acb09210b53526bcf89e26c9e0',
+        'previous_index_sha256': 'aab805c77a4fb5905a9900799fac23ad2e537a60d7d8600a371a472482c5a9eb',
+        'current_index_sha256': '757578669f8d008c5e70726deaf4841c594d799f0b0ef55d90714d3360fe2acd',
+        'candidate_sha256': 'be88fbd23d656821cdcd2be2c272e7f62c4081de8cea224dcbbb8095454cfa53',
+        'strings': 17,
+        'names': ('NWS', 'Atlas'),
+        # Review notes and notes on what was not reviewed.
+        'prose_paths': (
+            ('observations', '*', 'review'),
+        ),
+        # One basis note under a place.
+        'held_notes': (
+            ('observations', '*', 'place', 'basis'),
+        ),
+        # Each row gives the place or clock, the value that stays, the note it loses, the basis note before,
+        # the sentence that note gains and how many rows hold it.
+        'moved_notes': (
+            (('media', '*', 'place'),
+             'Briarwood Elementary School, attributed source caption.',
+             ' Baked-in coordinates and bearing remain image annotations only.',
+             'Source caption, group attribution and inspected complete image. No camera registration.',
+             'The coordinates and the bearing printed in the image are annotations only.', 1),
+            (('media', '*', 'place'),
+             'Moore Medical Center in the background, looking ENE as reported by the caption.',
+             ' Camera position unregistered.',
+             'Source caption, group attribution and inspected complete image. No camera registration.',
+             'The caption gives the direction of the view. It does not give the position of the camera.', 1),
+            (('observations', '*', 'place'),
+             'Moore incident-command locations',
+             ' as described by NWS',
+             'Attributed source wording, with no surveyed point or camera registration. No surveyed station or '
+             'camera point is recorded.',
+             'The command post was set up in a parking lot and then moved to a fire station, as described by NWS.', 1),
+        ),
+        'recasts': (
+            ('Documentary interpretation, with no appearance or camera registration.',
+             'Documentary interpretation, with no historical view tied to a known time and camera position.', 11),
+            ('and no time, place or camera is registered.',
+             'and no time, place or camera position is assigned.', 1),
+            ('is not registered to Building 400 or its shelter spaces.',
+             'has not been matched to Building 400 or its shelter spaces.', 1),
+            ('Atlas alignment, raster registration, optical tornado outline,',
+             'Atlas alignment, map position of the radar image, optical tornado outline,', 2),
+            ('No registered camera, independently synchronized optical observation,',
+             'No camera tied to a known time and position, independently synchronized optical observation,', 1),
+            ('Attributed source wording, with no surveyed point or camera registration. No surveyed station or '
+             'camera point is recorded.',
+             'Attributed source wording, with no surveyed point or camera position.', 1),
+        ),
     }),
     'tuscaloosa-birmingham-2011': ({
         'previous_file': 'archive/tuscaloosa-birmingham-2011-8f81c2eb355da5d9dc72.json',
@@ -3673,9 +3736,9 @@ SEALED_LEAVES = {'checked_visible_vst_labels', 'label', 'page_reported_range', '
 # and what it becomes is one sentence or more of prose that ends in a full stop.
 REPORTED_CLOCKS = ('event', 'capture', 'publication')
 NOTE_START = re.compile(r'\A(?:; | )\S')
-# The phrases of the museum's own after a comma that a move may cut off a value. Each stands here in full, because a
-# phrase after a comma can also be part of the place or the time a source gives.
-QUALIFIERS = (', associated by the source caption',)
+# The phrases of the museum's own that a move may cut off a value inside its sentence. Each stands here in full,
+# because the end of a sentence can also be part of the place or the time a source gives.
+QUALIFIERS = (', associated by the source caption', ' as described by NWS')
 MOVED_SENTENCE = re.compile(r'\A[A-Z]\S*(?: \S+)+\.\Z')
 # The words that deny something. A moved note keeps as many of them as it held.
 DENIAL = re.compile(r'\b(?:no|not|never|none|nor|neither|without|cannot|un[a-z]+ed)\b', re.IGNORECASE)

@@ -14,7 +14,7 @@ from atlas.archive import dossiers
 from citation_continuation_support import (BASIS, CITATION_PROMOTIONS, ROOT, _citation_edge, canonical,
                                            citation_boundary, citation_index_entry, citation_rows,
                                            explain_successor, record_text, whole_number)
-from recast_continuation_support import recast_boundary
+from recast_continuation_support import recast_boundary, recast_predecessor
 from spacing_continuation_support import SPACING_PROMOTIONS
 
 EVENT = 'moore-2013'
@@ -57,10 +57,12 @@ class CitationEdgeTests(unittest.TestCase):
                 self.assertIs(citation_index_entry(self, entry), entry)
 
     def test_the_current_dossier_cites_the_paper_beside_the_width_limit(self):
-        # The recast after this edge left both rows as they were, so the newest dossier holds the same two.
+        # The recasts after this edge changed one string of the two rows, the review note of the observation.
         doc = self.docs[EVENT]
         source, observation = self.rows(doc)
-        self.assertEqual((source, observation), self.rows())
+        kept_source, kept = self.rows()
+        self.assertEqual((source, {**observation, 'review': None}), (kept_source, {**kept, 'review': None}))
+        self.assertEqual(self.rows(recast_predecessor(self, doc)), (kept_source, kept))
         order = [row['id'] for row in doc['observations']]
         beside = order.index(self.spec['beside'])
         self.assertEqual(order[beside + 1], self.spec['observation'])
