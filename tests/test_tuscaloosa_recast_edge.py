@@ -332,10 +332,15 @@ class TuscaloosaRecastEdgeTests(unittest.TestCase):
             with self.subTest(words=words):
                 self.assertIn(words, said)
                 self.assertTrue(any(words in text for text in texts))
-        # The location text of the Landsat image repeats its reported place and the note that moved out of it.
+        # The location text of the Landsat image repeats its reported place and the note that moved out of it, in
+        # the words the later edges gave that note.
         place = row(self.docs[EVENT], 'media', 'usgs-tuscaloosa-landsat-scar')['place']
+        basis = row(self.current, 'media', 'usgs-tuscaloosa-landsat-scar')['place']['basis']
+        self.assertIn(basis.split('. ')[-1], [moved[4] for moved in self.spec['moved_notes']])
+        for later in RECAST_PROMOTIONS[EVENT][1:]:
+            basis = recast(basis, later['recasts'])
+        self.assertEqual(place['basis'], basis)
         note = place['basis'].split('. ')[-1]
-        self.assertIn(note, [moved[4] for moved in self.spec['moved_notes']])
         shown = re.findall(r'data-photo-location="([^"]*)"', html.unescape(page))
         self.assertEqual(sum(text.startswith(place['reported'] + ' ' + note + ' ') for text in shown), 1)
 

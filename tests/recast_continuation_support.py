@@ -1,8 +1,8 @@
 """Exact wording recast edges over dossier publications.
 
 El Reno has nine of them, over its spaced publication. Blackwell and Joplin
-have five each, Greensburg and Udall have four each, and Moore has three. They
-are described after the El Reno ones. The El Reno
+have five each, Greensburg and Udall have four each, Moore has three, and
+Tuscaloosa has two. They are described after the El Reno ones. The El Reno
 dossier keeps copies of the labels written around the values Nick Nolte
 reported for his three photographs, and the timeline of the exhibit holds the
 same labels. Six of those phrases were hyphenated compounds, and the first edge
@@ -174,6 +174,16 @@ reported place. This is the one way an edge changes a value a source reports.
 research/corrected-places-2026-12-26.md quotes the source of every value now,
 and tests/test_corrected_places.py holds the two together.
 
+The first Tuscaloosa edge admits the version that rewrote the hyphenated
+compounds, the semicolons and the project term of that dossier, and moves the
+note out of five reported places. The second corrects four places the way the
+Greensburg edge does. The value before was the museum's own view of the scene,
+so the sentence calls it the setting of the view. Two words of that value said
+only that the view goes with the source. The edge names them under setting_left,
+and the sentence has to keep every other word in its order.
+tests/test_tuscaloosa_corrected_places.py holds the four values to
+research/corrected-places-tuscaloosa-2026-12-26.md.
+
 Historical preservation tests read the predecessor this module returns. Current
 source, media, rights and reading tests keep reading the current dossier.
 """
@@ -188,6 +198,8 @@ ROOT = Path(__file__).resolve().parents[1]
 BASIS = 'Wording recast. '
 # How the sentence begins that keeps the value a corrected place replaced.
 SETTING = 'The museum supplies the setting of the tornado, '
+# The same, where the value replaced was the museum's own view of the scene.
+VIEW_SETTING = 'The museum supplies the setting of the view, '
 # The configuration file three dossiers are built from, and the file as those dossiers last listed it whole.
 CONFIGURATION = 'research/archive-dossiers.json'
 WHOLE_CONFIGURATION = 'tests/fixtures/archive-dossiers-listed-whole.json'
@@ -3168,7 +3180,102 @@ RECAST_PROMOTIONS = {
             ('No damage-photo pixels, building registration or optical appearance inspected.',
              'No damage photo pixels, placement of buildings on a map or optical appearance inspected.', 1),
         ),
-    },),
+    }, {
+        'previous_file': 'archive/tuscaloosa-birmingham-2011-7b36033b05d4a9ec154b.json',
+        'previous_wire': 'fcba5e6a31ccb94b56cf6f028b7ab219821b0edd9fe03202648085459fe634e5',
+        'previous': '7b36033b05d4a9ec154b07882927a0f909c7df8944b5cdb54c33f81ae7ff0a4f',
+        'current_file': 'archive/tuscaloosa-birmingham-2011-79e5223eb73e6b5d43ca.json',
+        'current_wire': 'd9b49e474d3e24ded89e5888113bb7a2c9f7a1d9e56a6b3c885991c6a7dc2ce0',
+        'current': '79e5223eb73e6b5d43caa4636d89d3d833621f2c20e5bbed1d6ebe489fc823a5',
+        'previous_history_file': 'archive/tuscaloosa-birmingham-2011-history-80c99bb1c5f6db325739.json',
+        'previous_history_wire': '93de14243cc186801a0614c6c9907be88df8adcf65954f361e54eb292df7cc06',
+        'history_file': 'archive/tuscaloosa-birmingham-2011-history-3e71b4ec509e1e3a6929.json',
+        'history_wire': '74f212cc517cb3f3e77d02ae20841c6ace3cd36ec79ffd4a2bb3c25405a66f90',
+        'previous_index_sha256': '08cc5e674e1c91906ebc5d35e916d66d4879f5a66d973e4aa1f2b1409c02cd6b',
+        'current_index_sha256': '0b3a248b2a1e117fa49047ac110010456b86cc010adb83c701ab3c43eaf2e37d',
+        'candidate_sha256': '3f229d6adccc811e109cdf979106376a1e2856762a953f8eb0b55150f90cc1df',
+        'strings': 34,
+        'names': ('Atlas', 'NWS', 'CDT', 'HTTP 403', 'Table', 'Birmingham', 'December'),
+        # Locators, review notes and two source revisions.
+        'prose_paths': (
+            ('sources', '*', 'locator'),
+            ('sources', '*', 'revision'),
+            ('observations', '*', 'locator'),
+            ('observations', '*', 'review'),
+            ('media', '*', 'review', 'unreviewed'),
+        ),
+        # Notes under a place, eight event times and one publication note.
+        'held_notes': (
+            ('observations', '*', 'place', 'basis'),
+            ('observations', '*', 'time', 'event'),
+            ('observations', '*', 'time', 'publication'),
+            ('media', '*', 'place', 'basis'),
+        ),
+        # Four panels gave the museum's own view of the scene as their reported place. The caption of the figure
+        # gives the place now. The sentence leaves out the two words that only said the view goes with the source.
+        'setting_left': ('source', 'associated'),
+        'corrected_places': tuple(('observations', 'rosolowski-2022-panel-' + letter,
+                                   'Source-associated roadside/parking-lot view',
+                                   'The Tuscaloosa tornado as it passed just north of the observer',
+                                   'Partial published appearance, with no calibrated frame viewpoint. The reported '
+                                   'camera context is retained separately.',
+                                   'The museum supplies the setting of the view, a roadside or parking lot. The '
+                                   'caption names no road and no parking lot.') for letter in 'abcd'),
+        'recasts': (
+            ('No ownership of the full recording or camera calibration inferred.',
+             'No ownership of the full recording is inferred, and no camera calibration is derived.', 1),
+            ("caption and the item's own rights independently reviewed",
+             'caption and the reuse basis for this item independently reviewed', 1),
+            ('the camera original',
+             'the original camera file', 7),
+            ('The storm system and its longer journey are not the same as this one tornado track.',
+             'The longer path of the storm system is not the path of this one tornado.', 1),
+            ('association. no new map point.',
+             'association. No new map point.', 1),
+            ('separate source clocks retained.',
+             'Separate source clocks are retained.', 1),
+            ('Point/Time. final damage progression.',
+             'Point/Time. Final damage progression.', 1),
+            ('survey text. no building geocoding.',
+             'survey text. No building geocoding.', 3),
+            ('arrival times at individual places unregistered.',
+             'Arrival times at individual places are not established.', 3),
+            ('whole-track maxima do not define minute-by-minute values.',
+             'Maxima of the whole track do not define values for each minute.', 1),
+            ('no warning polygon acquired or registered.',
+             'No warning polygon was acquired or placed on a map.', 1),
+            ('one example labeled 4:15 p.m. CDT by the assessment.',
+             'The assessment labels one example 4:15 p.m. CDT.', 1),
+            ('interviews 10 to 13 days later, with individual interview times unregistered.',
+             'Interviews took place 10 to 13 days later, and the time of each one is not established.', 1),
+            ('impacts and narrative. compare NWS survey summary',
+             'impacts and narrative. Compare NWS survey summary', 1),
+            ('source definitions. no individual fatality location.',
+             'source definitions. No individual fatality location.', 1),
+            ('unresolved. no casualty identity register',
+             'unresolved. No casualty identity register', 1),
+            ('unestablished. assessment December 2011.',
+             'unestablished. Assessment December 2011.', 1),
+            ('approximate times. assessment Table 1',
+             'approximate times. Assessment Table 1', 1),
+            ('source intervals. no camera or neighborhood registration.',
+             'source intervals. No camera position or neighborhood location is assigned.', 1),
+            ('original clock labels and intervals retained in the attributed account.',
+             'Original clock labels and intervals are retained in the attributed account.', 1),
+            ('HTTP 403. that item was not retried',
+             'HTTP 403. That item was not retried', 1),
+            ('Summary. complete written progression',
+             'Summary. Complete written progression', 1),
+            ('Birmingham. radar and damage image captions.',
+             'Birmingham. Radar and damage image captions.', 1),
+            ('2026. no publication or last revision date established.',
+             '2026. No publication or last revision date established.', 1),
+            ('No registration or measurement from visual resemblance. The raster is unregistered in Atlas, and no '
+             'coordinate',
+             'No alignment or measurement is taken from visual resemblance. The raster is not aligned to a map '
+             'in Atlas, and no coordinate', 1),
+        ),
+    }),
 }
 # Only strings under these reader prose keys may be recast. The access note of a source is the
 # inspection scope a visitor reads beside it.
@@ -3396,6 +3503,22 @@ def moved_notes_put_back(case, spec, previous, view, names=()):
     return paths
 
 
+def keeps_the_setting(sentence, value, left=()):
+    """Whether sentence gives value as a setting the museum supplies.
+
+    The setting of a tornado repeats the value whole. The setting of a view
+    repeats the words of the value in their order, without the ones named in
+    left, and adds no word but a and or. The word view stands in its beginning.
+    """
+    if not left:
+        return sentence.startswith(SETTING + value + '. ')
+    old = re.findall(r'[a-z0-9]+', value.lower())
+    said = re.findall(r'[a-z0-9]+', sentence.removeprefix(VIEW_SETTING).partition('. ')[0].lower())
+    kept = [word for word in old if word not in left and word != 'view']
+    return (sentence.startswith(VIEW_SETTING) and set(left) <= set(old) and bool(kept)
+            and [word for word in said if word not in ('a', 'or')] == kept)
+
+
 def corrected_places_put_back(case, spec, previous, view):
     """Put every reported place the edge corrects back in view, and return the paths of those values.
 
@@ -3403,7 +3526,8 @@ def corrected_places_put_back(case, spec, previous, view):
     corrects such a value one row at a time, as (kind, row, value before,
     value now, basis note before, sentence). The basis note keeps its words
     and gains the sentence, which calls the value before the setting of the
-    tornado, supplied by the museum, so a reader can still see what stood there.
+    tornado or of the view, supplied by the museum, so a reader can still see
+    what stood there.
     This rule cannot read the source. The record of the corrections quotes it,
     and a test holds each value now to that quotation. With each correction
     undone here, the comparison that follows still fails on every other change
@@ -3419,7 +3543,7 @@ def corrected_places_put_back(case, spec, previous, view):
         case.assertNotRegex(now + sentence, ';', 'A correction holds no semicolon: ' + where)
         case.assertNotRegex(now + ' ' + sentence, DASH, 'A correction holds no dash: ' + where)
         case.assertRegex(sentence, MOVED_SENTENCE, 'A correction explains itself in prose: ' + where)
-        case.assertTrue(sentence.startswith(SETTING + value + '. '),
+        case.assertTrue(keeps_the_setting(sentence, value, spec.get('setting_left', ())),
                         'The basis note calls the value before a setting the museum supplies: ' + where)
         found = [index for index, row in enumerate(previous[kind]) if row['id'] == identity]
         case.assertEqual(len(found), 1, 'A correction names one row of the dossier: ' + where)

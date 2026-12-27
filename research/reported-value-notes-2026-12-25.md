@@ -433,7 +433,9 @@ The caption names no road and no parking lot. The value is the museum's
 description of what stands in front of the tornado in the four panels, so it
 gives a place its source does not name. The clause after the semicolon pointed
 to the row of the reported viewpoint. Before this version the basis note read
-"Partial published appearance; no calibrated frame viewpoint."
+"Partial published appearance; no calibrated frame viewpoint." The dossier
+version of December 26, 2026 gives the four rows the place of the caption, and
+[its record](corrected-places-tuscaloosa-2026-12-26.md) quotes it.
 
 ## What the sort found
 
@@ -479,7 +481,9 @@ to the row of the reported viewpoint. Before this version the basis note read
    four panels are four more values that give a place their source does not
    name. Thirty event times of that dossier are plain strings with no `reported`
    field. Eighteen hold a second sentence or a semicolon, and three of those
-   hold a semicolon. None of the 30 changed.
+   hold a semicolon. None of the 30 changed. The dossier version of December 26,
+   2026 corrects the four panels and rewords the second sentence of eight event
+   times, which began in lower case.
 
 ## Responses
 

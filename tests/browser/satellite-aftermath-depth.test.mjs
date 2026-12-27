@@ -45,7 +45,7 @@ async function shown(page,item){
 async function labels(page,item){
   assert.match(await page.locator('#photo-credit').textContent(),item.credit);
   assert.match(await page.locator('#photo-location').textContent(),item.clock);
-  assert.match(await page.locator('#photo-location').textContent(),/unregistered/);
+  assert.match(await page.locator('#photo-location').textContent(),/unregistered|not aligned to a map in Atlas/);
   assert.equal(await page.locator('#photo-source').getAttribute('href'),item.source);
   assert.equal(await page.locator('#photo-license').getAttribute('href'),item.rights);
   assert.match(await page.locator('#photo-original').textContent(),/preserved.*display/);
