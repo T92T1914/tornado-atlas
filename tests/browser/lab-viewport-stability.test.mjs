@@ -101,7 +101,8 @@ const SPACED_PUBLICATIONS={
 // The edge after that, for the same four, moves a note out of a reported time or place into the basis
 // note beside it. The rows it changes are other rows, so the reference item and its source stay exact.
 // A first recast edge gave Tuscaloosa one more version. It rewords its reference item, the figure of
-// video frames, and the source of that item.
+// video frames, and the source of that item. A second one corrects the place of four other rows and
+// rewords notes of other rows, so the reference item and its source stay exact.
 // One more Joplin version changes no sentence. It lists the new digest of the chronology of the warning
 // replay, which names a newer version of the dossier, so the reference item and its source stay exact.
 const LATER_PUBLICATIONS={
@@ -306,6 +307,12 @@ const LATER_PUBLICATIONS={
       "file": "tuscaloosa-birmingham-2011-7b36033b05d4a9ec154b.json",
       "wire": "fcba5e6a31ccb94b56cf6f028b7ab219821b0edd9fe03202648085459fe634e5",
       "recast": "frames"
+    },
+    {
+      "previous_file": "tuscaloosa-birmingham-2011-7b36033b05d4a9ec154b.json",
+      "previous_wire": "fcba5e6a31ccb94b56cf6f028b7ab219821b0edd9fe03202648085459fe634e5",
+      "file": "tuscaloosa-birmingham-2011-79e5223eb73e6b5d43ca.json",
+      "wire": "d9b49e474d3e24ded89e5888113bb7a2c9f7a1d9e56a6b3c885991c6a7dc2ce0"
     }
   ]
 };

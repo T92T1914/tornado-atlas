@@ -89,9 +89,10 @@ class CorrectedPlaceTests(unittest.TestCase):
         basis = self.current['provenance']['publication_review']['basis']
         self.assertTrue(basis.startswith(BASIS))
         self.assertIn('It also corrects the reported place of five observations.', basis)
-        # Only this event has an edge that corrects a place.
+        # One other edge corrects a place. tests/test_tuscaloosa_corrected_places.py holds it.
         self.assertEqual([(event, index) for event, specs in RECAST_PROMOTIONS.items()
-                          for index, spec in enumerate(specs) if spec.get('corrected_places')], [(EVENT, POSITION)])
+                          for index, spec in enumerate(specs) if spec.get('corrected_places')],
+                         [(EVENT, POSITION), ('tuscaloosa-birmingham-2011', 1)])
 
     def test_every_other_reported_place_keeps_its_bytes(self):
         kept = 0

@@ -6,7 +6,8 @@ Kansas`, the two counties the tornado crossed. The sources of nine rows name bot
 counties. The sources of the other five name one of them or neither, so in those
 five rows the value was the setting of the event and not a place the source
 reports. [The sort of December 25, 2026](reported-value-notes-2026-12-25.md)
-found them, as its fourth finding.
+found them, as its fourth finding. It also found four rows of the Tuscaloosa
+dossier, which have [a record of their own](corrected-places-tuscaloosa-2026-12-26.md).
 
 The dossier version of December 26, 2026 corrects the five. Each now gives the
 place its source names. The basis note beside it keeps its words and gains two
@@ -140,12 +141,10 @@ already gave that street as their place.
 
 ## What stays open
 
-1. The nine other rows keep `Comanche and Kiowa Counties, Kansas`. Their sources
-   name both counties, and some of those rows are about a smaller place. The row
-   on the destroyed homes is about Greensburg and the land south of it. Their
-   value is true and wider than the account.
-2. The four Rosolowski panels of the Tuscaloosa dossier give a place their
-   source does not name either. This version leaves them as they are.
+The nine other rows keep `Comanche and Kiowa Counties, Kansas`. Their sources
+name both counties, and some of those rows are about a smaller place. The row on
+the destroyed homes is about Greensburg and the land south of it. Their value is
+true and wider than the account.
 
 ## Responses
 
