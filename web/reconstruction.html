@@ -34,6 +34,7 @@
           <li><span class="anchor-key anchor-key-stretch" aria-hidden="true"></span>Stretch of a row with no pinned position. Estimate</li>
           <li><span class="anchor-key anchor-key-marker" aria-hidden="true"></span>Marker at the selected time. It has no size</li>
         </ul>
+        <p id="anchor-radar-legend" class="anchor-radar-legend" hidden><span class="anchor-key anchor-key-radar" aria-hidden="true"></span><span id="anchor-radar-legend-text"></span></p>
         <p class="replay-help">Drag to orbit. Scroll to zoom. Keyboard: arrows turn the view, + and - zoom, Home restores the whole outline. Playback pauses when the page is hidden.</p>
       </section>
       <section class="replay-stage anchor-clock-panel" aria-label="Clock of printed times">
@@ -59,11 +60,19 @@
       <h2 id="anchor-notes-title">What the sources say at this time</h2>
       <p class="replay-help">Each value is shown with the place that prints it. None is preferred. The clock of this replay runs on the printed times of one source, named under The outline and the printed times below. That choice of a clock ranks no value above another.</p>
       <div id="anchor-notes" class="anchor-note-list"></div>
+      <article id="anchor-radar-archive" class="anchor-radar-archive" hidden><h3>Radar volumes in the NOAA archive</h3><p id="anchor-radar-archive-text"></p><p><a id="anchor-radar-volumes" href="atlas.html" data-event-documentary="#radar-volumes">Read the result of every volume</a></p></article>
     </section>
     <section class="anchor-rows-section" aria-labelledby="anchor-rows-title">
       <h2 id="anchor-rows-title">Printed rows</h2>
       <p class="replay-help">Every row keeps the place and the time as printed. A position on the midline is an estimate.</p>
       <ol id="anchor-rows" class="anchor-rows"></ol>
+    </section>
+    <section id="anchor-radar-section" class="anchor-radar-section" aria-labelledby="anchor-radar-title" hidden>
+      <h2 id="anchor-radar-title">Radar points</h2>
+      <p class="replay-help">Each radar point is listed with the time of its sweep, the height of the beam center above the antenna and the width of the beam from side to side, both to 10 m. The scene draws a point once the clock reaches the time of its sweep, and the point stays. It draws each point on the flat plane and not at its height. The points are not joined. The marker keeps to the midline and reads no radar point.</p>
+      <p id="anchor-radar-shown" class="anchor-radar-shown"></p>
+      <ol id="anchor-radar" class="anchor-radar"></ol>
+      <p id="anchor-radar-source" class="replay-help"></p>
     </section>
     <section class="replay-reading"><article><div class="eyebrow">WHAT IS PUBLISHED</div><h2>The outline and the printed times.</h2><p id="anchor-source-note"></p><p><a id="anchor-geography-source" href="atlas.html" target="_blank" rel="noopener">Open the published outline file</a></p></article><article><div class="eyebrow">WHAT TORNADO ATLAS COMPUTED</div><h2>The midline and each position.</h2><p id="anchor-midline-method"></p><p>The positions were placed from these files.</p><ul id="anchor-placement-sources" class="anchor-files"></ul></article></section>
     </section>

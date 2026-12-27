@@ -1,4 +1,4 @@
-// What the scene of a version 3 replay says and where it puts things. The
+// What the scene of a version 3 or version 4 replay says and where it puts things. The
 // package has already been checked by survey-anchors-model.mjs. Nothing here
 // draws. The words for a basis come from this table alone, so a pin can only
 // be called an estimate and movement between pins can only be called
@@ -138,3 +138,54 @@ export function labelPlaces(items,width,height,lineHeight=14,gap=8,reserved=[]){
 // The words written beside a pin or a stretch in the scene: the time as
 // printed and the short label of the row.
 export const sceneLabel=row=>`${row.time_as_printed} ${row.label}`;
+
+// The words of the radar points of a version 4 replay. A radar point is the
+// middle of a velocity signature in one sweep, at the height of the beam
+// there. Its label is written from its numbers alone, and only the last
+// sentence of the legend names what a radar point is not.
+const grouped=value=>String(value).replace(/\B(?=(\d{3})+$)/g,',');
+// A length of a radar point in whole meters, to the 10 m its label prints.
+export const tenMetres=metres=>`${grouped(Math.round(metres/10)*10)} m`;
+// The time of a sweep or of a volume, to the second.
+export const sweepTime=utc=>`${utc.slice(11,19)} UTC`;
+const volumeTime=name=>`${name.slice(-6,-4)}:${name.slice(-4,-2)}:${name.slice(-2)}`;
+const listed=items=>items.length<3?items.join(' and '):`${items.slice(0,-1).join(', ')} and ${items.at(-1)}`;
+
+// The three numbers of a radar point, as the list under the scene gives them.
+export function radarWords(point){
+  return {time:sweepTime(point.utc),height:tenMetres(point.height_above_antenna_m),width:tenMetres(point.beam_width_m)};
+}
+// The label beside a radar point in a wide scene.
+export function radarLabel(point){
+  const words=radarWords(point);
+  return `${words.time}, beam center ${words.height}, width ${words.width}`;
+}
+// The lines of a radar point in the list. A point whose sweep lies outside the clock says so.
+export function radarLines(point){
+  const words=radarWords(point);
+  const lines=[`Beam center ${words.height} above the antenna.`,`Beam ${words.width} from side to side.`];
+  if(!point.in_clock)lines.push(`The sweep lies ${point.seconds<0?'before':'after'} the clock of this replay. The point is listed and not drawn.`);
+  return lines;
+}
+// The legend of the radar points. The radar and the pair limit come from the package.
+export function radarLegend(member){
+  return `Radar track of the parent circulation. ${member.radar.id}, lowest sweep. A rule of the museum places each point halfway between the two radar gates, less than ${member.method.pair_limit_m/1000} km apart, whose velocities differ most near the damage path, at the height given. It is not a position of the tornado.`;
+}
+// The text that always shows with the notes. It names each gap of the archive
+// that touches the volumes read, the files that are cut short and what a
+// sweep in doubt gives. volumes is the list of volume names the package read.
+export function radarArchiveText(member,volumes){
+  const read=new Set(volumes);
+  const gaps=member.archive.gaps.filter(gap=>read.has(gap.after)||read.has(gap.before)).map(gap=>`between ${volumeTime(gap.after)} and ${volumeTime(gap.before)} UTC`);
+  const short=member.archive.short_files.map(file=>volumeTime(file.name));
+  const sentences=[];
+  if(gaps.length)sentences.push(`The archive holds no ${member.radar.id} volume ${listed(gaps)}.`);
+  if(short.length)sentences.push(`The ${short.length===1?'file':'files'} of ${listed(short)} UTC ${short.length===1?'is':'are'} cut short.`);
+  sentences.push('A sweep the method leaves in doubt has no point.');
+  return sentences.join(' ');
+}
+// How many radar points the clock has reached, of those inside it. A visitor who has zoomed in may see fewer.
+export function radarShownText(track,shown){
+  const inside=track.radar.filter(point=>point.in_clock).length;
+  return `Reached by the clock: ${shown} of ${inside} radar ${inside===1?'point':'points'}.`;
+}

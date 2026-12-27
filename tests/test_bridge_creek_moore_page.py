@@ -11,6 +11,7 @@ from atlas.archive import dossiers
 from atlas.bridge_creek_moore import EVENT, build, display_time
 from atlas.bridge_creek_moore_page import PLACEMENT_WORDS, artifacts, kilometres, publish, render
 from atlas.bridge_creek_moore_page import closed as page_closed
+from atlas.bridge_creek_moore_page import radar_reason, radar_values, rounded_second
 from atlas.event_package import build_event_packages, replay_inputs, reviewed_index
 from atlas.evidence_coverage import LAYERS, coverage_rows, render_page, replay_only_row
 from atlas.museum_navigation import ROUTES, laboratory_events, navigation
@@ -22,11 +23,12 @@ BUNDLE = 'events/bridge-creek-moore-1999-bundle.json'
 
 
 class Page(HTMLParser):
-    """The rows of the table, the notes and the visible words of the page."""
+    """The rows of the two tables, the notes and the visible words of the page."""
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.rows, self.notes, self.words, self.tags, self.links = [], [], [], [], []
+        self.volumes, self.row = [], None
         self.quoted, self.heads, self.classes, self.sheets, self.skip = [], [], set(), [], []
         self.cell = self.note = self.quote = self.head = self.skipping = None
         self.hidden = 0
@@ -50,8 +52,12 @@ class Page(HTMLParser):
             self.head = {'level': int(tag[1]), 'class': attrs.get('class'), 'note': inside, 'words': []}
             self.heads.append(self.head)
         if tag == 'tr' and 'data-row' in attrs:
-            self.rows.append({'id': attrs['data-row'], 'placement': attrs['data-placement'], 'cells': []})
-        if tag in ('td', 'th') and self.rows and attrs.get('data-label'):
+            self.row = {'id': attrs['data-row'], 'placement': attrs['data-placement'], 'cells': []}
+            self.rows.append(self.row)
+        if tag == 'tr' and 'data-volume' in attrs:
+            self.row = {'volume': attrs['data-volume'], 'result': attrs['data-result'], 'cells': []}
+            self.volumes.append(self.row)
+        if tag in ('td', 'th') and self.row is not None and attrs.get('data-label'):
             self.cell = []
         if tag == 'div' and attrs.get('class') == 'anchor-note':
             self.note = {'id': attrs['data-note'], 'kind': attrs['data-kind'], 'words': []}
@@ -71,8 +77,10 @@ class Page(HTMLParser):
             self.skip.append(''.join(self.skipping))
             self.skipping = None
         if tag in ('td', 'th') and self.cell is not None:
-            self.rows[-1]['cells'].append(''.join(self.cell))
+            self.row['cells'].append(''.join(self.cell))
             self.cell = None
+        if tag == 'tr':
+            self.row = None
         if tag == 'section':
             self.note = None
 
@@ -152,6 +160,106 @@ class BridgeCreekMoorePageTests(unittest.TestCase):
                 self.assertEqual(cells[6], closed(row['locator']))
                 self.assertNotRegex(cells[6], r'\.\.$|\."\.$')
                 self.assertEqual(printed['placement'], row['placement'])
+
+    def test_the_page_lists_every_radar_volume_with_its_result(self):
+        track = self.bundle['radar_track']
+        method, entries = track['method'], track['entries']
+        self.assertEqual([row['volume'] for row in self.page.volumes], [volume['name'] for volume in self.config['radar_sources']['volumes']])
+        words = {'placed': 'Placed', 'in_doubt': 'In doubt', 'not_placed': 'Not placed'}
+        changes = {'diagonals_joined': 'With the diagonals joined', 'no_mending': 'Without the mending',
+                   'pair_limit': 'With the limit of 1.4 km between the two gates'}
+        counts = dict.fromkeys(words, 0)
+        for row, entry in zip(self.page.volumes, entries, strict=True):
+            with self.subTest(volume=entry['volume']):
+                counts[entry['result']] += 1
+                name, sweep, result, point = row['cells']
+                self.assertEqual((name, row['result'], result), (entry['volume'], entry['result'], words[entry['result']]))
+                # The first and the last time of the sweep, each within half a second of the printed one.
+                for printed, held in zip(sweep.split(' to '), (entry['sweep']['start'], entry['sweep']['end']), strict=True):
+                    whole = sum(int(part) * unit for part, unit in zip(printed.split(':'), (3600, 60, 1), strict=True))
+                    exact = sum(float(part) * unit for part, unit in zip(held[11:-1].split(':'), (3600, 60, 1), strict=True))
+                    self.assertLessEqual(abs(whole - exact), 0.5)
+                if entry['result'] == 'placed':
+                    center = entry['center']
+                    self.assertEqual(point, f"{center['utc'][11:19]} UTC. Beam center {center['height_above_antenna_m']} m above the antenna. "
+                                            f"Beam {center['beam_height_m']} m from top to bottom and {center['beam_width_m']:,} m from side to side. "
+                                            f"Range {center['range_m'] / 1000:.2f} km.")
+                    continue
+                # A sweep with no radar point gives its reason and no number of a point.
+                self.assertTrue(point.startswith('None. '))
+                self.assertNotRegex(point, 'Beam|Range|above the antenna')
+                reasons = []
+                if entry['result'] == 'not_placed':
+                    self.assertLess(entry['pair']['difference_ms'], method['floor_ms'])
+                    reasons.append('The difference of the two gates stays below the floor of 40 m per second.')
+                for variant in entry['variants'] if entry['result'] == 'in_doubt' else []:
+                    if variant['away_m'] > 1000:
+                        reasons.append(f"{changes[variant['name']]}, the center moves by {variant['away_m']:,} m.")
+                    if variant['difference_ms'] < 40:
+                        reasons.append(f"{changes[variant['name']]}, the difference falls below the floor of 40 m per second.")
+                self.assertEqual(point, 'None. ' + ' '.join(reasons))
+        self.assertEqual(counts, {'placed': 12, 'in_doubt': 5, 'not_placed': 3})
+        self.assertIn('Of the 20 sweeps, 12 are placed, 5 are in doubt and 3 are not placed.', self.text)
+
+    def test_a_reason_covers_every_way_a_sweep_can_lose_its_point(self):
+        method, values = self.bundle['radar_track']['method'], radar_values(self.config, self.bundle)
+        def variant(name, away, difference):
+            return {'name': name, 'away_m': away, 'difference_ms': difference}
+        doubt = {'result': 'in_doubt', 'pair': {}, 'variants': [variant('diagonals_joined', None, None), variant('no_mending', 1001, 39.9),
+                                                                variant('pair_limit', 1000, 40.0)]}
+        self.assertEqual(radar_reason(doubt, method, values),
+                         'With the diagonals joined, the rule finds no two gates. '
+                         'Without the mending, the center moves by 1,001 m and the difference falls below the floor of 40 m per second.')
+        self.assertEqual(radar_reason({'result': 'not_placed', 'pair': None, 'variants': []}, method, values),
+                         'The rule finds no two gates to compare in this sweep.')
+        # A sweep in doubt that no changed rule puts in doubt has no reason to print.
+        with self.assertRaisesRegex(ValueError, 'names no changed rule that puts it in doubt'):
+            radar_reason({**doubt, 'variants': [variant('pair_limit', 1000, 40.0)]}, method, values)
+        # A time goes to its nearest second, over midnight too.
+        self.assertEqual([rounded_second(utc) for utc in ('1999-05-03T23:16:53.499Z', '1999-05-03T23:16:53.500Z', '1999-05-03T23:59:59.700Z')],
+                         ['23:16:53', '23:16:54', '00:00:00'])
+
+    def test_a_package_the_radar_sentences_do_not_fit_is_refused(self):
+        def after(change):
+            bundle, config = json.loads(json.dumps(self.bundle)), json.loads(json.dumps(self.config))
+            change(bundle, config)
+            return config, bundle
+        first = next(feature for feature in self.bundle['geometry']['features'] if feature['properties']['role'] == 'radar_couplet_center')
+        def points(bundle):
+            return [feature for feature in bundle['geometry']['features'] if feature['properties']['role'] == 'radar_couplet_center']
+        self.assertEqual(first['properties']['utc'], '1999-05-03T23:22:07Z')
+        fits = 'The sentences on the radar volumes do not fit this package'
+        for name, change, refusal in (
+                ('a volume the manifest does not declare', lambda b, c: c['radar_sources']['volumes'].pop(), 'volumes the manifest does not declare'),
+                ('a point for a sweep in doubt', lambda b, c: points(b)[1]['properties'].update(volume='KTLX19990503_233134'),
+                 'radar points of the package are not its placed sweeps'),
+                ('no point before the clock', lambda b, c: points(b)[0]['properties'].update(utc='1999-05-03T23:27:00Z'), fits),
+                ('a point after the clock', lambda b, c: points(b)[-1]['properties'].update(utc='1999-05-04T00:48:01Z'), fits),
+                ('a second gap beside the volumes', lambda b, c: b['radar_track']['archive']['gaps'].append(
+                    {'after': 'KTLX19990504_004706', 'before': 'KTLX19990504_005204'}), fits),
+                ('no short file', lambda b, c: b['radar_track']['archive']['short_files'].clear(), fits)):
+            with self.subTest(change=name), self.assertRaisesRegex(ValueError, refusal):
+                radar_values(*after(change))
+        self.assertEqual(radar_values(*after(lambda b, c: None))['outside_times'], '23:22:07')
+
+    def test_the_radar_section_calls_no_point_a_position_of_the_tornado(self):
+        section = re.search(r'<section id="radar-volumes">([\s\S]*?)</section>', self.raw).group(1)
+        words = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', section))
+        self.assertIn('It is not a position of the tornado, and no funnel, width or wind is taken from it.', words)
+        self.assertEqual(words.count('tornado'), 1)
+        self.assertNotRegex(words, r'(?i)\b(observed|surveyed|measured|reconstruction)\b')
+        # The floor of the method is the only speed the section prints.
+        self.assertEqual(set(re.findall(r'([\d.,]+) m per second', words)), {'40'})
+        self.assertIn('so the count is no test of the rule, and a placed sweep is not shown to be right.', words)
+        # Three limits the design note states stand on the page as well.
+        note = re.sub(r'\s+', ' ', (ROOT / 'docs/bridge-creek-moore-radar-track.md').read_text(encoding='utf-8'))
+        for told, limit in (('a radar point can never lie far from the damage path.',
+                             'The rule looks only near the published outline, so a radar point close to the path does not confirm the path.'),
+                            ('and 7 to 89 breaks stay in the box after it.', 'Some breaks remain after the mending.'),
+                            ('One volume is cut.', 'One of the 20 volumes is cut in its highest sweep, and the sweep read from it is whole.')):
+            with self.subTest(limit=limit):
+                self.assertIn(told, note)
+                self.assertIn(limit, words)
 
     def test_the_numbers_in_the_sentences_come_from_the_package(self):
         rows = self.bundle['anchor_rows']['rows']
@@ -345,7 +453,7 @@ class BridgeCreekMoorePageTests(unittest.TestCase):
         self.assertEqual(list(row['layers']), list(next(other for other in rows if other['event']['id'] == 'greensburg-2007')['layers']))
         self.assertEqual({identifier: layer['state'] for identifier, layer in row['layers'].items()},
                          {'documentary': 'not_linked', 'chronology': 'geographic_clock', 'geography': 'replay', 'damage': 'not_classified',
-                          'footage': 'not_linked', 'appearance': 'not_admitted', 'radar': 'not_linked', 'gaps': 'disputed'})
+                          'footage': 'not_linked', 'appearance': 'not_admitted', 'radar': 'context', 'gaps': 'disputed'})
         self.assertEqual(set(row['layers']), set(LAYERS))
         geography = row['layers']['geography']
         self.assertEqual(geography['label'], 'Geographic replay on survey time anchors')
@@ -368,6 +476,33 @@ class BridgeCreekMoorePageTests(unittest.TestCase):
         # El Reno keeps the wording of published minute positions.
         el_reno = next(row for row in rows if row['event']['id'] == 'el-reno-2013')
         self.assertIn('Published minute positions', el_reno['layers']['geography']['basis'])
+
+    def test_the_radar_layer_says_what_the_points_are_and_what_they_are_not(self):
+        packages = build_event_packages(ROOT, replay_inputs(ROOT))
+        event = next(event for event in reviewed_index(ROOT)['events'] if event['id'] == EVENT)
+        radar = replay_only_row(event, packages)['layers']['radar']
+        points = [feature['properties'] for feature in self.bundle['geometry']['features']
+                  if feature['properties']['role'] == 'radar_couplet_center']
+        start, end = self.config['clock']['start_utc'], self.config['clock']['end_utc']
+        self.assertEqual((len(points), sum(start <= point['utc'] <= end for point in points)), (12, 11))
+        self.assertEqual((radar['state'], radar['label']),
+                         ('context', 'Radar points of the parent circulation, placed by a rule of the museum'))
+        self.assertIn('It holds 12 radar points that a rule of the museum places from 20 archived volumes of the radar KTLX.', radar['basis'])
+        self.assertIn('It is not a position of the tornado.', radar['basis'])
+        self.assertIn('The replay lists every point and draws the 11 whose sweeps lie inside its clock.', radar['basis'])
+        # The word stands in the one sentence that says what a point is not, and the label does without it.
+        self.assertEqual(radar['basis'].count('tornado'), 1)
+        self.assertEqual(radar['routes'], [('Read the result of every volume', PAGE + '#radar-volumes')])
+        self.assertIn('id="radar-volumes"', self.raw)
+        # A version 3 package has no radar part, and its layer stays not linked.
+        path, plain = event['replay'], json.loads(json.dumps(self.bundle))
+        plain['geometry']['features'] = [feature for feature in plain['geometry']['features']
+                                         if feature['properties']['role'] != 'radar_couplet_center']
+        del plain['radar_track']
+        older = {**packages, path: {**packages[path], 'schema_version': 3}, packages[path]['bundle']: json.dumps(plain)}
+        radar = replay_only_row(event, older)['layers']['radar']
+        self.assertEqual((radar['state'], radar['label'], radar['basis'], radar['routes']),
+                         ('not_linked', 'No reviewed radar linked', 'The package holds no radar frame.', []))
 
     def test_any_other_event_without_a_dossier_is_still_refused(self):
         packages = build_event_packages(ROOT, replay_inputs(ROOT))

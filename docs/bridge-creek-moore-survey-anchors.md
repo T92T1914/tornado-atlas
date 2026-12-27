@@ -475,8 +475,10 @@ labels of thirteen pins do not fit inside it.
 ## What stays out
 
 The package holds no funnel, no visible width, no wind and no size taken from
-a rating, and its validators refuse those members. It decodes no Level II
-radar data. It closes none of the gates of the
+a rating, and its validators refuse those members. The method of this note
+reads no Level II radar data. The radar points the package also carries have
+[a note of their own](bridge-creek-moore-radar-track.md), and none of them
+moves a pin. The package closes none of the gates of the
 [reconstruction plan](reconstruction-plan.md). Wurman (2002) describes the
 Mulhall tornado of the same outbreak, as the
 [intake record](../research/bridge-creek-moore-intake-2026-12-04.md)
