@@ -3839,8 +3839,8 @@ def moved_notes_put_back(case, spec, previous, view, names=()):
     gains the sentence after its recast words, and that comparison holds the
     recast to the rule of a held note.
 
-    A qualifier may move the same way. It follows a comma and holds words in
-    lower case alone, and the sentence repeats every one of them in order.
+    A phrase listed in QUALIFIERS may move the same way, and the sentence
+    repeats every one of its words in order.
     """
     paths = []
     for at, value, note, basis, sentence, count in spec.get('moved_notes', ()):
