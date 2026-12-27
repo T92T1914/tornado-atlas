@@ -10,7 +10,9 @@ permissions:
 jobs:
   verify-source:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    # One and a half times the longest passing run, rounded up to the next five minutes.
+    # tests/test_browser_matrix.py holds the measurement.
+    timeout-minutes: 10
     concurrency:
       group: atlas-verify-source-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
       cancel-in-progress: ${{ github.event_name == 'pull_request' }}
