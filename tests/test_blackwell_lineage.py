@@ -38,7 +38,7 @@ class BlackwellLineageTests(unittest.TestCase):
             live = {row['id']: row for row in restored[field]}
             for row in rows:
                 self.assertEqual(held_fields(live[row['id']]), held_fields(row))
-        self.assertEqual(current['reconstruction'], old['reconstruction'])
+        self.assertEqual(before_recast['reconstruction'], old['reconstruction'])
         # Current source growth has its own exact promotion contract.
         prior_response = response_predecessor(self, current)
         for original_source in old['sources']:

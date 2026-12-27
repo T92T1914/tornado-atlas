@@ -105,6 +105,10 @@ const SPACED_PUBLICATIONS={
 // rewords notes of other rows, so the reference item and its source stay exact.
 // One more Joplin version changes no sentence. It lists the new digest of the chronology of the warning
 // replay, which names a newer version of the dossier, so the reference item and its source stay exact.
+// Then Joplin, Blackwell and Udall each put the word registered in their reader notes into plain words. The storm,
+// photograph and cities lists hold the phrases that touch the three reference items. The place of the
+// Udall forecast also loses a sentence, which its basis note gains. The last Joplin version changes no
+// sentence and lists the new digest of the chronology again.
 const LATER_PUBLICATIONS={
   "joplin-2011": [
     {
@@ -137,6 +141,19 @@ const LATER_PUBLICATIONS={
       "previous_wire": "a712ae59e57779cb6c0fce7d15f7640850de0bd104736bb1249d8d22dc17a0ab",
       "file": "joplin-2011-fbf42614fdb64d356c24.json",
       "wire": "19ffad62ceaa8e5a68533b447014775b8ba6d8735860dcc0df286603b09ddf8b"
+    },
+    {
+      "previous_file": "joplin-2011-fbf42614fdb64d356c24.json",
+      "previous_wire": "19ffad62ceaa8e5a68533b447014775b8ba6d8735860dcc0df286603b09ddf8b",
+      "file": "joplin-2011-09d52d18a513473b5853.json",
+      "wire": "c42f606973f689d777e297342ba1866e3a4f67a5a920359b455d0ce963fa3c22",
+      "recast": "storm"
+    },
+    {
+      "previous_file": "joplin-2011-09d52d18a513473b5853.json",
+      "previous_wire": "c42f606973f689d777e297342ba1866e3a4f67a5a920359b455d0ce963fa3c22",
+      "file": "joplin-2011-0235c4a2cca860cc04b1.json",
+      "wire": "c069db829ba8e3039c1b68ae6be5534c6723f25e27421dec1ac9e8f6e0f9b94e"
     }
   ],
   "moore-2013": [
@@ -270,6 +287,13 @@ const LATER_PUBLICATIONS={
       "previous_wire": "5df8e968082d3811b07160730c5fc13d3643799d1fc417e1c0e0c5ac89c43d6a",
       "file": "blackwell-1955-d31f14fab5cb21d616f1.json",
       "wire": "577ac7da990c3ecffc640030a575c85294545e4f6c39013b8d3b9b3e97dd925a"
+    },
+    {
+      "previous_file": "blackwell-1955-d31f14fab5cb21d616f1.json",
+      "previous_wire": "577ac7da990c3ecffc640030a575c85294545e4f6c39013b8d3b9b3e97dd925a",
+      "file": "blackwell-1955-b8123e9a745430bc5b49.json",
+      "wire": "f1c8ca1d16974fe54e82dbcd3c287e8abb790224ac321f81d4f26301eac1172d",
+      "recast": "photograph"
     }
   ],
   "udall-1955": [
@@ -298,6 +322,13 @@ const LATER_PUBLICATIONS={
       "previous_wire": "1dbae20f7efed470c170665817b862a8a0a9fd72606d8ebdc3039cce85106e58",
       "file": "udall-1955-a29df06f6815eb44950e.json",
       "wire": "74232d613ff8d50dde692adc26b25e5a8c3fb87890bce95eb7988682fe67e325"
+    },
+    {
+      "previous_file": "udall-1955-a29df06f6815eb44950e.json",
+      "previous_wire": "74232d613ff8d50dde692adc26b25e5a8c3fb87890bce95eb7988682fe67e325",
+      "file": "udall-1955-3a46214c304f4c51f3a1.json",
+      "wire": "7fadca0adcbb9cb830077877d8ea81e6f0c99f198276b51ccb1a6e38535cf4da",
+      "recast": "cities"
     }
   ],
   "tuscaloosa-birmingham-2011": [
@@ -493,6 +524,23 @@ const RECASTS={forecast:[
   'Reuse basis for a published figure, specific to the item, with author'],
  ['Camera-original footage, exact exposure correspondence, complete films, audio, independent clocks, camera calibration and historical appearance registration.',
   'Original camera footage, exact exposure correspondence, complete films, audio, independent clocks, camera calibration and the time and camera position of the historical appearance.']
+],storm:[
+ ['Exact camera location and capture time remain unregistered.',
+  'Exact camera location and capture time have not been established.'],
+ ['reuse and unregistered camera/clock are recorded separately.',
+  'reuse and the unestablished time and position of the camera are recorded separately.'],
+ ['No human footage review or registration is claimed.',
+  'No human footage review, established time or camera position is claimed.']
+],photograph:[
+ ['The camera, street level coordinates, individual failure times and photographer remain unregistered.',
+  'The camera position, street level coordinates, individual failure times and photographer have not been established.']
+],cities:[
+ ['no time calibration and no spatial registration is claimed.',
+  'no time calibration and no map position is claimed.'],
+ ['A broad region described through Dodge City, Amarillo, Wichita Falls, Ardmore and Wichita. This is attributed area wording, not a plotted warning polygon or explicit Blackwell receipt.',
+  'A broad region described through Dodge City, Amarillo, Wichita Falls, Ardmore and Wichita.'],
+ ['Attributed document wording only, with no registered location, warning polygon or camera point.',
+  'Attributed document wording only, with no registered location, warning polygon or camera point. The forecast describes its area by five cities. It does not show that it was received in Blackwell.']
 ]};
 const recastWith=pairs=>{
  const recast=value=>typeof value==='string'?pairs.reduce((text,[old,next])=>text.split(old).join(next),value):

@@ -58,11 +58,12 @@ class RadarChronologyTests(unittest.TestCase):
         self.assertIn(first_sha,retained)
         self.assertIn(metadata_sha,retained)
         # A later spacing edge is validated exactly before its predecessor is compared.
-        self.assertEqual(spacing_predecessor(self,current)['media'][:len(rebased['media'])],rebased['media'])
+        before_recast=spacing_predecessor(self,current)
+        self.assertEqual(before_recast['media'][:len(rebased['media'])],rebased['media'])
         self.assertEqual([row['id'] for row in current['media'][len(rebased['media']):]],
                          ['piotrowski-joplin-original', 'nws-joplin-st-johns-aftermath',
                           'nws-joplin-high-school-aftermath'])
-        self.assertEqual(current['reconstruction'],rebased['reconstruction'])
+        self.assertEqual(before_recast['reconstruction'],rebased['reconstruction'])
 
     def test_mixed_malformed_and_overprecise_navigation_fails(self):
         mutations = [lambda c: c.update(event_id='el-reno-2013'),

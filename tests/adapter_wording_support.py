@@ -36,8 +36,13 @@ the whole file listed again they are the ones this step left, and these tests
 go on holding them to it. Joplin had left the step before.
 
 The ninth El Reno recast edge then reworded one note in the entry of that
-event, and its projection moved with the note. With that note and the digest of
-the entry put back first, El Reno is held to this step as before.
+event, and its projection moved with the note. Later still the archive took the
+words of that edge for the sentence it writes on published intervals, and all
+three projections moved. LIMITS_WORDING records that step. The El Reno dossier
+held the sentence already, so its record took the new projection with no new
+version. With the sentence put back first, Blackwell is held to the first step
+as before. El Reno is too, with the note and the digest of its entry put back as
+well.
 """
 import copy
 import json
@@ -87,15 +92,46 @@ ADAPTER_WORDING = {
         'el-reno-2013': 'b82d1a0256b3daf92cf5c6bb5c498cca5c43e850c1fe3d3b46d3bd5bb7d1879c',
         'blackwell-1955': 'f09a3314d9f9773bba222193e43806825aee5632864668e281d85a57becb6f8a',
     },
-    # The digest of a projection that one later edge moved, and what to put back to undo that edge: the note
-    # it reworded in the entry of the event and the digest of the entry, each before and after.
+    # The digest of a projection that later work moved, and what to put back to undo it: the sentence of
+    # LIMITS_WORDING below and, for El Reno, the note the ninth edge reworded in the entry of the event and
+    # the digest of the entry, each before and after.
     'reworded': {
         'el-reno-2013': (
-            '174a496e49282bc5ed66b8abc8d122dd4953010f42a6a6a88205821771176411',
-            (('No human review or independent registration claimed.',
+            '950b6639220416e04647c46e81c550f17d1350cfed6568a677bc298e76f12486',
+            (('No interval of historically registered visual appearance is published.',
+              'No interval of visual appearance tied to a known time and camera position is published.'),
+             ('No human review or independent registration claimed.',
               'No human review or independently established time and camera position is claimed.'),
              ('df0a65da702610a77409f090320638b7de513f423351f2fe60361836d9e91863',
               'ce760b8bd6f26a86c62e3d085db2e697864dbff2778befa260f44065d1455633'))),
+        'blackwell-1955': (
+            'dc9ce31f4d0f34726f473c4f302260be60a453707a3af6180fd9bcd6ff1e7669',
+            (('No interval of historically registered visual appearance is published.',
+              'No interval of visual appearance tied to a known time and camera position is published.'),)),
+    },
+}
+
+# A later step: the archive took the words of the ninth El Reno edge for the sentence it writes on published
+# intervals. For each seeded event it gives the digest of the projection before and after, and what else moved the
+# projection in the same change. Only Joplin has more: one phrase of its chronology and the digest of that file.
+# The time is that of the last review of the step, the one of the second Joplin version.
+LIMITS_WORDING = {
+    'reviewed_at': '2026-12-27T00:11:53.136506+00:00',
+    'recast': ('No interval of historically registered visual appearance is published.',
+               'No interval of visual appearance tied to a known time and camera position is published.'),
+    'events': {
+        'el-reno-2013': (
+            '174a496e49282bc5ed66b8abc8d122dd4953010f42a6a6a88205821771176411',
+            '950b6639220416e04647c46e81c550f17d1350cfed6568a677bc298e76f12486', ()),
+        'joplin-2011': (
+            'ee57c5fd91c3b7e8d4c6dfc0d0e8849c825bbf986b2cd875c82c409ea429c061',
+            'a9bb51139f86a6bd3a5553c9caa31eb61ee6eedccd2479d7625891e98acc30c8',
+            (('No polygon geometry is registered in this player.', 'No polygon geometry is drawn in this player.'),
+             ('4f077ee754e3fe81bb0959f9d51bcbfe32c807505688b9045270dc4fc64f1d4e',
+              '3cbf9e15b7b3c8e885e7b038363302c1569454d92d18c2951063c49b908aae9e'))),
+        'blackwell-1955': (
+            'f09a3314d9f9773bba222193e43806825aee5632864668e281d85a57becb6f8a',
+            'dc9ce31f4d0f34726f473c4f302260be60a453707a3af6180fd9bcd6ff1e7669', ()),
     },
 }
 

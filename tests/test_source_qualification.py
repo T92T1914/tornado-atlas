@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 
 from reviewed_continuation_support import PROMOTIONS, _bound as reviewed_bound, canonical, reviewed_predecessor
 from response_continuation_support import response_predecessor
-from recast_continuation_support import RECAST_PROMOTIONS
+from recast_continuation_support import RECAST_PROMOTIONS, held_notes_put_back
 from spacing_continuation_support import SPACING_PROMOTIONS
 from atlas.archive import digest, dossiers
 
@@ -133,7 +133,9 @@ class QualifiedSourcePreservation(unittest.TestCase):
             self.assertIn(identity, source['revision'])
         for unknown in ('resulting estimate', 'outage duration', 'repair completion date', 'exact study date'):
             self.assertIn(unknown.lower(), obs['limits'].lower())
-        self.assertEqual(obs['time'], next(row for row in accepted('blackwell-1955')['observations'] if row['id'] == obs['id'])['time'])
+        # A later edge moved the museum's note out of the reported time. It is put back before the comparison.
+        restored = next(row for row in held_notes_put_back(doc)['observations'] if row['id'] == obs['id'])
+        self.assertEqual(restored['time'], next(row for row in accepted('blackwell-1955')['observations'] if row['id'] == obs['id'])['time'])
         self.assertIsNone(obs['time']['alignment'])
         self.assertIsNone(obs['place']['coordinates'])
 

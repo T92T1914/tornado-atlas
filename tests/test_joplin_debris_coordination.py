@@ -136,7 +136,7 @@ class JoplinDebrisCoordinationTests(unittest.TestCase):
             self.assertIn('July 4, 2011', item['time']['capture']['reported'])
             self.assertNotIn('19:47', item['time']['capture']['reported'])
             self.assertIn('19:47', item['time']['publication']['reported'])
-            self.assertIn('unestablished', item['time']['capture']['reported'])
+            self.assertIn('unestablished', item['time']['capture']['basis'])
             self.assertIsNone(item['time']['alignment'])
             self.assertIsNone(item['time']['video'])
             self.assertIsNone(item['place']['coordinates'])

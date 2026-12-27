@@ -36,7 +36,7 @@
       "precision": "reported_minute",
       "title": "First warning area",
       "account": "NWS Springfield issues warning polygon 30 for western Jasper County, including northeastern Joplin, through 6 p.m. CDT.",
-      "limits": "This warning has different coverage from the following warning. No polygon geometry is registered in this player.",
+      "limits": "This warning has different coverage from the following warning. No polygon geometry is drawn in this player.",
       "source_id": "nws-assessment",
       "page": 8,
       "locator": "Printed page 2, Table 1 chronology. Warning map on PDF page 9, printed page 3."
@@ -105,9 +105,9 @@
   "radar_context": {
     "event_id": "joplin-2011",
     "reference": {
-      "file": "archive/joplin-2011-4f44a1575d1e6da818aa.json",
-      "dossier_sha256": "4f44a1575d1e6da818aa1e3b0e4a9bd5ca9eb1f28d78aee7a740e55d86e80371",
-      "file_sha256": "a712ae59e57779cb6c0fce7d15f7640850de0bd104736bb1249d8d22dc17a0ab"
+      "file": "archive/joplin-2011-09d52d18a513473b5853.json",
+      "dossier_sha256": "09d52d18a513473b58530644e2b9741399978bc2a40f40a19499875cc95e2582",
+      "file_sha256": "c42f606973f689d777e297342ba1866e3a4f67a5a920359b455d0ce963fa3c22"
     },
     "media_id": "nist-joplin-radar-sequence",
     "snapshots": [
@@ -152,9 +152,9 @@
   "reading_context": {
     "event_id": "joplin-2011",
     "reference": {
-      "file": "archive/joplin-2011-4f44a1575d1e6da818aa.json",
-      "dossier_sha256": "4f44a1575d1e6da818aa1e3b0e4a9bd5ca9eb1f28d78aee7a740e55d86e80371",
-      "file_sha256": "a712ae59e57779cb6c0fce7d15f7640850de0bd104736bb1249d8d22dc17a0ab"
+      "file": "archive/joplin-2011-09d52d18a513473b5853.json",
+      "dossier_sha256": "09d52d18a513473b58530644e2b9741399978bc2a40f40a19499875cc95e2582",
+      "file_sha256": "c42f606973f689d777e297342ba1866e3a4f67a5a920359b455d0ce963fa3c22"
     },
     "observations": [
       {
@@ -185,6 +185,6 @@
         ]
       }
     ],
-    "navigation_basis": "These later assessment accounts help explain the selected warning or siren entry. They are not observations registered to this clock. Their individual reception and response times remain unregistered. The Section 3 warning explanation and selected interviews have a different scope from the Section 2 limited case study, and they do not share a population denominator."
+    "navigation_basis": "These later assessment accounts help explain the selected warning or siren entry. They are not observations tied to this clock. Their individual reception and response times have not been established. The Section 3 warning explanation and selected interviews have a different scope from the Section 2 limited case study, and they do not share a population denominator."
   }
 }
