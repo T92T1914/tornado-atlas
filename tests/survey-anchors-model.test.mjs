@@ -7,7 +7,7 @@ import {webcrypto} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {loadEventPackage,validatePackage} from '../web/event-package-model.mjs';
-import {SURVEY_COVERAGE,RADAR_COVERAGE,RADAR_ROLE,validateSurveyAnchors,prepareSurveyTrack,markerAt,distanceAt,positionAtDistance} from '../web/survey-anchors-model.mjs';
+import {SURVEY_COVERAGE,RADAR_COVERAGE,RADAR_ROLE,validateSurveyAnchors,prepareSurveyTrack,markerAt,distanceAt,positionAtDistance,radarPointsAt} from '../web/survey-anchors-model.mjs';
 
 const fixture=JSON.parse(await readFile(new URL('fixtures/survey-anchors-synthetic.json',import.meta.url),'utf8'));
 // The version 4 fixture is the version 3 fixture with radar sources, radar points and the member radar_track.
@@ -342,4 +342,65 @@ test('the published Bridge Creek and Moore package holds 12 radar points, and it
   assert.deepEqual([track.pins.length,track.duration],[13,4920]);
   assert.deepEqual(track.pins,plain.pins);
   for(let second=0;second<=track.duration;second+=1)assert.deepEqual(markerAt(track,second),markerAt(plain,second),`marker at ${second}`);
+});
+
+// What the scene reads of the radar points. Every expectation is worked out here from the package.
+const secondsOf=(utc,config)=>(Date.parse(utc)-Date.parse(config.clock.start_utc))/1000;
+test('the scene takes a radar point from the second of its sweep on, and a point outside the clock never',()=>{
+  const document=changed([],radarFixture);
+  const track=prepareSurveyTrack(document.bundle,document.config);
+  const points=radarPoints(document.bundle);
+  // The first point of the fixture lies 99 seconds before the clock, and the second 560 seconds into it.
+  assert.deepEqual(track.radar.map(point=>[point.volume,point.seconds,point.in_clock]),
+    points.map(point=>[point.properties.volume,secondsOf(point.properties.utc,document.config),secondsOf(point.properties.utc,document.config)>=0]));
+  assert.deepEqual(track.radar.map(point=>[point.seconds,point.in_clock]),[[-99,false],[560,true]]);
+  for(const [position,point] of points.entries()){
+    const {volume,utc,height_above_antenna_m,beam_height_m,beam_width_m,range_m}=point.properties;
+    assert.deepEqual({...track.radar[position]},{volume,utc,seconds:secondsOf(utc,document.config),in_clock:position===1,
+      height_above_antenna_m,beam_height_m,beam_width_m,range_m,coordinates:point.geometry.coordinates});
+  }
+  assert.deepEqual(radarPointsAt(track,0),[]);
+  assert.deepEqual(radarPointsAt(track,559.999),[]);
+  assert.deepEqual(radarPointsAt(track,560).map(point=>point.volume),['KSYN20000101_000900']);
+  // A point stays once the clock has reached it, and the point before the clock is drawn at no second.
+  for(let second=560;second<=track.duration;second+=1)assert.deepEqual(radarPointsAt(track,second).map(point=>point.volume),['KSYN20000101_000900']);
+  assert.deepEqual(radarPointsAt(track,Number.NaN),[]);
+  // A sweep in doubt has a center in its entry and no point, so the scene has nothing to draw for it.
+  const doubted=document.bundle.radar_track.entries.filter(entry=>entry.result==='in_doubt');
+  assert.equal(doubted.length,3);
+  for(const entry of doubted){
+    assert.ok(entry.center);
+    assert.ok(!track.radar.some(point=>point.volume===entry.volume));
+  }
+  // The list of points cannot be changed by the scene, and a version 3 package has none.
+  assert.throws(()=>track.radar.push({}),TypeError);
+  assert.throws(()=>{track.radar[1].seconds=0;},TypeError);
+  assert.deepEqual(prepareSurveyTrack(copy(fixture.bundle),fixture.config).radar,[]);
+});
+test('a radar point after the end of the clock is kept for the list and never drawn',()=>{
+  const document=changed([],radarFixture);
+  // The clock of the fixture ends at its last pin. A copy of the track with the first point moved past that end stands in for such a package.
+  const track=prepareSurveyTrack(document.bundle,document.config);
+  const late={...track,radar:[{...track.radar[0],seconds:track.duration+1,in_clock:false},track.radar[1]]};
+  assert.deepEqual(radarPointsAt(late,track.duration).map(point=>point.volume),['KSYN20000101_000900']);
+});
+test('the published package gives the scene 11 radar points, each from its own second, in the order of their sweeps',async()=>{
+  const read=async name=>JSON.parse(await readFile(new URL(`../web/${name}`,import.meta.url),'utf8'));
+  const config=await read('events/bridge-creek-moore-1999.json'),data=await read(config.bundle);
+  const track=prepareSurveyTrack(data,config);
+  const placed=data.radar_track.entries.filter(entry=>entry.result==='placed');
+  assert.deepEqual(track.radar.map(point=>point.volume),placed.map(entry=>entry.volume));
+  assert.deepEqual(track.radar.map(point=>point.seconds),placed.map(entry=>secondsOf(entry.center.utc,config)));
+  assert.deepEqual(track.radar.map(point=>point.in_clock),[false,...Array(11).fill(true)]);
+  assert.equal(track.radar[0].seconds,-233);
+  const inside=track.radar.filter(point=>point.in_clock);
+  for(const [position,point] of inside.entries()){
+    assert.deepEqual(radarPointsAt(track,point.seconds-1).map(item=>item.volume),inside.slice(0,position).map(item=>item.volume),point.volume);
+    assert.deepEqual(radarPointsAt(track,point.seconds).map(item=>item.volume),inside.slice(0,position+1).map(item=>item.volume),point.volume);
+  }
+  assert.equal(radarPointsAt(track,track.duration).length,11);
+  // No sweep in doubt and no sweep that is not placed gives the scene a point at any second.
+  const without=new Set(data.radar_track.entries.filter(entry=>entry.result!=='placed').map(entry=>entry.volume));
+  assert.equal(without.size,8);
+  for(let second=0;second<=track.duration;second+=1)assert.ok(!radarPointsAt(track,second).some(point=>without.has(point.volume)),String(second));
 });

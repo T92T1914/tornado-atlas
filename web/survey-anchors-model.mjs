@@ -496,8 +496,25 @@ export function prepareSurveyTrack(data,config){
   const pins=data.geometry.features.filter(feature=>feature.geometry.type==='Point'&&feature.properties.role!==RADAR_ROLE).map(point=>({
     row:point.properties.row,seconds:(Date.parse(point.properties.utc)-start)/1000,along_m:point.properties.along_m,
     basis:point.properties.basis,display_time:point.properties.display_time,coordinates:point.geometry.coordinates}));
-  return Object.freeze({start,duration:pins.at(-1).seconds,coordinates:midline.geometry.coordinates,cumulative:midline.properties.cumulative_m,
-    pins,rows,legs:data.anchor_rows.legs,stretches:data.anchor_rows.rows.filter(row=>row.placement==='stretch')});
+  const duration=pins.at(-1).seconds;
+  // The radar points stand beside the pins, in the order of their sweeps. Each
+  // carries the second of the clock at which its sweep was made. A point whose
+  // sweep lies outside the clock is kept for the list and is never drawn.
+  const radar=data.geometry.features.filter(feature=>feature.properties.role===RADAR_ROLE).map(point=>{
+    const seconds=(Date.parse(point.properties.utc)-start)/1000;
+    return Object.freeze({volume:point.properties.volume,utc:point.properties.utc,seconds,in_clock:seconds>=0&&seconds<=duration,
+      height_above_antenna_m:point.properties.height_above_antenna_m,beam_height_m:point.properties.beam_height_m,
+      beam_width_m:point.properties.beam_width_m,range_m:point.properties.range_m,coordinates:point.geometry.coordinates});
+  }).sort((one,other)=>one.seconds-other.seconds);
+  return Object.freeze({start,duration,coordinates:midline.geometry.coordinates,cumulative:midline.properties.cumulative_m,
+    pins,rows,legs:data.anchor_rows.legs,stretches:data.anchor_rows.rows.filter(row=>row.placement==='stretch'),radar:Object.freeze(radar)});
+}
+
+// The radar points the scene draws at a clock offset: each point inside the
+// clock whose sweep the clock has reached. A point stays once it is drawn.
+export function radarPointsAt(track,seconds){
+  if(!number(seconds))return [];
+  return track.radar.filter(point=>point.in_clock&&point.seconds<=seconds);
 }
 
 // The marker at a clock offset. During the first second of a pin's printed

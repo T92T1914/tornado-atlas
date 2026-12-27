@@ -5,6 +5,7 @@ import {readFile} from 'node:fs/promises';
 import {prepareSurveyTrack,markerAt} from '../web/survey-anchors-model.mjs';
 import {localPoint} from '../web/reconstruction-model.mjs';
 import {BASIS_LABELS,basisLabel,placementWords,kilometres,rowDistance,statusText,shownNotes,midlineSlice,allInView,fitDistance,gridStep,labelPlaces,sceneLabel,closed} from '../web/survey-anchors-scene-model.mjs';
+import {tenMetres,sweepTime,radarWords,radarLabel,radarLines,radarLegend,radarArchiveText,radarShownText} from '../web/survey-anchors-scene-model.mjs';
 
 const fixture=JSON.parse(await readFile(new URL('fixtures/survey-anchors-synthetic.json',import.meta.url),'utf8'));
 const track=prepareSurveyTrack(fixture.bundle,fixture.config);
@@ -127,4 +128,85 @@ test('a label takes the first free place around its mark, or none',()=>{
   assert.deepEqual(labelPlaces([{id:'a',x:30,y:10,width:200}],120,60),[]);
   // A reserved box is never covered.
   assert.deepEqual(labelPlaces([{id:'a',x:100,y:100,width:50}],400,300,14,8,[{left:100,top:100,right:200,bottom:120}]).map(box=>[box.left,box.top]),[[42,82]]);
+});
+
+// The words of the radar points of a version 4 replay, on the authored radar fixture and on the published package.
+// Nothing in the fixture is a historical record or a radar reading.
+const radarFixture=JSON.parse(await readFile(new URL('fixtures/radar-track-synthetic.json',import.meta.url),'utf8'));
+const radarTrack=prepareSurveyTrack(radarFixture.bundle,radarFixture.config);
+const publishedConfig=JSON.parse(await readFile(new URL('../web/events/bridge-creek-moore-1999.json',import.meta.url),'utf8'));
+const publishedBundle=JSON.parse(await readFile(new URL(`../web/${publishedConfig.bundle}`,import.meta.url),'utf8'));
+const publishedTrack=prepareSurveyTrack(publishedBundle,publishedConfig);
+const volumeNames=config=>config.radar_sources.volumes.map(volume=>volume.name);
+// The legend as the design note quotes it.
+const LEGEND='Radar track of the parent circulation. KTLX, lowest sweep. A rule of the museum places each point halfway between the two radar gates, less than 1.85 km apart, whose velocities differ most near the damage path, at the height given. It is not a position of the tornado.';
+const sentencesOf=words=>words.match(/[^.]+(?:\.\d+[^.]*)*\./g).map(sentence=>sentence.trim());
+
+test('a length of a radar point prints to 10 m and its time to the second',()=>{
+  assert.deepEqual([531,829,1091,676,1314,146,280,4,5,0].map(tenMetres),['530 m','830 m','1,090 m','680 m','1,310 m','150 m','280 m','0 m','10 m','0 m']);
+  // A length that ends on 5 goes up, as the page rounds every half.
+  assert.deepEqual([205,385,12345,999995].map(tenMetres),['210 m','390 m','12,350 m','1,000,000 m']);
+  assert.equal(sweepTime('1999-05-03T23:37:08Z'),'23:37:08 UTC');
+});
+test('the label of a radar point is written from its three numbers alone',()=>{
+  const point={utc:'1999-05-03T23:37:08Z',seconds:668,in_clock:true,height_above_antenna_m:531,beam_height_m:829,beam_width_m:1091,range_m:49994};
+  assert.deepEqual(radarWords(point),{time:'23:37:08 UTC',height:'530 m',width:'1,090 m'});
+  assert.equal(radarLabel(point),'23:37:08 UTC, beam center 530 m, width 1,090 m');
+  assert.deepEqual(radarLines(point),['Beam center 530 m above the antenna.','Beam 1,090 m from side to side.']);
+  // A point whose sweep lies outside the clock says on which side, and that it is not drawn.
+  assert.equal(radarLines({...point,seconds:-233,in_clock:false}).at(-1),'The sweep lies before the clock of this replay. The point is listed and not drawn.');
+  assert.equal(radarLines({...point,seconds:5000,in_clock:false}).at(-1),'The sweep lies after the clock of this replay. The point is listed and not drawn.');
+  // Every point of the published package: its own time, height and beam width, and no other number of its entry.
+  assert.equal(publishedTrack.radar.length,12);
+  for(const point of publishedTrack.radar){
+    const entry=publishedBundle.radar_track.entries.find(candidate=>candidate.volume===point.volume);
+    const height=`${(Math.round(entry.center.height_above_antenna_m/10)*10).toLocaleString('en-US')} m`,width=`${(Math.round(entry.center.beam_width_m/10)*10).toLocaleString('en-US')} m`;
+    const words=[radarLabel(point),...radarLines(point)].join(' ');
+    assert.equal(radarLabel(point),`${entry.center.utc.slice(11,19)} UTC, beam center ${height}, width ${width}`);
+    assert.ok(words.includes(`Beam center ${height} above the antenna.`)&&words.includes(`Beam ${width} from side to side.`),point.volume);
+    // The label names no storm, gives no velocity and calls nothing observed.
+    assert.doesNotMatch(words,/tornado|funnel|wind|velocit|per second|m\/s|observed|measured|surveyed/i,point.volume);
+    assert.ok(!words.includes(String(entry.pair.difference_ms)),point.volume);
+  }
+  assert.equal(radarLines(publishedTrack.radar[0]).length,3);
+  assert.ok(publishedTrack.radar.slice(1).every(point=>radarLines(point).length===2));
+});
+test('the legend is the legend of the design note, and only its last sentence names what a radar point is not',async()=>{
+  const note=(await readFile(new URL('../docs/bridge-creek-moore-radar-track.md',import.meta.url),'utf8')).replace(/\s+/g,' ');
+  assert.ok(note.includes(`in these words: "${LEGEND}"`));
+  assert.equal(radarLegend(publishedBundle.radar_track),LEGEND);
+  const sentences=sentencesOf(LEGEND);
+  assert.equal(sentences.length,4);
+  assert.equal(sentences.join(' '),LEGEND);
+  assert.equal(sentences.at(-1),'It is not a position of the tornado.');
+  for(const sentence of sentences.slice(0,-1))assert.doesNotMatch(sentence,/tornado/i);
+  // The radar and the pair limit are read from the package, so another package gets its own.
+  const other=radarLegend(radarFixture.bundle.radar_track);
+  assert.equal(other,LEGEND.replace('KTLX','KSYN'));
+  const changed=JSON.parse(JSON.stringify(radarFixture.bundle.radar_track));
+  changed.method.pair_limit_m=1400;
+  assert.ok(radarLegend(changed).includes('less than 1.4 km apart'));
+});
+test('the text on the archive names the gap beside the volumes read, the short files and what a sweep in doubt gives',()=>{
+  const member=publishedBundle.radar_track;
+  assert.equal(radarArchiveText(member,volumeNames(publishedConfig)),
+    'The archive holds no KTLX volume between 23:00:52 and 23:16:33 UTC. The files of 22:44:04 and 23:00:52 UTC are cut short. A sweep the method leaves in doubt has no point.');
+  // The archive has an earlier gap as well. It touches no volume read, and the text leaves it out.
+  assert.equal(member.archive.gaps.length,2);
+  assert.ok(!volumeNames(publishedConfig).includes(member.archive.gaps[0].before));
+  assert.equal(radarArchiveText(radarFixture.bundle.radar_track,volumeNames(radarFixture.config)),
+    'The archive holds no KSYN volume between 23:58:00 and 00:03:00 UTC. The file of 23:53:00 UTC is cut short. A sweep the method leaves in doubt has no point.');
+  const archive=(gaps,short)=>({...radarFixture.bundle.radar_track,archive:{...radarFixture.bundle.radar_track.archive,gaps,short_files:short}});
+  const names=volumeNames(radarFixture.config);
+  assert.equal(radarArchiveText(archive([],[]),names),'A sweep the method leaves in doubt has no point.');
+  assert.equal(radarArchiveText(archive([{after:names[0],before:names[1]},{after:names[3],before:names[4]}],[]),names),
+    'The archive holds no KSYN volume between 23:58:00 and 00:03:00 UTC and between 00:07:00 and 00:09:00 UTC. A sweep the method leaves in doubt has no point.');
+  assert.equal(radarArchiveText(archive([],['KSYN19991231_230000','KSYN19991231_231000','KSYN19991231_232000'].map(name=>({name,radials:5}))),names),
+    'The files of 23:00:00, 23:10:00 and 23:20:00 UTC are cut short. A sweep the method leaves in doubt has no point.');
+  assert.doesNotMatch(radarArchiveText(member,volumeNames(publishedConfig)),/tornado/i);
+});
+test('the count beside the list gives the points the clock has reached',()=>{
+  assert.equal(radarShownText(publishedTrack,0),'Reached by the clock: 0 of 11 radar points.');
+  assert.equal(radarShownText(publishedTrack,11),'Reached by the clock: 11 of 11 radar points.');
+  assert.equal(radarShownText(radarTrack,1),'Reached by the clock: 1 of 1 radar point.');
 });
