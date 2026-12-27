@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import path from 'node:path';
 import {fixture, base} from './harness.mjs';
 import {readDossierDownload} from './dossier-download-helper.mjs';
-import {rewordedOnly} from './recast-support.mjs';
+import {movedNotesOnly, rewordedOnly} from './recast-support.mjs';
 import {spacedOnly} from './spacing-support.mjs';
 
 const oldFile = 'archive/joplin-2011-c080b55cf2dfa5efc278.json';
@@ -22,8 +22,7 @@ const reviewed = JSON.parse(reviewedBytes.toString('utf8'));
 const spacedBytes = await readFile(new URL('../../web/archive/joplin-2011-bbea762ba1a842484b4f.json', import.meta.url));
 assert.equal(createHash('sha256').update(spacedBytes).digest('hex'), 'b9eabfcd3d794e438f7c43d5bc8618ce04685aa24bf0bf4c0dff2b2ec604f5a0');
 const spaced = JSON.parse(spacedBytes.toString('utf8'));
-// The version after it is a wording recast, and the current download holds every row of that
-// version. Beside the museum's own prose the spaced version and the recast hold the same values,
+// The version after it is a wording recast. Beside the museum's own prose the spaced version and the recast hold the same values,
 // and each reworded sentence keeps its numbers.
 const recastBytes = await readFile(new URL('../../web/archive/joplin-2011-c580b983243cd30eee54.json', import.meta.url));
 assert.equal(createHash('sha256').update(recastBytes).digest('hex'), 'a8cabeec87bd10cb2e5bfb1106827c040b0faf5b7c3a3e505aa0bd1ef1055a88');
@@ -48,6 +47,12 @@ assert.equal(createHash('sha256').update(notesBytes).digest('hex'), '226e6ce86cf
 const notedRecords = JSON.parse(notesBytes.toString('utf8')).records;
 assert.ok(rewordedOnly(currentRecords, notedRecords), 'Only a reworded note separates the association records');
 assert.deepEqual(currentRecords.filter((row, index) => row.basis !== notedRecords[index].basis).map(row => row.id), ['ncei:296617']);
+// The version after those moves the museum's own notes out of the reported times and places into the
+// basis notes beside them. The rows are held to its exact bytes. The version after it leaves the four
+// lists read below as they are, so the download still equals them.
+const movedBytes = await readFile(new URL('../../web/archive/joplin-2011-09d52d18a513473b5853.json', import.meta.url));
+assert.equal(createHash('sha256').update(movedBytes).digest('hex'), 'c42f606973f689d777e297342ba1866e3a4f67a5a920359b455d0ce963fa3c22');
+const moved = JSON.parse(movedBytes.toString('utf8'));
 
 async function ready(page) {
   await page.waitForFunction(() => document.body?.dataset.ready === 'true');
@@ -100,12 +105,15 @@ for (const width of [308, 390, 1280]) for (const appearance of ['dark', 'light']
       assert.ok(spacedOnly(reviewed[field], established), `Only inserted spaces separate the established ${field} records`);
       const reworded = recast[field].filter(row => retainedIds.has(row.id));
       assert.ok(rewordedOnly(established, reworded), `Only reworded prose separates the current ${field} records`);
-      assert.deepEqual(exported[field].filter(row => retainedIds.has(row.id)), reworded,
+      const noted = moved[field].filter(row => retainedIds.has(row.id));
+      assert.ok(movedNotesOnly(reworded, noted), `Only reworded prose and moved notes separate the later ${field} records`);
+      assert.deepEqual(exported[field].filter(row => retainedIds.has(row.id)), noted,
         `The current download preserves every complete established ${field} record`);
     }
     assert.deepEqual(exported.records, notedRecords, 'The download includes the exact reviewed initial Newton segment');
     assert.ok(rewordedOnly(reviewed.records, exported.records.slice(1)), 'Only a reworded note separates both earlier associations');
-    assert.deepEqual(exported.reconstruction, reviewed.reconstruction);
+    assert.deepEqual(exported.reconstruction, moved.reconstruction);
+    assert.deepEqual({...exported.reconstruction, limits: null}, {...reviewed.reconstruction, limits: null}, 'Only the limit of the reconstruction reads another way');
     assert.deepEqual(exported.routes.slice(0, reviewed.routes.length), reviewed.routes);
     const interview = exported.media[0];
     assert.equal(interview.source_id, 'nist-investigation-photo');
