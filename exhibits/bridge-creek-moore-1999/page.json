@@ -26,8 +26,8 @@
     "placement": {
       "heading": "How a time is placed",
       "before": [
-        "The NWS Norman damage path file gives the outline of the damage and no line along its middle. The papers print each time at a named place and give no coordinates for it. The center line that the figures of Speheger and colleagues draw has not been traced.",
-        "Tornado Atlas computes a midline of that outline, {midline_km} km long, and places each time on it. The package records the method as follows."
+        "The NWS Norman damage path file gives the outline of the damage and no line along its middle. The papers print each time at a named place and give no coordinates for it.",
+        "Tornado Atlas computes a midline of that outline, {midline_km} km long, and places each time on it. Figure 8 of Speheger and colleagues draws a center line of the tornado over a map of roads and prints no time on it. At the 107 positions read from the figure that line lies within about 200 m of the midline. The package records the method of the midline as follows."
       ],
       "after": [
         "The table above names the feature each row is placed from. The reference features come from {reference_files} files of the 2010 TIGER/Line Shapefiles of the Census Bureau.",
@@ -110,6 +110,10 @@
     {
       "title": "Record of what three published figures show of the path",
       "url": "https://github.com/T92T1914/tornado-atlas/blob/main/research/bridge-creek-moore-figures-2026-12-23.md"
+    },
+    {
+      "title": "Record of the center line read from Figure 8",
+      "url": "https://github.com/T92T1914/tornado-atlas/blob/main/research/bridge-creek-moore-center-line-2026-12-26.md"
     },
     {
       "title": "Method note on the radar track",

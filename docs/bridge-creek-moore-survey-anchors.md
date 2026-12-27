@@ -30,7 +30,9 @@ marked along it. The first version of this note knew both from their captions
 alone. Both have since been read from the images in the two PDFs, with two
 panels of Figure 8 of Speheger and colleagues, in
 [the figure record](../research/bridge-creek-moore-figures-2026-12-23.md).
-Nothing read there moves a pin.
+Positions of the center line, read from all six panels of Figure 8, are in
+[the center line record](../research/bridge-creek-moore-center-line-2026-12-26.md).
+Nothing read in either record moves a pin.
 
 The replay shows three kinds of thing and labels each one. The damage polygon
 is published. The position at a pinned time is an estimate placed by the
@@ -42,7 +44,8 @@ Every length, width and position in this note comes from a run of the method
 on December 23, 2026, made outside the repository from the files listed
 below. The build repeats the run under test, and this note is brought up to
 date if a number moves. The figure readings in the account of row 2 and in
-cost 9 are the exception. They come from the figure record.
+cost 9 are the exception. They come from the figure record and the center line
+record.
 
 ## Sources
 
@@ -51,7 +54,7 @@ cost 9 are the exception. They come from the figure record.
 | NWS Norman, [damage path KML](https://www.weather.gov/source/oun/wxevents/19990503/gis/19990503_overview_filled.kml) | The A9 polygon and its start and end labels | 153,447 bytes, SHA-256 `0382939d07a8cb1a34c2a484c8a5c86bb29cfd4f461ed0bbbb6297c3ee3053eb`, the same bytes on December 4 and December 23, 2026 |
 | Speheger, Doswell and Stumpf (2002), Tables 1 and 2 and section 5 | The printed times and how they were made | As the [anchor record](../research/bridge-creek-moore-anchors-2026-12-15.md) gives it |
 | Burgess and colleagues (2002), section 2 | The times that differ | As the anchor record gives it |
-| Speheger and colleagues (2002), Figures 8 and 10, and Burgess and colleagues (2002), Figure 1 | Read after the method was set. They move no pin | As the [figure record](../research/bridge-creek-moore-figures-2026-12-23.md) gives it |
+| Speheger and colleagues (2002), Figures 8 and 10, and Burgess and colleagues (2002), Figure 1 | Read after the method was set. They move no pin | As the [figure record](../research/bridge-creek-moore-figures-2026-12-23.md) and the [center line record](../research/bridge-creek-moore-center-line-2026-12-26.md) give it |
 | Wurman, Alexander, Robinson and Richardson (2007) | One more time at Bridge Creek and a speed | As the [radar paper record](../research/bridge-creek-moore-radar-papers-2026-12-04.md) gives it |
 | U.S. Census Bureau, TIGER/Line shapefiles, 2010 edition, under `https://www2.census.gov/geo/tiger/TIGER2010/` | The lines and points that Table 2 names | The seven files below, fetched on December 23, 2026 |
 
@@ -422,9 +425,11 @@ The distances are rounded, so they add to 59.64 km.
    distances.
 9. In the figures. Figure 10 of Speheger and colleagues draws a center line
    on a photograph near Bridge Creek. It prints no scale and no time, and it
-   was not fitted to the ground. The legend of Figure 8 of the same paper
-   lists that center line. It was not traced in any panel, so the midline has
-   not been compared with it. Figure 1 of Burgess and colleagues marks
+   was not fitted to the ground. Figure 8 of the same paper draws that center
+   line over a map of roads. The 107 positions read from its six panels lie
+   between 159 m left and 202 m right of the midline, seen in the direction
+   of travel. Where two panels show the same ground, their readings agree to
+   within 60 m. Figure 1 of Burgess and colleagues marks
    fifteen times along the track. Laid on the midline, its marks lie as much
    as about 2 km from the marker, which is close to three minutes of travel
    at the speed of the whole path. The package uses none of the three.

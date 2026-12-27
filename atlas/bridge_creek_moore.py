@@ -2,9 +2,8 @@
 
 The NWS publishes a damage polygon for the tornado it labels A9. Speheger,
 Doswell and Stumpf (2002) print times at named places. Their tables give no
-coordinates for a time, and the center line their figures draw has not been
-traced. This build computes a midline of the main ring of the polygon and
-places each printed time on it by the rules of
+coordinates for a time. This build computes a midline of the main ring of the
+polygon and places each printed time on it by the rules of
 `docs/bridge-creek-moore-survey-anchors.md`. Every pin it writes is an
 estimate, and every leg between two pins is interpolation.
 
