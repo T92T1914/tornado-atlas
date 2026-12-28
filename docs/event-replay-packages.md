@@ -623,7 +623,9 @@ The player lists the chapters under the scene. Each names the segment, its two
 printed times, its places, its counts and the row it opens on. A button on
 each and two buttons above the list move the clock to an opening. The list
 marks the chapter the clock is in, and the scene draws nothing for it. A
-package with no such member shows no list.
+package with no such member shows no list. The page of Bridge Creek and Moore
+lists the same four segments in a table after its printed times, with the sums
+of their counts.
 
 `tests/fixtures/survey-history-synthetic.json` holds an authored member with
 42 refusals, and `tests/test_survey_history.py` and
