@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {webcrypto} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-import {loadEventPackage,selectEvent,validatePackage,displayClock} from '../web/event-package-model.mjs';
+import {loadEventPackage,selectEvent,validatePackage,readManifest,displayClock} from '../web/event-package-model.mjs';
 import {preparePositions} from '../web/playback-model.mjs';
 import {anchorAt} from '../web/footage-model.mjs';
 const root=new URL('../web/',import.meta.url);
@@ -70,6 +70,35 @@ test('mixed deployment and missing assets fail before rendering',async()=>{
   for(const path of ['events.json','events/el-reno-2013.json','data.json'])await assert.rejects(loadEventPackage(null,fixture({[path]:null})),/Could not load/);
   await assert.rejects(loadEventPackage(null,{...fixture(),subtle:null}),/HTTPS/);
   await assert.rejects(loadEventPackage(null,{...fixture(),fetcher:async()=>{throw new TypeError('Failed to fetch');}}),/Check the connection or open the documentary/);
+});
+test('a replay version is read as it is written',async()=>{
+  const written=JSON.stringify(config);
+  assert.deepEqual(readManifest(written),config);
+  for(const version of ['2.0','2.5','2e0','"2"','null','true','-2'])
+    assert.throws(()=>readManifest(written.replace('"schema_version":2','"schema_version":'+version)),/written as a whole number/,version);
+  assert.throws(()=>readManifest(written.replace('"schema_version":2,','')),/written as a whole number/);
+  assert.throws(()=>readManifest(written.replace('"schema_version":2','"schema_version":2,"schema_version":2')),/written as a whole number/);
+  // A page sent in place of the manifest is no manifest at all, and the message says nothing of a version.
+  for(const text of ['','<!DOCTYPE html>'])assert.throws(()=>readManifest(text),SyntaxError,text);
+  await assert.rejects(loadEventPackage(null,fixture({'events/el-reno-2013.json':written.replace('"schema_version":2','"schema_version":2.0')})),/written as a whole number/);
+});
+test('a malformed feature of a version 2 package is refused with a message',async()=>{
+  const first=(g,type)=>g.features.find(f=>f.geometry.type===type);
+  const cases=[[/list of features/,g=>g.features=null],[/list of features/,g=>g.source='text'],[/geometry and properties/,g=>g.features[0]=null],
+    [/geometry and properties/,g=>g.features[0].geometry=[]],[/geometry and properties/,g=>g.features[0].properties='text'],
+    [/feature role/,g=>g.features[0].geometry.type=['Point']],[/geographic coordinates/,g=>delete g.features[0].geometry.coordinates],
+    [/geographic coordinates/,g=>first(g,'Polygon').geometry.coordinates=[0,0]],
+    [/geographic coordinates/,g=>first(g,'LineString').geometry.coordinates[1][0]=null],
+    [/closed source rings/,g=>first(g,'Polygon').geometry.coordinates=[]],[/at least two coordinates/,g=>first(g,'LineString').geometry.coordinates=[]],
+    [/one path and one outline/,g=>g.features=g.features.filter(f=>f.geometry.type!=='Polygon')],[/one path and one outline/,g=>g.features=g.features.filter(f=>f.geometry.type!=='LineString')],
+    [/feature role/,g=>g.features[0].properties.role='other'],[/provenance differs/,g=>g.features[0].properties.source_url='https://example.test/other'],
+    [/whole minute UTC/,g=>delete g.features.filter(f=>f.geometry.type==='Point')[1].properties.utc],[/display labels/,g=>first(g,'Point').properties.display_time=' ']];
+  for(const [message,change] of cases){
+    const data=JSON.parse(bundle);change(data.geometry);
+    const bytes=Buffer.from(JSON.stringify(data)),manifest={...config,bundle_sha256:Buffer.from(await webcrypto.subtle.digest('SHA-256',bytes)).toString('hex')};
+    await assert.rejects(loadEventPackage(null,fixture({'events/el-reno-2013.json':JSON.stringify(manifest),'data.json':bytes})),
+      error=>error.constructor===Error&&message.test(error.message),String(change));
+  }
 });
 test('unsupported schema, historical appearance, zone and mixed identity fail',()=>{
   for(const mutate of [c=>c.schema_version=3,c=>c.coverage.appearance='observed',c=>c.event_id='joplin-2011',c=>c.clock.time_zone='Mars/Olympus',c=>c.bundle='../private.json',c=>c.clock.precision='second',c=>c.clock.end_utc=c.clock.start_utc]){

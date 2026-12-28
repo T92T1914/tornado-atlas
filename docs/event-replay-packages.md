@@ -411,9 +411,17 @@ package to its own declarations. They do not show that a placement is right.
 
 The three words are looked for as whole words in ASCII letters. The text of a
 clock note is not read for them, because a note may report what a source
-measured. The publication validator shares its first feature checks with
-version 2. A feature that lacks its properties or its time stops the build
-there with a Python error and not with one of the messages above.
+measured.
+
+The shape of a feature is checked first, for every replay version and in both
+validators. A feature needs a geometry of one of the three kinds, properties,
+and coordinates that are pairs of longitude and latitude. In a version 1 or 2
+package both validators then hold every feature to its role, its file and the
+clock, and ask for two timed points or more, one path and one closed outline.
+
+The replay version has to be written as a whole number. The build refuses
+`4.0`, and the browser reads the text of the manifest for it, because a parsed
+`4.0` is `4` there.
 
 The distance and the position of the marker are computed the same way in
 `atlas/survey_anchors.py` and in `web/survey-anchors-model.mjs`. The distance
@@ -565,8 +573,10 @@ still admit. Six of each lie a little past and a little inside a tolerance. `tes
 `tests/survey-anchors-model.test.mjs` apply them. One more test puts a value
 of another kind at every place of the radar sources, the coverage, the
 member and the properties of a radar point, and holds the two validators to
-the same verdict on each. It leaves out the geometry of a radar point, which
-the checks of every feature read before the radar checks do.
+the same verdict on each. Another does so at every place of every feature, and
+also takes away each member of a feature, which makes 895 changes of the
+version 1 fixture in `tests/fixtures/package-synthetic.json`, 1,707 of the
+version 3 fixture and 2,155 of the version 4 fixture.
 
 The loader reads the clock from the first and the last pin and passes over
 the radar points. `prepareSurveyTrack` takes its pins by their role, so the

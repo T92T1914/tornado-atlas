@@ -22,6 +22,8 @@ from atlas.survey_anchors import (RADAR_COVERAGE, RADAR_ROLE, RADAR_VARIANTS, SU
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = json.loads((ROOT / 'tests/fixtures/radar-track-synthetic.json').read_text(encoding='utf-8'))
 SURVEY = json.loads((ROOT / 'tests/fixtures/survey-anchors-synthetic.json').read_text(encoding='utf-8'))
+# A package of version 1, with published positions in place of anchors.
+PUBLISHED = json.loads((ROOT / 'tests/fixtures/package-synthetic.json').read_text(encoding='utf-8'))
 # What the coverage section of docs/bridge-creek-moore-radar-track.md says both validators refuse, each with the
 # changes of the fixture that show it.
 NOTE_REFUSALS = {
@@ -83,21 +85,22 @@ def changed(steps, fixture=FIXTURE):
     return document['config'], document['bundle']
 
 
+def below(value, path):
+    """The path of a value and the paths of everything inside it."""
+    yield path
+    if isinstance(value, dict):
+        for key, item in value.items():
+            yield from below(item, path + [key])
+    elif isinstance(value, list):
+        for index, item in enumerate(value):
+            yield from below(item, path + [index])
+
+
 def radar_places():
     """Every place of the radar part of the fixture: its sources, its coverage, its member and the fields of its radar points.
 
-    The shape of a feature is left out. The build reads it before any check
-    of version 4, as it has for every version.
+    The shape of a feature is left out, because `feature_verdicts` covers every feature whole.
     """
-    def below(value, path):
-        yield path
-        if isinstance(value, dict):
-            for key, item in value.items():
-                yield from below(item, path + [key])
-        elif isinstance(value, list):
-            for index, item in enumerate(value):
-                yield from below(item, path + [index])
-
     config, bundle = FIXTURE['config'], FIXTURE['bundle']
     places = [*below(config['radar_sources'], ['config', 'radar_sources']), *below(config['coverage'], ['config', 'coverage']),
               *below(bundle['radar_track'], ['bundle', 'radar_track'])]
@@ -120,6 +123,25 @@ def verdicts():
                 rows.append([path, number, 'admitted'])
             except ValueError:
                 rows.append([path, number, 'refused'])
+    return rows
+
+
+def feature_verdicts(fixture):
+    """What the publication validator does with each change of a feature: admitted or refused.
+
+    Every place from the list of features down takes each value of another
+    kind, and each member of a feature is also taken away. A failure that is
+    not a refusal is not caught here.
+    """
+    rows, features = [], ['bundle', 'geometry', 'features']
+    for path in below(fixture['bundle']['geometry']['features'], features):
+        steps = [{'set': path, 'value': value} for value in OTHER_KINDS] + ([{'delete': path}] if len(path) > 3 else [])
+        for step in steps:
+            try:
+                validate_replay(*changed([copy.deepcopy(step)], fixture))
+                rows.append([step, 'admitted'])
+            except ValueError:
+                rows.append([step, 'refused'])
     return rows
 
 
@@ -221,6 +243,21 @@ class RadarPointPackageTests(unittest.TestCase):
             self.assertEqual({key for key, value in properties.items() if isinstance(value, str)}, {'basis', 'role', 'utc', 'volume'})
             self.assertEqual(properties['basis'], 'radar_signature')
             self.assertRegex(properties['utc'], r'^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$')
+
+    def test_the_replay_version_is_a_whole_number(self):
+        for version in (4.0, 4.5, '4', None, True):
+            with self.subTest(version=version), self.assertRaisesRegex(ValueError, 'written as a whole number'):
+                validate_replay(*changed([{'set': ['config', 'schema_version'], 'value': version}]))
+
+    def test_geography_that_is_no_object_is_refused(self):
+        for path, value in ((['geometry'], None), (['geometry'], []), (['geometry', 'source'], 'text'), (['geometry', 'features'], {})):
+            with self.subTest(path=path), self.assertRaisesRegex(ValueError, 'source and a list of features'):
+                validate_replay(*changed([{'set': ['bundle', *path], 'value': value}]))
+
+    def test_every_change_of_the_kind_of_a_value_in_a_feature_gets_a_verdict(self):
+        for fixture, count, admitted in ((PUBLISHED, 895, 104), (SURVEY, 1707, 136), (FIXTURE, 2155, 164)):
+            found = [verdict for _, verdict in feature_verdicts(fixture)]
+            self.assertEqual((len(found), found.count('admitted')), (count, admitted))
 
     def test_a_radar_point_may_lie_outside_the_clock(self):
         config, bundle = changed([])
