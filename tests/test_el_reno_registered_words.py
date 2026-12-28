@@ -21,7 +21,7 @@ import re
 import unittest
 from collections import Counter
 
-from adapter_wording_support import ADAPTER_WORDING, put_back, record_at_step
+from adapter_wording_support import ADAPTER_WORDING, LIMITS_WORDING, put_back, record_at_step
 from atlas.archive import CONFIGURATION, configuration_part, digest, dossiers
 from recast_continuation_support import (BASIS, HELD_KEYS, PROSE_KEYS, RECAST_PROMOTIONS, ROOT, _bound, _recast_edge,
                                          canonical, entry_text, explain_recast, recast_chain, seed_files_chain,
@@ -38,9 +38,6 @@ STATUS_VALUES, HELD_NOTES, STATEMENTS = 44, 23, 5
 KEPT_NOTES = {('media', 'nwrt-151', 'account'): 'georegistered',
               ('media', 'nws-el-reno-roof-loss-04', 'review'): 'registration'}
 CLOCK_SENTENCE = 'No human review, camera clock verification or spatial registration is claimed.'
-# Two of the old phrases that other dossiers also hold.
-HELD_BY_OTHERS = ('No interval of historically registered visual appearance is published.',
-                  'physical width and complete circulation are unregistered.')
 # The projection of this event as the eighth edge left it.
 LEFT_BY_THE_ENTRY_EDGE = 'b82d1a0256b3daf92cf5c6bb5c498cca5c43e850c1fe3d3b46d3bd5bb7d1879c'
 # How many strings of each place the edge changes.
@@ -171,30 +168,26 @@ class RegisteredWordsEdgeTests(unittest.TestCase):
         for file, pinned in after.items():
             with self.subTest(input=file):
                 self.assertEqual(text_digest(seed_text(file)), pinned)
-        # With the note and the digest of the entry put back, the projection is the one the eighth edge left.
+        # With the sentence the archive reworded later put back, and then the note and the digest of the entry,
+        # the projection is the one the eighth edge left.
         adapter = next(doc for doc in dossiers(ROOT, include_curated=False) if doc['id'] == EVENT)
         record = json.loads((ROOT / f'research/archive-curated/{EVENT}.json').read_bytes())
         self.assertEqual(record['adapter_sha256'], digest(adapter))
         old_note, new_note, _ = self.spec['recasts'][note[0]]
-        undone = ((old_note, new_note), (old, new))
+        undone = (LIMITS_WORDING['recast'], (old_note, new_note), (old, new))
         self.assertEqual(digest(put_back(adapter, undone)), LEFT_BY_THE_ENTRY_EDGE)
-        # The tests of the adapter step put the same two back, so they still hold El Reno to that step.
+        # The tests of the adapter step put the same three back, so they still hold El Reno to that step.
         self.assertEqual(ADAPTER_WORDING['reworded'][EVENT], (digest(adapter), undone))
         self.assertEqual(ADAPTER_WORDING['relisted'][EVENT], LEFT_BY_THE_ENTRY_EDGE)
         self.assertTrue(record_at_step(self, EVENT))
 
     def test_the_pages_hold_none_of_the_old_words(self):
-        # A page that lists every event is held to the phrases no other dossier still has.
-        others = [text for event, doc in self.docs.items() if event != EVENT for _, text in strings(doc)]
-        shared = [old for old, _, _ in self.spec['recasts'] if any(old in text for text in others)]
-        self.assertLessEqual(set(shared), set(HELD_BY_OTHERS))
         for page in ('web/index.html', 'web/data.json', 'web/events/el-reno-2013.json', 'web/coverage.html',
                      'web/archive/index.json', CONFIGURATION, f'research/archive-curated/{EVENT}.json'):
             text = html.unescape((ROOT / page).read_text(encoding='utf-8'))
             for old, _, _ in self.spec['recasts']:
-                if not (page == 'web/coverage.html' and old in shared):
-                    with self.subTest(page=page, phrase=old):
-                        self.assertNotIn(old, text)
+                with self.subTest(page=page, phrase=old):
+                    self.assertNotIn(old, text)
 
     def test_the_named_phrases_must_explain_the_successor_exactly(self):
         recasts = self.spec['recasts']

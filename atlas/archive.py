@@ -253,7 +253,7 @@ def dossiers(root=ROOT, *, include_curated=True):
         doc = dict(schema_version=1, id=entry['id'], title=entry['title'], coverage=entry['coverage'],
                    summary=entry['summary'], records=[], routes=entry['routes'], creators=[], sources=[],
                    observations=[], media=[], reconstruction={'appearance': 'unregistered',
-                       'intervals': [], 'limits': 'No interval of historically registered visual appearance is published.'},
+                       'intervals': [], 'limits': 'No interval of visual appearance tied to a known time and camera position is published.'},
                    provenance={'adapter': 'atlas.archive schema 1', 'inputs': {}})
         for identifier in entry['records']:
             doc['records'].append(dict(id=identifier, basis=aliases[identifier]['basis'],

@@ -54,8 +54,9 @@ FOOTAGE_PROMOTIONS = {
         # in every sample row this edge names, in its locator and in the basis of its place. It moved a
         # fourth time when the archive began to list the entry of this event in place of the whole
         # configuration file, which changed one input and no row. It moved a fifth time when a note of that
-        # entry, the review of the published figure samples, took plainer words.
-        'adapter_sha256': '174a496e49282bc5ed66b8abc8d122dd4953010f42a6a6a88205821771176411',
+        # entry, the review of the published figure samples, took plainer words. It moved a sixth time when the
+        # adapter took the reviewed words for its sentence on published intervals, which stands in no row.
+        'adapter_sha256': '950b6639220416e04647c46e81c550f17d1350cfed6568a677bc298e76f12486',
         # The leaves this edge changes, by row. Every one except the locator is
         # copied from the adapter's projection of the reviewed footage register.
         'changes': [

@@ -90,12 +90,12 @@ class ArchiveFileIdentityTests(unittest.TestCase):
                 self.assertEqual(target.read_bytes(), original)
 
     def test_repeated_build_preserves_source_directory_above_dossier_budget(self):
-        docs = copy.deepcopy(dossiers()[:2])
+        docs = copy.deepcopy(dossiers()[:3])
         for doc in docs:
             padding = ' Repeated-build source-directory fixture.'
             # Keep each evolving source dossier inside its original budget,
             # while the combined source directory crosses that smaller limit.
-            repeats = min(2500, (195_000 - len(json_bytes(doc))) // len(padding.encode('utf-8')))
+            repeats = min(1200, (195_000 - len(json_bytes(doc))) // len(padding.encode('utf-8')))
             self.assertGreater(repeats, 0, 'Synthetic source padding needs dossier headroom')
             doc['sources'][0]['access'] += padding * repeats
             self.assertLessEqual(len(json_bytes(doc)), 200_000)
@@ -103,7 +103,7 @@ class ArchiveFileIdentityTests(unittest.TestCase):
             root = Path(directory)
             write_json(root / 'web/catalogue/index.json', {'records': [], 'coverage': {'current_source_records': 0}})
             with patch('atlas.archive.dossiers', return_value=docs):
-                self.assertEqual(build(root), {'dossiers': 2, 'records': 0})
+                self.assertEqual(build(root), {'dossiers': 3, 'records': 0})
                 index_path = root / 'web/archive/index.json'
                 initial_index = index_path.read_bytes()
                 index = json.loads(initial_index)
@@ -111,7 +111,7 @@ class ArchiveFileIdentityTests(unittest.TestCase):
                 original = directory_path.read_bytes()
                 self.assertGreater(len(original), 200_000)
                 self.assertLessEqual(len(original), 256_000)
-                self.assertEqual(build(root), {'dossiers': 2, 'records': 0})
+                self.assertEqual(build(root), {'dossiers': 3, 'records': 0})
                 self.assertEqual(directory_path.read_bytes(), original)
                 self.assertEqual(index_path.read_bytes(), initial_index)
                 self.assertEqual(json.loads(original)['schema_version'], 1)

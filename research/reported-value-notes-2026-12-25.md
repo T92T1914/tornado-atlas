@@ -11,7 +11,8 @@ to the note.
 
 Only strings that held a semicolon were sorted. Other reported values of the same
 dossiers still end in a sentence of the museum's own. They are counted under What
-the sort found and did not change.
+the sort found and did not change. [A record of December 26, 2026](reported-value-notes-2026-12-26.md)
+sorts the ones in Joplin, Blackwell and Udall.
 
 The Tuscaloosa dossier holds six more such values. They were sorted with the
 first wording recast of that dossier, in a version of its own, and stand under
@@ -457,7 +458,8 @@ version of December 26, 2026 gives the four rows the place of the caption, and
    begin it, where taking one out would rewrite the value. Two end the first
    clause of a value, "associated by the source caption" and "as described by
    NWS", and could be cut the way a note was. The sort cut each string where a
-   second clause or sentence began and left both. All eight stay.
+   second clause or sentence began and left both. All eight stayed. The Joplin
+   version reviewed on December 27, 2026 UTC moves the first of them.
 4. Five Greensburg rows give "Comanche and Kiowa Counties, Kansas" as their
    reported place while their own source names one of the two counties or
    neither. In those rows the value is the setting of the event and not the place
@@ -467,7 +469,8 @@ version of December 26, 2026 gives the four rows the place of the caption, and
    [its record](corrected-places-2026-12-26.md) quotes the source of each.
 5. Two basis notes now say nearly the same thing in two sentences, the Moore
    place and the Joplin satellite place. A move keeps every word of the note that
-   stood there and adds the moved one after it.
+   stood there and adds the moved one after it. The Joplin version reviewed on
+   December 27, 2026 UTC rewords the second.
 6. The sort took only strings that held a semicolon. By a reading of each value
    that holds more than one sentence, 24 other reported values of four of the
    dossiers still end in a sentence of the museum's own, 16 in Joplin, 5 in
@@ -475,7 +478,8 @@ version of December 26, 2026 gives the four rows the place of the caption, and
    photograph, "July 4, 2011, labeled Date Taken by DVIDS. Capture time-of-day
    and timezone unestablished." Three event times of the Moore dossier are plain
    strings that hold a semicolon and have no `reported` field. None of these
-   changed.
+   changed. The versions reviewed on December 27, 2026 UTC move the ones in Joplin,
+   Blackwell and Udall.
 7. In the Tuscaloosa dossier one more semicolon stays inside a value, between the
    coordinates and the distance of the reported viewpoint. The places of the
    four panels are four more values that give a place their source does not

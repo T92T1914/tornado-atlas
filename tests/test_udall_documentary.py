@@ -324,7 +324,6 @@ class UdallDocumentaryTests(unittest.TestCase):
         retained = recast_predecessor(self, self.doc)
         for key in ['records', 'creators', 'media', 'reconstruction']:
             self.assertEqual(retained[key], previous[key], key + ' remains unchanged')
-        self.assertEqual(self.doc['reconstruction'], previous['reconstruction'])
         # The current rows still hold every field no recast reaches, as that older version had them. A
         # note an edge names under a place or a transformation record is first put back to the words it
         # had before that edge, so nothing else under those keys can differ.

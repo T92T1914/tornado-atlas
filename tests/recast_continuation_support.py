@@ -1,8 +1,8 @@
 """Exact wording recast edges over dossier publications.
 
-El Reno has nine of them, over its spaced publication. Blackwell and Joplin
-have five each, Greensburg and Udall have four each, Moore has three, and
-Tuscaloosa has two. They are described after the El Reno ones. The El Reno
+El Reno has nine of them, over its spaced publication. Joplin has seven,
+Blackwell six, Udall five, Greensburg four, Moore three and Tuscaloosa two.
+They are described after the El Reno ones. The El Reno
 dossier keeps copies of the labels written around the values Nick Nolte
 reported for his three photographs, and the timeline of the exhibit holds the
 same labels. Six of those phrases were hyphenated compounds, and the first edge
@@ -183,6 +183,16 @@ only that the view goes with the source. The edge names them under setting_left,
 and the sentence has to keep every other word in its order.
 tests/test_tuscaloosa_corrected_places.py holds the four values to
 research/corrected-places-tuscaloosa-2026-12-26.md.
+
+The sixth Joplin edge, the sixth Blackwell edge and the fifth Udall edge take
+the word registered out of the reader notes of those dossiers, apart from one
+sentence on camera clocks that El Reno holds in the same words. They also move
+the notes that stood as a second sentence after a reported value, and in two
+Joplin rows a phrase after a comma. research/reported-value-notes-2026-12-26.md
+sorts each value against its source. The Joplin edge names the chronology of
+the warning replay, which took three of the phrases. The seventh Joplin edge is
+the same step as the fifth. The chronology names the version of the sixth, and
+the dossier lists the new digest of that file.
 
 Historical preservation tests read the predecessor this module returns. Current
 source, media, rights and reading tests keep reading the current dossier.
@@ -1456,6 +1466,48 @@ RECAST_PROMOTIONS = {
              'Individual objects remain unlocated in Atlas.', 1),
         ),
         'recasts': (),
+    }, {
+        'previous_file': 'archive/udall-1955-a29df06f6815eb44950e.json',
+        'previous_wire': '74232d613ff8d50dde692adc26b25e5a8c3fb87890bce95eb7988682fe67e325',
+        'previous': 'a29df06f6815eb44950e44412dce21c263b9d4cb2603b46f64b2cbea4f9147c6',
+        'current_file': 'archive/udall-1955-3a46214c304f4c51f3a1.json',
+        'current_wire': '7fadca0adcbb9cb830077877d8ea81e6f0c99f198276b51ccb1a6e38535cf4da',
+        'current': '3a46214c304f4c51f3a1561f101526466b05e38809671d6ab7c45c0738bdb712',
+        'previous_history_file': 'archive/udall-1955-history-48554931b838348a6c6f.json',
+        'previous_history_wire': '6e99276d849d3543caf00201963ac9803e0484969116afd20c691dd59c44605b',
+        'history_file': 'archive/udall-1955-history-f7da25fd5223dcf06ff5.json',
+        'history_wire': '307071f3de3c0076432606251e93ec6f9c1ed60c128bcd6facdca8cc32c87d18',
+        'previous_index_sha256': 'cf3c9b8be3950b6119b5ae549fe40107cd059b48f1db41be298735a664817c6a',
+        'current_index_sha256': '175dd7807a4c3b6684154463bc95b5170a073c488221f951d141cad769ddb99d',
+        'candidate_sha256': 'f4076a14b557487b010ba176bf971972bcceb1b5b73781f56381bfbe21d48823',
+        'strings': 12,
+        'names': ('Blackwell',),
+        # Review notes and notes on what was not reviewed.
+        'prose_paths': (
+            ('observations', '*', 'review'),
+            ('media', '*', 'review'),
+        ),
+        # Each row gives the place or clock, the value that stays, the note it loses, the basis note before,
+        # the sentence that note gains and how many rows hold it.
+        'moved_notes': (
+            (('media', '*', 'place'),
+             'A broad region described through Dodge City, Amarillo, Wichita Falls, Ardmore and Wichita.',
+             ' This is attributed area wording, not a plotted warning polygon or explicit Blackwell receipt.',
+             'Attributed document wording only, with no registered location, warning polygon or camera point.',
+             'The forecast describes its area by five cities. It does not show that it was received in Blackwell.', 1),
+        ),
+        'recasts': (
+            ('synchronized camera or appearance registration is claimed.',
+             'synchronized camera, established historical time or camera position is claimed.', 8),
+            ('No historical appearance registration or surface wind field is supplied.',
+             'No historical view tied to a known time and camera position and no surface wind field is supplied.', 1),
+            ('No wind arrows are fitted to the unregistered aftermath photograph.',
+             'No wind arrows are fitted to the aftermath photograph, which has no established camera position.', 1),
+            ('no time calibration and no spatial registration is claimed.',
+             'no time calibration and no map position is claimed.', 1),
+            ('No registered camera, independently synchronized optical observation,',
+             'No camera tied to a known time and position, independently synchronized optical observation,', 1),
+        ),
     }),
     'blackwell-1955': ({
         'previous_file': 'archive/blackwell-1955-de028afdf56eed787a3e.json',
@@ -1841,6 +1893,86 @@ RECAST_PROMOTIONS = {
              'The instrument site is not placed at the reported funnel location.', 1),
         ),
         'recasts': (),
+    }, {
+        'previous_file': 'archive/blackwell-1955-d31f14fab5cb21d616f1.json',
+        'previous_wire': '577ac7da990c3ecffc640030a575c85294545e4f6c39013b8d3b9b3e97dd925a',
+        'previous': 'd31f14fab5cb21d616f1f8df9318c2099a8bf4aabc26f76d8b16d8997e495a35',
+        'current_file': 'archive/blackwell-1955-b8123e9a745430bc5b49.json',
+        'current_wire': 'f1c8ca1d16974fe54e82dbcd3c287e8abb790224ac321f81d4f26301eac1172d',
+        'current': 'b8123e9a745430bc5b49fe4780eb804de813b358759ff9a6e0cdd333abdf2157',
+        'previous_history_file': 'archive/blackwell-1955-history-04126d056b1d1b7f9681.json',
+        'previous_history_wire': '8faa40e7f36410783a022da71b3cdde41e51bb49fe52ff80af3c037c130250e9',
+        'history_file': 'archive/blackwell-1955-history-4e233bb677430253a227.json',
+        'history_wire': '0bed2adfe1a901f20a899cc81a489cf10bd7ffd1552fc5258818e325e7e0e725',
+        'previous_index_sha256': 'e6bdacf28295ff352b31157ebc8ce269ad17297a58fc069630e4d8acd660e888',
+        'current_index_sha256': 'b5ccc422a134874f39b9c9b83572251f3e2bdc35f4cb119cb33519d7ba3c8812',
+        'candidate_sha256': '97f70fbbe9de89801305e3442da3875d6ec6691cde660130db20b9f24d2d4710',
+        'strings': 16,
+        'names': ('Blackwell',),
+        # Review notes and notes on what was not reviewed.
+        'prose_paths': (
+            ('observations', '*', 'review'),
+            ('media', '*', 'review'),
+            ('media', '*', 'review', 'unreviewed'),
+        ),
+        # Each row gives the place or clock, the value that stays, the note it loses, the basis note before,
+        # the sentence that note gains and how many rows hold it.
+        'moved_notes': (
+            (('observations', '*', 'place'),
+             'Norman forecast area.',
+             ' Methods for the historical listing linked by the Blackwell event page.',
+             'Scope of the source methods only. No event, camera or subject location is registered.',
+             'The report gives the methods of the historical listing that the Blackwell event page links.', 1),
+            (('observations', '*', 'place'),
+             'Blackwell, west and east of the path as described by the report.',
+             ' Individual trees and buildings are not located.',
+             'Qualitative source description only. No historical geometry or map coordinate is registered.',
+             'The report describes trees to the west and to the east of the center of the path. Individual trees '
+             'and buildings are not located.', 1),
+            (('observations', '*', 'time', 'event'),
+             'After the May 25, 1955 tornado.',
+             ' The study date is not supplied.',
+             None,
+             'The report says that the study followed the tornado. It gives no date for the study.', 1),
+            (('media', '*', 'place'),
+             'Blackwell to Winfield and eastward, explicitly named in the area extension.',
+             ' No coordinates or polygon are derived.',
+             'Attributed document wording only, with no registered location, warning polygon or camera point.',
+             'The message adds this area to its warning. No coordinates are derived.', 1),
+            (('media', '*', 'place'),
+             'A broad region described through Dodge City, Amarillo, Wichita Falls, Ardmore and Wichita.',
+             ' This is attributed area wording, not a plotted warning polygon or explicit Blackwell receipt.',
+             'Attributed document wording only, with no registered location, warning polygon or camera point.',
+             'The forecast describes its area by five cities. It does not show that it was received in Blackwell.', 1),
+        ),
+        'recasts': (
+            ('and no new track or coordinates are registered.',
+             'and no new track or coordinates are assigned.', 1),
+            ('clock calibration or spatial registration is claimed.',
+             'clock calibration or map position is claimed.', 2),
+            ('Event association is not camera registration or surveyed damage.',
+             'Event association does not establish a camera position or surveyed damage.', 2),
+            ('surveyed damage or a registered historical view.',
+             'surveyed damage or a historical view tied to a known time and camera position.', 2),
+            ('No new human review, historical registration or image reuse permission is claimed.',
+             'No new human review, established historical time, camera position or image reuse permission is '
+             'claimed.', 2),
+            ('no time calibration and no spatial registration is claimed.',
+             'no time calibration and no map position is claimed.', 2),
+            ('The camera, street level coordinates, individual failure times and photographer remain unregistered.',
+             'The camera position, street level coordinates, individual failure times and photographer have not '
+             'been established.', 1),
+            ('The report describes trees west of the Blackwell path blown eastward',
+             'The report describes trees west of the center of the Blackwell path blown eastward', 1),
+            ('continuity, historical appearance registration and the order of structure failures remain '
+             'unestablished.',
+             'continuity, the historical time and camera position, and the order of structure failures remain '
+             'unestablished.', 1),
+            ('original camera files and historical registration.',
+             'original camera files, and the historical time and camera position.', 1),
+            ('No interval of historically registered visual appearance is published.',
+             'No interval of visual appearance tied to a known time and camera position is published.', 1),
+        ),
     }),
     'joplin-2011': ({
         'previous_file': 'archive/joplin-2011-bbea762ba1a842484b4f.json',
@@ -2461,6 +2593,250 @@ RECAST_PROMOTIONS = {
             ('exhibits/joplin-2011/chronology.json',
              '3852134271d99837893f69987a70712901c71fa29e3c874df424c78c9d5a08cd',
              'a712ae59e57779cb6c0fce7d15f7640850de0bd104736bb1249d8d22dc17a0ab', 2),
+        ),
+    }, {
+        'previous_file': 'archive/joplin-2011-fbf42614fdb64d356c24.json',
+        'previous_wire': '19ffad62ceaa8e5a68533b447014775b8ba6d8735860dcc0df286603b09ddf8b',
+        'previous': 'fbf42614fdb64d356c2415f33b91bcddcbabe2c70ccbd6b58089dc0a26a722bc',
+        'current_file': 'archive/joplin-2011-09d52d18a513473b5853.json',
+        'current_wire': 'c42f606973f689d777e297342ba1866e3a4f67a5a920359b455d0ce963fa3c22',
+        'current': '09d52d18a513473b58530644e2b9741399978bc2a40f40a19499875cc95e2582',
+        'previous_history_file': 'archive/joplin-2011-history-96f2bcb35712f7b2a3a2.json',
+        'previous_history_wire': '7aeaf6560184c3abc46a89754965e0e23d0c1a960d85bbffc72ebe8ae48ba2c5',
+        'history_file': 'archive/joplin-2011-history-2d3a75959226c97c573a.json',
+        'history_wire': '0e397b28c110a35d745eefc670d4948858f23fe6dac69289d8af55af22161c5d',
+        'previous_index_sha256': '66f607954be387d6422a6de03565cba431a7fcba20df7386002773a98d178a9a',
+        'current_index_sha256': '1f83a423453fa25a518a0fdd1617243898a21bd2c73e7345d23ecb49b429f622',
+        'candidate_sha256': '393f1de30832fc2556a5b18553af7d2130d7d5f539dd886504ad0576d0b25435',
+        'strings': 31,
+        'names': ('UTC', 'Flickr', 'Atlas'),
+        # Review notes and notes on what was not reviewed.
+        'prose_paths': (
+            ('observations', '*', 'review'),
+            ('media', '*', 'review'),
+            ('media', '*', 'review', 'unreviewed'),
+        ),
+        # Two basis notes under an event time and one under a place.
+        'held_notes': (
+            ('observations', '*', 'time', 'event', 'basis'),
+            ('media', '*', 'place', 'basis'),
+        ),
+        # The chronology of the warning replay holds three of the phrases. The last two of them stand in
+        # no string of the dossier.
+        'seed_files': (
+            ('exhibits/joplin-2011/chronology.json',
+             '4f077ee754e3fe81bb0959f9d51bcbfe32c807505688b9045270dc4fc64f1d4e',
+             'fc9d40f92e32e149cd9ef747fc96d2ddc5a2117401f42cd1c7847e563a766fe7'),
+        ),
+        # Each row gives the place or clock, the value that stays, the note it loses, the basis note before,
+        # the sentence that note gains and how many rows hold it.
+        'moved_notes': (
+            (('observations', '*', 'place'),
+             'Joplin, Missouri.',
+             ' Historical siren policy described in the July 2011 assessment.',
+             'Historical policy and interview scope only. No individual, camera or event location is registered.',
+             'The July 2011 assessment describes the siren policy of Joplin at that time.', 1),
+            (('observations', '*', 'place'),
+             'Joplin, Missouri.',
+             ' Historical warning context only.',
+             'Named historical warning context only. No individual alert receiver, camera or event location is '
+             'registered.',
+             'The assessment describes the siren activations in the city and the tornado warnings issued for parts '
+             'of Jasper County.', 1),
+            (('observations', '*', 'time', 'event'),
+             'May 22 and by May 23, 2011, as reported by NIST.',
+             ' No hourly or UTC alignment.',
+             None,
+             'The report gives the two days. No alignment to an hour or to UTC is made.', 1),
+            (('observations', '*', 'time', 'event'),
+             'Following the May 22, 2011 tornado.',
+             ' Individual failures have no registered impact time.',
+             None,
+             'The report attributes the damage to the tornado. No time is established for any individual failure.', 1),
+            (('observations', '*', 'time', 'event'),
+             'May 22 through May 31, 2011.',
+             ' Table date and time strings remain source labels without a supplied timezone.',
+             None,
+             'The table gives a date for each entry and an hour for all but the first, which reads late afternoon. '
+             'These remain labels of the source, which supplies no time zone.', 1),
+            (('observations', '*', 'time', 'event'),
+             'Within a week after May 22, 2011, as reported by NIST.',
+             ' No exact first-opening date or UTC alignment.',
+             None,
+             'The report says that the field hospital was set up within a week. No exact opening date or UTC '
+             'alignment is established.', 1),
+            (('observations', '*', 'time', 'event'),
+             'July 23, 2011 at 8:39 a.m., attributed arrival caption.',
+             ' Timezone and clock accuracy unverified.',
+             None,
+             'The caption gives the day and the time, and the date field of the page gives the year. The time zone '
+             'and the accuracy of the clock are unverified.', 1),
+            (('observations', '*', 'time', 'capture'),
+             'July 23, 2011 at 10:24:01, original camera metadata with subseconds 10.',
+             ' Clock and timezone unverified.',
+             None,
+             'The metadata of the photograph gives the time. The clock and its time zone are unverified.', 1),
+            (('observations', '*', 'time', 'publication'),
+             'September 4, 2018 at 17:57, Commons upload display label.',
+             ' Original Flickr publication not independently inspected.',
+             None,
+             'The page shows this time for the upload. The original publication on Flickr was not independently '
+             'inspected.', 1),
+            (('media', '*', 'time', 'event'),
+             'July 23, 2011 at 8:39 a.m., attributed arrival caption.',
+             ' Timezone and clock accuracy unverified.',
+             None,
+             'The caption gives the day and the time, and the date field of the page gives the year. The time zone '
+             'and the accuracy of the clock are unverified.', 1),
+            (('media', '*', 'time', 'capture'),
+             'July 23, 2011 at 10:24:01, original camera metadata with subseconds 10.',
+             ' Clock and timezone unverified.',
+             None,
+             'The metadata of the photograph gives the time. The clock and its time zone are unverified.', 1),
+            (('media', '*', 'time', 'publication'),
+             'September 4, 2018 at 17:57, Commons upload display label.',
+             ' Original Flickr publication not independently inspected.',
+             None,
+             'The page shows this time for the upload. The original publication on Flickr was not independently '
+             'inspected.', 1),
+            (('observations', '*', 'time', 'event'),
+             'May 22, 2011 tornado',
+             ', associated by the source caption',
+             'This photograph describes later recovery.',
+             'It is associated with the tornado by the source caption, and the date field of the page gives the '
+             'year.', 1),
+            (('observations', '*', 'time', 'capture'),
+             'July 4, 2011, labeled Date Taken by DVIDS.',
+             ' Capture time-of-day and timezone unestablished.',
+             None,
+             'The page gives the date alone. The time of day and the time zone of the capture are unestablished.', 1),
+            (('observations', '*', 'time', 'publication'),
+             'July 4, 2011 at 19:47, labeled Date Posted by DVIDS.',
+             ' Posting timezone unestablished and separate from capture.',
+             None,
+             'The page gives the date and the time of the posting, which is separate from the capture. The time '
+             'zone is unestablished.', 1),
+            (('media', '*', 'time', 'event'),
+             'May 22, 2011 tornado',
+             ', associated by the source caption',
+             'This photograph describes later recovery.',
+             'It is associated with the tornado by the source caption, and the date field of the page gives the '
+             'year.', 1),
+            (('media', '*', 'time', 'capture'),
+             'July 4, 2011, labeled Date Taken by DVIDS.',
+             ' Capture time-of-day and timezone unestablished.',
+             None,
+             'The page gives the date alone. The time of day and the time zone of the capture are unestablished.', 1),
+            (('media', '*', 'time', 'publication'),
+             'July 4, 2011 at 19:47, labeled Date Posted by DVIDS.',
+             ' Posting timezone unestablished and separate from capture.',
+             None,
+             'The page gives the date and the time of the posting, which is separate from the capture. The time '
+             'zone is unestablished.', 1),
+        ),
+        'recasts': (
+            ('No new visual footage, complete technical report review or source camera registration.',
+             'No new visual footage, complete technical report review or established position of the source '
+             'camera.', 1),
+            ('or independent geographic registration acquired.',
+             'or independent map alignment acquired.', 1),
+            ('No polygon geometry is registered in this player.',
+             'No polygon geometry is drawn in this player.', 1),
+            ('or response clock registration is claimed.',
+             'or individual response time is claimed.', 1),
+            ('or alert clock registration is claimed.',
+             'or individual reception time is claimed.', 1),
+            ('No occupancy, camera registration or synchronized clock is claimed.',
+             'No occupancy, camera position or synchronized clock is claimed.', 2),
+            ('No new storm clock or geography is registered.',
+             'No new storm clock or geography is established.', 2),
+            ('Exact capture time and camera location are unregistered.',
+             'Exact capture time and camera location have not been established.', 1),
+            ('No human review or new historical registration is claimed.',
+             'No human review, newly established historical time or camera position is claimed.', 2),
+            ('Exact camera time and position are unregistered.',
+             'Exact camera time and position have not been established.', 1),
+            ('Camera time, position and calibration remain unregistered.',
+             'Camera time, position and calibration have not been established.', 1),
+            ('No review of the full report and no new historical registration is claimed.',
+             'No review of the full report and no newly established historical time or camera position is '
+             'claimed.', 1),
+            ('raw radar volumes, registered optical appearance or wind measurements at street level.',
+             'raw radar volumes, a camera view with a known time and position, or wind measurements at street '
+             'level.', 1),
+            ('Exact camera location and capture time remain unregistered.',
+             'Exact camera location and capture time have not been established.', 1),
+            ('reuse and unregistered camera/clock are recorded separately.',
+             'reuse and the unestablished time and position of the camera are recorded separately.', 2),
+            ('No human footage review or registration is claimed.',
+             'No human footage review, established time or camera position is claimed.', 2),
+            ('The depicted location has not been registered.',
+             'The depicted location has not been established.', 1),
+            ('wind value, camera registration or individual outcome is established.',
+             'wind value, camera position or individual outcome is established.', 1),
+            ('Camera position and viewing geometry remain unregistered.',
+             'Camera position and viewing geometry have not been established.', 2),
+            ('No human or registered reconstruction review is claimed.',
+             'No human review and no review of a reconstruction is claimed.', 2),
+            ('The dates belong to separate reported phases, with no UTC alignment.',
+             'The article prints the year with the date in May and leaves it out with the later ones. The dates '
+             'belong to separate phases the article reports, with no UTC alignment.', 1),
+            ('The dates come from opening descriptions reported by the provider, with no UTC alignment.',
+             'The page of the provider lists these three openings under these dates. No UTC alignment is made.', 1),
+            ('No registration or measurement from visual resemblance. The satellite raster is unregistered in '
+             'Atlas,',
+             'No measurement is taken from visual resemblance. The satellite raster is not aligned to a map in '
+             'Atlas,', 1),
+            ('They are not observations registered to this clock.',
+             'They are not observations tied to this clock.', 0),
+            ('Their individual reception and response times remain unregistered.',
+             'Their individual reception and response times have not been established.', 0),
+            ('continuity, historical appearance registration and the order of structure failures remain '
+             'unestablished.',
+             'continuity, the historical time and camera position, and the order of structure failures remain '
+             'unestablished.', 1),
+            ('original camera files and historical registration.',
+             'original camera files, and the historical time and camera position.', 1),
+            ('No interval of historically registered visual appearance is published.',
+             'No interval of visual appearance tied to a known time and camera position is published.', 1),
+        ),
+    }, {
+        'previous_file': 'archive/joplin-2011-09d52d18a513473b5853.json',
+        'previous_wire': 'c42f606973f689d777e297342ba1866e3a4f67a5a920359b455d0ce963fa3c22',
+        'previous': '09d52d18a513473b58530644e2b9741399978bc2a40f40a19499875cc95e2582',
+        'current_file': 'archive/joplin-2011-0235c4a2cca860cc04b1.json',
+        'current_wire': 'c069db829ba8e3039c1b68ae6be5534c6723f25e27421dec1ac9e8f6e0f9b94e',
+        'current': '0235c4a2cca860cc04b11091423d9de25a6fa489eecb34707eeb728312b7496f',
+        'previous_history_file': 'archive/joplin-2011-history-2d3a75959226c97c573a.json',
+        'previous_history_wire': '0e397b28c110a35d745eefc670d4948858f23fe6dac69289d8af55af22161c5d',
+        'history_file': 'archive/joplin-2011-history-9f8ee779bc8e73432397.json',
+        'history_wire': '87776ba752d414754e5ce5f106c277ec23a1650d7a928b971209bafb346170a7',
+        'previous_index_sha256': '1f83a423453fa25a518a0fdd1617243898a21bd2c73e7345d23ecb49b429f622',
+        'current_index_sha256': 'd81cb5b30876329b09a275d95cfc3a0279eb1592e8d7e5df01f3bceafbedc0e9',
+        'candidate_sha256': 'dad165f345008f62f55c70404ede41d1dd01c60532b4acf26e8aeb751ce63b96',
+        # No sentence of the dossier changes, and the edge names no phrase.
+        'strings': 0,
+        'recasts': (),
+        # The chronology of the warning replay changed with this version, and the dossier lists it as an
+        # input. The row gives the file, the digest the dossier listed and the digest it lists now.
+        'seed_files': (
+            ('exhibits/joplin-2011/chronology.json',
+             'fc9d40f92e32e149cd9ef747fc96d2ddc5a2117401f42cd1c7847e563a766fe7',
+             '3cbf9e15b7b3c8e885e7b038363302c1569454d92d18c2951063c49b908aae9e'),
+        ),
+        # The file changed by the retained version it names and by nothing else: the name of the version
+        # file, the digest of the dossier and the digest of the file, each in the radar context and in the
+        # reading context. Each row gives the file, the value before, the value now and its count.
+        'seed_values': (
+            ('exhibits/joplin-2011/chronology.json',
+             'archive/joplin-2011-4f44a1575d1e6da818aa.json',
+             'archive/joplin-2011-09d52d18a513473b5853.json', 2),
+            ('exhibits/joplin-2011/chronology.json',
+             '4f44a1575d1e6da818aa1e3b0e4a9bd5ca9eb1f28d78aee7a740e55d86e80371',
+             '09d52d18a513473b58530644e2b9741399978bc2a40f40a19499875cc95e2582', 2),
+            ('exhibits/joplin-2011/chronology.json',
+             'a712ae59e57779cb6c0fce7d15f7640850de0bd104736bb1249d8d22dc17a0ab',
+             'c42f606973f689d777e297342ba1866e3a4f67a5a920359b455d0ce963fa3c22', 2),
         ),
     }),
     'moore-2013': ({
@@ -3297,6 +3673,9 @@ SEALED_LEAVES = {'checked_visible_vst_labels', 'label', 'page_reported_range', '
 # and what it becomes is one sentence or more of prose that ends in a full stop.
 REPORTED_CLOCKS = ('event', 'capture', 'publication')
 NOTE_START = re.compile(r'\A(?:; | )\S')
+# The phrases of the museum's own after a comma that a move may cut off a value. Each stands here in full, because a
+# phrase after a comma can also be part of the place or the time a source gives.
+QUALIFIERS = (', associated by the source caption',)
 MOVED_SENTENCE = re.compile(r'\A[A-Z]\S*(?: \S+)+\.\Z')
 # The words that deny something. A moved note keeps as many of them as it held.
 DENIAL = re.compile(r'\b(?:no|not|never|none|nor|neither|without|cannot|un[a-z]+ed)\b', re.IGNORECASE)
@@ -3459,15 +3838,24 @@ def moved_notes_put_back(case, spec, previous, view, names=()):
     place. Where the edge also names a phrase of the basis note, the note
     gains the sentence after its recast words, and that comparison holds the
     recast to the rule of a held note.
+
+    A phrase listed in QUALIFIERS may move the same way, and the sentence
+    repeats every one of its words in order.
     """
     paths = []
     for at, value, note, basis, sentence, count in spec.get('moved_notes', ()):
         where = '/'.join(at)
         case.assertTrue(holds_reported(at), 'A moved note leaves the reported value of a place or a clock: ' + where)
         case.assertTrue(value and value == value.strip(), 'A move names the value that stays exactly: ' + where)
-        case.assertRegex(note, NOTE_START, 'A moved note begins after a semicolon or as the next sentence: ' + where)
-        case.assertTrue(note.startswith('; ') or value[-1] in '.?!',
-                        'A reported value ends at a semicolon or where its sentence ends: ' + where)
+        if note in QUALIFIERS:
+            rest = iter(re.findall(r'\w+', sentence))
+            case.assertTrue(all(word in rest for word in re.findall(r'\w+', note)),
+                            'A moved qualifier keeps its words in order: ' + where)
+        else:
+            case.assertRegex(note, NOTE_START,
+                             'A moved note begins after a semicolon or as the next sentence: ' + where)
+            case.assertTrue(note.startswith('; ') or value[-1] in '.?!',
+                            'A reported value ends at a semicolon or where its sentence ends: ' + where)
         case.assertRegex(sentence, MOVED_SENTENCE, 'A moved note becomes a sentence of prose: ' + where)
         case.assertNotIn(';', sentence, 'A moved note holds no semicolon in the basis note: ' + where)
         case.assertNotRegex(sentence, DASH, 'A moved note holds no dash in the basis note: ' + where)

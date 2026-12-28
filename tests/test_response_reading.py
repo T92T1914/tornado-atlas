@@ -125,8 +125,9 @@ class ResponseReadingTests(unittest.TestCase):
         for event in BASELINES:
             with self.subTest(event=event):
                 # A later spacing edge is validated exactly before its predecessor is compared.
-                self.assert_preserved_delta(event, spacing_predecessor(self, self.docs[event]))
-                self.assertEqual(self.docs[event]['reconstruction'], self.previous(event)['reconstruction'])
+                before_recast = spacing_predecessor(self, self.docs[event])
+                self.assert_preserved_delta(event, before_recast)
+                self.assertEqual(before_recast['reconstruction'], self.previous(event)['reconstruction'])
 
     def test_other_three_current_dossiers_and_their_complete_bytes_are_unchanged(self):
         index = json.loads((ROOT / 'web/archive/index.json').read_bytes())
