@@ -177,13 +177,17 @@
       "id": "storm-environment",
       "title": "Before the funnel: a dangerous environment",
       "paragraphs": [
-        "The May 31 storm arrived after a destructive period in central Oklahoma. The NWS service assessment treats the earlier May 19 and May 20 events as part of the context for how people responded that evening. A warning is received by people who remember what happened recently, not by an empty landscape.",
+        "The May 31 storm arrived after a destructive period in central Oklahoma. The NWS service assessment treats the earlier May 19 and May 20 events as part of the context for how people responded that evening. The May 20 tornado had killed 24 people eleven days before.",
         "A slow front met a dryline, a boundary separating much drier air from humid air. The assessment describes very moist surface air, strong to extreme instability and southeasterly inflow near the developing storms. These observations explain why forecasters were concerned before a tornado appeared. They do not specify the future route of an individual vortex."
       ],
       "sources": [
         {
           "label": "NWS assessment, event overview and public response",
           "url": "https://www.weather.gov/media/publications/assessments/13oklahoma_tornadoes.pdf"
+        },
+        {
+          "label": "NWS Moore account",
+          "url": "https://www.weather.gov/oun/events-20130520"
         }
       ]
     },
@@ -206,10 +210,14 @@
       "id": "changing-circulation",
       "title": "The circulation was larger than one visible funnel",
       "paragraphs": [
-        "A useful reconstruction has to distinguish the condensation funnel, the larger circulation and smaller vortices moving through it. Wurman and colleagues describe rapidly moving subvortices and very large differences in their motion. A single cone following the center line would hide that complexity.",
+        "Between 23:19 and 23:20 UTC Seimon and colleagues describe up to five vortices feeding the larger circulation. Wurman and colleagues describe rapidly moving subvortices and very large differences in their motion. A single cone following the center line would hide that complexity.",
         "The path player below shows published center positions. Between those observations, the moving point is an interpolation. The shaded outline describes the whole event footprint. Neither is a measured outline that follows the visible funnel second by second. Read the linked radar and photographs as observations with their own times and viewing positions."
       ],
       "sources": [
+        {
+          "label": "Seimon and colleagues, 2016",
+          "url": "https://doi.org/10.1175/BAMS-D-15-00174.1"
+        },
         {
           "label": "Wurman and colleagues, multiple vortex analysis",
           "url": "https://doi.org/10.1175/BAMS-D-13-00221.1"
@@ -302,10 +310,14 @@
       "title": "How scattered recordings become a reconstruction",
       "paragraphs": [
         "The El Reno Survey Project demonstrates how footage can become a scientific record. Seimon and colleagues describe correcting video times against recorded lightning flashes and locating viewpoints using recognizable scene features. That permits observations from separate cameras to be compared with radar at corresponding times.",
-        "For this exhibit, a useful image record therefore needs more than a date and a credit. It needs an original source, a defensible time or interval, a viewpoint when known, and an explanation of any correction. An upload time is not a capture time. An eyewitness’s position is not the tornado center. A clear view of the funnel is not a complete view of the wind field.",
+        "The rear camera in Dan Robinson's May 31, 2013 footage prints July 23, 2012. An image record needs an original source, a defensible time or interval, a viewpoint when known, and an explanation of any correction. An upload time is not a capture time. An eyewitness’s position is not the tornado center. A clear view of the funnel is not a complete view of the wind field.",
         "The two preserved Daniel Rodriguez storm photographs remain without assigned historical times. Separately, published research photographs have sparse reported second labels, and William T. Reid’s creator account labels an earlier photograph 6:04 PM CDT. The earlier taper and later broad bodies can be compared as distinct visible observations. These records do not establish continuous motion or a shared calibrated camera. Radar frames and published camera samples remain available on the clock, with observed positions, interpolation and missing evidence distinguished."
       ],
       "sources": [
+        {
+          "label": "Robinson shot register",
+          "url": "https://github.com/T92T1914/tornado-atlas/blob/main/research/robinson-shot-register-2026-11-16.md"
+        },
         {
           "label": "Seimon and colleagues, time correction and georeferencing",
           "url": "https://doi.org/10.1175/BAMS-D-15-00174.1"

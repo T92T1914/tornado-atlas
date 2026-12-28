@@ -2,7 +2,7 @@
 
 ## Provenance
 
-Each download has its original URL, resolved URL, retrieval time, byte count, response metadata, and SHA-256. Hashes verify that the stored local bytes have not changed. They are not proof that the publisher's scientific account is correct.
+Each download has its original URL, resolved URL, retrieval time, byte count, response metadata, and SHA-256. Hashes show only that the stored bytes have not changed. The NOAA record `ncei:5599610`, labeled California, reports an Atlantic start.
 
 Each NOAA source revision is imported in one database transaction. An invalid schema, duplicate event ID, incompatible year, or corrupt source rolls back the entire revision. Older revisions remain queryable in the database. Current search selects the latest published revision of each imported annual partition, including removal of records absent from a later revision.
 
@@ -34,7 +34,7 @@ Bad coordinates, negative dimensions, unrecognized ratings, equal reported start
 
 Adapters must retain original scale, value or interval, authority, language, classification certainty, source record IDs, and time/position uncertainty. F, EF, IF, JEF, and TORRO remain separate scales. Normalization must not manufacture equivalent measured wind speeds.
 
-JMA's CSV has duplicate blank header cells and explicit codes for tornadoes, other gusts, and uncertain phenomena. Its format guide distinguishes -9999 (unset) and -8888 (unknown). Retain those meanings in the source record. Some casualty/damage values have flags that mark a shared count. Do not sum those into national totals without reconciling the shared scope.
+JMA's CSV has duplicate blank header cells and explicit codes for tornadoes, other gusts, and uncertain phenomena. Its format guide distinguishes -9999 (unset) and -8888 (unknown). Retain those meanings in the source record. Three cases of July 9, 2010 flag one shared count of two partly damaged homes. Reconcile shared counts before any national total.
 
 The mainland China database of Zhang and colleagues is a fixed version 2 file, so `atlas/china.py` reads it directly after checking its MD5 and SHA-256, with no snapshot table. Positions are the authors' geocoded points for a place description and carry no datum. A date range stays an approximate range. Times stay UTC+8 as recorded and are never converted. The time notes, both location columns and both damage description columns come from the yearbook the dataset names, so they are read only to confirm the row shape and are never published.
 

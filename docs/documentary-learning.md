@@ -18,7 +18,7 @@ The independent [Wakimoto et al. 2016 paper](https://repository.library.noaa.gov
 
 ## The other dossiers
 
-Joplin’s worked reading preserves the literal [NIST Table 3-7](https://www.govinfo.gov/content/pkg/GOVPUB-C13-a0ac8adb5269166f1b1e230423cf79ec/pdf/GOVPUB-C13-a0ac8adb5269166f1b1e230423cf79ec.pdf#page=289) entries. A larger reported estimate can reflect additional reports. Unavailable and NR values do not become zero. The original table’s lack of a time zone remains explicit. This is not an interpolated recovery curve.
+Joplin’s worked reading preserves the literal [NIST Table 3-7](https://www.govinfo.gov/content/pkg/GOVPUB-C13-a0ac8adb5269166f1b1e230423cf79ec/pdf/GOVPUB-C13-a0ac8adb5269166f1b1e230423cf79ec.pdf#page=289) entries. Its outage estimate rose from 13,700 customers to 17,000 as more reported. Unavailable and NR values do not become zero. The table prints no time zone. This is not an interpolated recovery curve.
 
 Tuscaloosa links directly to Accounts 1, 159 and 17. The first pair preserves different ratings and attachment identities despite shared coordinates and wording. The third remains visible outside the estimated footprint. No record is merged or dropped, and the unit of the raw wind field remains unestablished.
 

@@ -1,14 +1,15 @@
 # Follow an observation without losing its limits
 
-This conceptual diagram connects a credited source record, its exact locator and
-clock claim to checked context and an inspectable replay. It contains no weather
-measurement, photograph, new historical registration or scientific result.
+This conceptual diagram follows one frame of Dan Robinson's dashcam upload from
+El Reno, May 31, 2013. It contains no weather measurement, photograph, new
+historical registration or scientific result.
 
-A photograph's stated time can remain unresolved when its timezone or camera
-position is unknown. The source record keeps that uncertainty rather than assigning
-an invented UTC instant. The existing shared replay clock places admitted path
-positions and observations while procedural illustrations remain labeled. This
-figure creates no additional clock, renderer or source correspondence.
+At 11:34 the caption reads 6:27:47 PM. At 10:46 it
+[jumps 11 seconds](../research/robinson-shot-register-2026-11-16.md) while the
+picture runs on without a cut, so the true time stays open. The shared replay
+clock sets the frame at 23:27:47 UTC. No camera position is assigned, and the
+drawn funnel is labeled. This figure adds no clock, renderer or source
+correspondence.
 
 Use the [source dossier](archive-dossiers.md) and
 [ground view contract](ground-view-reconstruction.md) for the actual data and

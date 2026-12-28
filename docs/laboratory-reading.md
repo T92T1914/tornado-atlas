@@ -68,9 +68,9 @@ finite path at the core, evaluates extrema and solves the threshold intervals
 on each piece. Constant fields, tangencies and strict equality need their own
 controls. Arithmetic outside its representable domain is refused.
 
-This comparison can reveal a maximum or brief capacity exceedance missed by the
-481 instants. It does not change the sampled component's failure rule, provide
-an exact physical failure time or establish a general sampling error bound.
+The Wind Lab example peaks at 1,619 N between two of 481 instants, above its
+1,600 N capacity. The comparison changes no failure rule, gives no exact
+physical failure time and sets no general sampling error bound.
 
 ## Historical likeness remains an evidence question
 

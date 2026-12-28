@@ -66,4 +66,4 @@ The initial creator collection is Pecos Hank, TornadoTRX and Swegle Studios, sel
 
 ## Remaining difficulty
 
-The PC can support substantial graphics work. The expensive part of historical reconstruction is finding, reconciling, and placing reliable observations. Rendering capacity cannot recover an unrecorded view of a storm.
+The expensive part of historical reconstruction is finding, reconciling, and placing reliable observations. Nick Nolte's four El Reno photographs leave gaps of 22, 63 and 53 seconds rendering cannot recover.

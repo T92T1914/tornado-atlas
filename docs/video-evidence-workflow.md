@@ -8,7 +8,7 @@ The initial source collection is Pecos Hank, TornadoTRX and Swegle Studios. Each
 2. Connect it to an event exhibit. One documentary can cover several tornadoes. One tornado can appear in many films. An outbreak is a separate grouping.
 3. Inspect the description, credits, corrections, citations and available captions. Record exactly what was accessed. Captions can be wrong and do not count as an audio audit.
 4. Review the film in bounded passages. Record elapsed video time, scene cuts, credited camera operator, location, viewpoint and visible features. Preserve uncertainty in each field.
-5. Match shots to independently supported historical times. Playback time can change through cuts, time lapse, slow motion and repeated footage. Do not align a whole documentary to the event with one constant offset.
+5. Match shots to independently supported historical times. At 10:28 of Dan Robinson's dashcam upload a cut sets the printed clock back 43 seconds. Do not align a whole film with one offset.
 6. Compare the account with official surveys, original research and contemporary observations. Two videos using the same clip are one observation, not two independent confirmations.
 7. Add a claim to the evidence ledger. Keep disagreements and corrections visible. A superlative in a title does not establish a measured ranking.
 8. Build a reconstruction only to the detail supported. Specify which clouds, condensation boundaries, circulation, debris and damage are observed, inferred or illustrative.
@@ -37,7 +37,7 @@ Every observation needs a source ID, elapsed start and end, access method, inspe
 
 Store short notes and links by default. Do not paste full transcripts into project documentation. Do not scrape membership content, download creator footage for redistribution, or publish frame captures as museum assets without an appropriate reuse basis. Use credited external links while rights are unresolved.
 
-The first implemented register is `exhibits/el-reno-2013/observations.json`. Two inspected stills and three creator annotations are published with different labels. Its validator prevents an inspected still from becoming a claimed continuous interval or acquiring an unsupported camera/time placement. A sampled image must be checked after seeking: an advertisement or stale decoded frame is not evidence from the requested scene.
+The first implemented register is `exhibits/el-reno-2013/observations.json`. Two inspected stills and three creator annotations are published with different labels. Its validator prevents an inspected still from becoming a claimed continuous interval or acquiring an unsupported camera/time placement. Check each sampled image after seeking. One seek to 6:30 in Pecos Hank's film entered an advertisement and was excluded.
 
 The [2014 El Reno Survey Project abstract](https://ams.confex.com/ams/27SLS/webprogram/Paper254094.html) describes fixing time and location before combining multiple views. This is a useful precedent for future registration. Reading that abstract is not equivalent to implementing or validating the researchers' complete method.
 

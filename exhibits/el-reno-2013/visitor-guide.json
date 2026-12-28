@@ -2,8 +2,12 @@
   {
     "id": "question-rating",
     "question": "Why is the official rating EF3?",
-    "answer": "The final damage survey supports EF3. NWS explains that the strongest small vortices observed by radar did not strike structures that could provide evidence for a higher damage rating. A wide tornado, an intense radar measurement and an EF damage rating describe different things.",
+    "answer": "The final damage survey supports EF3. NWS explains that the strongest small vortices observed by radar did not strike structures that could provide evidence for a higher damage rating. The Moore tornado of May 20, less than half as wide, was rated EF5.",
     "sources": [
+      {
+        "label": "NWS Moore account",
+        "url": "https://www.weather.gov/oun/events-20130520"
+      },
       {
         "label": "NWS El Reno account",
         "url": "https://www.weather.gov/oun/events-20130531"
@@ -17,8 +21,12 @@
   {
     "id": "question-width",
     "question": "Does 2.6 miles describe the visible funnel?",
-    "answer": "It is the reported maximum tornado width. NWS used radar to help distinguish the tornado from a wider area of damaging downdraft winds. A photograph shows cloud and debris from one viewpoint. Its visible dark shape is not a measurement of that entire circulation.",
+    "answer": "It is the reported maximum tornado width. NWS used radar to help distinguish the tornado from a wider area of damaging downdraft winds. Near 23:25 UTC Wakimoto and colleagues put the visible funnel at about half a mile.",
     "sources": [
+      {
+        "label": "Wakimoto and colleagues, 2016",
+        "url": "https://doi.org/10.1175/MWR-D-15-0034.1"
+      },
       {
         "label": "NWS width explanation",
         "url": "https://www.weather.gov/oun/events-20130531"

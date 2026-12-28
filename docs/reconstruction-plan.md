@@ -135,16 +135,16 @@ Its continuous historical appearance timeline remains unregistered.
 | Registered footage or photographs over a bounded interval | A reconstruction of supported appearance changes for that interval and viewpoint |
 | Several aligned views and supported impact locations | A richer reconstruction with camera comparison and a documented damage layer |
 
-A track and its reported maximum width do not specify the visible funnel at each
-instant. A final intensity rating does not supply changing dimensions or a wind
-field. The appearance model needs its own observations. Unknown sections can
+NWS reports El Reno up to 2.6 miles wide. Wakimoto and colleagues report a
+visible funnel of about 500 m. Appearance needs its own observations. A rating
+supplies no changing dimensions or wind field. Unknown sections can
 remain on the map only or clearly illustrative while better documented sections become
 more detailed.
 
 Damage photographs establish an observed outcome at their documented locations.
-Animate a particular impact time only when evidence supports that time. Otherwise
-show the surveyed outcome separately rather than making up a sequence of building
-collapse.
+Animate a particular impact time only when evidence supports that time. El
+Reno's 336 survey records give no impact time, so the replay shows surveyed
+outcomes.
 
 ## Start with the infamous storms
 
@@ -213,8 +213,8 @@ storm while one reconstruction has unresolved gaps.
 ## Scaling the collection
 
 The present 80,318 NOAA rows are source records, including county segments. They
-are not 80,318 unique tornadoes requiring separate models. Event grouping needs
-reviewed source support before several records become one reconstruction.
+are not 80,318 tornadoes. Moore's 2013 tornado fills two county rows. Joining
+rows into one reconstruction needs reviewed source support.
 
 Keep catalogue coverage, researched exhibits, geographic replays and appearance
 reconstructions as separate progress measures. That lets the museum grow without
