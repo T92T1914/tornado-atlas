@@ -10,6 +10,8 @@ The section on the radar volumes lists every volume the package read with its
 result. A placed sweep prints the numbers of its radar point, and any other
 sweep prints why it has none, worked out from its own entry and the limits of
 the method. The page prints no velocity of a sweep.
+The county segments are the chapters of the replay, with the counts Storm Data
+prints for each and their sums.
 The page needs no script to be read.
 """
 from __future__ import annotations
@@ -88,6 +90,23 @@ def _rows_table(bundle, clock, caption):
         body.append(element("tr", cells, role="row", id="row-" + row["id"], data_row=row["id"], data_placement=row["placement"]))
     return element("table", element("caption", text(caption)) + head + element("tbody", "".join(body), role="rowgroup"),
                    class_="county-clock-table", role="table", id="printed-rows")
+
+
+def _segments_table(bundle, clock, caption):
+    """The county entries of Storm Data that the chapters of the replay come from, as printed."""
+    columns = ("County", "Places as printed", "Times as printed, in CST", "Clock label at the start", "Killed", "Injured", "Printed in")
+    head = element("thead", element("tr", "".join(element("th", text(name), scope="col", role="columnheader") for name in columns),
+                                    role="row"), role="rowgroup")
+    body = []
+    for chapter in bundle["history"]["chapters"]:
+        cells = (_cell(columns[0], text(chapter["title"]), head=True) + _cell(columns[1], text(chapter["place_as_printed"]))
+                 + _cell(columns[2], text(f"{chapter['begins_as_printed']} to {chapter['ends_as_printed']}"))
+                 + _cell(columns[3], text(display_time(chapter["utc"], clock)))
+                 + _cell(columns[4], text(f"{chapter['killed']:,}")) + _cell(columns[5], text(f"{chapter['injured']:,}"))
+                 + _cell(columns[6], text(closed(chapter["locator"]))))
+        body.append(element("tr", cells, role="row", data_segment=chapter["id"]))
+    return element("table", element("caption", text(caption)) + head + element("tbody", "".join(body), role="rowgroup"),
+                   class_="county-clock-table", role="table", id="county-segment-rows")
 
 
 def _notes(bundle, kind, heading):
@@ -237,8 +256,14 @@ def _sources(root, config, bundle, seed):
                       "source-radar-position"))
     for paper in seed["papers"]:
         items.append(item(link(paper["citation"], paper["url"], **outside), paper["use"], "source-" + paper["id"]))
+    history = bundle["history"]["source"]
+    if sum(page["url"] == history["url"] for page in seed["pages"]) != 1:
+        raise ValueError("The page does not list the source of its county segments once")
+    if len(bundle["history"]["injured"]) != 2:
+        raise ValueError("The sentence on the two counts of injured does not fit this package")
     for page in seed["pages"]:
-        items.append(item(link(page["title"], page["url"], **outside), page["use"], "source-" + page["id"]))
+        digest = f" The copy read has SHA-256 {history['sha256']}." if page["url"] == history["url"] else ""
+        items.append(item(link(page["title"], page["url"], **outside), page["use"] + digest, "source-" + page["id"]))
     declared = [config["geography_source"]["sha256"], *(entry["sha256"] for entry in config["placement_sources"])]
     if declared != [source["sha256"], *(entry["sha256"] for entry in references["files"])]:
         raise ValueError("The page lists files the manifest does not declare")
@@ -268,6 +293,8 @@ def render(root, bundle=None):
         "midline_km": kilometres(midline["properties"]["cumulative_m"][-1]),
         "conflicts": sum(note["kind"] == "source_conflict" for note in notes),
         "reference_files": len(config["placement_sources"]),
+        "segments_killed": sum(chapter["killed"] for chapter in bundle["history"]["chapters"]),
+        "segments_injured": sum(chapter["injured"] for chapter in bundle["history"]["chapters"]),
         **radar_values(config, bundle),
     }
     sections = seed["sections"]
@@ -279,12 +306,15 @@ def render(root, bundle=None):
         return element("section", element("h2", text(sections[identifier]["heading"])) + content + back, id=identifier)
 
     printed = sections["printed-times"]
+    segments = sections["county-segments"]
     placement = sections["placement"]
     differences = sections["source-differences"]
     radar = sections["radar-volumes"]
     reading = (
         section("printed-times", _paragraphs(printed["before"], values) + _rows_table(bundle, clock, printed["caption"])
                 + _paragraphs(printed["after"], values))
+        + section("county-segments", _paragraphs(segments["before"], values) + _segments_table(bundle, clock, segments["caption"])
+                  + _paragraphs(segments["after"], values))
         + section("placement", _paragraphs(placement["before"], values)
                   + element("p", text(midline["properties"]["derivation"]), class_="anchor-method")
                   + element("p", text(config["clock"]["basis"]), class_="anchor-clock-basis")

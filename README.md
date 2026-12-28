@@ -104,10 +104,10 @@ placed by a [stated rule](docs/bridge-creek-moore-radar-track.md) from one
 sweep of the NWS radar KTLX and given with the height of the beam there. A
 radar point is not a position of the tornado.
 [A page](https://T92T1914.github.io/tornado-atlas/bridge-creek-moore.html)
-lists each printed row and its sources, and what the rule gives on each of the
-20 radar volumes. The storm has no evidence dossier, and the
-[design note](docs/bridge-creek-moore-survey-anchors.md) of the survey anchors
-gives their method and what it costs.
+lists each printed row and its sources, the four county segments, and what the
+rule gives on each of the 20 radar volumes. The storm has no evidence dossier,
+and the [design note](docs/bridge-creek-moore-survey-anchors.md) of the survey
+anchors gives their method and what it costs.
 
 The El Reno replay also has an explicitly selected
 [synthetic ground view comparison](https://t92t1914.github.io/tornado-atlas/reconstruction.html?event=el-reno-2013&appearance_view=ground&ground_view=synthetic-front&t=120#replay-appearance).

@@ -2,14 +2,14 @@
   "event": "bridge-creek-moore-1999",
   "page": "bridge-creek-moore.html",
   "title": "Bridge Creek and Moore, May 3, 1999",
-  "description": "The times printed along the path of the tornado that NWS Norman labels A9, the places where its sources differ, how Tornado Atlas places each time as an estimate, and what a stated rule finds in 20 archived volumes of the radar KTLX.",
+  "description": "The times printed along the path of the tornado that NWS Norman labels A9, its county segments in Storm Data, the places where its sources differ, how Tornado Atlas places each time as an estimate, and what a stated rule finds in 20 archived volumes of the radar KTLX.",
   "region": "OKLAHOMA / 1999",
   "eyebrow": "Grady, McClain, Cleveland and Oklahoma Counties, Oklahoma",
   "heading": "Bridge Creek and Moore",
   "skip": "Skip to the printed times",
   "lead": [
     "The Bridge Creek and Moore tornado crossed Grady, McClain, Cleveland and Oklahoma Counties in central Oklahoma on May 3, 1999. Speheger, Doswell and Stumpf (2002) print its start at {start_printed} UTC and its end at {end_printed} UTC, which is {start_label} to {end_label}. The National Weather Service (NWS) office in Norman labels the tornado A9 and rates it F5, and both tables of its event page give 36 killed.",
-    "This page lists the times that Speheger and colleagues print along the path and shows where the sources differ. It also says how Tornado Atlas places each time on the published damage outline. Every such position is an estimate. The page then lists the {volumes} archived volumes of the radar {radar} behind the radar points of the replay, with what a stated rule gives on each. Tornado Atlas holds no evidence dossier for this tornado, so the page does not tell its history or describe its damage."
+    "This page lists the times that Speheger and colleagues print along the path and the county segments of Storm Data, and shows where the sources differ. It also says how Tornado Atlas places each time of Speheger and colleagues on the published damage outline. Every such position is an estimate. The page then lists the {volumes} archived volumes of the radar {radar} behind the radar points of the replay, with what a stated rule gives on each. Tornado Atlas holds no evidence dossier for this tornado, so the page does not tell its history or describe its damage."
   ],
   "replay_link": "Open the replay of the printed times",
   "sections": {
@@ -23,6 +23,17 @@
         "{pinned} rows are pinned to one point of the midline. {stretch_labels} each name an area, so each is carried as a stretch of the midline with no point."
       ]
     },
+    "county-segments": {
+      "heading": "The county segments",
+      "before": [
+        "Storm Data prints this tornado as one entry for each county it crossed. The rows below come from the edition of NWS Norman for May 1999. Each keeps the places and the times of an entry as printed, with the killed and the injured it counts. Those times are in Central Standard Time, an hour behind the clock label."
+      ],
+      "caption": "The county segments of A9 as Storm Data prints them",
+      "after": [
+        "The segments add up to {segments_killed} killed and {segments_injured} injured. The NWS event page gives two counts of injured for the whole tornado, and both are listed where the sources differ. Its tab named Storm Data is a table of preliminary reports and not the publication these rows come from.",
+        "The replay opens a chapter at the printed start of each segment."
+      ]
+    },
     "placement": {
       "heading": "How a time is placed",
       "before": [
@@ -30,7 +41,7 @@
         "Tornado Atlas computes a midline of that outline, {midline_km} km long, and places each time on it. Figure 8 of Speheger and colleagues draws a center line of the tornado over a map of roads and prints no time on it. At the 107 positions read from the figure that line lies within about 200 m of the midline. The package records the method of the midline as follows."
       ],
       "after": [
-        "The table above names the feature each row is placed from. The reference features come from {reference_files} files of the 2010 TIGER/Line Shapefiles of the Census Bureau.",
+        "The table of the printed times names the feature each of its rows is placed from. The reference features come from {reference_files} files of the 2010 TIGER/Line Shapefiles of the Census Bureau.",
         "Between two pinned rows the replay moves its marker along the midline at one speed. That movement is interpolation. No source gives a position between printed times.",
         "The replay draws the outline, the midline, the pinned rows and the stretches. It also draws {inside} of the {placed} radar points that the section on the radar volumes describes. It draws no funnel, no width and no wind. It is a replay of printed times on a path and not a reconstruction of how the tornado looked."
       ]
@@ -39,7 +50,7 @@
       "heading": "Where the sources differ",
       "before": [
         "The sources give different values for {conflicts} quantities. Each value is listed with the place that prints it, and none is preferred.",
-        "The replay runs its clock on the times of Speheger and colleagues, because their tables print a time at each place named above. That choice of a clock ranks no value above another."
+        "The replay runs its clock on the times of Speheger and colleagues, because their tables print a time at each place in the table of the printed times. That choice of a clock ranks no value above another."
       ],
       "statements_heading": "What the papers say about their times"
     },
@@ -69,13 +80,13 @@
       "id": "speheger-2002",
       "citation": "Speheger, Doswell and Stumpf, \"The Tornadoes of 3 May 1999: Event Verification in Central Oklahoma and Related Issues\", Weather and Forecasting 17, pages 362 to 381, 2002",
       "url": "https://doi.org/10.1175/1520-0434(2002)017%3C0362:TTOMEV%3E2.0.CO;2",
-      "use": "Tables 1 and 2 print the times of this page."
+      "use": "Tables 1 and 2 print the times in the table of the printed times."
     },
     {
       "id": "burgess-2002",
       "citation": "Burgess, Magsig, Wurman, Dowell and Richardson, \"Radar Observations of the 3 May 1999 Oklahoma City Tornado\", Weather and Forecasting 17, pages 456 to 471, 2002",
       "url": "https://doi.org/10.1175/1520-0434(2002)017%3C0456:ROOTMO%3E2.0.CO;2",
-      "use": "Section 2 gives the times and the length that differ from the tables above."
+      "use": "Section 2 gives the times and the length that differ from the tables of Speheger and colleagues."
     },
     {
       "id": "wurman-2007",
@@ -95,7 +106,7 @@
       "id": "nws-norman-storm-data",
       "title": "NWS Norman, Storm Data for May 1999",
       "url": "https://www.weather.gov/media/oun/stormdata/oun199905.pdf",
-      "use": "Its Grady County entry for this tornado says that the beginning time was changed from 1723 CST to 1726 CST. The four chapters of the replay come from its county entries for this tornado."
+      "use": "Its Grady County entry for this tornado says that the beginning time was changed from 1723 CST to 1726 CST. The county segments on this page and the chapters of the replay come from its entries for this tornado."
     }
   ],
   "records": [

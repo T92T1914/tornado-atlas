@@ -23,12 +23,12 @@ BUNDLE = 'events/bridge-creek-moore-1999-bundle.json'
 
 
 class Page(HTMLParser):
-    """The rows of the two tables, the notes and the visible words of the page."""
+    """The rows of the three tables, the notes and the visible words of the page."""
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.rows, self.notes, self.words, self.tags, self.links = [], [], [], [], []
-        self.volumes, self.row = [], None
+        self.volumes, self.segments, self.row = [], [], None
         self.quoted, self.heads, self.classes, self.sheets, self.skip = [], [], set(), [], []
         self.cell = self.note = self.quote = self.head = self.skipping = None
         self.hidden = 0
@@ -54,6 +54,9 @@ class Page(HTMLParser):
         if tag == 'tr' and 'data-row' in attrs:
             self.row = {'id': attrs['data-row'], 'placement': attrs['data-placement'], 'cells': []}
             self.rows.append(self.row)
+        if tag == 'tr' and 'data-segment' in attrs:
+            self.row = {'id': attrs['data-segment'], 'cells': []}
+            self.segments.append(self.row)
         if tag == 'tr' and 'data-volume' in attrs:
             self.row = {'volume': attrs['data-volume'], 'result': attrs['data-result'], 'cells': []}
             self.volumes.append(self.row)
@@ -160,6 +163,36 @@ class BridgeCreekMoorePageTests(unittest.TestCase):
                 self.assertEqual(cells[6], closed(row['locator']))
                 self.assertNotRegex(cells[6], r'\.\.$|\."\.$')
                 self.assertEqual(printed['placement'], row['placement'])
+
+    def test_the_page_lists_the_county_segments_as_storm_data_prints_them(self):
+        history = self.bundle['history']
+        self.assertEqual([(segment['id'], segment['cells']) for segment in self.page.segments], [
+            ('grady-county', ['Grady County', '2 SSW Amber to 8 ESE Tuttle', '1726CST to 1800CST', '6:26 PM CDT', '12', '39',
+                              'PDF page 3, the entry described as Tornado A9 (Grady County portion).']),
+            ('mcclain-county', ['McClain County', '8 N Blanchard to 4 NE Newcastle', '1800CST to 1812CST', '7:00 PM CDT', '1', '17',
+                                'PDF page 3, the entry described as Tornado A9 (McClain County portion).']),
+            ('cleveland-county', ['Cleveland County', '6 WSW Moore to 4 NE Moore', '1812CST to 1830CST', '7:12 PM CDT', '11', '293',
+                                  'PDF page 4, the entry described as Tornado A9 (Cleveland County portion).']),
+            ('oklahoma-county', ['Oklahoma County', '4 S Del City to 2 W Midwest City', '1830CST to 1848CST', '7:30 PM CDT', '12', '234',
+                                 'PDF page 4, the entry described as Tornado A9 (Oklahoma County portion).'])])
+        self.assertEqual([segment['id'] for segment in self.page.segments], [chapter['id'] for chapter in history['chapters']])
+        # The sums come from the entries. A build with another count prints another sum.
+        self.assertIn('The segments add up to 36 killed and 583 injured.', self.text)
+        moved = json.loads(json.dumps(self.bundle))
+        moved['history']['chapters'][1].update(killed=2, injured=18)
+        self.assertIn('The segments add up to 37 killed and 584 injured.', render(ROOT, moved).decode('utf-8'))
+        self.assertEqual(self.text.count(history['source']['sha256']), 1)
+        self.assertLess(self.raw.index('id="printed-rows"'), self.raw.index('id="county-segment-rows"'))
+        # A sentence of the section names two counts, so a package with another number of them is refused.
+        third = json.loads(json.dumps(self.bundle))
+        third['history']['injured'].append({'count': 600, 'locator': 'A made up count', 'url': 'https://example.test/'})
+        with self.assertRaisesRegex(ValueError, 'two counts of injured'):
+            render(ROOT, third)
+        # The sentences on placing name the table they speak of, because the times of Storm Data are not placed.
+        self.assertNotRegex(self.text, r'The table above|tables above|named above|the times of this page')
+        moved['history']['source']['url'] = 'https://example.test/other.pdf'
+        with self.assertRaisesRegex(ValueError, 'source of its county segments'):
+            render(ROOT, moved)
 
     def test_the_page_lists_every_radar_volume_with_its_result(self):
         track = self.bundle['radar_track']

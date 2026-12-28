@@ -446,6 +446,14 @@ for(const width of [390,1280]){
       assert.ok(cells[4].includes(row.reference),row.id);
       assert.equal(cells[6],closed(row.locator));
     }
+    // The county segments are the chapters of the package, with the counts printed for each.
+    const segments=await page.locator('#county-segments #county-segment-rows tbody tr').evaluateAll(nodes=>nodes.map(node=>({id:node.dataset.segment,
+      cells:[...node.children].map(cell=>cell.textContent),labels:[...node.children].map(cell=>cell.dataset.label)})));
+    assert.deepEqual(segments.map(item=>[item.id,...item.cells.slice(0,3),...item.cells.slice(4)]),published.bundle.history.chapters.map(chapter=>
+      [chapter.id,chapter.title,chapter.place_as_printed,`${chapter.begins_as_printed} to ${chapter.ends_as_printed}`,String(chapter.killed),String(chapter.injured),closed(chapter.locator)]));
+    assert.deepEqual(segments.map(item=>item.cells[3]),['6:26 PM CDT','7:00 PM CDT','7:12 PM CDT','7:30 PM CDT']);
+    assert.deepEqual(segments[0].labels,['County','Places as printed','Times as printed, in CST','Clock label at the start','Killed','Injured','Printed in']);
+    assert.equal(await page.locator('.documentary-contents a[href="#county-segments"]').textContent(),'The county segments');
     const text=(await page.locator('#source-differences').innerText()).replace(/\s+/g,' ');
     for(const note of notes)for(const value of note.values)assert.ok(text.includes(`${value.value} ${closed(value.locator)}`.replace(/\s+/g,' ')),`${note.id}: ${value.value}`);
     assert.doesNotMatch(text,/\.\.|\."\./);
