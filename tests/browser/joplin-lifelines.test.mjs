@@ -60,7 +60,7 @@ for(const scenario of [
   assert.equal(await photograph.getAttribute('data-photo-source'),source);
   assert.equal(await photograph.getAttribute('data-photo-rights'),'https://creativecommons.org/publicdomain/zero/1.0/');
   assert.match(await photograph.getAttribute('data-photo-credit'),/Individual photographer unestablished/);
-  assert.match(await photograph.getAttribute('data-photo-location'),/Camera capture time and position remain unregistered/);
+  assert.match(await photograph.getAttribute('data-photo-location'),/Camera capture time and position have not been established/);
   const caption=photograph.locator('..').locator('figcaption');
   assert.match(await caption.textContent(),/does not show internal service conditions or the order of failures/);
   assert.match(await caption.textContent(),/Complete photograph preserved unchanged/);

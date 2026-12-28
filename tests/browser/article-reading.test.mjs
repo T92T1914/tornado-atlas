@@ -130,7 +130,7 @@ test('Joplin collection history restores each actual opener and keeps full origi
   for(const id of names){
     const opener=page.locator('#photographs-and-film a[data-photo-id="'+id+'"]');
     await opener.click();await page.waitForFunction(()=>document.getElementById('photo-dialog').open&&!document.getElementById('photo-full').hidden);
-    assert.match(await page.locator('#photo-location').innerText(),/unregistered/);
+    assert.match(await page.locator('#photo-location').innerText(),/not been established/);
     await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.getElementById('photo-dialog').open&&!new URL(location).searchParams.has('photo'));
     await page.waitForFunction(id=>document.activeElement===document.querySelector('#photographs-and-film a[data-photo-id="'+id+'"]'),id);
     await page.goForward();await page.waitForFunction(()=>document.getElementById('photo-dialog').open);
