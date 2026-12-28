@@ -1,8 +1,8 @@
 {
   "id": "atlas-mechanism-20261026",
-  "basis_revision": "24baed6b9160932c654c4f99af1c39081494acf9",
-  "title": "From observation to replay",
-  "subtitle": "Keep evidence and illustration apart.",
+  "basis_revision": "20010dc61808df2907cefc0d8736fcef39656813",
+  "title": "One video frame in the replay",
+  "subtitle": "Dan Robinson's dashcam, May 31, 2013",
   "footer": "Conceptual route, not a storm measurement.",
   "output_prefix": "web/mechanism-obscur",
   "adapter": {
@@ -17,28 +17,29 @@
   },
   "source_paths": [
     "docs/archive-dossiers.md",
-    "docs/ground-view-reconstruction.md"
+    "docs/ground-view-reconstruction.md",
+    "exhibits/el-reno-2013/footage.json"
   ],
   "panels": [
     {
       "title": "Source record",
       "lines": [
-        "Creator + exact locator",
-        "Source clock and limits"
+        "Upload position 11:34",
+        "Says 6:27:47 PM CDT"
       ]
     },
     {
       "title": "Checked context",
       "lines": [
-        "Time and viewpoint",
-        "Unknown stays unknown"
+        "Clock jumps at 10:46",
+        "No camera position"
       ]
     },
     {
       "title": "Replay + evidence",
       "lines": [
-        "Inspect source and time",
-        "Illustration is labeled"
+        "Set to 23:27:47 UTC",
+        "Drawn funnel labeled"
       ]
     }
   ]

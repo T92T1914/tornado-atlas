@@ -2,8 +2,8 @@
 
 Human impact and surveyed damage use separate records. An EF label describes
 the original damage assessment. It does not say whether somebody died there.
-An unclassified damage record must not become a fatality record because its
-photograph resembles a known vehicle or its coordinates are nearby.
+No damage record becomes a fatality record by proximity. DAT 165661, near the
+recovered TWISTEX vehicle, reads "vehicle tossed" and names nobody.
 
 Each curated fatality location requires:
 

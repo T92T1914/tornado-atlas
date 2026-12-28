@@ -18,8 +18,8 @@ reported totals have been reconciled.
 Contemporary CNN reporting, syndicated by FOX6, reports 115 people treated by
 Oklahoma City area hospitals. That is a different reporting scope. It cannot
 be substituted for the tornado's recorded injury count without further work.
-The same evening's flooding caused additional deaths. The NWS regional flood
-total is shown separately. "Casualties" and "wounded" are not extra numbers
+NWS records 14 flash flood deaths across Oklahoma, May 31 to June 1, shown
+separately. "Casualties" and "wounded" are not extra numbers
 to add to deaths and injuries.
 
 ## Sources read on September 20, 2026

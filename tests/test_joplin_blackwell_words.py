@@ -86,6 +86,24 @@ class JoplinBlackwellWordTests(unittest.TestCase):
                         kept.update(found)
                 self.assertEqual(kept, KEPT_NOTES[event])
 
+    def test_the_pages_and_the_layer_files_lost_the_word_too(self):
+        # Two sentences keep it. They stand in the account on the Joplin page of what an agent read, and when.
+        kept = {'joplin-2011': ['No other new report pages, subject identities or camera registration were reviewed in '
+                                'that addition', 'That selected radar review does not register a camera or cover the '
+                                'complete report']}
+        for event, page in PAGES.items():
+            text = html.unescape((ROOT / page).read_text(encoding='utf-8'))
+            found = [part.strip() for part in re.split(r'[.<>"]', text) if WORD.search(part)]
+            with self.subTest(page=page):
+                self.assertEqual(found, kept.get(event, []))
+        files = sorted((ROOT / 'exhibits').glob('*/layers.json'))
+        self.assertGreater(len(files), 5)
+        for path in files:
+            with self.subTest(path=path.parent.name):
+                self.assertIsNone(WORD.search(path.read_text(encoding='utf-8')))
+        # The viewer of the Joplin photographs writes a label of its own for the figures of the NIST report.
+        self.assertIsNone(WORD.search((ROOT / 'web/joplin-photo-view.mjs').read_text(encoding='utf-8')))
+
     def test_the_adapter_and_every_seeded_dossier_say_one_sentence(self):
         old, new = LIMITS_WORDING['recast']
         built = {doc['id']: doc for doc in dossiers(ROOT, include_curated=False)}

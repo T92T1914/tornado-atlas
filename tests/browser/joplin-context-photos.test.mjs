@@ -75,7 +75,7 @@ async function labels(page, item) {
   assert.match(await page.locator('#photo-title').textContent(), item.title);
   assert.match(await page.locator('#photo-credit').textContent(), item.credit);
   assert.match(await page.locator('#photo-location').textContent(), item.clock);
-  assert.match(await page.locator('#photo-location').textContent(), /unregistered/);
+  assert.match(await page.locator('#photo-location').textContent(), /not been established/);
   assert.equal(await page.locator('#photo-source').getAttribute('href'), item.source);
   assert.equal(await page.locator('#photo-license').getAttribute('href'), item.rights);
   assert.equal(await page.locator('#photo-source').textContent(), 'Inspect the original file, credit and reuse record');

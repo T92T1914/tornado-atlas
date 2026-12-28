@@ -345,18 +345,17 @@ set priorities for roads, synchronized evidence, before and after views, and
 a dated corrections log.
 
 Five other victims have separate location research accounts, without guessed
-coordinates. Chaser footage and community discussions can supply leads, but
-vehicle identification, camera clocks and landmarks need to agree before a
-location is added. A last sighting, an impact and a recovery are separate
-observations. The [documentary evidence notes](research/documentary-evidence-2026-09-20.md)
+coordinates. For Richard Henderson, forum posts suggest Reno Road and SW 15th
+Street, the last reply disputes the television report behind the second, and no
+post verifies which vehicle was his. A last sighting, an impact and a recovery are
+separate observations. The [documentary evidence notes](research/documentary-evidence-2026-09-20.md)
 record what was inspected and what still needs original footage review.
 
 Fatality cards also show nearby survey photographs, with their original record
 links and a clear distinction between spatial proximity and an identified
-vehicle. Henderson's location account includes the conflicting road claims and
-the correction within the original forum discussion. The
+vehicle. The
 [September 21 location review](research/fatality-locations-2026-09-21.md)
-explains why that evidence still does not support a precise pin.
+explains why the evidence on Henderson still does not support a precise pin.
 
 The source notebook also links two original William T. Hark photographs. Each
 entry separates what is visible in the still from the author's caption, keeps
@@ -470,7 +469,7 @@ Retain a record with **Add record to comparison**, then browse and add a second 
 
 The [JMA adapter and publication contract](docs/jma-adapter.md) explain the local workflow. `py -3.11 -X utf8 -m atlas import-jma` retains every source case, while `search --country JP` returns only explicitly classified tornadoes. `jma-cases` keeps the other phenomena queryable. `publish-jma --output web/jma-cases` verifies the retained raw bytes and every normalized case before writing the separate browser's index and immutable details. Use `--data-dir PATH` before a command for a separate catalogue. The existing US exporter still refuses international records before writing files. Its map and coverage below remain unchanged.
 
-The September 20, 2026 import includes all 76 annual source files from 1950 through 2025, totaling 80,318 source records. Of those, 79,142 have a usable reported start or end coordinate. The other 1,176 remain searchable without a map point. A row can describe one county's segment of a longer tornado. This is not a count of unique tornadoes or a guarantee that every historical event was recorded. Reporting practices and source completeness vary over time.
+The September 20, 2026 import includes all 76 annual source files from 1950 through 2025, totaling 80,318 source records. Of those, 79,142 have a usable reported start or end coordinate. The other 1,176 remain searchable without a map point. The 2011 Joplin tornado takes three rows, one per segment. This is not a count of unique tornadoes or a guarantee that every historical event was recorded. Reporting practices vary over time.
 
 Browsers with native gzip decompression load a 3.5 MB compressed index. A readable JSON fallback is included. Spatial grouping bounds the SVG marker count while preserving individual records in the result list. Detail responses use 256 smaller buckets. A filename addressed by its content stays valid for the rebuild that follows it, so a page that is already open keeps working. `tools/check_catalogue.py` fails once `web/` passes 900 MiB, under the 1 GB GitHub Pages allows.
 
@@ -486,9 +485,9 @@ The nine survey photographs are also included. `py -3.11 -m atlas.damage` verifi
 
 ## Why the evidence stays visible
 
-A rating does not give the shape of a funnel. A damage outline does not show the storm's appearance at every instant. An edited video's clock does not necessarily match the time of the event.
+At 10:46 of Dan Robinson's El Reno dashcam upload, the caption clock [jumps 11 seconds](research/robinson-shot-register-2026-11-16.md) while the picture runs on without a cut. The caption cannot be right on both sides. A rating gives no funnel shape.
 
-The project therefore keeps raw source records separate from curated exhibits. Unknown values stay unknown. F, EF, IF and JEF ratings retain their original scale. Revised source files do not erase previous snapshots. The first exhibit preserves a disagreement between a narrative's ending time and tabulated records instead of selecting one without an explanation.
+The project therefore keeps raw source records separate from curated exhibits. Unknown values stay unknown. F, EF, IF and JEF ratings retain their original scale. When the Japan Meteorological Agency filled cells of two cases in October 2026, the September files stayed. The NWS narrative of El Reno ends at 6:42 PM, its table at 6:44, and the exhibit shows both.
 
 Future reconstructions will connect specific shots to camera positions and historical times. Observed features, interpretation and illustrative assumptions will remain identifiable. The source work is part of the exhibit.
 

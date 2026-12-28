@@ -8,7 +8,7 @@
   },
   "layers": {
     "geography": {
-      "basis": "Approximate reported endpoints, county associations and later satellite context retain their source scope. They do not supply a surveyed continuous route or a position for each minute. The independently qualified NWS estimated footprint is linked separately from the retained county endpoints. Static surveyed extent adds no geographic replay or camera registration. The 2022 paper reports a camera location and approximate distance to the centerline of the damage path. This source context remains distinct from calibrated frame viewpoint and independently surveyed accuracy.",
+      "basis": "Approximate reported endpoints, county associations and later satellite context retain their source scope. They do not supply a surveyed continuous route or a position for each minute. The independently qualified NWS estimated footprint is linked separately from the retained county endpoints. Static surveyed extent adds no geographic replay or camera position. The 2022 paper reports a camera location and approximate distance to the centerline of the damage path. This source context remains distinct from calibrated frame viewpoint and independently surveyed accuracy.",
       "observations": [
         "one-track-many-records",
         "survey-start",
@@ -23,7 +23,7 @@
       ]
     },
     "appearance": {
-      "basis": "The complete published Figure 6, in three panels, preserves actual Tuscaloosa tornado video frames with estimated time labels. These documentary views have no registered historical interval, camera calibration or physical scale. The existing John Brown and Jason Rosolowski recordings retain their separate documentary context. Aftermath and satellite images retain their different roles. Four Rosolowski panels selected in the 2022 paper retain printed relative labels, an editorial correction of 7 degrees for b, and unknown exposure correspondence with the current edition. No 2022 illustration is hosted or UTC alignment added.",
+      "basis": "The complete published Figure 6, in three panels, preserves actual Tuscaloosa tornado video frames with estimated time labels. These documentary views have no established historical interval, camera calibration or physical scale. The existing John Brown and Jason Rosolowski recordings retain their separate documentary context. Aftermath and satellite images retain their different roles. Four Rosolowski panels selected in the 2022 paper retain printed relative labels, an editorial correction of 7 degrees for b, and unknown exposure correspondence with the current edition. No 2022 illustration is hosted or UTC alignment added.",
       "observations": [
         "rosolowski-2022-panel-a",
         "rosolowski-2022-panel-b",

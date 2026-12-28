@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "conceptual mechanism",
-  "basis_revision": "24baed6b9160932c654c4f99af1c39081494acf9",
+  "basis_revision": "20010dc61808df2907cefc0d8736fcef39656813",
   "application_or_scientific_execution": false,
   "adapter": {
     "source": "docs/obscur-tokens.json",
@@ -16,8 +16,9 @@
   "inputs_sha256_lf": {
     "docs/archive-dossiers.md": "6e87720db048bd68167999b721e6441904dc84eb1b474e920a4bcdfa1be19f73",
     "docs/ground-view-reconstruction.md": "3311e22aef0c18338a69f7badcc2e29371ea3bb71469da5dc67ad64a46188930",
-    "docs/mechanism.json": "7bbb307603e859e141ca8074ee0ce0942479b5d8f3174283498f2692e2556915",
+    "docs/mechanism.json": "60ae215dd57c91058756923be7b46d40444935e8af4d57bd9ec720ce257a2bd8",
     "docs/obscur-tokens.json": "ed5d464e5b4ff40b532c3a38f0474c7cab5a1c5cb1b97ba85eca3cad51de4f6a",
+    "exhibits/el-reno-2013/footage.json": "b342d28a86e1cb5bd7385877c5b3e668cb1944c4a56562d029db1937e8e6fd02",
     "tools/render_mechanism.py": "6e174e91042bb73540c6c079da2b27021bc9bc8ea6a0f4e7c14c8ca11e3f87eb"
   },
   "fonts": {
@@ -46,24 +47,20 @@
     "wide": {
       "width": 1800,
       "height": 800,
-      "labels_within_canvas": 16,
-      "card_height": 381.43619791666663,
+      "labels_within_canvas": 12,
+      "card_height": 252.60611979166663,
       "rendered_body_lines": [
         [
-          "Creator + exact",
-          "locator",
-          "Source clock and",
-          "limits"
+          "Upload position 11:34",
+          "Says 6:27:47 PM CDT"
         ],
         [
-          "Time and viewpoint",
-          "Unknown stays",
-          "unknown"
+          "Clock jumps at 10:46",
+          "No camera position"
         ],
         [
-          "Inspect source and",
-          "time",
-          "Illustration is labeled"
+          "Set to 23:27:47 UTC",
+          "Drawn funnel labeled"
         ]
       ],
       "rendered_footer_lines": [
@@ -80,16 +77,16 @@
       "card_height": 266.05013020833326,
       "rendered_body_lines": [
         [
-          "Creator + exact locator",
-          "Source clock and limits"
+          "Upload position 11:34",
+          "Says 6:27:47 PM CDT"
         ],
         [
-          "Time and viewpoint",
-          "Unknown stays unknown"
+          "Clock jumps at 10:46",
+          "No camera position"
         ],
         [
-          "Inspect source and time",
-          "Illustration is labeled"
+          "Set to 23:27:47 UTC",
+          "Drawn funnel labeled"
         ]
       ],
       "rendered_footer_lines": [
@@ -102,9 +99,9 @@
     }
   },
   "outputs_sha256": {
-    "web/mechanism-obscur-wide.png": "98b60494a90230371c091addba4450d8dc78ce6d8de09c91094eca9cb3b0bae1",
-    "web/mechanism-obscur-wide.svg": "73b6a0cc0341a8a4fa01450e620da790c3e36c7edd4e86b6e3ef308ea1b4fd0d",
-    "web/mechanism-obscur-narrow.png": "fc6ed13dd1787bfe5d3a34a63b6dea4a6559dbcc02a96a6e0af80c98f0047b1f",
-    "web/mechanism-obscur-narrow.svg": "eba319a0368ecda77d2e6767c4ea778068808bf4f4049532d6bbc927abcc1212"
+    "web/mechanism-obscur-wide.png": "739bbe2865b9e6da340dbb8e49bd3bb8d3dba86728b5546c2b2831ef1de4473c",
+    "web/mechanism-obscur-wide.svg": "946bc1e2b4befd5001cc048299ab7e04eee4e7c65791e40b7a0ca222e741f1c2",
+    "web/mechanism-obscur-narrow.png": "9f811877c4b835c0dab2affdaa3c3952fd5a8df02db84b2268ebdcd1f5f5dc1b",
+    "web/mechanism-obscur-narrow.svg": "ecba86b142cc9ab6770cfcfab79299383fffea0fa96141093ce913b0da754375"
   }
 }

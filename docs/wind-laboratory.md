@@ -18,8 +18,8 @@ every tornado.
 The probe evaluates dynamic pressure `q = 0.5 * rho * V²` and generic drag
 `D = q * area * coefficient`, following the
 [NASA explanation of the drag equation](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/drag-equation/).
-Density is fixed at 1.225 kg/m³. Area and coefficient are explicit inputs.
-With those inputs held fixed, doubling speed quadruples calculated force.
+Density is fixed at 1.225 kg/m³. With the default area and coefficient, 100 mph
+gives 1.47 kN, 200 mph four times that.
 Dynamic pressure here is not a central atmospheric pressure deficit.
 
 The component experiment adds the rule with an assumed capacity described below.

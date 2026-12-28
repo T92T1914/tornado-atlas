@@ -52,7 +52,7 @@ for (const [viewport, appearance] of [
     await viewed(page);
     assert.match(await page.locator('#photo-credit').textContent(), /PNG derivative/);
     assert.match(await page.locator('#photo-caption').textContent(), /red annotation/);
-    assert.match(await page.locator('#photo-location').textContent(), /unregistered/);
+    assert.match(await page.locator('#photo-location').textContent(), /not been established/);
     assert.equal(await page.locator('#photo-original').textContent(), 'Open the complete photograph and NIST annotation');
     assert.equal(await page.locator('#photo-source').getAttribute('href'), source + '#page=201');
     assert.equal(await page.locator('#photo-license').getAttribute('href'), source + '#page=4');
@@ -104,7 +104,7 @@ test('roof figure failure and direct entry retain description, source and local 
   await page.waitForFunction(() => document.getElementById('photo-dialog').open &&
     !document.getElementById('photo-failure').hidden && !document.getElementById('photo-retry').hidden);
   assert.match(await page.locator('#photo-full').getAttribute('alt'), /red NIST arrow/);
-  assert.match(await page.locator('#photo-caption').textContent(), /Capture time and camera position are unregistered/);
+  assert.match(await page.locator('#photo-caption').textContent(), /Capture time and camera position have not been established/);
   assert.equal(await page.locator('#photo-source').getAttribute('href'), source + '#page=201');
   assert.equal(await page.locator('#photo-license').getAttribute('href'), source + '#page=4');
   fail = false;
