@@ -84,7 +84,7 @@ class JoplinInstitutionPhotos(unittest.TestCase):
             self.assertEqual(a['data-photo-source'],'https://storymaps.arcgis.com/stories/d64c8d41c28949bd87478f252ac7e378')
             self.assertEqual(a['data-photo-rights'],'https://creativecommons.org/publicdomain/zero/1.0/')
             self.assertIn('photographer unestablished',a['data-photo-credit'])
-            self.assertIn('unregistered',a['data-photo-location'])
+            self.assertIn('not been established',a['data-photo-location'])
             self.assertIn('as the agency published it',a['data-photo-original-label'])
             self.assertIn(dict(label=m['title'],href='joplin.html?photo='+id+'#'+anchor),self.doc['routes'])
 

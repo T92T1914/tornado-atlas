@@ -5,7 +5,7 @@
   "survey": null,
   "layers": {
     "geography": {
-      "basis": "The source damage map is an interpreted display. It is unregistered in Atlas and does not supply an interactive geographic replay.",
+      "basis": "The source damage map is an interpreted display. It has no assigned map position in Atlas and does not supply an interactive geographic replay.",
       "observations": [],
       "media": [
         "nws-blackwell-smoothed-map"
@@ -17,7 +17,7 @@
       "media": []
     },
     "damage": {
-      "basis": "Keep the interpreted damage map, account of debris direction, archive captions and separately inspected small online versions distinct. A caption record does not establish pixel inspection. The preview records describe visible aftermath without surveyed damage classification or historical registration.",
+      "basis": "Keep the interpreted damage map, account of debris direction, archive captions and separately inspected small online versions distinct. A caption record does not establish pixel inspection. The preview records describe visible aftermath without surveyed damage classification or an established time and camera position.",
       "observations": [
         "blackwell-debris-directions",
         "ou-flora62-railroad-yard-caption",

@@ -70,8 +70,8 @@ function showFromLocation(preferred = null) {
     asset: link.href,
     alt: image.alt,
     caption: figure.querySelector('figcaption').textContent,
-    location: radar ? 'The figure retains seven UTC radar labels as the source reports them. It does not register an optical camera, a wind field at street level or a historical appearance interval.' :
-      'Camera capture time and position remain unregistered. No historical clock or viewpoint is assigned.',
+    location: radar ? 'The figure retains seven UTC radar labels as the source reports them. It does not establish a camera position, the wind at street level or the appearance of the tornado at a given time.' :
+      'Camera capture time and position have not been established. No historical clock or viewpoint is assigned.',
     credit: radar ? 'NOAA radar images, enhanced by NIST. Complete report figure, annotations, source credit and original caption retained as a PNG derivative. No government endorsement is implied.' :
       annotated ? 'National Institute of Standards and Technology. Complete photograph rectangle and NIST annotation from the report, retained as a PNG derivative. No separate holder is credited for this figure. No endorsement is implied.' :
       'National Institute of Standards and Technology. Complete embedded report photograph, with no separate holder credited for this figure. No endorsement is implied.',
