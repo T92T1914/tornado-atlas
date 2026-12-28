@@ -223,8 +223,8 @@
 .anchor-key-beside {background:var(--text)}
 .anchor-key-stretch {height:0;border-top:4px dashed var(--text)}
 .anchor-key-marker {flex-basis:16px;width:16px;height:16px;margin:0 6px;border:2px solid var(--text);border-radius:50%}
-.anchor-notes,.anchor-rows-section,.anchor-radar-section {margin-top:34px;padding:20px;border:1px solid var(--line);border-radius:8px;min-width:0;overflow-wrap:anywhere}
-.anchor-notes h2,.anchor-rows-section h2,.anchor-radar-section h2 {font:30px Georgia,serif;margin:0 0 10px}
+.anchor-notes,.anchor-rows-section,.anchor-radar-section,.anchor-chapters-section {margin-top:34px;padding:20px;border:1px solid var(--line);border-radius:8px;min-width:0;overflow-wrap:anywhere}
+.anchor-notes h2,.anchor-rows-section h2,.anchor-radar-section h2,.anchor-chapters-section h2 {font:30px Georgia,serif;margin:0 0 10px}
 .anchor-note-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:16px}
 .anchor-note {padding:14px 16px;border:1px solid var(--line);border-radius:6px;background:var(--panel);min-width:0}
 .anchor-note[hidden] {display:none}
@@ -256,4 +256,13 @@
 .anchor-radar li {padding:14px 16px;border:1px solid var(--line);border-radius:6px;min-width:0}
 .anchor-radar p {margin:0 0 6px;font-size:14px}
 #anchor-radar-source {margin:16px 0 0}
-@media(forced-colors:active){.anchor-notes,.anchor-rows-section,.anchor-radar-section,.anchor-radar-archive,.anchor-note,.anchor-rows li,.anchor-radar li{border:1px solid CanvasText}}
+.anchor-chapters-section[hidden] {display:none}
+.anchor-chapters-section h3 {margin:0 0 6px;font-size:16px}
+.anchor-chapter-now {margin:12px 0 0;font-size:14px}
+.anchor-chapters {list-style:none;margin:16px 0 24px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px}
+.anchor-chapters li {padding:14px 16px;border:1px solid var(--line);border-radius:6px;min-width:0}
+.anchor-chapters li[aria-current=true] {border-color:var(--text);background:var(--panel)}
+.anchor-chapters p {margin:0 0 6px;font-size:14px}
+.anchor-injured {margin:8px 0 16px;padding-left:18px;font-size:14px}
+.anchor-injured li {margin-bottom:8px}
+@media(forced-colors:active){.anchor-notes,.anchor-chapters-section,.anchor-chapters li,.anchor-rows-section,.anchor-radar-section,.anchor-radar-archive,.anchor-note,.anchor-rows li,.anchor-radar li{border:1px solid CanvasText}}

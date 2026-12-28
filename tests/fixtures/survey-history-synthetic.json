@@ -1,0 +1,895 @@
+{
+ "note": "Authored chapters for the two synthetic survey packages. Nothing here is a historical record. Each refusal names the message of each validator.",
+ "history": {
+  "schema": 2,
+  "event": "synthetic-survey",
+  "source": {
+   "name": "Synthetic segment list",
+   "url": "https://example.org/segments.pdf",
+   "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  },
+  "chapters": [
+   {
+    "id": "first-segment",
+    "title": "First segment",
+    "utc": "2000-01-01T00:00:00Z",
+    "begins_as_printed": "0000",
+    "ends_as_printed": "0002",
+    "place_as_printed": "First synthetic mark to second synthetic mark",
+    "killed": 0,
+    "injured": 3,
+    "locator": "Synthetic list, line 1"
+   },
+   {
+    "id": "second-segment",
+    "title": "Second segment",
+    "utc": "2000-01-01T00:02:00Z",
+    "begins_as_printed": "0002",
+    "ends_as_printed": "0007",
+    "place_as_printed": "Second synthetic mark to third synthetic mark",
+    "killed": 1,
+    "injured": 1200,
+    "locator": "Synthetic list, line 2"
+   },
+   {
+    "id": "third-segment",
+    "title": "Third segment",
+    "utc": "2000-01-01T00:07:00Z",
+    "begins_as_printed": "0007",
+    "ends_as_printed": "0010",
+    "place_as_printed": "Third synthetic mark to fourth synthetic mark",
+    "killed": 2,
+    "injured": 4,
+    "locator": "Synthetic list, line 3"
+   }
+  ],
+  "injured": [
+   {
+    "count": 1207,
+    "locator": "Synthetic list, total",
+    "url": "https://example.org/segments.pdf"
+   },
+   {
+    "count": 900,
+    "locator": "Second synthetic list, total",
+    "url": "https://example.org/other"
+   }
+  ]
+ },
+ "refusals": [
+  {
+   "name": "a history that is null",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "history"
+     ],
+     "value": null
+    }
+   ],
+   "python": "Unexpected history fields",
+   "browser": "Unsupported history fields"
+  },
+  {
+   "name": "a history with a list of dead",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "history",
+      "remembrance"
+     ],
+     "value": []
+    }
+   ],
+   "python": "Unexpected history fields",
+   "browser": "Unsupported history fields"
+  },
+  {
+   "name": "a history with no counts of injured",
+   "steps": [
+    {
+     "delete": [
+      "bundle",
+      "history",
+      "injured"
+     ]
+    }
+   ],
+   "python": "Unexpected history fields",
+   "browser": "Unsupported history fields"
+  },
+  {
+   "name": "the history schema of El Reno",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "history",
+      "schema"
+     ],
+     "value": 1
+    }
+   ],
+   "python": "The history belongs to a different event or needs a schema review",
+   "browser": "The history belongs to a different event or needs a schema review"
+  },
+  {
+   "name": "a schema written as text",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "history",
+      "schema"
+     ],
+     "value": "2"
+    }
+   ],
+   "python": "The history belongs to a different event or needs a schema review",
+   "browser": "The history belongs to a different event or needs a schema review"
+  },
+  {
+   "name": "a schema that is true",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "history",
+      "schema"
+     ],
+     "value": true
+    }
+   ],
+   "python": "The history belongs to a different event or needs a schema review",
+   "browser": "The history belongs to a different event or needs a schema review"
+  },
+  {
+   "name": "a history of another event",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "history",
+      "event"
+     ],
+     "value": "el-reno-2013"
+    }
+   ],
+   "python": "The history belongs to a different event or needs a schema review",
+   "browser": "The history belongs to a different event or needs a schema review"
+  },
+  {
+   "name": "a source with a date",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "history",
+      "source",
+      "date"
+     ],
+     "value": "2000"
+    }
+   ],
+   "python": "Unexpected history source fields",
+   "browser": "Unsupported history source fields"
+  },
+  {
+   "name": "a source with no name",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "history",
+      "source",
+      "name"
+     ],
+     "value": " "
+    }
+   ],
+   "python": "The chapters need the name, the plain HTTPS address and the SHA-256 of their source",
+   "browser": "The chapters need the name, the plain HTTPS address and the SHA-256 of their source"
+  },
+  {
+   "name": "a source without HTTPS",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "history",
+      "source",
+      "url"
+     ],
+     "value": "http://example.org/segments.pdf"
+    }
+   ],
+   "python": "The chapters need the name, the plain HTTPS address and the SHA-256 of their source",
+   "browser": "The chapters need the name, the plain HTTPS address and the SHA-256 of their source"
+  },
+  {
+   "name": "a source digest cut short",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "history",
+      "source",
+      "sha256"
+     ],
+     "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   ],
+   "python": "The chapters need the name, the plain HTTPS address and the SHA-256 of their source",
+   "browser": "The chapters need the name, the plain HTTPS address and the SHA-256 of their source"
+  },
+  {
+   "name": "no chapters",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "history",
+      "chapters"
+     ],
+     "value": []
+    }
+   ],
+   "python": "A history needs a bounded list of chapters",
+   "browser": "A history needs a bounded list of chapters"
+  },
+  {
+   "name": "chapters that are no list",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "history",
+      "chapters"
+     ],
+     "value": {
+      "0": {
+       "id": "first-segment",
+       "title": "First segment",
+       "utc": "2000-01-01T00:00:00Z",
+       "begins_as_printed": "0000",
+       "ends_as_printed": "0002",
+       "place_as_printed": "First synthetic mark to second synthetic mark",
+       "killed": 0,
+       "injured": 3,
+       "locator": "Synthetic list, line 1"
+      }
+     }
+    }
+   ],
+   "python": "A history needs a bounded list of chapters",
+   "browser": "A history needs a bounded list of chapters"
+  },
+  {
+   "name": "a chapter with a width",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "history",
+      "chapters",
+      1,
+      "width_yards"
+     ],
+     "value": 100
+    }
+   ],
+   "python": "Unexpected chapter fields",
+   "browser": "Unsupported chapter fields"
+  },
+  {
+   "name": "a chapter with no locator",
+   "steps": [
+    {
+     "delete": [
+      "bundle",
+      "history",
+      "chapters",
+      1,
+      "locator"
+     ]
+    }
+   ],
+   "python": "Unexpected chapter fields",
+   "browser": "Unsupported chapter fields"
+  },
+  {
+   "name": "two chapters with one identity",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "history",
+      "chapters",
+      1,
+      "id"
+     ],
+     "value": "first-segment"
+    }
+   ],
+   "python": "Chapters need distinct identities",
+   "browser": "Chapters need distinct identities"
+  },
+  {
+   "name": "a chapter identity with a space",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "history",
+      "chapters",
+      1,
+      "id"
+     ],
+     "value": "second segment"
+    }
+   ],
+   "python": "Chapters need distinct identities",
+   "browser": "Chapters need distinct identities"
+  },
+  {
+   "name": "a title that calls the chapter observed",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "history",
+      "chapters",
+      1,
+      "title"
+     ],
+     "value": "Observed second segment"
+    }
+   ],
+   "python": "A chapter needs a plain title",
+   "browser": "A chapter needs a plain title"
+  },
+  {
+   "name": "a title of 81 letters",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "history",
+      "chapters",
+      1,
+      "title"
+     ],
+     "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   ],
+   "python": "A chapter needs a plain title",
+   "browser": "A chapter needs a plain title"
+  },
+  {
+   "name": "an empty printed beginning",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "history",
+      "chapters",
+      1,
+      "begins_as_printed"
+     ],
+     "value": ""
+    }
+   ],
+   "python": "A chapter needs its printed times, its printed place and a locator",
+   "browser": "A chapter needs its printed times, its printed place and a locator"
+  },
+  {
+   "name": "a printed end of 41 letters",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "history",
+      "chapters",
+      1,
+      "ends_as_printed"
+     ],
+     "value": "00000000000000000000000000000000000000000"
+    }
+   ],
+   "python": "A chapter needs its printed times, its printed place and a locator",
+   "browser": "A chapter needs its printed times, its printed place and a locator"
+  },
+  {
+   "name": "a printed place with no letter",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "history",
+      "chapters",
+      1,
+      "place_as_printed"
+     ],
+     "value": "12 14"
+    }
+   ],
+   "python": "A chapter needs its printed times, its printed place and a locator",
+   "browser": "A chapter needs its printed times, its printed place and a locator"
+  },
+  {
+   "name": "a locator with a line break",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "history",
+      "chapters",
+      1,
+      "locator"
+     ],
+     "value": "Synthetic list,\nline 2"
+    }
+   ],
+   "python": "A chapter needs its printed times, its printed place and a locator",
+   "browser": "A chapter needs its printed times, its printed place and a locator"
+  },
+  {
+   "name": "a chapter at a second between two minutes",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "history",
+      "chapters",
+      1,
+      "utc"
+     ],
+     "value": "2000-01-01T00:02:30Z"
+    }
+   ],
+   "python": "Survey anchor times need whole minute UTC",
+   "browser": "Survey anchor times need whole minute UTC"
+  },
+  {
+   "name": "a chapter on a day the calendar lacks",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "history",
+      "chapters",
+      1,
+      "utc"
+     ],
+     "value": "2000-02-30T00:02:00Z"
+    }
+   ],
+   "python": "Survey anchor times need whole minute UTC",
+   "browser": "Survey anchor times need whole minute UTC"
+  },
+  {
+   "name": "a chapter one minute after a pin",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "history",
+      "chapters",
+      1,
+      "utc"
+     ],
+     "value": "2000-01-01T00:03:00Z"
+    }
+   ],
+   "python": "A chapter begins on the printed minute of a pinned row",
+   "browser": "A chapter begins on the printed minute of a pinned row"
+  },
+  {
+   "name": "a chapter on the minute of a stretch, which has no pin",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "history",
+      "chapters",
+      1,
+      "utc"
+     ],
+     "value": "2000-01-01T00:04:00Z"
+    }
+   ],
+   "python": "A chapter begins on the printed minute of a pinned row",
+   "browser": "A chapter begins on the printed minute of a pinned row"
+  },
+  {
+   "name": "a chapter after the clock ends",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "history",
+      "chapters",
+      2,
+      "utc"
+     ],
+     "value": "2000-01-01T00:11:00Z"
+    }
+   ],
+   "python": "A chapter begins on the printed minute of a pinned row",
+   "browser": "A chapter begins on the printed minute of a pinned row"
+  },
+  {
+   "name": "chapters out of order",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "history",
+      "chapters",
+      0,
+      "utc"
+     ],
+     "value": "2000-01-01T00:07:00Z"
+    }
+   ],
+   "python": "Chapters must be ordered and begin at different times",
+   "browser": "Chapters must be ordered and begin at different times"
+  },
+  {
+   "name": "two chapters on one minute written two ways",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "history",
+      "chapters",
+      2,
+      "utc"
+     ],
+     "value": "2000-01-01T00:02:00+00:00"
+    }
+   ],
+   "python": "Chapters must be ordered and begin at different times",
+   "browser": "Chapters must be ordered and begin at different times"
+  },
+  {
+   "name": "a killed count below zero",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "history",
+      "chapters",
+      1,
+      "killed"
+     ],
+     "value": -1
+    }
+   ],
+   "python": "A chapter gives its killed and its injured as whole numbers",
+   "browser": "A chapter gives its killed and its injured as whole numbers"
+  },
+  {
+   "name": "a killed count that is true",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "history",
+      "chapters",
+      1,
+      "killed"
+     ],
+     "value": true
+    }
+   ],
+   "python": "A chapter gives its killed and its injured as whole numbers",
+   "browser": "A chapter gives its killed and its injured as whole numbers"
+  },
+  {
+   "name": "an injured count of a half",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "history",
+      "chapters",
+      1,
+      "injured"
+     ],
+     "value": 1.5
+    }
+   ],
+   "python": "A chapter gives its killed and its injured as whole numbers",
+   "browser": "A chapter gives its killed and its injured as whole numbers"
+  },
+  {
+   "name": "an injured count that is unknown",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "history",
+      "chapters",
+      1,
+      "injured"
+     ],
+     "value": null
+    }
+   ],
+   "python": "A chapter gives its killed and its injured as whole numbers",
+   "browser": "A chapter gives its killed and its injured as whole numbers"
+  },
+  {
+   "name": "an injured count no browser can hold exactly",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "history",
+      "chapters",
+      1,
+      "injured"
+     ],
+     "value": 9007199254740992
+    }
+   ],
+   "python": "A chapter gives its killed and its injured as whole numbers",
+   "browser": "A chapter gives its killed and its injured as whole numbers"
+  },
+  {
+   "name": "an empty list of counts",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "history",
+      "injured"
+     ],
+     "value": []
+    }
+   ],
+   "python": "A history gives every count of injured in a bounded list",
+   "browser": "A history gives every count of injured in a bounded list"
+  },
+  {
+   "name": "nine counts of injured",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "history",
+      "injured"
+     ],
+     "value": [
+      {
+       "count": 0,
+       "locator": "Synthetic list",
+       "url": "https://example.org/segments.pdf"
+      },
+      {
+       "count": 1,
+       "locator": "Synthetic list",
+       "url": "https://example.org/segments.pdf"
+      },
+      {
+       "count": 2,
+       "locator": "Synthetic list",
+       "url": "https://example.org/segments.pdf"
+      },
+      {
+       "count": 3,
+       "locator": "Synthetic list",
+       "url": "https://example.org/segments.pdf"
+      },
+      {
+       "count": 4,
+       "locator": "Synthetic list",
+       "url": "https://example.org/segments.pdf"
+      },
+      {
+       "count": 5,
+       "locator": "Synthetic list",
+       "url": "https://example.org/segments.pdf"
+      },
+      {
+       "count": 6,
+       "locator": "Synthetic list",
+       "url": "https://example.org/segments.pdf"
+      },
+      {
+       "count": 7,
+       "locator": "Synthetic list",
+       "url": "https://example.org/segments.pdf"
+      },
+      {
+       "count": 8,
+       "locator": "Synthetic list",
+       "url": "https://example.org/segments.pdf"
+      }
+     ]
+    }
+   ],
+   "python": "A history gives every count of injured in a bounded list",
+   "browser": "A history gives every count of injured in a bounded list"
+  },
+  {
+   "name": "a count marked as preferred",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "history",
+      "injured",
+      0,
+      "preferred"
+     ],
+     "value": true
+    }
+   ],
+   "python": "Unexpected count of injured fields",
+   "browser": "Unsupported count of injured fields"
+  },
+  {
+   "name": "a count written as text",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "history",
+      "injured",
+      0,
+      "count"
+     ],
+     "value": "1207"
+    }
+   ],
+   "python": "A count of injured needs a whole number, a locator and a plain HTTPS address",
+   "browser": "A count of injured needs a whole number, a locator and a plain HTTPS address"
+  },
+  {
+   "name": "a count with no locator",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "history",
+      "injured",
+      0,
+      "locator"
+     ],
+     "value": ""
+    }
+   ],
+   "python": "A count of injured needs a whole number, a locator and a plain HTTPS address",
+   "browser": "A count of injured needs a whole number, a locator and a plain HTTPS address"
+  },
+  {
+   "name": "a count with a script address",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "history",
+      "injured",
+      0,
+      "url"
+     ],
+     "value": "javascript:void(0)"
+    }
+   ],
+   "python": "A count of injured needs a whole number, a locator and a plain HTTPS address",
+   "browser": "A count of injured needs a whole number, a locator and a plain HTTPS address"
+  },
+  {
+   "name": "one count listed twice",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "history",
+      "injured",
+      1,
+      "count"
+     ],
+     "value": 1207
+    }
+   ],
+   "python": "Counts of injured are listed once each",
+   "browser": "Counts of injured are listed once each"
+  }
+ ],
+ "admitted": [
+  {
+   "name": "a chapter minute with a numeric offset",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "history",
+      "chapters",
+      1,
+      "utc"
+     ],
+     "value": "2000-01-01T00:02:00+00:00"
+    }
+   ]
+  },
+  {
+   "name": "one count of injured",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "history",
+      "injured"
+     ],
+     "value": [
+      {
+       "count": 1207,
+       "locator": "Synthetic list, total",
+       "url": "https://example.org/segments.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a count of zero",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "history",
+      "injured",
+      1,
+      "count"
+     ],
+     "value": 0
+    }
+   ]
+  },
+  {
+   "name": "one chapter that opens on the last pin",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "history",
+      "chapters"
+     ],
+     "value": [
+      {
+       "id": "third-segment",
+       "title": "Third segment",
+       "utc": "2000-01-01T00:10:00Z",
+       "begins_as_printed": "0007",
+       "ends_as_printed": "0010",
+       "place_as_printed": "Third synthetic mark to fourth synthetic mark",
+       "killed": 2,
+       "injured": 4,
+       "locator": "Synthetic list, line 3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "the largest count a browser holds exactly",
+   "steps": [
+    {
+     "set": [
+      "bundle",
+      "history",
+      "chapters",
+      1,
+      "injured"
+     ],
+     "value": 9007199254740991
+    }
+   ]
+  }
+ ]
+}

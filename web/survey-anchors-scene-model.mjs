@@ -77,6 +77,29 @@ export function shownNotes(notes,track,marker,offset){
   }).map(note=>note.id);
 }
 
+// What the chapters of a package say. A chapter is one segment of the path as
+// its source lists it. It opens on a pinned row, so these words name that row
+// and call its position an estimate.
+export function chapterIntroduction(member){
+  return `Each chapter is one segment of the path, taken from ${closed(member.source.name)} A chapter opens at the printed start of its segment, on a row that is pinned on the midline. The position there is an estimate.`;
+}
+export function chapterLines(track,chapter){
+  const row=track.rows.get(chapter.row),pin=track.pins.find(candidate=>candidate.row===chapter.row);
+  return {
+    printed:`${closed(chapter.place_as_printed)} Printed times ${chapter.begins_as_printed} and ${chapter.ends_as_printed}. Clock label at the start ${pin.display_time}.`,
+    counts:`${chapter.killed.toLocaleString('en-US')} killed and ${chapter.injured.toLocaleString('en-US')} injured in this segment.`,
+    opens:`Opens at ${chapter.utc.slice(11,16)} UTC on ${row.label}. Position: ${basisLabel(row.basis).toLowerCase()}.`,
+    locator:`Printed in: ${closed(chapter.locator)}`,
+  };
+}
+export function chapterShownText(chapter){
+  return chapter?`At this time: ${chapter.title}, printed times ${chapter.begins_as_printed} and ${chapter.ends_as_printed}.`:'No chapter has opened at this time.';
+}
+// The counts for the whole path. When the sources print more than one, the words say so and prefer none.
+export function injuredText(member){
+  return member.injured.length>1?'The sources print different counts. Each is shown with the place that prints it. None is preferred.':'The count is shown with the place that prints it.';
+}
+
 // The part of the midline between two of its own distances, as coordinates.
 export function midlineSlice(coordinates,cumulative,from,to){
   if(!(from<=to))throw new RangeError('A slice needs ordered distances.');

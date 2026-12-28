@@ -2,15 +2,19 @@
 // outline, the midline the package computed from it, each estimated pin, each
 // stretch and one marker. For a version 4 package it also draws each radar
 // point from the second of its sweep on, as an open diamond that is joined to
-// nothing, and lists the points under the scene. It draws no funnel, no width,
-// no wind, no velocity and no radar frame. Every word about a basis or a radar
-// point comes from survey-anchors-scene-model.mjs.
+// nothing, and lists the points under the scene. The chapters of a package
+// that holds them are a list with two buttons, and the scene draws nothing for
+// a chapter. It draws no funnel, no width, no wind, no velocity and no
+// radar frame. Every word about a basis, a chapter or a radar point comes from
+// survey-anchors-scene-model.mjs.
 import {PlaybackClock} from './playback-model.mjs';
 import {displayClock} from './event-package-model.mjs';
 import {localPoint,sceneProject,initialSeconds} from './reconstruction-model.mjs';
 import {prepareSurveyTrack,markerAt,radarPointsAt} from './survey-anchors-model.mjs';
+import {chapterAt,adjacentChapter} from './replay-context-model.mjs';
 import {basisLabel,placementWords,rowDistance,statusText,shownNotes,midlineSlice,allInView,fitDistance,gridStep,labelPlaces,sceneLabel,closed,
-  radarWords,radarLabel,radarLines,radarLegend,radarArchiveText,radarShownText} from './survey-anchors-scene-model.mjs';
+  radarWords,radarLabel,radarLines,radarLegend,radarArchiveText,radarShownText,
+  chapterIntroduction,chapterLines,chapterShownText,injuredText} from './survey-anchors-scene-model.mjs';
 
 const el=id=>document.getElementById(id);
 const setText=(node,value)=>{if(node.textContent!==value)node.textContent=value;};
@@ -78,6 +82,42 @@ export function mountSurveyReplay({event,config,data}){
     const button=make('button',`Go to ${row.label}`);button.type='button';
     button.addEventListener('click',()=>seek(rowSeconds(row)));
     item.append(head,printed,placed,locator,button);list.append(item);rowItems.set(row.id,item);
+  }
+
+  // The chapters of a package that holds a history member, and its counts of injured for the whole path.
+  const story=data.history??null,chapterItems=new Map();
+  el('anchor-chapters-section').hidden=!story;
+  const chapterList=el('anchor-chapters'),injuredList=el('anchor-injured');
+  chapterList.replaceChildren();injuredList.replaceChildren();
+  if(story){
+    el('anchor-chapters-introduction').textContent=chapterIntroduction(story);
+    for(const chapter of track.chapters){
+      const item=make('li'),words=chapterLines(track,chapter);
+      item.dataset.chapter=chapter.id;
+      const button=make('button',`Go to ${chapter.title}`);button.type='button';
+      button.addEventListener('click',()=>seek(chapter.mapSeconds));
+      item.append(make('h3',chapter.title),make('p',words.printed),make('p',words.counts),make('p',words.opens,'replay-help'),make('p',words.locator,'replay-help'),button);
+      chapterList.append(item);chapterItems.set(chapter,item);
+    }
+    el('anchor-injured-help').textContent=injuredText(story);
+    for(const count of story.injured){
+      const item=make('li'),link=make('a',count.locator);
+      link.href=count.url;link.target='_blank';link.rel='noopener';
+      item.append(make('span',count.count.toLocaleString('en-US'),'anchor-note-value'),document.createTextNode(' '),link);injuredList.append(item);
+    }
+    const source=el('anchor-chapters-source');
+    source.textContent=story.source.name;source.href=story.source.url;
+    el('anchor-chapters-digest').textContent=`SHA-256 ${story.source.sha256}`;
+    for(const [id,direction] of [['anchor-chapter-previous',-1],['anchor-chapter-next',1]])el(id).addEventListener('click',()=>{
+      const chapter=adjacentChapter(track.chapters,clock.seconds,direction);
+      if(!chapter)return;
+      seek(chapter.mapSeconds);
+      // A button that has no chapter left goes out of use. The focus moves to the other one, or to the button of the
+      // chapter when there is only one, so a keyboard keeps its place.
+      if(!el(id).disabled)return;
+      const other=el(direction<0?'anchor-chapter-next':'anchor-chapter-previous');
+      (other.disabled?chapterItems.get(chapter).querySelector('button'):other).focus();
+    });
   }
 
   // Every note, built once. Each shows only while its own rule holds.
@@ -258,6 +298,15 @@ export function mountSurveyReplay({event,config,data}){
     for(const [id,item] of rowItems){
       const current=String(id===marker.row||marker.stretches.includes(id));
       if(item.getAttribute('aria-current')!==current)item.setAttribute('aria-current',current);
+    }
+    if(story){
+      const chapter=chapterAt(track.chapters,clock.seconds);
+      setText(el('anchor-chapter-now'),chapterShownText(chapter));
+      for(const [candidate,item] of chapterItems){
+        const current=String(candidate===chapter);
+        if(item.getAttribute('aria-current')!==current)item.setAttribute('aria-current',current);
+      }
+      for(const [id,direction] of [['anchor-chapter-previous',-1],['anchor-chapter-next',1]])el(id).disabled=!adjacentChapter(track.chapters,clock.seconds,direction);
     }
     if(member)setText(el('anchor-radar-shown'),radarShownText(track,radarPointsAt(track,second).length));
     el('anchor-link').href=momentURL(second).href;

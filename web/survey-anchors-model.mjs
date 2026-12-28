@@ -10,6 +10,11 @@
 // there. It is not a position of a tornado, and the marker never reads it.
 // The checks hold every radar point to the entry of its sweep in the member
 // radar_track, and every entry to its own numbers.
+//
+// Either version may also hold a member history with the chapters of the path.
+// A chapter begins on the UTC minute of a pin, so the marker stands on a
+// printed row when a chapter opens. The member gives every count of injured
+// the sources print and prefers none.
 export const SURVEY_COVERAGE=Object.freeze({positions:'survey_time_anchors',between_positions:'outline_midline_constant_speed',camera:'free_orbit',appearance:'none'});
 export const RADAR_COVERAGE=Object.freeze({...SURVEY_COVERAGE,radar:'lowest_sweep_velocity_couplet'});
 export const RADAR_ROLE='radar_couplet_center';
@@ -62,6 +67,9 @@ const PIN_FIELDS=['along_m','basis','display_time','role','row','source_sha256',
 const ROW_FIELDS=['along_m','basis','id','label','locator','outline_width_m','place_as_printed','placed_from','placement','range_m','reference','time_as_printed','utc'];
 const LEG_FIELDS=['basis','from','length_m','to'];
 const NOTE_FIELDS=['id','kind','quantity','shown','statement','values'];
+// Schema 1 of a history member is the one of El Reno, which the build checks in atlas/history.py.
+const HISTORY_SCHEMA=2,HISTORY_FIELDS=['chapters','event','injured','schema','source'],HISTORY_SOURCE_FIELDS=['name','sha256','url'];
+const CHAPTER_FIELDS=['begins_as_printed','ends_as_printed','id','injured','killed','locator','place_as_printed','title','utc'],COUNT_FIELDS=['count','locator','url'];
 // Software tolerances. Neither is a historical uncertainty.
 const PIN_TOLERANCE_DEGREES=5e-6,LENGTH_TOLERANCE_M=0.01;
 const idPattern=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -95,6 +103,8 @@ const minute=value=>{
 const NOTE_KINDS={source_conflict:2,source_statement:1};
 // A count above zero that both validators read as the same whole number.
 const whole=value=>Number.isSafeInteger(value)&&value>0;
+// A count of people, which may be zero.
+const count=value=>Number.isSafeInteger(value)&&value>=0;
 const place=point=>Array.isArray(point)&&point.length===2&&point.every(number)&&Math.abs(point[0])<=180&&Math.abs(point[1])<=90;
 // The milliseconds since 1970 that a UTC text of one exact form names, or null for any other text.
 // A date the calendar does not hold is no time. Date.parse would roll it into the next day or month.
@@ -308,8 +318,49 @@ export function validateSurveyAnchors(data,config){
       if(seen.get(shown.row)?.placement!=='stretch')fail('A clock note shown inside a stretch names that stretch.');
     }else fail('Unsupported clock note display.');
   }
+  if(Object.hasOwn(data,'history'))validateSegmentHistory(data.history,eventId,new Set([...pins.values()].map(pin=>pin.stamp)));
   if(radar)validateRadarTrack(data,config,radarPoints);
   return data;
+}
+
+// Check the chapters of a version 3 or version 4 package and its counts of
+// injured. minutes holds the printed minute of every pin. A chapter that
+// begins at any other time is refused, because the marker would stand between
+// two rows there and its place would be interpolated. Each count of injured is
+// listed once.
+function validateSegmentHistory(member,eventId,minutes){
+  const fail=message=>{throw new Error(message);};
+  if(!fields(member,HISTORY_FIELDS))fail('Unsupported history fields.');
+  if(member.schema!==HISTORY_SCHEMA||member.event!==eventId)fail('The history belongs to a different event or needs a schema review.');
+  const source=member.source;
+  if(!fields(source,HISTORY_SOURCE_FIELDS))fail('Unsupported history source fields.');
+  if(!text(source.name)||typeof source.url!=='string'||!addressPattern.test(source.url)||typeof source.sha256!=='string'||!digestPattern.test(source.sha256))
+    fail('The chapters need the name, the plain HTTPS address and the SHA-256 of their source.');
+  if(!Array.isArray(member.chapters)||member.chapters.length<1||member.chapters.length>32)fail('A history needs a bounded list of chapters.');
+  const seen=new Set();
+  let previous=-Infinity;
+  for(const chapter of member.chapters){
+    if(!fields(chapter,CHAPTER_FIELDS))fail('Unsupported chapter fields.');
+    if(!identity(chapter.id)||seen.has(chapter.id))fail('Chapters need distinct identities.');
+    seen.add(chapter.id);
+    if(!text(chapter.title,80)||claimsAFinding.test(chapter.title))fail('A chapter needs a plain title.');
+    if(!readable(chapter.begins_as_printed,40)||!readable(chapter.ends_as_printed,40)||!text(chapter.place_as_printed)||!text(chapter.locator))
+      fail('A chapter needs its printed times, its printed place and a locator.');
+    const stamp=minute(chapter.utc);
+    if(Number.isNaN(stamp))fail('Survey anchor times need whole minute UTC.');
+    if(!minutes.has(stamp))fail('A chapter begins on the printed minute of a pinned row.');
+    if(stamp<=previous)fail('Chapters must be ordered and begin at different times.');
+    previous=stamp;
+    if(!count(chapter.killed)||!count(chapter.injured))fail('A chapter gives its killed and its injured as whole numbers.');
+  }
+  const counts=member.injured;
+  if(!Array.isArray(counts)||counts.length<1||counts.length>8)fail('A history gives every count of injured in a bounded list.');
+  for(const item of counts){
+    if(!fields(item,COUNT_FIELDS))fail('Unsupported count of injured fields.');
+    if(!count(item.count)||!text(item.locator)||typeof item.url!=='string'||!addressPattern.test(item.url))
+      fail('A count of injured needs a whole number, a locator and a plain HTTPS address.');
+  }
+  if(new Set(counts.map(item=>item.count)).size!==counts.length)fail('Counts of injured are listed once each.');
 }
 
 // Check the radar part of a version 4 package: its sources, the member
@@ -506,8 +557,13 @@ export function prepareSurveyTrack(data,config){
       height_above_antenna_m:point.properties.height_above_antenna_m,beam_height_m:point.properties.beam_height_m,
       beam_width_m:point.properties.beam_width_m,range_m:point.properties.range_m,coordinates:point.geometry.coordinates});
   }).sort((one,other)=>one.seconds-other.seconds);
+  // A chapter opens at the second of the pin that has its printed minute. The checks above refuse any other time.
+  const chapters=(data.history?.chapters??[]).map(chapter=>{
+    const mapSeconds=(Date.parse(chapter.utc)-start)/1000;
+    return Object.freeze({...chapter,mapSeconds,row:pins.find(pin=>pin.seconds===mapSeconds).row});
+  });
   return Object.freeze({start,duration,coordinates:midline.geometry.coordinates,cumulative:midline.properties.cumulative_m,
-    pins,rows,legs:data.anchor_rows.legs,stretches:data.anchor_rows.rows.filter(row=>row.placement==='stretch'),radar:Object.freeze(radar)});
+    pins,rows,legs:data.anchor_rows.legs,stretches:data.anchor_rows.rows.filter(row=>row.placement==='stretch'),radar:Object.freeze(radar),chapters:Object.freeze(chapters)});
 }
 
 // The radar points the scene draws at a clock offset: each point inside the

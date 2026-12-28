@@ -98,8 +98,8 @@ class RadarTrackPackageTest(unittest.TestCase):
         cls.points = [feature for feature in cls.features if feature["properties"]["role"] == RADAR_ROLE]
 
     def without_radar(self):
-        """The kept bundle with its radar points and its member `radar_track` taken out."""
-        plain = {key: value for key, value in copy.deepcopy(self.bundle).items() if key != "radar_track"}
+        """The kept bundle with its radar points and the two later members, `radar_track` and `history`, taken out."""
+        plain = {key: value for key, value in copy.deepcopy(self.bundle).items() if key not in ("radar_track", "history")}
         plain["geometry"]["features"] = [feature for feature in plain["geometry"]["features"] if feature["properties"]["role"] != RADAR_ROLE]
         return plain
 
@@ -176,12 +176,20 @@ class RadarTrackPackageTest(unittest.TestCase):
 
     def test_the_pins_the_legs_and_the_notes_are_those_of_the_version_3_package(self):
         plain = self.without_radar()
-        self.assertEqual(hashlib.sha256(bundle_bytes(plain)).hexdigest(), VERSION_3_BUNDLE)
+        # The two counts of injured name their tabs with more words than version 3 did. With those words left out the
+        # bundle has the SHA-256 it had.
+        shorter = copy.deepcopy(plain)
+        injured = next(note for note in shorter["clock_notes"]["notes"] if note["id"] == "injured")
+        for value, tab in zip(injured["values"], ("Tornado Data tab", "Storm Data tab")):
+            start, found, _ = value["locator"].partition(tab)
+            self.assertEqual(found, tab)
+            value["locator"] = start + tab
+        self.assertEqual(hashlib.sha256(bundle_bytes(shorter)).hexdigest(), VERSION_3_BUNDLE)
         # Taken as a version 3 package, what is left validates as it did.
         older = {key: value for key, value in self.config.items() if key != "radar_sources"}
         older.update(schema_version=3, coverage={key: value for key, value in self.config["coverage"].items() if key != "radar"})
         validate_replay(older, plain)
-        self.assertEqual(list(self.bundle), [*plain, "radar_track"])
+        self.assertEqual(list(self.bundle), [*plain, "radar_track", "history"])
         self.assertEqual(self.features[:len(plain["geometry"]["features"])], plain["geometry"]["features"])
         self.assertEqual(self.features[len(plain["geometry"]["features"]):], self.points)
 

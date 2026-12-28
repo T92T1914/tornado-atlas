@@ -8781,11 +8781,11 @@
         "values": [
           {
             "value": "583",
-            "locator": "NWS Norman event page for May 3, 1999, Tornado Data tab"
+            "locator": "NWS Norman event page for May 3, 1999, Tornado Data tab. The page says that the number was estimated from figures of the Department of Health"
           },
           {
             "value": "295",
-            "locator": "NWS Norman event page for May 3, 1999, Storm Data tab"
+            "locator": "NWS Norman event page for May 3, 1999, Storm Data tab, in a table the page introduces as preliminary reports"
           }
         ]
       },
@@ -10201,6 +10201,73 @@
           "difference_ms": 32.2
         },
         "result": "not_placed"
+      }
+    ]
+  },
+  "history": {
+    "schema": 2,
+    "event": "bridge-creek-moore-1999",
+    "source": {
+      "name": "Storm Data, NWS Norman edition for May 1999",
+      "url": "https://www.weather.gov/media/oun/stormdata/oun199905.pdf",
+      "sha256": "9bdff26f153612f5cf9b1ea9a416d6c1041bdb26d72cc60ea730918a7ebcfa6b"
+    },
+    "chapters": [
+      {
+        "id": "grady-county",
+        "title": "Grady County",
+        "utc": "1999-05-03T23:26:00Z",
+        "begins_as_printed": "1726CST",
+        "ends_as_printed": "1800CST",
+        "place_as_printed": "2 SSW Amber to 8 ESE Tuttle",
+        "killed": 12,
+        "injured": 39,
+        "locator": "PDF page 3, the entry described as Tornado A9 (Grady County portion)"
+      },
+      {
+        "id": "mcclain-county",
+        "title": "McClain County",
+        "utc": "1999-05-04T00:00:00Z",
+        "begins_as_printed": "1800CST",
+        "ends_as_printed": "1812CST",
+        "place_as_printed": "8 N Blanchard to 4 NE Newcastle",
+        "killed": 1,
+        "injured": 17,
+        "locator": "PDF page 3, the entry described as Tornado A9 (McClain County portion)"
+      },
+      {
+        "id": "cleveland-county",
+        "title": "Cleveland County",
+        "utc": "1999-05-04T00:12:00Z",
+        "begins_as_printed": "1812CST",
+        "ends_as_printed": "1830CST",
+        "place_as_printed": "6 WSW Moore to 4 NE Moore",
+        "killed": 11,
+        "injured": 293,
+        "locator": "PDF page 4, the entry described as Tornado A9 (Cleveland County portion)"
+      },
+      {
+        "id": "oklahoma-county",
+        "title": "Oklahoma County",
+        "utc": "1999-05-04T00:30:00Z",
+        "begins_as_printed": "1830CST",
+        "ends_as_printed": "1848CST",
+        "place_as_printed": "4 S Del City to 2 W Midwest City",
+        "killed": 12,
+        "injured": 234,
+        "locator": "PDF page 4, the entry described as Tornado A9 (Oklahoma County portion)"
+      }
+    ],
+    "injured": [
+      {
+        "count": 583,
+        "locator": "NWS Norman event page for May 3, 1999, Tornado Data tab. The page says that the number was estimated from figures of the Department of Health",
+        "url": "https://www.weather.gov/oun/events-19990503"
+      },
+      {
+        "count": 295,
+        "locator": "NWS Norman event page for May 3, 1999, Storm Data tab, in a table the page introduces as preliminary reports",
+        "url": "https://www.weather.gov/oun/events-19990503"
       }
     ]
   }

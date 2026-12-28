@@ -458,11 +458,9 @@ to the whole outline again when the scene changes size.
 
 `tests/browser/replay-survey-anchors.test.mjs` holds this at 390 and 1280 px
 for the fixture and for the published package. It takes its expectations from
-the package files and not from the page modules. Two parts of the design note
-are not built, because they belong to members that admit only El Reno today.
-They are the chapters by county segment, each on the UTC minute of a pin, and
-the two counts of injured in the history member. The published package shows
-the two counts as a note beside the clock. It holds no radar frame.
+the package files and not from the page modules. One part of the design note
+is not built. The published package holds no radar frame, because the member
+for such frames admits only those of El Reno today.
 
 ## Radar points
 
@@ -591,6 +589,47 @@ ends with the statement on the archive that the package carries. A version 3
 replay shows none of this.
 `tests/browser/replay-radar-points.test.mjs` tests the scene, the list under
 it and the list of volumes on the page of the event.
+
+## Chapters of a survey replay
+
+A package of version 3 or 4 may hold a member `history` with the chapters of
+the path and the counts of injured. Its `schema` is 2. Schema 1 is the
+history of El Reno, which `atlas/history.py` checks, and a survey package
+that carries it is refused.
+
+A chapter is one segment of the path as a source lists it. It gives the two
+printed times and the two printed places of the segment, the killed and the
+injured the source counts there, a locator and a UTC minute. That minute is
+the printed minute of a pin. At any other time the marker stands between two
+rows and its place is interpolated, so both validators refuse a chapter that
+opens there or on the minute of a stretch. Chapters are in order of time and
+no two open together. The member names its source once, with the address and
+the SHA-256 of the file.
+
+`injured` lists every count for the whole path that the sources print, each
+with its locator and its address. No two are the same, and no field prefers
+one. The member has no field for a length, a width, a rating or a wind of a
+segment.
+
+`exhibits/bridge-creek-moore-1999/history.json` holds the member of Bridge
+Creek and Moore. Its four chapters are the county segments of Storm Data, and
+they open on the start and on rows 3, 6 and 10. The two counts of injured are
+583, which the event page of NWS Norman says was estimated, and 295, which
+stands in a table of preliminary reports on the same page. Both also stand in
+a note beside the clock, and the build stops when the two disagree. The killed
+of the four segments add up to 36 and the injured to 583.
+
+The player lists the chapters under the scene. Each names the segment, its two
+printed times, its places, its counts and the row it opens on. A button on
+each and two buttons above the list move the clock to an opening. The list
+marks the chapter the clock is in, and the scene draws nothing for it. A
+package with no such member shows no list.
+
+`tests/fixtures/survey-history-synthetic.json` holds an authored member with
+42 refusals, and `tests/test_survey_history.py` and
+`tests/survey-history.test.mjs` hold both validators to them. The second also
+compares the two at every place of the member with 17 values of other kinds.
+`tests/browser/replay-chapters.test.mjs` holds the list at 390 and 1280 px.
 
 ## Extending reviewed coverage
 
