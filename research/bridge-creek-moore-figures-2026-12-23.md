@@ -273,11 +273,12 @@ the museum says. It is not made here.
    reading does not test whether the map in the figure has one scale
    throughout.
 3. Figure 10 was read for what it prints. Its lines were not measured.
-4. Of Figure 8 two panels were read, and only for the marks above. Its
-   dashed center line was not traced, so the center line of the survey has
-   not been compared with the midline of the package. The other panels cover
-   the rest of the path. They were not read, so this record cannot say that
-   nothing in them bears on a pin.
+4. Of Figure 8 two panels were read for this record, and only for the marks
+   above. The dashed center line was read in all six panels on December 26,
+   2026, in the
+   [center line record](bridge-creek-moore-center-line-2026-12-26.md). At the
+   107 positions read there it lies up to 202 m from the midline of the
+   package. What the other panels show about a pin is listed there.
 5. The label of Figure 8 is taken to point where its two leader lines meet.
    The paper does not say what the label marks, and the two panels that carry
    it point 0.33 km apart by this reading.
