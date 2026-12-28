@@ -13,7 +13,7 @@ from .history import source_url
 from .cameras import validate_camera_context
 from .reported_widths import validate_reported_widths
 from .funnel_estimate import validate_funnel_estimate
-from .survey_anchors import RADAR_COVERAGE, RADAR_ROLE, SURVEY_COVERAGE, SURVEY_ROLES, validate_survey_anchors
+from .survey_anchors import RADAR_COVERAGE, RADAR_ROLE, SURVEY_COVERAGE, SURVEY_ROLES, _place, validate_survey_anchors
 
 COVERAGE = {"positions": "published_minute_samples",
             "between_positions": "linear_longitude_latitude",
@@ -599,14 +599,36 @@ def validate_index(index):
         raise ValueError("Default event is absent")
 
 
+def _feature_shape(feature):
+    """The kind of a feature and its coordinates, or a refusal when it has another shape.
+
+    The browser makes the same check in `web/event-package-model.mjs`. What
+    a role and its fields mean is checked afterwards.
+    """
+    geometry = feature.get("geometry") if isinstance(feature, dict) else None
+    if not isinstance(geometry, dict) or not isinstance(feature.get("properties"), dict):
+        raise ValueError("A geographic feature needs a geometry and properties")
+    kind, coordinates = geometry.get("type"), geometry.get("coordinates")
+    if kind not in ("Point", "LineString", "Polygon"):
+        raise ValueError("Unsupported geographic feature role")
+    places = [coordinates] if kind == "Point" else coordinates
+    if kind == "Polygon" and isinstance(coordinates, list):
+        places = [place for ring in coordinates for place in (ring if isinstance(ring, list) else [None])]
+    if not isinstance(places, list) or not all(_place(place) for place in places):
+        raise ValueError("Invalid geographic coordinates")
+    return kind, coordinates
+
+
 def validate_replay(config, bundle):
     # Version 3 places times a survey printed, and version 4 adds radar points beside them.
     # Versions 1 and 2 keep their fields and their rules.
-    version = config.get("schema_version") if isinstance(config, dict) and type(config.get("schema_version")) is int else None
+    version = config.get("schema_version") if isinstance(config, dict) else None
+    if type(version) is not int:
+        raise ValueError("The replay version must be written as a whole number")
     survey, radar = version in (3, 4), version == 4
     fields(config, ("schema_version", "event_id", "bundle", "clock", "geography_source", "coverage")
            + (("placement_sources",) if survey else ()) + (("radar_sources",) if radar else ()), "replay")
-    if type(config["schema_version"]) is not int or config["schema_version"] not in (1, 2, 3, 4):
+    if version not in (1, 2, 3, 4):
         raise ValueError("Unsupported replay version")
     if config["event_id"] != bundle["exhibit"]["id"]:
         raise ValueError("Replay and exhibit identities differ")
@@ -636,40 +658,36 @@ def validate_replay(config, bundle):
     source_url(source["url"])
     if not isinstance(source["sha256"], str) or not re.fullmatch(r"[0-9a-f]{64}", source["sha256"]):
         raise ValueError("Invalid geography source digest")
-    if any(bundle["geometry"]["source"].get(key) != value for key, value in source.items()):
+    geography = bundle.get("geometry")
+    if not isinstance(geography, dict) or not isinstance(geography.get("source"), dict) or not isinstance(geography.get("features"), list):
+        raise ValueError("Replay geography needs its source and a list of features")
+    if any(geography["source"].get(key) != value for key, value in source.items()):
         raise ValueError("Geography source differs from reviewed package")
     kinds = {kind: [] for kind in ("Point", "LineString", "Polygon")}
     roles = SURVEY_ROLES if survey else {"Point": "published_center_position", "LineString": "published_center_path", "Polygon": "published_tornado_outline"}
-    for feature in bundle["geometry"]["features"]:
-        kind = feature["geometry"]["type"]
+    shapes = [_feature_shape(feature) for feature in geography["features"]]
+    for feature, (kind, coordinates) in zip(geography["features"], shapes):
         if radar and kind == "Point" and feature["properties"].get("role") == RADAR_ROLE:
             # A radar point is no pin and comes from no file of the geography. The survey checks hold it to its sweep.
             continue
-        if kind not in kinds or feature["properties"].get("role") != roles[kind]:
+        if feature["properties"].get("role") != roles[kind]:
             raise ValueError("Unsupported geographic feature role")
         if feature["properties"].get("source_sha256") != source["sha256"] or feature["properties"].get("source_url") != source["url"]:
             raise ValueError("Geographic feature provenance differs")
+        if kind == "LineString" and len(coordinates) < 2:
+            raise ValueError("Replay path needs at least two coordinates")
+        if kind == "Polygon" and (len(coordinates) != 1 or len(coordinates[0]) < 4 or coordinates[0][0] != coordinates[0][-1]):
+            raise ValueError("Replay outline must retain closed source rings")
         kinds[kind].append(feature)
     if len(kinds["Point"]) < 2 or len(kinds["LineString"]) != 1 or len(kinds["Polygon"]) != 1:
         raise ValueError("Replay requires timed points, one path and one outline")
-    stamps = [utc(point["properties"]["utc"]) for point in kinds["Point"]]
+    stamps = [utc(point["properties"].get("utc")) for point in kinds["Point"]]
     if any(not isinstance(point["properties"].get("display_time"), str) or not point["properties"]["display_time"].strip() for point in kinds["Point"]):
         raise ValueError("An anchor position needs a plain display label" if survey else "Source positions need their reviewed display labels")
     if stamps[0] != start or stamps[-1] != end or any(a >= b for a, b in zip(stamps, stamps[1:])):
         raise ValueError("The clock does not match the ordered anchor positions" if survey else "Clock does not match ordered source positions")
     if any(stamp.second or stamp.microsecond for stamp in stamps):
         raise ValueError("Survey anchor times need whole minute UTC" if survey else "Minute coverage cannot imply subminute observations")
-    for feature in bundle["geometry"]["features"]:
-        coordinates = feature["geometry"]["coordinates"]
-        kind = feature["geometry"]["type"]
-        points = [coordinates] if kind == "Point" else coordinates if kind == "LineString" else [p for ring in coordinates for p in ring]
-        for point in points:
-            if len(point) != 2 or not all(type(v) in (int, float) and math.isfinite(v) for v in point) or not (-180 <= point[0] <= 180 and -90 <= point[1] <= 90):
-                raise ValueError("Invalid geographic coordinates")
-        if kind == "LineString" and len(coordinates) < 2:
-            raise ValueError("Replay path needs at least two coordinates")
-        if kind == "Polygon" and (len(coordinates) != 1 or any(len(ring) < 4 or ring[0] != ring[-1] for ring in coordinates)):
-            raise ValueError("Replay outline must retain closed source rings")
     for key in ("timeline_media", "footage"):
         if bundle[key]["event"] != config["event_id"]:
             raise ValueError("Evidence belongs to a different event")

@@ -90,7 +90,7 @@ async function fixture(t,href) {
     fetch:async path=>{
       requests.push(String(path));
       if(path==='events.json')return {ok:true,json:async()=>index};
-      if(path==='events/el-reno-2013.json')return {ok:true,json:async()=>config};
+      if(path==='events/el-reno-2013.json')return {ok:true,text:async()=>JSON.stringify(config)};
       if(path==='data.json')return {ok:true,arrayBuffer:async()=>Uint8Array.from(bundle).buffer};
       throw new Error(`Unexpected request: ${path}`);
     },

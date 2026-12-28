@@ -39,6 +39,51 @@ export function displayClock(timeZone){
   const formatter=new Intl.DateTimeFormat('en-US',{timeZone,hour:'numeric',minute:'2-digit',second:'2-digit',timeZoneName:'short'});
   return utc=>formatter.format(new Date(utc));
 }
+// Read a replay manifest from its text. A parsed 4.0 is the same number as 4 here, and the build refuses it, so the
+// version is checked as it is written.
+export function readManifest(text){
+  const manifest=JSON.parse(text);
+  const versions=[...text.matchAll(/"schema_version"\s*:\s*([^\s,}]*)/g)];
+  requireValue(versions.length===1&&/^[0-9]+$/.test(versions[0][1]),'The replay version must be written as a whole number.');
+  return manifest;
+}
+// Refuse a feature of another shape before any code reads into it. The build makes the same check in
+// atlas/event_package.py. What a role and its fields mean is checked elsewhere.
+export function validateFeatureShapes(geometry){
+  const object=value=>Boolean(value)&&typeof value==='object'&&!Array.isArray(value);
+  const place=point=>Array.isArray(point)&&point.length===2&&point.every(value=>typeof value==='number'&&Number.isFinite(value))&&Math.abs(point[0])<=180&&Math.abs(point[1])<=90;
+  requireValue(object(geometry)&&object(geometry.source)&&Array.isArray(geometry.features),'Replay geography needs its source and a list of features.');
+  for(const feature of geometry.features){
+    requireValue(object(feature)&&object(feature.geometry)&&object(feature.properties),'A geographic feature needs a geometry and properties.');
+    const {type,coordinates}=feature.geometry;
+    requireValue(['Point','LineString','Polygon'].includes(type),'Unsupported geographic feature role.');
+    const places=type==='Point'?[coordinates]:type==='Polygon'&&Array.isArray(coordinates)?coordinates.flatMap(ring=>Array.isArray(ring)?ring:[null]):coordinates;
+    requireValue(Array.isArray(places)&&places.every(place),'Invalid geographic coordinates.');
+  }
+}
+// Hold the features of a version 1 or 2 package to their roles, their file and the clock. The survey checks do it for
+// versions 3 and 4. The build makes the same checks.
+export function validatePublishedPositions(geometry,config){
+  const roles={Point:'published_center_position',LineString:'published_center_path',Polygon:'published_tornado_outline'};
+  const kinds={Point:[],LineString:[],Polygon:[]},source=config.geography_source;
+  for(const {geometry:{type,coordinates},properties} of geometry.features){
+    requireValue(properties.role===roles[type],'Unsupported geographic feature role.');
+    requireValue(properties.source_sha256===source.sha256&&properties.source_url===source.url,'Geographic feature provenance differs.');
+    requireValue(type!=='LineString'||coordinates.length>=2,'Replay path needs at least two coordinates.');
+    requireValue(type!=='Polygon'||(coordinates.length===1&&coordinates[0].length>=4&&coordinates[0][0].join()===coordinates[0].at(-1).join()),'Replay outline must retain closed source rings.');
+    kinds[type].push(properties);
+  }
+  requireValue(kinds.Point.length>=2&&kinds.LineString.length===1&&kinds.Polygon.length===1,'Replay requires timed points, one path and one outline.');
+  // A date the calendar does not hold is no time. Date.parse would roll it into the next month.
+  const minute=value=>{
+    const stamp=typeof value==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:00(?:Z|\+00:00)$/.test(value)?Date.parse(value):NaN;
+    return Number.isFinite(stamp)&&new Date(stamp).toISOString().slice(0,16)===value.slice(0,16)?stamp:NaN;
+  };
+  const stamps=kinds.Point.map(properties=>minute(properties.utc));
+  requireValue(stamps.every(Number.isFinite),'Source positions need whole minute UTC.');
+  requireValue(kinds.Point.every(properties=>typeof properties.display_time==='string'&&properties.display_time.trim()),'Source positions need their reviewed display labels.');
+  requireValue(stamps[0]===Date.parse(config.clock.start_utc)&&stamps.at(-1)===Date.parse(config.clock.end_utc)&&stamps.every((stamp,index)=>!index||stamp>stamps[index-1]),'Clock does not match ordered source positions.');
+}
 export function validatePackage(config,event){
   // Version 3 places times a survey printed, and version 4 adds radar points beside them.
   // Versions 1 and 2 keep their fields and their rules.
@@ -87,13 +132,15 @@ export async function loadEventPackage(requested=null,{fetcher=globalThis.fetch,
     }
   }
   if(event.replay===null)return {index,event,config:null,data:null,chronology,radarContext,readingContext};
-  const config=validatePackage(await (await retrieve(event.replay)).json(),event);
+  const config=validatePackage(readManifest(await (await retrieve(event.replay)).text()),event);
   requireValue(subtle,'Bundle verification requires HTTPS or a localhost preview. The documentary remains available.');
   const bytes=await (await retrieve(config.bundle)).arrayBuffer();
   const hash=Array.from(new Uint8Array(await subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('');
   requireValue(hash===config.bundle_sha256,'The replay and its evidence bundle are from different revisions. Reload after publication finishes.');
   const data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
   requireValue(data.exhibit?.id===event.id&&data.timeline_media?.event===event.id&&data.footage?.event===event.id,'Evidence identity differs from the selected event.');
+  validateFeatureShapes(data.geometry);
+  if([1,2].includes(config.schema_version))validatePublishedPositions(data.geometry,config);
   if([3,4].includes(config.schema_version))validateSurveyAnchors(data,config);
   else if(config.schema_version===1)requireValue(!Object.hasOwn(data,'appearance_timeline'),'Version 1 replay cannot publish an appearance timeline.');
   else validateAppearanceTimeline(data.appearance_timeline,event.id,config.clock,data.footage);

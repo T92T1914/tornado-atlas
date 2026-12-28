@@ -6,12 +6,14 @@ import {readFile} from 'node:fs/promises';
 import {webcrypto} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-import {loadEventPackage,validatePackage} from '../web/event-package-model.mjs';
+import {loadEventPackage,validateFeatureShapes,validatePackage,validatePublishedPositions} from '../web/event-package-model.mjs';
 import {SURVEY_COVERAGE,RADAR_COVERAGE,RADAR_ROLE,validateSurveyAnchors,prepareSurveyTrack,markerAt,distanceAt,positionAtDistance,radarPointsAt} from '../web/survey-anchors-model.mjs';
 
 const fixture=JSON.parse(await readFile(new URL('fixtures/survey-anchors-synthetic.json',import.meta.url),'utf8'));
 // The version 4 fixture is the version 3 fixture with radar sources, radar points and the member radar_track.
 const radarFixture=JSON.parse(await readFile(new URL('fixtures/radar-track-synthetic.json',import.meta.url),'utf8'));
+// A version 1 package with published positions. The comparison of malformed features covers it as well.
+const publishedFixture=JSON.parse(await readFile(new URL('fixtures/package-synthetic.json',import.meta.url),'utf8'));
 const elReno=JSON.parse(await readFile(new URL('../web/events/el-reno-2013.json',import.meta.url),'utf8'));
 const repository=fileURLToPath(new URL('../',import.meta.url));
 const copy=value=>JSON.parse(JSON.stringify(value));
@@ -28,9 +30,11 @@ function changed(steps,source=fixture){
   }
   return document;
 }
-// The two checks the loader makes, in its order. The manifest comes first and the bundle second.
-function admit({config,bundle}){
-  validatePackage({...config,bundle_sha256:'0'.repeat(64)},fixture.entry);
+// The checks the loader makes, in its order: the manifest, the shape of every feature and the bundle.
+function admit({config,bundle},entry=fixture.entry){
+  validatePackage({...config,bundle_sha256:'0'.repeat(64)},entry);
+  validateFeatureShapes(bundle.geometry);
+  if(config.schema_version===1)return validatePublishedPositions(bundle.geometry,config);
   return validateSurveyAnchors(bundle,config);
 }
 function python(script,timeout=20000){
@@ -221,9 +225,9 @@ with tempfile.TemporaryDirectory() as folder:
 
 // Replay manifest version 4. A radar point is the middle of a velocity signature in one sweep of one radar. It is no pin.
 const radarPoints=bundle=>bundle.geometry.features.filter(feature=>feature.properties.role===RADAR_ROLE);
-// What the two checks of the loader do with a package: admitted, refused with a message of their own, or tripped.
-function verdict(document){
-  try{admit(document);return 'admitted';}
+// What the checks of the loader do with a package: admitted, refused with a message of their own, or tripped.
+function verdict(document,entry){
+  try{admit(document,entry);return 'admitted';}
   catch(error){return error?.constructor===Error?'refused':`tripped ${error?.constructor?.name}: ${error?.message}`;}
 }
 test('the version 4 fixture is admitted',()=>{
@@ -257,6 +261,22 @@ print(json.dumps({'values': OTHER_KINDS, 'rows': verdicts()}))
   }
   // Most places hold one kind of value. A few are free numbers or free words, and a value of their kind passes.
   assert.ok(admitted>0&&admitted<rows.length/20,String(admitted));
+});
+test('both validators give the same verdict on every change of the kind of a value in a feature',()=>{
+  const {published,survey,radar}=python(`import json
+from tests.test_radar_points import FIXTURE, PUBLISHED, SURVEY, feature_verdicts
+print(json.dumps({'published': feature_verdicts(PUBLISHED), 'survey': feature_verdicts(SURVEY), 'radar': feature_verdicts(FIXTURE)}))
+`,120000);
+  for(const [rows,source,count,passing] of [[published,publishedFixture,895,104],[survey,fixture,1707,136],[radar,radarFixture,2155,164]]){
+    assert.equal(rows.length,count);
+    let admitted=0;
+    for(const [step,expected] of rows){
+      const own=verdict(changed([copy(step)],source),source.entry);
+      assert.equal(own,expected,JSON.stringify(step));
+      admitted+=own==='admitted';
+    }
+    assert.equal(admitted,passing);
+  }
 });
 test('the marker never reads a radar point',()=>{
   const document=changed([],radarFixture);
