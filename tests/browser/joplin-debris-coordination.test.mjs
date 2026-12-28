@@ -48,7 +48,7 @@ async function labels(page) {
   for(const value of ['Andrew Stamer','Kansas City District','provider display preview','not the original at full resolution',notice])
     assert.ok(credit.includes(value),value);
   const location=await page.locator('#photo-location').textContent();
-  for(const value of ['July 4, 2011','19:47','separate clock','unestablished','unregistered'])
+  for(const value of ['July 4, 2011','19:47','separate clock','unestablished','not been established','not aligned to a historical clock'])
     assert.ok(location.includes(value),value);
   assert.equal(await page.locator('#photo-source').getAttribute('href'),source);
   assert.equal(await page.locator('#photo-source').textContent(),'Primary photograph record, credit and reuse terms');

@@ -5,7 +5,7 @@
   "survey": null,
   "layers": {
     "geography": {
-      "basis": "Reported localities and a later satellite scar give documentary context. Neither supplies registered minute positions or an Atlas geographic replay. Three retained county segments have an explicit beginning/continuation narrative and matching source boundaries. They remain separate records with EF2, EF5 and EF2 ratings, rather than a new surveyed continuous route.",
+      "basis": "Reported localities and a later satellite scar give documentary context. Neither supplies a position for each minute or an Atlas geographic replay. Three retained county segments have an explicit beginning/continuation narrative and matching source boundaries. They remain separate records with EF2, EF5 and EF2 ratings, rather than a new surveyed continuous route.",
       "observations": [
         "touchdown",
         "second-siren",
@@ -16,7 +16,7 @@
       ]
     },
     "appearance": {
-      "basis": "The linked tornado photograph supplies documentary visual context. Its inspection record does not establish a registered camera, clock or appearance interval.",
+      "basis": "The linked tornado photograph supplies documentary visual context. Its inspection record does not establish a camera position, a clock or an appearance interval.",
       "observations": [],
       "media": [
         "friskey-joplin-storm"

@@ -112,7 +112,7 @@ class JoplinContextPhotoTests(unittest.TestCase):
             link = next(opener for opener in openers if opener['aria-label'].startswith('Open '))
             self.assertEqual(link['href'], row['transformation']['asset'])
             self.assertEqual(link['data-photo-source'], self.sources[row['source_id']]['url'])
-            self.assertIn('unregistered', link['data-photo-location'])
+            self.assertIn('not been established', link['data-photo-location'])
             self.assertIn('photograph at original size', link['aria-label'])
             for opener in openers:
                 for field in ('href', 'data-photo-source', 'data-photo-title', 'data-photo-location',

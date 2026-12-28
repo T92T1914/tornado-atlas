@@ -85,7 +85,7 @@ for (const viewport of [{width: 320, height: 740}, {width: 390, height: 844},
         assert.equal(await page.locator('#photo-original').getAttribute('href'),
           base + '/assets/joplin-2011/' + photo.file);
         assert.match(await page.locator('#photo-credit').textContent(), /National Institute of Standards and Technology/);
-        assert.match(await page.locator('#photo-location').textContent(), /unregistered/);
+        assert.match(await page.locator('#photo-location').textContent(), /not been established/);
         await page.goBack();
         await account.waitFor();
         await closed(page, enlargement);
@@ -174,7 +174,7 @@ test('failed local photograph retains its account, alt description and exact sou
   await enlargement.press('Enter');
   await page.waitForFunction(() => document.getElementById('photo-dialog').open &&
     !document.getElementById('photo-failure').hidden && !document.getElementById('photo-retry').hidden);
-  assert.match(await page.locator('#photo-caption').textContent(), /without a registered camera time or position/);
+  assert.match(await page.locator('#photo-caption').textContent(), /its camera time and position have not been established/);
   assert.ok((await page.locator('#photo-source').getAttribute('href')).endsWith('#page=160'));
   assert.ok((await page.locator('#photo-license').getAttribute('href')).endsWith('#page=4'));
   fail = false;

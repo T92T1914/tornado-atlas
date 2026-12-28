@@ -5,12 +5,12 @@
   "survey": null,
   "layers": {
     "geography": {
-      "basis": "The retained county records support a documentary association, not a surveyed continuous route, registered camera or geographic replay. No geographic layer is classified by this record.",
+      "basis": "The retained county records support a documentary association, not a surveyed continuous route, a camera position or a geographic replay. No geographic layer is classified by this record.",
       "observations": [],
       "media": []
     },
     "appearance": {
-      "basis": "The two inspected photographs show the aftermath on the following day. They do not establish appearance at the time of the storm, a registered camera or a historical appearance interval. No appearance layer is classified by this record.",
+      "basis": "The two inspected photographs show the aftermath on the following day. They do not establish appearance at the time of the storm, a camera position or a historical appearance interval. No appearance layer is classified by this record.",
       "observations": [],
       "media": []
     },

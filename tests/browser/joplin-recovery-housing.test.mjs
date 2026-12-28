@@ -59,7 +59,7 @@ async function labels(page) {
   for(const text of ['Mark Haviland','Kansas City District','Tyler ser Noche','September 4, 2018','CC BY 2.0','separate Commons assertion of federal public domain','Full frame resized'])
     assert.ok(credit.includes(text),text);
   const place=await page.locator('#photo-location').textContent();
-  for(const text of ['Officer Jeff Taylor Memorial Acres','8:39 a.m.','10:24:01','unverified','unregistered'])
+  for(const text of ['Officer Jeff Taylor Memorial Acres','8:39 a.m.','10:24:01','unverified','not been established','not aligned to a historical clock'])
     assert.ok(place.includes(text),text);
   assert.equal(await page.locator('#photo-source').getAttribute('href'),source);
   assert.equal(await page.locator('#photo-license').getAttribute('href'),license);
