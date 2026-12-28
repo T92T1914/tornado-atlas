@@ -37,7 +37,7 @@ const references=[
   rights:['CC BY 4.0','Mike Wilhelm','John Brown','does not license the complete original recordings'],
   limits:['estimated','two credited films','not verified capture UTC'],version:'All panels, printed letters, arrows and time labels preserved'},
  {event:'moore-2013',media:'moore-medical-center-survey',source:'nws-event-hub',
-  revision:'898f21a9451f0d565d2c301cba84872679f851932e8791e8649e8701704b15eb',
+  revision:'77a05726a3541d9b70d8cc7ca39ce6af894140801e18b0d84a276b20372410b6',
   asset:'assets/moore-2013/IMG_9287-800.jpg',sha:'f10b6b33fbcecd2c228632d2d681bbef47e58876246b753a04721dda3a58c6bb',width:800,height:533,
   original:'https://www.weather.gov/oun/events-20130520',item:'https://www.weather.gov/images/oun/wxevents/20130520/photos/damage/IMG_9287-800.jpg',
   story:'moore.html#survey-photographs',role:/Survey photograph from the following day, not a view during the storm/,credit:'creator: Doug Speheger',

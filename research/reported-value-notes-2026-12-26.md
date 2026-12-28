@@ -1,22 +1,24 @@
-# Notes after reported values: Joplin, Blackwell and Udall, December 26, 2026
+# Notes after reported values: Joplin, Blackwell, Udall and Moore, December 26, 2026
 
 A dossier row gives the time and the place its source reports, most often in a
 field named `reported`. [The sort of December 25, 2026](reported-value-notes-2026-12-25.md)
 moved the museum's own notes out of the values that held a semicolon. It left
 values where the museum's note was a second sentence. This record sorts the 16 of
-them in the Joplin dossier, the 5 in the Blackwell dossier and the one in the
-Udall dossier. It also takes a phrase that ends two Joplin values,
-`associated by the source caption`.
+them in the Joplin dossier, the 5 in the Blackwell dossier, the one in the Udall
+dossier and the 2 in the Moore dossier. It also takes two phrases that end a
+value, `associated by the source caption` in two Joplin rows and
+`as described by NWS` in one Moore row.
 
 The dossier versions reviewed on December 27, 2026 UTC move each note into the
 `basis` note beside its value. The rule is the older one. A value is cut and
 never rewritten, and it keeps the bytes it had up to the note. The basis note
 keeps its words and gains the note in plain words, most often after a sentence
-that says what the source gives.
+that says what the source gives. One Moore basis note is also reworded in the
+same step.
 
-A phrase after a comma can be part of a place, such as `north side`. The rule
-therefore lists the one phrase that may move in full. The sentence in the basis
-note repeats its words in order.
+The end of a sentence can be part of a place, such as `north side`. The rule
+therefore lists the two phrases that may move in full. The sentence in the basis
+note repeats their words in order.
 
 `tests/test_joplin_blackwell_words.py` holds every value and every basis note
 quoted here to the dossier version that made the move. No test reads a source.
@@ -518,10 +520,101 @@ The basis note now
 The page is an image, and the words were read from it. The Blackwell and Udall
 dossiers hold this row in the same words.
 
-## Three basis notes reworded
+## Moore
 
-Three Joplin notes that the older sort had written or joined said one thing twice
-or gave no basis for the value. No reported value changed with them.
+### `moore-briarwood-survey`: place
+
+Dossier `moore-2013`, media item `moore-briarwood-survey`, field `place`.
+
+Source: <https://www.weather.gov/oun/events-20130520>, the caption under Damage Photos.
+
+The source gives
+
+> View of Briarwood Elementary School
+
+The string before
+
+> Briarwood Elementary School, attributed source caption. Baked-in coordinates and bearing remain image annotations only.
+
+The value now
+
+> Briarwood Elementary School, attributed source caption.
+
+The basis note before
+
+> Source caption, group attribution and inspected complete image. No camera registration.
+
+The basis note now
+
+> Source caption, group attribution and inspected complete image. No camera registration. The coordinates and the bearing printed in the image are annotations only.
+
+The caption names the school. The date, the position and the bearing are printed
+in the image itself.
+
+### `moore-medical-center-survey`: place
+
+Dossier `moore-2013`, media item `moore-medical-center-survey`, field `place`.
+
+Source: <https://www.weather.gov/oun/events-20130520>, the caption under Damage Photos.
+
+The source gives
+
+> Looking ENE at background: Moore Medical Center
+
+The string before
+
+> Moore Medical Center in the background, looking ENE as reported by the caption. Camera position unregistered.
+
+The value now
+
+> Moore Medical Center in the background, looking ENE as reported by the caption.
+
+The basis note before
+
+> Source caption, group attribution and inspected complete image. No camera registration.
+
+The basis note now
+
+> Source caption, group attribution and inspected complete image. No camera registration. The caption gives the direction of the view. It does not give the position of the camera.
+
+The caption gives a direction and what stands in the background.
+
+### `moore-response-weather-support`: place
+
+Dossier `moore-2013`, observation `moore-response-weather-support`, field `place`.
+
+Source: <https://www.weather.gov/oun/events-20130520>, the section Decision Support.
+
+The source gives
+
+> quickly set up an Incident Command (IC) Post in the parking lot of the Warren Theater
+
+> the Moore IC, which was then moved to the Fire Station on SW 19th
+
+The string before
+
+> Moore incident-command locations as described by NWS
+
+The value now
+
+> Moore incident-command locations
+
+The basis note before
+
+> Attributed source wording, with no surveyed point or camera registration. No surveyed station or camera point is recorded.
+
+The basis note now
+
+> Attributed source wording, with no surveyed point or camera position. The command post was set up in a parking lot and then moved to a fire station, as described by NWS.
+
+The section names both places. The words cut off said whose account it is. The
+basis note had said twice that no point was surveyed.
+
+## Four basis notes reworded
+
+Three Joplin notes and one Moore note that the older sort had written or joined
+said one thing twice or gave no basis for the value. No reported value changed
+with the three Joplin notes.
 
 1. `barbe-joplin-temporary-care-phases`, event time. The note now says that the
    article prints the year with the date in May and leaves it out with the later
@@ -531,6 +624,9 @@ or gave no basis for the value. No reported value changed with them.
 3. `nasa-joplin-aster-may30`, place. Two sentences said that the image is not
    registered. One of them now says that no measurement is taken from visual
    resemblance, and the other that the image is not aligned to a map in Atlas.
+4. `moore-response-weather-support`, place. Two sentences said that no station,
+   point or camera position was surveyed. The first stays, with camera position
+   in place of camera registration, and the note moved out of the value follows it.
 
 The event times of the two rows on the photograph from DVIDS gain the words that associate the
 photograph with the tornado, so their note gives a basis as well.
@@ -544,21 +640,22 @@ row, which said "west of the Blackwell path". The value keeps its bytes.
 
 ## What stays open
 
-1. Two values of the Moore dossier still end in a sentence of the museum's own,
-   and one holds the phrase `as described by NWS`.
-2. Two places of the Udall dossier end in a phrase that says the place is not a
+1. Two places of the Udall dossier end in a phrase that says the place is not a
    registered location.
-3. The places of three El Reno photographs end in the sentence "This is
+2. The places of three El Reno photographs end in the sentence "This is
    approximate camera context, not a surveyed pose, precise azimuth or tornado
    coordinate."
-4. The place of `nist-joplin-radar-sequence` keeps its second sentence, "Source
+3. The place of `nist-joplin-radar-sequence` keeps its second sentence, "Source
    reports approximately 100 kilometers between radar and storm." NIST gives that
    distance.
-5. Other qualifiers stay in their values, such as `attributed arrival caption`,
+4. Other qualifiers stay in their values, such as `attributed arrival caption`,
    `as reported by NIST`, `as described by the report` and
    `explicitly named in the area extension`.
-6. The place of `nasa-joplin-aster-may30` still reads
+5. The place of `nasa-joplin-aster-may30` still reads
    `Source-associated with Joplin, Missouri.`
+6. The files `layers.json` of Joplin, Blackwell, Tuscaloosa, Udall and Moore still
+   use the word registered in nine sentences, which the coverage page repeats. The
+   pages of the events use it as well.
 
 ## Responses
 
@@ -567,8 +664,9 @@ status 200. The eleventh, the report by Speheger, answered with status 403. The
 copy the Internet Archive took of the same address on January 9, 2025 has the
 SHA-256 the dossier lists for the report, and it was read on December 27, 2026 at
 00:05 UTC. The metadata of the photograph on Commons came from the interface of
-the site at 00:09 UTC. The site hosts the two warning images. No other response is
-kept in the repository.
+the site at 00:09 UTC. The page of NWS Norman on the Moore tornado answered with
+status 200 at 00:41 UTC the same day. Atlas hosts the two warning images. No
+other response is kept in the repository.
 
 | Address | Bytes | SHA-256 |
 | --- | --- | --- |
@@ -582,5 +680,6 @@ kept in the repository.
 | repository.library.noaa.gov/view/noaa/6487, archived copy | 1,481,607 | `8dc6c897d29f18828649fbecaf0e43ea6ae933f9ebafe25cf53021545f6b0f37` |
 | www.weather.gov/ict/udall_stormreport | 63,430 | `2d407241f85dbfbd4c9c2aebc322d11d52ce10320632cef5e2ce415ebeb5518d` |
 | www.govinfo.gov, GOVPUB-I-4777581ea2c4a034cd4eb4b914c8e576 | 65,893,415 | `5a9ecfa9dbec58097aa2be7b7fb5a70dcc8b3fc7cf83b727971a659d5d461cdd` |
+| www.weather.gov/oun/events-20130520 | 185,109 | `84e5fe009d314e304d98fc9b00939fcfa631e63c72b049255089a2c991671abf` |
 | www.weather.gov/images/ict/wxstory/udall/warning1.jpg | 75,625 | `c62b7be89218b8307f5c0dd78d4e37781623ea01dcc2ec9cf589fc270fa9a065` |
 | www.weather.gov/images/ict/wxstory/udall/warning2.jpg | 76,308 | `8de7b776fc25c87834a9277c77c2a6b10939b4618984dbefe450e621584304a5` |

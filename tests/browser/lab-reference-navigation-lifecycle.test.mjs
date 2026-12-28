@@ -7,7 +7,7 @@ import {observeLabReferenceNavigation} from './lab-reference-navigation-diagnost
 // Existing published copy, independently pinned before this diagnostic increment.
 const MOORE={asset:'assets/moore-2013/IMG_9287-800.jpg',bytes:339582,
   sha256:'f10b6b33fbcecd2c228632d2d681bbef47e58876246b753a04721dda3a58c6bb',
-  width:800,height:533,revision:'898f21a9451f0d565d2c301cba84872679f851932e8791e8649e8701704b15eb'};
+  width:800,height:533,revision:'77a05726a3541d9b70d8cc7ca39ce6af894140801e18b0d84a276b20372410b6'};
 const CANCELLED_FULFILL=/Target page, context or browser has been closed|Request with the provided ID does not exist|Invalid InterceptionId|No resource with given identifier|interception.*(?:not found|cancelled|canceled)|request.*(?:cancelled|canceled|aborted)|Route is already handled/i;
 // performance.timeOrigin does not name a document. WebKit computes it again from the wall clock on
 // every read and reduces it to 1 ms resolution, so two reads in one document can differ. A property
