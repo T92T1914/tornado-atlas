@@ -729,10 +729,22 @@ function ownedScope(t){
  };
 }
 
+// The page gives a documentary check ten seconds from its start. In Chromium on
+// the hosted runners the first drawing of a Form page at 1280 px can keep the
+// page busy for seven to nine of them, so a check held open here could end
+// before the test read it. These tests get a limit past their own timeout. The
+// two tests of the limit set visitorLimit, keep the ten seconds a visitor has
+// and start the check on a page that is already drawn.
+async function longerLimit(page){
+ const limit='const DEADLINE_MS=10000;',source=await readFile(new URL('../../web/lab-reference-view.mjs',import.meta.url),'utf8');
+ assert.equal(source.split(limit).length,2,'The page states its ten second limit once');
+ await page.route(base+'/lab-reference-view.mjs',route=>route.fulfill({contentType:'text/javascript',body:source.replace(limit,'const DEADLINE_MS=60000;')}));
+}
 async function run(t,spec,body){
  const scope=ownedScope(t);
  try{
   const page=await fixture(t,{viewport:{width:spec.width,height:900},colorScheme:spec.scheme,reducedMotion:'reduce',serviceWorkers:'block'});scope.attach(page);
+  if(!spec.visitorLimit)await longerLimit(page);
   await page.addInitScript(()=>{
    localStorage.setItem('tornado-atlas-appearance','system');
    const original=window.scrollBy;
@@ -746,8 +758,8 @@ async function run(t,spec,body){
  }catch(error){scope.original(error);throw error;}
 }
 async function open(page,spec,held){
- await page.goto(base+'/'+(spec.kind==='form'?'study.html':'wind.html')+'?event='+spec.event,{waitUntil:'domcontentloaded'});
- await page.locator('#lab-context[data-experiment-ready="true"]').waitFor();await held.wait();
+ await page.goto(base+'/'+(spec.kind==='form'?'study.html':'wind.html')+(held?'?event='+spec.event:''),{waitUntil:'domcontentloaded'});
+ await page.locator('#lab-context[data-experiment-ready="true"]').waitFor();await held?.wait();
  if(spec.kind==='form'){
   await page.waitForFunction(()=>!document.getElementById('motion').disabled||!document.getElementById('scene-failure').hidden);
   // These cases inspect native manual controls while documentary work is held.
@@ -892,9 +904,11 @@ for(const spec of [{kind:'form',width:320,scheme:'light',event:'el-reno-2013',ph
  await positive(page,scope,spec,retry);
 }));
 
-for(const spec of [{kind:'form',width:1280,scheme:'light',event:'el-reno-2013',phase:'index'},{kind:'wind',width:320,scheme:'dark',event:'joplin-2011',phase:'image'}])test('Actual reference deadline preserves active '+spec.kind,{timeout:35000},async t=>run(t,spec,async(page,scope)=>{
- const held=await scope.hold(spec.event,spec.phase);await open(page,spec,held);await interact(page,spec.kind);const before=await position(page,spec.kind),expected=await model(page,spec.kind);
- held.retire('Declared real source deadline');await watch(page,spec.kind);
+for(const spec of [{kind:'form',width:1280,scheme:'light',event:'el-reno-2013',phase:'index',visitorLimit:true},{kind:'wind',width:320,scheme:'dark',event:'joplin-2011',phase:'image',visitorLimit:true}])test('Actual reference deadline preserves active '+spec.kind,{timeout:35000},async t=>run(t,spec,async(page,scope)=>{
+ const held=await scope.hold(spec.event,spec.phase);await open(page,spec);await interact(page,spec.kind);
+ held.retire('Declared real source deadline');await page.locator('#lab-event').selectOption(spec.event);await held.wait();
+ await interact(page,spec.kind);const before=await position(page,spec.kind),expected=await model(page,spec.kind);
+ assert.equal(await page.locator('#lab-reference-evidence').getAttribute('data-state'),'loading');await watch(page,spec.kind);
  await page.locator('#lab-reference-evidence[data-state="unavailable"]').waitFor({timeout:13000});assert.match(await page.locator('#lab-reference-status').textContent(),/too long/);
  await held.release();await frames(page);const after=await position(page,spec.kind),observed=await stopWatch(page);stable(before,after,observed,spec.kind);assert.deepEqual(await model(page,spec.kind),expected);
  scope.record.geometry={before,after,observed};assert.equal(await page.locator('#lab-reference-retry').isVisible(),true);
