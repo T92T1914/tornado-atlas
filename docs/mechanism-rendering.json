@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "conceptual mechanism",
-  "basis_revision": "24baed6b9160932c654c4f99af1c39081494acf9",
+  "basis_revision": "20010dc61808df2907cefc0d8736fcef39656813",
   "application_or_scientific_execution": false,
   "adapter": {
     "source": "docs/obscur-tokens.json",
@@ -16,7 +16,7 @@
   "inputs_sha256_lf": {
     "docs/archive-dossiers.md": "6e87720db048bd68167999b721e6441904dc84eb1b474e920a4bcdfa1be19f73",
     "docs/ground-view-reconstruction.md": "3311e22aef0c18338a69f7badcc2e29371ea3bb71469da5dc67ad64a46188930",
-    "docs/mechanism.json": "bfe829fbb6880f98412aeeaaa2f06e17f912d22ccbf6c8dac0c8f971f367dccd",
+    "docs/mechanism.json": "60ae215dd57c91058756923be7b46d40444935e8af4d57bd9ec720ce257a2bd8",
     "docs/obscur-tokens.json": "ed5d464e5b4ff40b532c3a38f0474c7cab5a1c5cb1b97ba85eca3cad51de4f6a",
     "exhibits/el-reno-2013/footage.json": "b342d28a86e1cb5bd7385877c5b3e668cb1944c4a56562d029db1937e8e6fd02",
     "tools/render_mechanism.py": "6e174e91042bb73540c6c079da2b27021bc9bc8ea6a0f4e7c14c8ca11e3f87eb"
@@ -47,16 +47,15 @@
     "wide": {
       "width": 1800,
       "height": 800,
-      "labels_within_canvas": 13,
-      "card_height": 317.02115885416663,
+      "labels_within_canvas": 12,
+      "card_height": 252.60611979166663,
       "rendered_body_lines": [
         [
           "Upload position 11:34",
-          "Caption 6:27:47 PM"
+          "Says 6:27:47 PM CDT"
         ],
         [
-          "Caption jumps at",
-          "10:46",
+          "Clock jumps at 10:46",
           "No camera position"
         ],
         [
@@ -79,10 +78,10 @@
       "rendered_body_lines": [
         [
           "Upload position 11:34",
-          "Caption 6:27:47 PM"
+          "Says 6:27:47 PM CDT"
         ],
         [
-          "Caption jumps at 10:46",
+          "Clock jumps at 10:46",
           "No camera position"
         ],
         [
@@ -100,9 +99,9 @@
     }
   },
   "outputs_sha256": {
-    "web/mechanism-obscur-wide.png": "5d218dfff29e593637db9cf0c71cd7cad83c5c5d7e6e6ab12f759bcba41f25cd",
-    "web/mechanism-obscur-wide.svg": "8ed36c9c0858e7a9f35cbd2d091d26024f9ba213610e56440bba7b5dee587526",
-    "web/mechanism-obscur-narrow.png": "b241d4b94be8cbab74d2bde764ffae95ff2680b74f53d3c282e5e745cba3d0ea",
-    "web/mechanism-obscur-narrow.svg": "d77888c062d8d381900c24ddb878ccaa35ac567516b4d58d691db9c21b811e63"
+    "web/mechanism-obscur-wide.png": "739bbe2865b9e6da340dbb8e49bd3bb8d3dba86728b5546c2b2831ef1de4473c",
+    "web/mechanism-obscur-wide.svg": "946bc1e2b4befd5001cc048299ab7e04eee4e7c65791e40b7a0ca222e741f1c2",
+    "web/mechanism-obscur-narrow.png": "9f811877c4b835c0dab2affdaa3c3952fd5a8df02db84b2268ebdcd1f5f5dc1b",
+    "web/mechanism-obscur-narrow.svg": "ecba86b142cc9ab6770cfcfab79299383fffea0fa96141093ce913b0da754375"
   }
 }

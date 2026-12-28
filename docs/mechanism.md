@@ -4,7 +4,7 @@ This conceptual diagram follows one frame of Dan Robinson's dashcam upload from
 El Reno, May 31, 2013. It contains no weather measurement, photograph, new
 historical registration or scientific result.
 
-At 11:34 the caption reads 6:27:47 PM. At 10:46 it
+At 11:34 the caption reads 6:27:47 PM CDT. At 10:46 it
 [jumps 11 seconds](../research/robinson-shot-register-2026-11-16.md) while the
 picture runs on without a cut, so the true time stays open. The shared replay
 clock sets the frame at 23:27:47 UTC. No camera position is assigned, and the

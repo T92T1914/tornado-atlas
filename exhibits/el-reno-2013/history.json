@@ -210,7 +210,7 @@
       "id": "changing-circulation",
       "title": "The circulation was larger than one visible funnel",
       "paragraphs": [
-        "Between 23:19 and 23:20 UTC Seimon and colleagues describe up to five vortices feeding the larger circulation. Wurman and colleagues describe rapidly moving subvortices and very large differences in their motion. A single cone following the center line would hide that complexity.",
+        "Seimon and colleagues describe up to five vortices feeding the larger circulation between 23:19 and 23:20 UTC. Wurman and colleagues describe rapidly moving subvortices and very large differences in their motion. A single cone following the center line would hide that complexity.",
         "The path player below shows published center positions. Between those observations, the moving point is an interpolation. The shaded outline describes the whole event footprint. Neither is a measured outline that follows the visible funnel second by second. Read the linked radar and photographs as observations with their own times and viewing positions."
       ],
       "sources": [
@@ -315,7 +315,7 @@
       ],
       "sources": [
         {
-          "label": "Robinson shot register",
+          "label": "Robinson upload notes",
           "url": "https://github.com/T92T1914/tornado-atlas/blob/main/research/robinson-shot-register-2026-11-16.md"
         },
         {

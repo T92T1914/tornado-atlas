@@ -135,9 +135,9 @@ Its continuous historical appearance timeline remains unregistered.
 | Registered footage or photographs over a bounded interval | A reconstruction of supported appearance changes for that interval and viewpoint |
 | Several aligned views and supported impact locations | A richer reconstruction with camera comparison and a documented damage layer |
 
-NWS reports El Reno up to 2.6 miles wide. Wakimoto and colleagues report a
-visible funnel of about 500 m. Appearance needs its own observations. A rating
-supplies no changing dimensions or wind field. Unknown sections can
+NWS reports El Reno up to 2.6 miles wide. Wakimoto and colleagues put the
+visible funnel at about 500 m, then 800 m. Appearance needs its own
+observations. A rating supplies no dimensions or wind field. Unknown sections can
 remain on the map only or clearly illustrative while better documented sections become
 more detailed.
 

@@ -21,10 +21,10 @@
   {
     "id": "question-width",
     "question": "Does 2.6 miles describe the visible funnel?",
-    "answer": "It is the reported maximum tornado width. NWS used radar to help distinguish the tornado from a wider area of damaging downdraft winds. Near 23:25 UTC Wakimoto and colleagues put the visible funnel at about half a mile.",
+    "answer": "It is the reported maximum tornado width. NWS used radar to help distinguish the tornado from a wider area of damaging downdraft winds. Wakimoto and colleagues put the visible funnel at about half a mile near 23:25 UTC.",
     "sources": [
       {
-        "label": "Wakimoto and colleagues, 2016",
+        "label": "Wakimoto and colleagues, 2015",
         "url": "https://doi.org/10.1175/MWR-D-15-0034.1"
       },
       {

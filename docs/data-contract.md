@@ -2,7 +2,7 @@
 
 ## Provenance
 
-Each download has its original URL, resolved URL, retrieval time, byte count, response metadata, and SHA-256. Hashes show only that the stored bytes have not changed. The NOAA record `ncei:5599610`, labeled California, reports an Atlantic start.
+Each download has its original URL, resolved URL, retrieval time, byte count, response metadata, and SHA-256. Hashes show only that the stored bytes have not changed. The unchanged record `ncei:5599610`, labeled California, still reports an Atlantic start.
 
 Each NOAA source revision is imported in one database transaction. An invalid schema, duplicate event ID, incompatible year, or corrupt source rolls back the entire revision. Older revisions remain queryable in the database. Current search selects the latest published revision of each imported annual partition, including removal of records absent from a later revision.
 

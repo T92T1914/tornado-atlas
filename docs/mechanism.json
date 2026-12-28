@@ -1,6 +1,6 @@
 {
   "id": "atlas-mechanism-20261026",
-  "basis_revision": "24baed6b9160932c654c4f99af1c39081494acf9",
+  "basis_revision": "20010dc61808df2907cefc0d8736fcef39656813",
   "title": "One video frame in the replay",
   "subtitle": "Dan Robinson's dashcam, May 31, 2013",
   "footer": "Conceptual route, not a storm measurement.",
@@ -25,13 +25,13 @@
       "title": "Source record",
       "lines": [
         "Upload position 11:34",
-        "Caption 6:27:47 PM"
+        "Says 6:27:47 PM CDT"
       ]
     },
     {
       "title": "Checked context",
       "lines": [
-        "Caption jumps at 10:46",
+        "Clock jumps at 10:46",
         "No camera position"
       ]
     },

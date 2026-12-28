@@ -2,8 +2,8 @@
 
 Human impact and surveyed damage use separate records. An EF label describes
 the original damage assessment. It does not say whether somebody died there.
-DAT 165661, near where the TWISTEX researchers' vehicle was recovered, reads
-vehicle tossed and names nobody, so it stays a damage record.
+No damage record becomes a fatality record by proximity. DAT 165661, near the
+TWISTEX recovery point, reads "vehicle tossed" and names nobody.
 
 Each curated fatality location requires:
 

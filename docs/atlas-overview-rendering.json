@@ -15,7 +15,7 @@
   },
   "inputs_sha256_lf": {
     "docs/atlas-overview.json": "0b08885502776e12c99a6aedf774954160a72ee859451b55574927b31af28b99",
-    "docs/mechanism.md": "abcaafefce64c4e408010de339b6f29b9c6cdd098ec112157be7d5b0133e38fa",
+    "docs/mechanism.md": "74531fc44046b707f923687e32aa1abb13d5c219ab2a3d4477df831f92993a48",
     "docs/obscur-tokens.json": "ed5d464e5b4ff40b532c3a38f0474c7cab5a1c5cb1b97ba85eca3cad51de4f6a",
     "tools/render_mechanism.py": "6e174e91042bb73540c6c079da2b27021bc9bc8ea6a0f4e7c14c8ca11e3f87eb"
   },

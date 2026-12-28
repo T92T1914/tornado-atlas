@@ -35,8 +35,8 @@ class MechanismFigureTests(unittest.TestCase):
         self.assertIsNone(self.frame['coordinates'])
         self.assertEqual(self.config['subtitle'], f"Dan Robinson's dashcam, {self.day}")
         self.assertEqual([panel['lines'] for panel in self.config['panels']], [
-            [f'Upload position {self.position}', f'Caption {self.caption}'],
-            ['Caption jumps at 10:46', 'No camera position'],
+            [f'Upload position {self.position}', f'Says {self.caption} CDT'],
+            ['Clock jumps at 10:46', 'No camera position'],
             [f'Set to {self.utc}', 'Drawn funnel labeled']])
 
     def test_the_jump_is_the_one_the_shot_register_reads(self):
@@ -45,10 +45,14 @@ class MechanismFigureTests(unittest.TestCase):
         self.assertEqual(divmod(int(seconds), 60), (10, 46))
         self.assertIn('the caption jumps 11 s', register)
         self.assertLess(seconds, self.frame['video_seconds'])
+        for name in ('README.md', 'docs/mechanism.md', 'web/index.html'):
+            passage = re.search(r'10:46(.{0,400}?)11 seconds', read(name), re.S)
+            self.assertIsNotNone(passage, name)
+            self.assertIn('robinson-shot-register-2026-11-16.md', read(name))
 
     def test_the_image_text_and_both_editions_say_the_same(self):
         alt = unescape(re.search(r'src="mechanism-obscur-narrow\.png"[^>]*alt="([^"]+)"', read('web/index.html')).group(1))
-        for value in (self.position, self.caption, self.utc, '10:46', 'no camera position', 'drawn funnel labeled'):
+        for value in (self.position, self.caption, self.utc, 'the clock jumps at 10:46', 'no camera position', 'drawn funnel labeled'):
             self.assertIn(value, alt)
         receipt = json.loads(read('docs/mechanism-rendering.json'))
         for layout in ('wide', 'narrow'):

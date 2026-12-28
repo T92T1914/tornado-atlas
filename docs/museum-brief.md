@@ -66,4 +66,4 @@ The initial creator collection is Pecos Hank, TornadoTRX and Swegle Studios, sel
 
 ## Remaining difficulty
 
-The expensive part of historical reconstruction is finding, reconciling, and placing reliable observations. Nick Nolte's four El Reno photographs leave gaps of 22, 63 and 53 seconds rendering cannot recover.
+The expensive part of historical reconstruction is finding, reconciling, and placing reliable observations. Rendering cannot recover the 22, 63 and 53 seconds between Nick Nolte's four El Reno photographs.
